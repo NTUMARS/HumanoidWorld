@@ -1,0 +1,38 @@
+{
+ "reference_config": "/datacc05/lvqi/ws/Humanoid_benchmark/runs/a2_act_50hz_20261124/idle3_ablation/act/checkpoints/step-012500/config.json",
+ "reference_comparison": "/datacc05/lvqi/ws/Humanoid_benchmark/runs/a2_act_50hz_20261124/idle3_ablation/comparison.json",
+ "reference_sha256": {
+  "/datacc05/lvqi/ws/Humanoid_benchmark/runs/a2_act_50hz_20261124/idle3_ablation/act/checkpoints/step-012500/config.json": "4b415785277ec4091f91df10cb4c43293e0b4ab1f91136f41e4e07907c4ff0be",
+  "/datacc05/lvqi/ws/Humanoid_benchmark/runs/a2_act_50hz_20261124/idle3_ablation/comparison.json": "970b538c7e1f21025a175b6ec80562f1e5d8590c2de531f338cec50c5abcebe0",
+  "/datacc05/lvqi/ws/Humanoid_benchmark/runs/a2_act_50hz_20261124/idle3_ablation/train.sh": "b133fc7b21b2fa17e9e95dffe30c6b23bef4c2ecf8421e99f2e4e0840daa90e8",
+  "/datacc05/lvqi/ws/Humanoid_benchmark/runs/a2_act_50hz_20261124/idle3_ablation/train_idle3.py": "37550a19f35b2bb3e43f157130d0fadafb92efc3bb3119cb7cc23e1de84d3936",
+  "/datacc05/lvqi/ws/Humanoid_benchmark/runs/a2_act_50hz_20261124/idle3_ablation/sample_ranges.json": "c1d74b573683c71a12f47cba1398d6438269e0c591ed087a14aa6a167726a3ed"
+ },
+ "measured_reference": {
+  "task": "A2",
+  "native_successes": 17,
+  "rollouts": 100,
+  "checkpoint_step": 12500
+ },
+ "adopted": {
+  "batch_size": 64,
+  "seed": 0,
+  "max_steps": 20000,
+  "warmup": 500,
+  "train_episodes": 90,
+  "val_episodes": 10,
+  "horizon": 16,
+  "lr": 0.0001,
+  "ema": 0.9999,
+  "backbone_lr_scale": 0.1
+ },
+ "differences": [
+  "A26 turn-on-light instead of A2 cup transfer; success is not transferable",
+  "Complete hybrid78 commanded actions rather than incomplete native token proposals",
+  "Decoded synchronized three-factor maximum-three-frame trim; no extra measured-only deletion or threshold changes",
+  "Training sample starts exclude padded final 15 rows, as the successful recipe does",
+  "Current deterministic data augmentation stream, mandatory heldout MSE every250 steps and six-check patience",
+  "Current six regular checkpoints plus best validation-MSE EMA after halfway; earlier reference saved every2500"
+ ],
+ "runtime_note": "Frozen provenance record; original A2 paths are evidence identifiers and are not required to train A26"
+}

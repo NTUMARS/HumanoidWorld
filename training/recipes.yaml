@@ -1,0 +1,54 @@
+# Training settings of the large models in our benchmark runs (small models: see below).
+#
+# base_steps       optimizer steps for the A20 basket data; scaled with the episode length (common/steps.py)
+# nodes x gpus x per_gpu_batch = 512. The layout decides how the data is split over the ranks, so another layout with
+#                  the same global batch gives a similar but not an identical run. No gradient accumulation.
+# early stop       patience x eval_every steps without a lower action MSE after the warm-up (common/monitor.py)
+# Small models: steps on the A20 basket data, scaled the same way. Used when the task YAML has no recipe for the model;
+# everything else is in evaluation/baselines/train.py.
+small_base_steps:
+  act: 4000
+  fm_dit: 58000
+  flash: 32000          # with --norm v2 --encoder act the action MSE was still falling at 30000 steps on three tasks
+  ode_mlp: 5000
+  ode_dit: 5000
+common:
+  global_batch: 512
+  gpus_per_node: 8
+  num_workers: 8
+  eval_every: 250
+  eval_batch: 8
+  patience: 6
+gr00t:
+  family: GR00T
+  seed: 42
+  base_steps: 20000
+  nodes: 2
+  nodes_planner: 4        # contract h2_sharpa_planner (82 action values): 4 x 8 x 16
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  warmup_fraction: 0.05
+  norm: native
+psi_zero:
+  family: PsiZero
+  seed: 292285
+  base_steps: 20000
+  nodes: 2
+  nodes_planner: 4
+  learning_rate: 1.0e-4
+  language_learning_rate: 1.0e-6
+  vision_learning_rate: 1.0e-5
+  projector_learning_rate: 1.0e-4
+  weight_decay: 1.0e-6
+  warmup_fraction: 0.025
+  norm: native
+fastwam:
+  family: FastWAM
+  seed: 42
+  base_steps: 40000
+  nodes: 4
+  nodes_planner: 4
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  warmup_fraction: 0.05   # fixed in the upstream trainer
+  norm: v2                # training/fastwam/normalization.py; `native` keeps the upstream statistics

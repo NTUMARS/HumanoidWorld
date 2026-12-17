@@ -1,0 +1,1213 @@
+#usda 1.0
+(
+    defaultPrim = "Chair"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Chair" (
+    prepend references = @../../../assets/articulated/project/eai_black_office_chair_001/office_chair.usda@
+)
+{
+    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, -0.011940435354907696, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    over "Base"
+    {
+        point3f physics:centerOfMass = (0, 0, 0.12929063)
+        float3 physics:diagonalInertia = (0.08528606, 0.08528606, 0.1535149)
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        over "SeatPivot"
+        {
+            point3f physics:centerOfMass = (-0.0065235724, 0.020915993, 0.19762997)
+            float3 physics:diagonalInertia = (0.23027237, 0.32408702, 0.38378724)
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.00652357242736724, -0.007063423946306496, 0.20321920896338963, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "_01_Continuous_scanned_seat_cushion"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_01_Continuous_scanned_seat_cushion"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_03_Repaired_continuous_woven_mesh_back"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_03_Repaired_continuous_woven_mesh_back"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_12_Rear_adjustment_knob"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_12_Rear_adjustment_knob"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_05_1_Scanned_arm_support_loft"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_05_1_Scanned_arm_support_loft"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_16_Mesh_attachment_bead"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Photographed_mesh_binding"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_11_Scan_fitted_lumbar_cushion"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_11_Scan_fitted_lumbar_cushion"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_09_Observed_rear_central_support"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_09_Observed_rear_central_support"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_15_2_Recessed_arm_height_button"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_15_2_Recessed_arm_height_button"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_12_Rear_adjustment_ring"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_12_Rear_adjustment_ring"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_13_Observed_under_seat_tension_knob"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_13_Observed_under_seat_tension_knob"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_15_2_Photographed_arm_adjustment_bezel"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_15_2_Photographed_arm_adjustment_bezel"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_05_2_Scanned_arm_support_loft"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_05_2_Scanned_arm_support_loft"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_10_Observed_curved_lumbar_cross_support"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_10_Observed_curved_lumbar_cross_support"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_15_1_Recessed_arm_height_button"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_15_1_Recessed_arm_height_button"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_02_Scan_outline_molded_back_frame"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Scan_frame_with_photo293_solid_rolled_upper_grip"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_04_2_Scan_fitted_PU_arm_pad"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_04_2_Scan_fitted_PU_arm_pad"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_15_1_Photographed_arm_adjustment_bezel"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_15_1_Photographed_arm_adjustment_bezel"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_14_Observed_under_seat_exterior_only"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_14_Observed_under_seat_exterior_only"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "_04_1_Scan_fitted_PU_arm_pad"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.00016348670017314766, -0.021988705299310667, -0.28048117256670213, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_04_1_Scan_fitted_PU_arm_pad"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "SeatCushion"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_01"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_02_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_02_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_03_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_03_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_04_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_04_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_05_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_05_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_06"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_07"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_08"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_09"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_10"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_11"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackFrame_12"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackTextile_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackTextile_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackTextile_3"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackTextile_4"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "ArmPad_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "ArmSupport_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "ArmPad_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "ArmSupport_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "BackCentralSupport"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "LumbarCrossSupport"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "LumbarCushion"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "RearAdjustment"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "UnderSeatKnob"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+
+                over "UnderSeatMechanism"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+        }
+
+        over "Caster_1"
+        {
+            point3f physics:centerOfMass = (-0.008440095, -0.017752254, -0.019551342)
+            float3 physics:diagonalInertia = (0.000034114422, 0.000034114422, 0.000034114422)
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.22451850788205513, 0.21373995031433843, 0.07400023368697571, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "Wheel_1_Minus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000069042394, 0.0000069042394, 0.000011800615)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.0036532232998566466, -0.018223773011317848, -0.037769252518413225, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_1__1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.22148466646384748, -0.22456830998896013, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_1__1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_1__1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.22148466646384748, -0.22456830998896013, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_1__1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.001401823126690293, 0.03595309264414769, 0.9228033315619582, 0), (0.03595309264414769, 0.9221026861858557, -0.0359804110420822, 0), (-0.9228033315619582, 0.0359804110420822, 0, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "Wheel_1_Plus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000069042394, 0.0000069042394, 0.000011800615)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.020533399044034943, -0.017280725599299676, -0.037769252518413225, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_1_1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.1972980441199559, -0.2255113574009783, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_1_1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_1_1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.1972980441199559, -0.2255113574009783, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_1_1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.001401823126690293, 0.03595309264414769, 0.9228033315619582, 0), (0.03595309264414769, 0.9221026861858557, -0.0359804110420822, 0), (-0.9228033315619582, 0.0359804110420822, 0, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "_17_1_Photographed_caster_arch"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.21783144316399086, -0.242792083000278, -0.06265395411860514, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_17_1_Photographed_caster_arch"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_1"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+        }
+
+        over "Caster_2"
+        {
+            point3f physics:centerOfMass = (-0.00141236, -0.021992527, -0.016064988)
+            float3 physics:diagonalInertia = (0.000034114422, 0.000034114422, 0.000034114422)
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.14379263658238825, 0.2651749030316812, 0.07075781928360482, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "Wheel_2_Minus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000062421104, 0.0000062421104, 0.000010871604)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.00906542839211614, -0.02479500895518496, -0.03355109387903789, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_2__1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.14141427290833636, -0.2694320130011462, -0.02586044755635755, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_2__1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_2__1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.14141427290833636, -0.2694320130011462, -0.02586044755635755, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_2__1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.06165658883440321, 0.23051811831330343, 0.8921437333205932, 0), (0.23051811831330343, 0.861847920478143, -0.2386213272475887, 0), (-0.8921437333205932, 0.2386213272475887, 1.0252959695839459e-16, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "_17_2_Photographed_caster_arch"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.15047970130045252, -0.29422702195633116, -0.059411539715234246, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_17_2_Photographed_caster_arch"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "Wheel_2_Plus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000062421104, 0.0000062421104, 0.000010871604)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.011890139492933459, -0.019190035718817854, -0.03355109387903789, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_2_1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.16236984079338598, -0.2750369862375133, -0.02586044755635755, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_2_1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_2_1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.16236984079338598, -0.2750369862375133, -0.02586044755635755, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_2_1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.06165658883440321, 0.23051811831330343, 0.8921437333205932, 0), (0.23051811831330343, 0.861847920478143, -0.2386213272475887, 0), (-0.8921437333205932, 0.2386213272475887, 1.0252959695839459e-16, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_2"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+        }
+
+        over "_06_5_Observed_five_spoke_base_branch"
+        {
+            matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.0066870591275403875, -0.029052129245617165, 0.011346277848209376, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "_06_5_Observed_five_spoke_base_branch"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+
+        over "_06_4_Observed_five_spoke_base_branch"
+        {
+            matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.0066870591275403875, -0.029052129245617165, 0.011346277848209376, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "_06_4_Observed_five_spoke_base_branch"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+
+        over "Caster_3"
+        {
+            point3f physics:centerOfMass = (0.019894477, -0.01578422, -0.020514658)
+            float3 physics:diagonalInertia = (0.000034114422, 0.000034114422, 0.000034114422)
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.3017856579484571, -0.0652190791338732, 0.07510055887733524, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "Wheel_3_Minus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000064947976, 0.0000064947976, 0.0000112741445)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.029400196982692396, -0.009886681510914408, -0.038321548113474255, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_3__1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.2790725119225394, 0.046053631399170444, -0.025432732915651617, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_3__1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_3__1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.2790725119225394, 0.046053631399170444, -0.025432732915651617, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_3__1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.2566769586713946, -0.4137139925804614, 0.7847408807695336, 0), (-0.4137139925804614, 0.6668275506411514, 0.48686993003230644, 0), (-0.7847408807695336, -0.48686993003230644, 0, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "_17_3_Photographed_caster_arch"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.3084727089052318, 0.036166949888256035, -0.06375427930896467, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_17_3_Photographed_caster_arch"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "Wheel_3_Plus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000064947976, 0.0000064947976, 0.0000112741445)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.010388782802318062, -0.021681764896236265, -0.038321548113474255, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_3_1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.29808392610291373, 0.05784871822481469, -0.025432732915651617, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_3_1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_3_1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.29808392610291373, 0.05784871822481469, -0.025432732915651617, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_3_1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.2566769586713946, -0.4137139925804614, 0.7847408807695336, 0), (-0.4137139925804614, 0.6668275506411514, 0.48686993003230644, 0), (-0.7847408807695336, -0.48686993003230644, 0, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_3"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+        }
+
+        over "_06_3_Observed_five_spoke_base_branch"
+        {
+            matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.0066870591275403875, -0.029052129245617165, 0.011346277848209376, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "_06_3_Observed_five_spoke_base_branch"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+
+        over "_06_2_Observed_five_spoke_base_branch"
+        {
+            matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.0066870591275403875, -0.029052129245617165, 0.011346277848209376, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "_06_2_Observed_five_spoke_base_branch"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+
+        over "Caster_5"
+        {
+            point3f physics:centerOfMass = (-0.02110517, -0.005031143, -0.017018273)
+            float3 physics:diagonalInertia = (0.000034114422, 0.000034114422, 0.000034114422)
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.29914128854727784, -0.1502285852886253, 0.07146716559572953, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "Wheel_5_Minus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000065913355, 0.0000065913355, 0.000011800615)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.011923056497552636, -0.0009682030493274749, -0.03523618442716705, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_5__1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.2805311810929505, 0.12214465565201321, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_5__1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_5__1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.2805311810929505, 0.12214465565201321, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_5__1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.15120870327609698, -0.3417277386697479, 0.844522740604318, 0), (-0.3417277386697479, 0.7722958060364491, 0.37368692688235466, 0), (-0.844522740604318, -0.37368692688235466, 0, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "Wheel_5_Plus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000065913355, 0.0000065913355, 0.000011800615)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.03028730475266335, -0.009094079396972798, -0.03523618442716705, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_5_1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.26216693283783976, 0.13027053199965855, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_5_1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_5_1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.26216693283783976, 0.13027053199965855, -0.024884703320353106, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_5_1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.15120870327609698, -0.3417277386697479, 0.844522740604318, 0), (-0.3417277386697479, 0.7722958060364491, 0.37368692688235466, 0), (-0.844522740604318, -0.37368692688235466, 0, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "_17_5_Photographed_caster_arch"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (-0.29245423759050315, 0.12117645260268574, -0.06012088602735896, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_17_5_Photographed_caster_arch"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_5"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+        }
+
+        over "Caster_4"
+        {
+            point3f physics:centerOfMass = (0.017304782, 0.0056339414, -0.01715728)
+            float3 physics:diagonalInertia = (0.000034114422, 0.000034114422, 0.000034114422)
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.03289092697546576, -0.32512527292014537, 0.07173282729061799, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "Wheel_4_Minus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000006423467, 0.000006423467, 0.000011313516)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.02604520490978208, 0.011589235135490782, -0.03499523800832209, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_4__1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.013532781623264366, 0.2844839188600046, -0.02539131143408652, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_4__1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_4__1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.013532781623264366, 0.2844839188600046, -0.02539131143408652, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_4__1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.2927974711197007, -0.42973180682870277, 0.7631911908730687, 0), (-0.42973180682870277, 0.6307070381928456, 0.5199997931676065, 0), (-0.7631911908730687, -0.5199997931676065, 2.0505919391678918e-16, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "_17_4_Photographed_caster_arch"
+            {
+                matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.03957798481288525, 0.2960731539954954, -0.06038654772224741, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_17_4_Photographed_caster_arch"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+
+            over "Wheel_4_Plus"
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000006423467, 0.000006423467, 0.000011313516)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.008564355757106835, -0.00032135363372365496, -0.03499523800832209, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "_08_4_1_Paired_caster_tread"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.031013629055778414, 0.29639450762921904, -0.02539131143408652, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_4_1_Paired_caster_tread"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "_08_4_1_Caster_inset_face"
+                {
+                    matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.031013629055778414, 0.29639450762921904, -0.02539131143408652, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                    over "_08_4_1_Caster_inset_face"
+                    {
+                        matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder"
+                    {
+                        matrix4d xformOp:transform = ( (0.2927974711197007, -0.42973180682870277, 0.7631911908730687, 0), (-0.42973180682870277, 0.6307070381928456, 0.5199997931676065, 0), (-0.7631911908730687, -0.5199997931676065, 2.0505919391678918e-16, 0), (0, 0, 0, 1) )
+                        uniform token[] xformOpOrder = ["xformOp:transform"]
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_4"
+                {
+                    matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform"]
+                }
+            }
+        }
+
+        over "_06_1_Observed_five_spoke_base_branch"
+        {
+            matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.0066870591275403875, -0.029052129245617165, 0.011346277848209376, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "_06_1_Observed_five_spoke_base_branch"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+
+        over "_07_Scan_fitted_gas_lift_exterior"
+        {
+            matrix4d xformOp:transform = ( (0.8865150261572611, 0.4626998037576747, 0, 0), (-0.4626998037576747, 0.8865150261572611, 0, 0), (0, 0, 1, 0), (0.0066870591275403875, -0.029052129245617165, 0.011346277848209376, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "_07_Scan_fitted_gas_lift_exterior"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.5132812214959667, 0), (0, 0, 0.03598228025177289, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+
+        over "PhysicsCollisions"
+        {
+            over "BaseSpoke_1"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+
+            over "BaseSpoke_2"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+
+            over "BaseSpoke_3"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+
+            over "BaseSpoke_4"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+
+            over "BaseSpoke_5"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.923504509312546, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+
+            over "GasLiftColumn"
+            {
+                matrix4d xformOp:transform = ( (0.923504509312546, 0, 0, 0), (0, 0.923504509312546, 0, 0), (0, 0, 0.513281193195949, 0), (0, 0, 0.04102233222294008, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+    }
+
+    over "Joints"
+    {
+        over "SeatPivot"
+        {
+            point3f physics:localPos0 = (0.0065235724, -0.0070634237, 0.2032192)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_1"
+        {
+            point3f physics:localPos0 = (0.22451851, 0.21373995, 0.07400023)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_1_Wheel_Minus"
+        {
+            point3f physics:localPos0 = (0.0036532164, -0.018223776, -0.037769254)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_1_Wheel_Plus"
+        {
+            point3f physics:localPos0 = (-0.020533405, -0.017280731, -0.037769254)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_2"
+        {
+            point3f physics:localPos0 = (-0.14379263, 0.2651749, 0.07075782)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_2_Wheel_Minus"
+        {
+            point3f physics:localPos0 = (0.009065423, -0.024795016, -0.033551093)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_2_Wheel_Plus"
+        {
+            point3f physics:localPos0 = (-0.011890143, -0.01919004, -0.033551093)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_3"
+        {
+            point3f physics:localPos0 = (-0.30178565, -0.06521908, 0.075100556)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_3_Wheel_Minus"
+        {
+            point3f physics:localPos0 = (0.029400183, -0.009886678, -0.038321547)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_3_Wheel_Plus"
+        {
+            point3f physics:localPos0 = (0.010388772, -0.021681763, -0.038321547)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_4"
+        {
+            point3f physics:localPos0 = (-0.032890927, -0.32512528, 0.07173283)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_4_Wheel_Minus"
+        {
+            point3f physics:localPos0 = (0.026045205, 0.0115892235, -0.03499524)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_4_Wheel_Plus"
+        {
+            point3f physics:localPos0 = (0.008564357, -0.00032134078, -0.03499524)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_5"
+        {
+            point3f physics:localPos0 = (0.2991413, -0.15022859, 0.07146717)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_5_Wheel_Minus"
+        {
+            point3f physics:localPos0 = (-0.011923046, -0.0009682095, -0.035236184)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        over "Caster_5_Wheel_Plus"
+        {
+            point3f physics:localPos0 = (-0.030287294, -0.009094077, -0.035236184)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+    }
+}
+

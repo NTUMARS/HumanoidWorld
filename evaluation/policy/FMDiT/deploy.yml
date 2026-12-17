@@ -1,0 +1,8 @@
+# FMDiT (evaluation/baselines fm_dit). No released checkpoint: train one with
+#   .venvs/baselines/bin/python evaluation/train.py --task <task> --policy fm_dit --name <name>
+# and evaluate it as --policy FMDiT/<name> (resolved from checkpoints/FMDiT/<name>/; no entry needed below).
+policy_name: FMDiT
+env: baselines
+action_space: sonic_dfx6
+config: {execution_steps: null}
+checkpoints: {}

@@ -1,0 +1,56 @@
+{
+  "id": "articulated:project:eai_lower_cabinets_side_1",
+  "type": "articulated",
+  "source": "User-provided EAI scan scan; lidar-placed fronts with albedo textures from straight-on scan photos (scene lighting divided out), laminate carcass, drawer boxes and shelf; the scanned counter stays in the room layer",
+  "status": "integrated_fixture_validated_robot_opening_not_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/lower_cabinets_side_1/lower_cabinets_side_1.usda",
+    "top_drawer_front_texture": "assets/articulated/project/lower_cabinets_side_1/lower_cabinets_side_1_top_drawer_front.png",
+    "middle_drawer_front_texture": "assets/articulated/project/lower_cabinets_side_1/lower_cabinets_side_1_middle_drawer_front.png",
+    "bottom_drawer_front_texture": "assets/articulated/project/lower_cabinets_side_1/lower_cabinets_side_1_bottom_drawer_front.png"
+  },
+  "body_names": [
+    "cabinet",
+    "top_drawer",
+    "middle_drawer",
+    "bottom_drawer"
+  ],
+  "joint_names": [
+    "top_drawer_slide",
+    "middle_drawer_slide",
+    "bottom_drawer_slide"
+  ],
+  "source_asset": "scene:project:eai_room_fridge_001",
+  "authoring_config": "configs/scenes/eai_room_fridge_001.json",
+  "validation_document": "debug/reports/eai_side_cabinets_2026-10-17.md",
+  "geometry": {
+    "outer_width_m": 0.5,
+    "outer_depth_m": 0.61,
+    "outer_height_m": 0.7849999999999999,
+    "front_face_x_local_m": {
+      "top_drawer": 0.0083,
+      "middle_drawer": 0.0082,
+      "bottom_drawer": 0.0074
+    }
+  },
+  "placement": {
+    "scene": "eai_room_fridge_001",
+    "position_m": [
+      -5.25,
+      -5.1173,
+      0.035
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      90.14
+    ]
+  },
+  "evidence": {
+    "build_report": "debug/outputs/eai_side_cabinets_register_20261018_184630/build_report.json"
+  },
+  "limitations": [
+    "Front textures are straight-on photos of the closed scan; insides, drawer travel and shelf height are photo estimates",
+    "No handle or robot/PICO opening validation"
+  ]
+}

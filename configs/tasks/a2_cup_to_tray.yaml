@@ -1,0 +1,94 @@
+schema_version: 2
+id: a2_cup_to_tray
+instruction: Pick up the upright empty tumbler and place it upright in the tray on the same table.
+scene: eai_room_fridge_001
+physics_profile: eai_fridge_pico_collection_sole_outline
+
+layout:
+  keep_articulated: true  # The existing sole-outline profile expects the room pedal bin.
+  robot_start: {position_xy_m: [-1.9, -4.61], yaw_deg: -90.0}
+  add_fixed_objects:
+    - name: a2_table
+      asset_id: object:project:eai_b3_desk_75cm_001
+      loader: rigid_usd
+      position_m: [-1.90, -5.275, 0.0]
+      rotation_deg: [0.0, 0.0, 180.0]
+  add_instances:
+    - name: tumbler
+      asset_id: object:project:ceramic_tumbler_001
+      loader: rigid_usd
+      position_m: [-2.04, -4.97, 0.799]
+      rotation_deg: [0.0, 0.0, 0.0]
+    - name: tray
+      asset_id: object:project:empty_pp_tray_001
+      loader: rigid_usd
+      position_m: [-1.775, -5.04, 0.752]
+      rotation_deg: [0.0, 0.0, 0.0]
+
+randomization:
+  L1:
+    objects:
+      tumbler: {xy_m: [0.015, 0.015], yaw_deg: 10.0}
+  L3:
+    robot: {xy_m: [0.02, 0.02], yaw_deg: 4.0}
+
+# The tray web is 8.6 mm above its origin. The region leaves room for the entire cup footprint inside the rim.
+success:
+  target_tray_local_m: [-0.07, 0.025, 0.0086]
+  center_half_extent_m: [0.135, 0.095]
+  surface_tol_m: 0.008
+  max_tilt_deg: 8.0
+  max_speed_mps: 0.015
+  max_spin_radps: 0.15
+
+expert:
+  cup_radius_m: 0.034
+  grasp_height_m: 0.085
+  grasp_depth_adjustment_m: 0.012
+  grasp_lateral_m: 0.003
+  approach_direction: [0.6388, -0.7694, 0.0]
+  approach_pitch_deg: 16.0
+  pregrasp_up_m: 0.010
+  pregrasp_back_m: 0.025
+  pregrasp_settle_s: 0.20
+  # Filter feedback during the raise and final approach before closing.
+  pregrasp_correction_smoothing_s: 0.04
+  approach_speed_mps: 0.175
+  approach_min_s: 0.30
+  approach_settle_s: 0.12
+  close_s: 0.44
+  close_confirm_s: 0.04
+  # The shoulder and elbow bring the hand directly up to the pre-grasp at the near side of the desk.
+  ready_arm_rad: [0.47838, -0.34611, -0.19444, -0.37690, 0.31442, 0.10381, 0.17144]
+  raise_speed_mps: 0.11
+  # The path bends upward before the forearm approaches the edge of the table.
+  ready_control_arm_rad: [1.05, -0.15, -0.50, -0.60, 0.138, -0.19, -0.19]
+  wrist_bend_limit_rad: 0.19
+  lift_m: 0.061
+  lift_clearance_m: 0.0425
+  lift_point_fraction: 0.60
+  lift_toward_tray_m: 0.022
+  lift_across_tray_m: 0.010
+  close_command: [0.42, 0.42, 0.42, 0.42, 0.42, 0.0]
+  place_speed_mps: 0.071
+  # Apply these only to the curved carry and descent.
+  place_correction_smoothing_s: 0.05
+  place_velocity_feed_scale: 0.65
+  place_contact_depth_m: 0.002
+  place_inset_m: 0.012
+  place_arc_height_m: -0.024
+  withdraw_clearance_m: 0.055
+  withdraw_separation_m: 0.065
+  release_open_hold_s: 0.30
+  # Reduce momentum transfer to the standing body during arm return.
+  withdraw_speed_mps: 0.10
+  withdraw_velocity_feed_scale: 0.65
+  # Clear the desk edge before lowering along the body.
+  withdraw_control_arm_rad: [1.55, 0.05, -0.75, -1.10, 0.13825, -0.19, -0.19]
+  settle_s: 0.70
+
+episode:
+  max_duration_s: 25.0
+
+qa:
+  movable_objects: [tumbler]

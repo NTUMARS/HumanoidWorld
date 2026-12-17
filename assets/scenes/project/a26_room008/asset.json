@@ -1,0 +1,50 @@
+{
+  "id": "scene:project:a26_room008",
+  "type": "scene",
+  "status": "built_not_robot_validated",
+  "source": "humanoid-benchmark/task-scenes scenes/008",
+  "files": {
+    "visual_usd": "assets/bundles/user/a26_room008/background.usda",
+    "mesh_visual_usd": "assets/bundles/user/a26_room008/background_mesh.usda",
+    "collision_usd": "assets/scenes/project/a26_room008/collision.usda",
+    "relightable_mesh_usd": "assets/bundles/user/a26_room008/relightable_mesh.usdc"
+  },
+  "collision_floor": {
+    "bounds_xy_m": [
+      -13.4,
+      -14.4,
+      10.4,
+      15.3
+    ],
+    "top_z_m": 0.0,
+    "friction": 0.7,
+    "restitution": 0.0
+  },
+  "source_to_scene_world": [
+    [
+      0.9999555946933891,
+      -0.00942381245785916,
+      2.0003741360163954e-05,
+      0.0
+    ],
+    [
+      2.0003741360163954e-05,
+      0.004245247278337205,
+      0.9999909886970962,
+      0.0
+    ],
+    [
+      -0.00942381245785916,
+      -0.9999465833904854,
+      0.004245247278337205,
+      1.1740438471304875
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "relighting_limitations": "Keep original vertex colours and topology except the separated switch; enable relighting.\n\nOriginal scan colours contain baked lighting. This is a relightable scan-mesh\napproximation, not recovered material albedo or measured real-room photometry.\n"
+}

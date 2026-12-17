@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "asset_id": "articulated:project:floor_washer_i6_001",
+  "contract_revision": 2,
+  "representation": "native",
+  "frames": [
+    {
+      "name": "handle_grip_center",
+      "parent_body": "main_body",
+      "position_m": [0.0, -0.021, 0.84],
+      "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+      "semantic_role": "grasp_reference",
+      "embodiment": "inspire",
+      "evidence": {
+        "source": "assets/articulated/project/floor_washer_i6_001/build_blender.py",
+        "scope": "Right-side D-loop design reference estimated from model coordinates; robot grasp retention remains unverified."
+      }
+    },
+    {
+      "name": "steering_reference",
+      "parent_body": "floorhead",
+      "position_m": [0.0, 0.0, 0.105],
+      "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
+      "semantic_role": "functional_reference",
+      "evidence": {
+        "source": "assets/articulated/project/floor_washer_i6_001/physics/floor_washer_i6_001.xml",
+        "scope": "The steering_yaw joint is located at the floorhead neck; initial authored coordinates only."
+      }
+    }
+  ],
+  "pending_annotations": [
+    {
+      "name": "inspire_grasp_enclosure",
+      "reason": "Needs measured G1/hand pose, confirmed finger enclosure, and retention under push-pull force."
+    },
+    {
+      "name": "steering_effort_and_pitch_stiffness",
+      "reason": "Initial prototype values must be tuned against controller limits and a physical appliance."
+    }
+  ]
+}

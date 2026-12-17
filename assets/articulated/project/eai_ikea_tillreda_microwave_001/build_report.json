@@ -1,0 +1,97 @@
+{
+ "package_manifest_checked": 13,
+ "visual_layer": "assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023/asset/microwave_runtime_closed.usdc",
+ "hinge_m": [
+  -0.21035,
+  -0.1384575,
+  0.0
+ ],
+ "limits_deg": [
+  -105.0,
+  0.0
+ ],
+ "hinge_damping_Nms_per_rad": 0.035,
+ "masses_kg": {
+  "cabinet": 10.0,
+  "door": 1.0
+ },
+ "cavity_m": {
+  "x": [
+   -0.215,
+   0.0914
+  ],
+  "y": [
+   -0.139,
+   0.1689
+  ],
+  "z": [
+   0.04,
+   0.245
+  ]
+ },
+ "turntable": {
+  "centre": [
+   -0.047,
+   0.0125
+  ],
+  "radius_m": 0.127,
+  "z_m": [
+   0.048,
+   0.054
+  ]
+ },
+ "cabinet_colliders": 6,
+ "appearance": {
+  "cabinet": {
+   "rebound": 6,
+   "uv_scaled": 2,
+   "glass": 1
+  },
+  "door": {
+   "rebound": 2,
+   "uv_scaled": 1,
+   "glass": 1
+  },
+  "wear_mask": {
+   "mask_mean": 0.254,
+   "mask_std": 0.258
+  },
+  "wear": {
+   "stretch_percentiles": [
+    20,
+    98
+   ],
+   "gamma": 1.2,
+   "dirt": [
+    0.22,
+    0.26,
+    0.34
+   ],
+   "roughness": [
+    0.35,
+    0.35
+   ],
+   "uv_scale": 0.1
+  },
+  "whites": {
+   "White_coated_steel": {
+    "name": "worn_white_coated_steel",
+    "base": [
+     0.668,
+     0.636,
+     0.578
+    ],
+    "clearcoat": 0.05
+   },
+   "Ivory_white_ABS": {
+    "name": "worn_ivory_white_abs",
+    "base": [
+     0.703,
+     0.665,
+     0.604
+    ],
+    "clearcoat": 0.05
+   }
+  }
+ }
+}

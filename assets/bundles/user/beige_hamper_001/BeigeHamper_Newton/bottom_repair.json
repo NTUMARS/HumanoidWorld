@@ -1,0 +1,44 @@
+{
+  "source_points": 40200,
+  "source_records_sha256": "ded63554b9bf749e465145c55be0ca6740c183e28b9481646c4d9ce9687935a9",
+  "display_masked_source_points": 2550,
+  "synthetic_completion_points": 15002,
+  "source_points_deleted": 0,
+  "source_records_modified": 0,
+  "physical_parameters_changed": false,
+  "foot_centers_xy_m": [
+    [
+      -0.22423815381847673,
+      -0.10399543322076496
+    ],
+    [
+      -0.22731297165655345,
+      0.09808715743580873
+    ],
+    [
+      0.22805211978019052,
+      -0.1033004407538344
+    ],
+    [
+      0.22900737047263056,
+      0.09751864627009482
+    ]
+  ],
+  "bottom_z_m": 0.042,
+  "donor_point_count": 1382,
+  "completion_method": "Inferred thin fabric base inside scan-fit bottom outline; six-neighbor side-cloth color transfer retaining local contrast and 55 percent of low-frequency variation; separate native Gaussian prim.",
+  "status": "RECONSTRUCTED, NOT MEASURED SCAN DATA",
+  "mask_rules": {
+    "dark_neutral_below_m": 0.065,
+    "low_remnants_below_m": 0.043,
+    "foot_keep_radius_m": 0.01,
+    "floor_streak_max_scale_m": 0.006,
+    "replace_horizontal_underside_below_m": 0.064,
+    "trailing_splats_center_below_m": 0.105,
+    "trailing_splats_2_5_sigma_z_below_m": 0.033,
+    "trailing_splats_foot_exclusion_m": 0.013,
+    "purple_seam_below_m": 0.085,
+    "purple_seam_red_minus_blue_below": 0.035
+  },
+  "restore": "Set /Hamper assetFinish=sourceOnly and /Hamper/ScanFrame/Gaussians scanAppearance=original; or open BeigeHamper_Original.usda."
+}

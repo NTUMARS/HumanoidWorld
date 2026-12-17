@@ -1,0 +1,18 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World" (
+    prepend references = @../../../../cache/task_scenes/usd/081/081/scene.usd@</World>
+)
+{
+    over "Scan"
+    {
+        over "Visual" (active = false)
+        {
+        }
+    }
+}

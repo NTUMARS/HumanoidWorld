@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "office_break_bar_001"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Optional solid-ground collision representation. References collision.usda (scan obstacles and physics material); replaces only the finite floor cube by a Z-up halfspace at the same top surface. No obstacle, friction, contact softness or visual changes."
+)
+
+def Xform "office_break_bar_001" (
+    prepend references = @collision.usda@</office_break_bar_001>
+)
+{
+    def Plane "floor_collision"
+    {
+        uniform token axis = "Z"
+        double width = 14.300
+        double length = 18.350
+        double3 xformOp:translate = (-1.450, 0.445, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

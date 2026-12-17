@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "algorithm": "scene_appearance_v1",
+  "description": "Fixed EAI visual generalization conditions, matched to the reviewed 2026-11-16 reference previews. RGB gains operate on pre-lit scan appearance, not calibrated physical radiance. Camera EV is authored but is not a calibrated sensor model.",
+  "presets": {
+    "normal": {
+      "light_intensity_scale": 1.0,
+      "light_temperature_k": null,
+      "scan_rgb_gain": [1.0, 1.0, 1.0],
+      "camera_exposure_ev": null
+    },
+    "lighting": {
+      "light_intensity_scale": 0.12,
+      "light_temperature_k": 6500.0,
+      "scan_rgb_gain": [0.28, 0.28, 0.28],
+      "camera_exposure_ev": -2.0
+    },
+    "color": {
+      "light_intensity_scale": 1.0,
+      "light_temperature_k": 14000.0,
+      "scan_rgb_gain": [0.7039244174957275, 0.8278329968452454, 1.0796602964401245],
+      "camera_exposure_ev": null
+    },
+    "overexposure": {
+      "light_intensity_scale": 1.0,
+      "light_temperature_k": 6500.0,
+      "scan_rgb_gain": [1.95, 1.95, 1.95],
+      "camera_exposure_ev": 2.0
+    }
+  }
+}

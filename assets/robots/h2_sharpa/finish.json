@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "source_visual_sha256": "ce62cfe7ff33427ca66039eebc8683bec126e587565b0c226e31e64fb7cf6746",
+  "material_finishes": {
+    "material______": "light",
+    "material_______1": "dark",
+    "DefaultMaterial": "light",
+    "material_______0": "light",
+    "material_CAD1EE": "light",
+    "DefaultMaterial_0": "light",
+    "material_3310033": "rubber",
+    "material_1910033": "rubber"
+  },
+  "finish_overrides": {
+    "light": {
+      "mdl": {
+        "color_1": [0.42, 0.43, 0.44],
+        "scratches": 0.07,
+        "scratches_bump_strength": 0.06,
+        "smudges": 0.02,
+        "wear": 0.025,
+        "abrasion": 0.01,
+        "dirt_weight": 0.0,
+        "texture_scale": [0.2, 0.2]
+      },
+      "preview": {
+        "diffuseColor": [0.42, 0.43, 0.44],
+        "roughness": 0.46
+      }
+    },
+    "dark": {
+      "mdl": {
+        "scratches": 0.025,
+        "scratches_bump_strength": 0.025,
+        "smudges": 0.01,
+        "wear": 0.01,
+        "texture_scale": [0.2, 0.2]
+      },
+      "preview": {}
+    }
+  },
+  "wear_uv": {
+    "projection": "body_local_box",
+    "coordinates": "metres",
+    "scratch_repeat_m": 0.1,
+    "mdl_texture_scale": [0.2, 0.2],
+    "scratch_lookup_scale": 0.5,
+    "notes": "The shared MDL divides UVs by texture_scale and then by 0.5 for its scratch lookup. Face-varying box UVs are authored in each rigid body's local metre coordinates, replacing inconsistent source UVs only in this derived display layer."
+  },
+  "smooth_normals": {
+    "crease_angle_deg": 30.0,
+    "notes": "The canonical USD is unwelded triangle soup with mostly per-face normals, so curved shells render as facets. The derived overlay averages welded neighbours within 30 degrees; sharper CAD edges stay hard. Points, faces and partitions are unchanged."
+  },
+  "erased_marks": {
+    "meshes": {"/H2/torso_link/visuals/torso_link/mesh": [[0, 2209]]},
+    "notes": "no Unitree lettering on the H2. The source torso carries dark embossed UNITREE lettering on the chest and the back (faces 0-2209, raised 1.2-2.0 mm above an intact shell). The overlay hides those faces (holeIndices), removes them from the material subsets and deactivates the subset this empties; points, normals and topology are unchanged. OVRTX ignores every material subset of a mesh when a subset is empty or holds hole faces (the whole torso then renders dark: debug/outputs/h2_wrist_camera_module_20261124/no_logo_holeindices_rejected). Recolouring the letters instead left the raised lettering legible (debug/outputs/h2_wrist_camera_module_20261124/no_logo_recolour_rejected)."
+  },
+  "reference": "Supplied H2 and Sharpa product photographs, 2026-10-29; preserve the original source face partitions.",
+  "shared_resources": "rendering/g1_finish.py::make_finish_material; original G1 silver/dark anodized aluminium and ambientCG Rubber004 textures",
+  "notes": "2026-11-01: a 0.30 shell was tried and rejected by the owner as more fake than 0.42 (debug/outputs/h2_ceramic_studio_20261101_tone030); 0.42 stays. Slightly used silver-grey shells and finger metal, charcoal joint covers and source-authored motor masks, rubber fingertip elastomers. Restrained existing vMaterials scratches and reflection wear; no dirt layer. Green callout dots in the reference pictures are annotations and are not added to the robot. No physics, mesh positions/topology, camera or joint changes; derived display UVs use a consistent physical scale."
+}

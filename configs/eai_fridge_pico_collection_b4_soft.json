@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "eai_fridge_pico_collection_b4_soft",
+  "scene_id": "eai_room_fridge_001",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "control_clock": "simulation",
+  "policy_asset": "model:sonic:v1.1",
+  "planner_asset": "model:planner:v2",
+  "robot_spawn_translation_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "third_camera_offset_m": [
+    -0.9,
+    -0.5,
+    0.6
+  ],
+  "physics": {
+    "dt_s": 0.005,
+    "num_substeps": 8,
+    "cuda_graph": false,
+    "use_mujoco_contacts": false,
+    "nconmax": 4096,
+    "njmax": 4096,
+    "enable_multiccd": true,
+    "substeps_reason": "The simulation never slower than real time, 5 ms per 5 ms step, soft bodies included; trade fidelity smartly. Studied 2026-11-11 (evaluation/runners/task_data/b4/tools/physics_bench.py, dev_logs/b4_cushion_expert_2026-11-03.md): what the cushion needs cannot run in real time on this solver, so the realism rules decide (zero penetration, the grip holds as the real one). (1) The VBD material needs 0.625 ms steps and 12 iterations: with fewer the owner's table-edge test drifts from 41 deg (owner 34) to 47-54 deg or keeps swinging (3-8 iterations), the rest thickness sags 10-25 %, and one 5 ms step sags it to half. (2) The hand-cushion contact needs the proxy exchange every 0.625 ms: at 2.5 ms (MuJoCo two 2.5 ms substeps, VBD 4 x 0.625 ms inside, 12.7 ms per step) and at 1.25 ms the cushion slipped out of the closed hand at the stand-up in 9 of 9 smokes (020345-020805), at 0.625 ms it held (020859, 020901). (3) One-way coupling (3.6 ms + 0.07 ms per VBD iteration and substep) put the fingers into the cushion (soft_volume_coupling_reason). Kept: 8 coupled 0.625 ms substeps, proxies for the robot only (soft_volume_proxy_bodies). Superseded: Task b4's soft cushion (tufted_cushion_scan_001, MuJoCo-VBD proxy coupling): a 1 kg disc on the cushion at its plate-test stiffness is thrown off at 2.5 and 1.25 ms coupled steps and settles at 0.625 ms (2026-11-01, asset README). The outer CUDA graph is off: the coupled solver allocates every step. One coupling pass and 5 VBD iterations: 6.2 instead of 18.3 ms per coupled step in the plate scene, the disc's settling unchanged; the plate test gives 4.80 cm at 470 Pa with them (10/2: 5 cm interpolated). 10 VBD iterations since 2026-11-02: with 5 the cushion held by task b4's single pinch stretched 19 % in 12 s (from 0.43 to 0.56 m while carried, until it reached the floor); with 10 it does not stretch (-2 %, 20 and 40 the same; evaluation/runners/tufted_cushion_hang_test.py --single), about 1.5 times the soft solve's time; the cup test 4.11 instead of 3.90 cm. 40 since 2026-11-02 13:30 with the cover's bending (asset physics cover.bending_n_m 0.3): the owner's table-edge test needs it (two thirds over the edge 34 deg; 10 iterations at any bending 59-85 deg, 40: 34.8 deg); cup test 4.10 cm; about 2.5 times the soft solve's time. 10 again since 2026-11-02 20:30 with the coarse inset cushion (1224 particles, 2.4 cm cells; owner: b4 closed-loop evaluation must be fast): converged at 10 iterations on the table-edge, cup and hang tests (asset README Coarse mesh). 12 since 2026-11-03 01:10: the cells along the tied edge are 1.6 cm (the 2.4 cm gaps between seam particles let the INSPIRE thumb and fingers into the cushion), which needs 12 (table edge 39.3 deg, cup 3.22 cm); the coupled step's VBD cost is about the same per iteration (launch-bound).",
+    "coupling_iterations": 1,
+    "soft_volume_iterations": 12,
+    "soft_volume_substeps": 1,
+    "soft_volume_coupling": "proxy",
+    "soft_volume_proxy_bodies": "robot",
+    "soft_volume_coupling_reason": "Proxy (two-way) coupling kept (2026-11-11): one-way coupling as the clothes task's (soft_volume_coupling one_way, SoftVolumeSolver) put the INSPIRE fingers into the cushion: with the fingers closing to the real demos' 0.5 (commanded and measured in all 30 real demos) 300-4,200 hand mesh points per link sat inside the tetrahedra from the close to the release, the skin 11 mm deep (smokes 20261111_013913, 014036; b4_hand_penetration.py); with the finger stall (hand_feedback.py) the fingers stopped at 0.9-0.97 on the cushion's top and still went in at the close (013544). The proxy coupling of 2026-11-03 had none inside (231555). Kept fast: the coupling and MuJoCo at 2.5 ms, the VBD at 4 x 0.625 ms (soft_volume_substeps), the cup test unchanged (3.00 cm against 3.04 at 8 coupled substeps; a 5 ms exchange let the cup jump).",
+    "soft_volume_hand_margin_m": 0.005,
+    "soft_volume_hand_margin_reason": "The cushion's particle contact skin is a union of spheres (12 mm; 10 mm in the seam rows' lower half since 2026-11-03 18:47, 6 mm before) on cells 1.6 x 2.4 cm along the tied edge and 2.4 x 2.4 cm elsewhere, whose centres lie 14.4 and 17 mm from the particles: the spheres leave dimples, through which the INSPIRE thumb and finger links went into the volume (task b4, 2026-11-03: thousands of hand-mesh points inside the tetrahedra from the turn to the release while the sphere metric read <= 2 mm; the thumb hooked inside the laid edge and every release dragged the cushion). 5 mm on the hands' shapes in the particle contact only (MuJoCo's rigid contacts unchanged) closes the cells (17 mm spheres): at most about 5 mm off the visible surface over a particle, a few mm into it between them.",
+    "contact_overrides": [
+      {
+        "body": "ankle_roll_link$",
+        "solref": [
+          0.005,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "solmix": 1000.0,
+        "gap": 0.01,
+        "reason": "The floor never gives (task b6's profile eai_fridge_pico_collection_sole_outline): with the project's default contact, collisions once per 5 ms step and no detection gap, the sole spheres went up to 2.3 mm into the floor in the b4 pillow78 policy runs (20261104_051956_policy1; 0.1-2.3 mm over 18 runs, evaluation/runners/b4_policy_review.py 'foot'). b6's foot contact: time constant 5 ms, impedance 0.95-0.99 over 1 mm, a 1 cm detection gap so the contact exists before the sole touches, solmix 1000 so every foot contact (floor, bed base) uses it; b6's collisions every substep are not taken (8 substeps here: 8 times the collision cost), the gap covers the once-per-step detection (2026-11-04)."
+      }
+    ]
+  },
+  "cameras": {
+    "renderer": "newton_warp",
+    "fps": 30,
+    "samples_per_pixel": 1,
+    "left_view": "chest",
+    "enable_head_camera": true,
+    "head_profile": "d455_nominal_rgb",
+    "width": 640,
+    "height": 400
+  },
+  "objective": {
+    "kind": "manual_collection",
+    "success_evaluator": null,
+    "notes": "Task b4 (bed-to-sofa cushion); success comes from the task class."
+  },
+  "robot_mjcf_field": "inspire_controller_mjcf_sole_outline",
+  "notes": "eai_fridge_pico_collection_sole_outline (G1 sole-outline foot collision) for task b4: 8 physics substeps for the soft cushion's coupling, no outer CUDA graph, without b6's pedal-bin contact overrides."
+}

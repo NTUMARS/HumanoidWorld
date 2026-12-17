@@ -1,0 +1,53 @@
+{
+  "id": "object:project:ceramic_studio_power_strip_001",
+  "type": "object",
+  "source": "Project-authored procedural lamp cord, plug and four-outlet power strip for the bulb socket in Ceramic Studio; owner request 2026-11-01",
+  "status": "registered_fixed_visual_prop_robot_use_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_studio_power_strip_001/ceramic_studio_power_strip.usda",
+    "builder": "assets/objects/project/ceramic_studio_power_strip_001/build_usd.py",
+    "build_report": "assets/objects/project/ceramic_studio_power_strip_001/build_report.json"
+  },
+  "units": {
+    "length": "nominal metre (Ceramic Studio scale)",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "the bulb socket origin (socket base bottom centre on the tabletop); place at the socket's pose"
+  },
+  "geometry": {
+    "strip_size_m": [
+      0.3,
+      0.06,
+      0.036
+    ],
+    "strip_centre_xy_m": [
+      0.24,
+      -0.17
+    ],
+    "outlets": 4,
+    "plug_outlet": 0,
+    "lamp_cord_radius_m": 0.003,
+    "strip_cord_radius_m": 0.0035,
+    "table_edge_y_m": -0.302,
+    "floor_z_m": -1.18,
+    "layout_reference": "Baked for the bulb socket at (-1.44, -0.10, 1.18) on the Ceramic Studio table: the strip cord drapes over the table's south edge (world y -0.402) to the floor (z 0)"
+  },
+  "physics": {
+    "body_type": "fixed",
+    "scene_binding": "add_fixed_objects",
+    "friction": 0.5,
+    "mass_kg": 0.45,
+    "mass_evidence": "Unmeasured placeholder; the body is fixed to the world"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "collision_approximation": "authored",
+    "placement": "add_fixed_objects",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Collision is one convex box for the strip and one for the plug; the cords are visual only (they lie flat on the table or hang outside it, away from the robot's reach).",
+    "The cords are rigid swept tubes, not cables: they do not move if touched.",
+    "The table edge and floor positions are baked for the registered socket pose; a moved socket uses the builder's parametric variant (derived_usd, cache/derived/ceramic_studio_power_strip_001/, referenced by the fixed object's adapter_usd), which moves the strip north when the socket is closer to the south edge."
+  ]
+}

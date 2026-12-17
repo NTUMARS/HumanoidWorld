@@ -1,0 +1,83 @@
+{
+  "id": "scene:project:factory_equipment_room_001",
+  "type": "scene",
+  "source": "HF dataset humanoid-benchmark/task-scenes, scene 002 (factory equipment room, Industrial, KS-IN-WE-M-R0-F1_03_202610131043; 002_usd.zip: 5,484,223 Gaussians, 7,369,498 collision triangles)",
+  "status": "built_not_robot_validated",
+  "files": {
+    "visual_usd": "assets/bundles/user/factory_equipment_room_001/background.usda",
+    "collision_usd": "assets/scenes/project/factory_equipment_room_001/collision.usda",
+    "collision_halfspace_usd": "assets/scenes/project/factory_equipment_room_001/collision_halfspace.usda",
+    "source_collision_mesh_ply": "assets/bundles/user/factory_equipment_room_001/derived/collision_mesh_source.ply",
+    "source_scene_usd": "assets/bundles/user/factory_equipment_room_001/002/scene.usd",
+    "preview_image": "assets/bundles/user/factory_equipment_room_001/002/cover_image.png",
+    "collision_workcell_a15_usd": "assets/scenes/project/factory_equipment_room_001/collision_workcell_a15.usda",
+    "collision_workcell_a15_halfspace_usd": "assets/scenes/project/factory_equipment_room_001/collision_workcell_a15_halfspace.usda"
+  },
+  "source_splats": 5484223,
+  "source_collision_triangles": 7369498,
+  "source_validation": {
+    "passed": true,
+    "gaussian_points": 5484223,
+    "collision_faces": 7369498,
+    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling",
+    "ordered_triangle_sha256": [
+      "ec1477bd28acf1af5912ac16fd16f370c719369022074c4aa33b4811c88ed532"
+    ]
+  },
+  "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
+  "floor_fit": {
+    "plane_zup_source": [
+      -0.007660820299262824,
+      -0.003872004800043513,
+      -1.475625610567756
+    ],
+    "tilt_deg": 0.49179998409428144,
+    "floor_area_m2": 182.6036398361083,
+    "floor_triangles": 607708,
+    "floor_residual_mm_p5_p50_p95": [
+      -13.1,
+      0.0,
+      17.1
+    ],
+    "floor_bounds_xy_m": [
+      -17.36,
+      -10.25,
+      2.09,
+      8.63
+    ]
+  },
+  "collision_floor": {
+    "bounds_xy_m": [
+      -17.76,
+      -10.65,
+      2.29,
+      9.2
+    ],
+    "top_z_m": 0.0,
+    "thickness_m": 0.1,
+    "friction": 0.7,
+    "restitution": 0.0,
+    "contact_gap": 0.0,
+    "contact_margin": 0.0,
+    "height_source": "source collision mesh: upward triangles within 25 mm of the fitted floor plane, levelled; median at z = 0"
+  },
+  "limitations": [
+    "Walls and equipment collide as 2.5D floor-standing boxes (9745, 5 cm cells) from the source collision triangles (evaluation/runners/task_scene_collision.py: no morphological opening, gaps < 0.2 m closed, outer walls raised to 2.2 m and backed 0.2 m; the spawn region is enclosed for a 0.2 m radius): overhangs (pipes, platforms) are solid down to the floor and nothing above 2.2 m collides; the tall cabinets collide only as their perimeter (hollow).",
+    "Splat colour is SH degree 0 (view-independent); the scan has no metric survey beyond the source.",
+    "No robot has walked or manipulated in this scene; static H2 display only.",
+    "Payloads are git-ignored and not in the pinned HF asset delivery; reinstall by unzipping the task-scenes <id>_usd.zip into the bundle and re-running this script and gs_scan_collision.py."
+  ],
+  "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_scene_build.py --id factory_equipment_room_001 --unzipped assets/bundles/user/factory_equipment_room_001/002 --spawn -7.0 -3.0 --spawn-yaw 180.0 --source ... --license ...; then evaluation/runners/task_scene_collision.py factory_equipment_room_001 assets/bundles/user/factory_equipment_room_001/derived/collision_mesh_source.ply --spawn -7.0 -3.0 --halfspace --receipt-dir assets/bundles/user/factory_equipment_room_001/derived/collision_v2",
+  "built_at": "2026-11-22T13:11:22+00:00",
+  "validation_document": "assets/GAUSSIAN_SCENES.md",
+  "collision_build_receipt": "assets/bundles/user/factory_equipment_room_001/derived/collision_v2/build_receipt.json",
+  "collision_workcell_a15": {
+    "centre_xy_m": [
+      -6.3,
+      -3.2
+    ],
+    "radius_m": 3.0,
+    "obstacle_boxes": 147,
+    "note": "A15 hammer-and-nail tabletop task (no walking): only the obstacle boxes near the worktable, which cut the session start; selected by the experiment config background_fields. The default collision is unchanged."
+  }
+}

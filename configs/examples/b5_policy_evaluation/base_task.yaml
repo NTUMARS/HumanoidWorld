@@ -1,0 +1,284 @@
+schema_version: 2
+id: b5
+instruction: Establish and verify a stable two-hand grasp around the chair back, straighten
+  it by stepping into position behind it, then walk forward to push it under the table.
+scene: eai_room_fridge_001
+layout:
+  keep_articulated: true
+  lighting:
+    revision: eai_b5_wide_fill_v1
+    dome_intensity: 300.0
+    area_intensity_scale: 0.6666666666666666
+    area_shaping: false
+  robot_start:
+    position_xy_m:
+    - -1.8664295941830586
+    - -2.8536162163951824
+    yaw_deg: -90.0
+  add_fixed_objects:
+  - name: chair_table
+    asset_id: object:project:eai_b3_desk_75cm_001
+    loader: rigid_usd
+    position_m:
+    - -1.9
+    - -5.275
+    - 0.0
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 180.0
+  add_instances:
+  - name: push_chair
+    asset_id: articulated:project:eai_black_office_chair_001
+    loader: articulated_usd
+    position_m:
+    - -1.9575213160493836
+    - -4.241087903599441
+    - 0.0
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - -184.37995912593078
+expert:
+  status: experimental_upper_edge_push
+  object: push_chair
+  table: chair_table
+  target_position_m:
+  - -1.82
+  - -5.0
+  - 0.0
+  insertion_depth_m: 0.05
+  target_yaw_deg: -90.0
+  speed_mps: 0.8
+  push_acceleration_mps2: 0.4
+  dock_speed_mps: 0.35
+  dock_offset_m:
+  - -0.74
+  - 0.0
+  - 0.0
+  arm_posture:
+    left:
+      left_shoulder_pitch_joint: -0.14206
+      left_shoulder_roll_joint: 0.32508
+      left_shoulder_yaw_joint: -0.05587
+      left_elbow_joint: -0.60134
+    right:
+      right_shoulder_pitch_joint: -0.30746
+      right_shoulder_roll_joint: -0.37563
+      right_shoulder_yaw_joint: 0.07322
+      right_elbow_joint: -0.54163
+  dock_radius_m: 0.08
+  yaw_tolerance_deg: 3.0
+  reach_speed_mps: 0.2
+  reach_time_scale: 1.5
+  closure_time_scale: 1
+  single_pass_walk: true
+  single_pass_dock: false
+  pregrasp_speed_mps: 0.45
+  pregrasp_time_scale: 1.0
+  pregrasp_feedback:
+    residual_gain: 0.1
+    error_filter_s: 0.25
+  pregrasp_measured_clock: 0.22
+  continuous_pregrasp: true
+  reach_settle_s: 4.0
+  reach_feedback: kinematic
+  near_object_duration_scale: 1.0
+  near_object_measured_clock: true
+  entry_measured_clock: true
+  grasp_target: object_frame
+  fixed_grasp_pose: true
+  direct_upper_edge_descent: true
+  close_on_eligible_contact: true
+  contact_lowering_m: 0.02
+  contact_lowering_to_fixed_height: true
+  contact_seating_depth_m: 0.01
+  contact_lowering_settle_s: 0.3
+  contact_lowering_measured_clock: false
+  grasp_style: upper_edge_wrap
+  palm_contact_grasp: false
+  grasp_early_arrival: false
+  transport_tracking: joint
+  retention_mode: force
+  refine_grasp_before_close: false
+  push_strategy: body_hold
+  body_hold_follow_rotation: false
+  align_then_straight_push: true
+  guide_table_entry: true
+  continuous_supported_push:
+    start_speed_mps: 0.6
+    minimum_speed_mps: 0.4
+    speed_lead_mps: 0.42
+    progress_filter_s: 0.5
+    acceleration_mps2: 0.4
+    turn_rate_deg_s: 25
+    command_interval_s: 0.22
+    lateral_prediction_s: 0.32
+  entry_correction_speed_mps: 0.4
+  loaded_stance_speed_mps: 0.4
+  combine_loaded_turn: true
+  withdraw_speed_mps: 0.3
+  withdraw_time_scale: 1.0
+  withdraw_measured_clock: false
+  center_under_table: true
+  require_centered_insertion: false
+  stop_on_measured_tuck: true
+  center_reference: table
+  center_tolerance_m: 0.15
+  grasp_region:
+    depth_m: 0.045
+    half_span_m: 0.04
+  transport_measured_clock: true
+  straighten_follow_translation: true
+  follow_rear_stance: true
+  rear_step_speed_mps: 0.8
+  straighten_method: body_stance
+  hand_hold:
+    residual_gain_per_update: 0.05
+    error_filter_s: 0.5
+  pregrasp_up_m: 0.1
+  pregrasp_back_m: 0.0
+  pregrasp_distance_m: 0.04
+  raise_before_orient_sides:
+  - right
+  staging_up_m: 0.35
+  grasp_min_command: 0.0
+  grasp_lowering_m: 0.05
+  grasp_palm_gap_m: 0.02
+  grasp_preload_command: 0.0
+  grip_check_mode: supported
+  grip_check_s: 1.0
+  straighten_s: 4.0
+  stop_s: 1.0
+  stages:
+  - dock
+  - orient_hand
+  - approach_object
+  - settle_hand
+  - close_hand
+  - grip_check
+  - straighten
+  - align_push
+  - push
+  - stop
+  - release
+  grasp_frames:
+    left:
+      grasp_point_m:
+      - -0.32874183488061176
+      - 0.12529767498829586
+      - 0.9057036267926784
+      hand_position_m:
+      - -0.44032330268706005
+      - 0.1301349341160586
+      - 0.9757399913116676
+      hand_rotation_deg:
+      - -86.71419146153562
+      - 81.56074901252418
+      - -176.4917160093693
+      object_center_in_hand_m:
+      - 0.05297636859422819
+      - 0.12062277787261816
+      - 0.0047502860554706795
+    right:
+      grasp_point_m:
+      - -0.33161550794290273
+      - -0.1532489724209876
+      - 0.9100128308589952
+      hand_position_m:
+      - -0.43433782875851884
+      - -0.17242324076253768
+      - 0.9914936711845493
+      hand_rotation_deg:
+      - -103.65020565440302
+      - -74.75308505820239
+      - 7.215910626781626
+      object_center_in_hand_m:
+      - -0.05117957482692975
+      - 0.11718097119701201
+      - 0.03475523284626809
+  grips:
+    left:
+      center_m:
+      - -0.326
+      - 0.14
+      - 0.932
+      half_m:
+      - 0.027
+      - 0.04
+      - 0.019
+      hand_position_m:
+      - -0.4192293958337932
+      - 0.15279498677110165
+      - 0.9884143055353843
+      hand_rotation_deg:
+      - -88.25026796649857
+      - 80.52629704456686
+      - 180.0
+      object_center_in_hand_m:
+      - 0.04029980060624376
+      - 0.10158684476276478
+      - 0.009697672158274787
+    right:
+      center_m:
+      - -0.326
+      - -0.14
+      - 0.932
+      half_m:
+      - 0.027
+      - 0.04
+      - 0.019
+      hand_position_m:
+      - -0.4175759892605482
+      - -0.182780910581404
+      - 0.9885453182798025
+      hand_rotation_deg:
+      - -88.25026202588414
+      - -80.52629710844862
+      - 0.0
+      object_center_in_hand_m:
+      - -0.04070116892266447
+      - 0.10089389240669938
+      - 0.03971874194810773
+  dock_face_goal: true
+  dock_max_walks: 2
+  dock_yaw_tolerance_deg: 6
+  grasp_dock_offset_m:
+  - -0.745
+  - 0.0
+  - 0
+  refine_measured_clock: false
+  refine_clear_transit: true
+  dock_stop_prediction_s: 0.52
+  allow_open_digit_contact_geometry: true
+  pregrasp_arm_posture:
+    left:
+      left_shoulder_pitch_joint: -0.8094788997184056
+      left_shoulder_roll_joint: 0.306997570764699
+      left_shoulder_yaw_joint: -0.45758413827174904
+      left_elbow_joint: 0.05776511204532654
+      left_wrist_roll_joint: 1.2186028805552265
+      left_wrist_pitch_joint: 0.56810898967958
+      left_wrist_yaw_joint: -0.8228577279672757
+    right:
+      right_shoulder_pitch_joint: -0.7443252439040458
+      right_shoulder_roll_joint: -0.40084245312104744
+      right_shoulder_yaw_joint: 0.16079428290682457
+      right_elbow_joint: 0.025164990346642716
+      right_wrist_roll_joint: -1.354949949008567
+      right_wrist_pitch_joint: 0.3581616832829246
+      right_wrist_yaw_joint: 1.039353399778889
+  release_measured_posture: true
+  completion_mode: release_and_lift
+  withdraw_clearance_m: 0.075
+  release_retreat_m: 0.02
+  release_hold_world_target: true
+  body_hold_table_centerline: true
+  body_hold_face_table: true
+  body_hold_stop_prediction_s: 0.36
+  body_hold_chair_heading_gain_per_s: 0
+episode:
+  max_duration_s: 90.0
+qa:
+  movable_objects:
+  - push_chair

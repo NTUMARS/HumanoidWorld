@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Basket"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Basket" (
+    prepend references = @../../../assets/bundles/user/wire_basket_wood_handle_001/basket_newton.usdc@
+)
+{
+    point3f physics:centerOfMass = (0.000017323302, 4.6437663e-7, 0.08697838)
+    float3 physics:diagonalInertia = (0.005979547, 0.0059990096, 0.006497905)
+
+    def Xform "Visual"
+    {
+        matrix4d xformOp:transform = ( (0.8, 0, 0, 0), (0, 0.8, 0, 0), (0, 0, 0.8, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Xform "Colliders"
+    {
+        matrix4d xformOp:transform = ( (0.8, 0, 0, 0), (0, 0.8, 0, 0), (0, 0, 0.8, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}

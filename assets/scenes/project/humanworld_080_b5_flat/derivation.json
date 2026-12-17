@@ -1,0 +1,99 @@
+{
+  "scene": "080",
+  "source": "cache/humanworld_scenes/usd/080/scene.usd",
+  "source_sha256": "9269fc144fcb6faf6a444d55f5e3d71486756d0fcf34abd797c81dc74b38c283",
+  "source_triangles": 4354201,
+  "original_triangles_retained": 4290593,
+  "floor_triangles_clipped_or_removed": 63608,
+  "boundary_fragment_triangles": 1909,
+  "flat_task_rectangle_xy_m": [
+    [
+      -2.520000023841858,
+      -5.670083953142166
+    ],
+    [
+      -1.279999976158142,
+      -2.4919807805187535
+    ]
+  ],
+  "top_z_m": 0.0,
+  "thickness_m": 1.0,
+  "friction": 0.7,
+  "room_transform_row_vector": [
+    [
+      0.02181488503456171,
+      0.999762027079909,
+      0.0,
+      0.0
+    ],
+    [
+      -0.9997620270799089,
+      0.021814885034561568,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -3.219999999999996,
+      1.995,
+      1.3591512122382734,
+      1.0
+    ]
+  ],
+  "furniture_decimation": false,
+  "placement_check": {
+    "geometry": "Retained scan triangles inside the level task rectangle",
+    "z_band_m": [
+      0.0,
+      1.65
+    ],
+    "xy_boundary_tolerance_m": 1e-06,
+    "intersecting_triangles": 0
+  },
+  "floor_prim": "floor_collision",
+  "collision_usdc_sha256": "5558af6290d7a2f5e3c1513f409b02a027d450a63a4f0cd4b1eff5c7cfdeeeb8",
+  "collision_usdc_bytes": 59552960,
+  "source_collision_sha256": "143bd4c676e7da6f6de6ec40f3d457d59f32b7d55256754ea857bd429ac1d438",
+  "source_floor_z_m": -1.3118154706308756,
+  "task_to_normalized_room_transform_row_vector": [
+    [
+      0.021814885034561526,
+      -0.9997620270799091,
+      0.0,
+      0.0
+    ],
+    [
+      0.9997620270799091,
+      0.021814885034561526,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -1.9242813142131308,
+      -3.2627544228412546,
+      -0.0473357416073979,
+      1.0
+    ]
+  ],
+  "start_sampling_rectangle_xy_m": [
+    [
+      -2.520000023841858,
+      -5.670083953142166
+    ],
+    [
+      -1.279999976158142,
+      -2.6719807805187537
+    ]
+  ]
+}

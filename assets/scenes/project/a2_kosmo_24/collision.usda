@@ -1,0 +1,14 @@
+#usda 1.0
+(
+    defaultPrim = "Kosmo"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Kosmo" (
+    prepend references = @collision_source.usdc@</World>
+)
+{
+    double3 xformOp:translate = (0, 0, 1.5201379221233808)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}

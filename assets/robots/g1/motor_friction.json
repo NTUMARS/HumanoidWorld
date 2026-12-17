@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "model": "unitree_tanh_viscous",
+  "scale": 1.0,
+  "reference": "https://github.com/unitreerobotics/unitree_rl_lab/blob/ead65767bfb150f9e124e2a5e2a1d8040871cc94/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py",
+  "notes": [
+    "application mujoco_native, scale 1: the official values as MuJoCo's native joint frictionloss (dry) plus added damping (viscous), solved implicitly. Real2Sim token replays of trash81 ep18/7/25 (runs *_jfric, 2026-11-05 15:07): heading error at 3/3.5/4 s -12/-14/-15 -> -6/-4/-5 deg (ep18), -2/-5/-4 -> -0.3/-0.9/-0.8 (ep7), -3/-4/-8 -> +1/+3/+1 (ep25); second-step right-foot turn 31.7 -> 21.1 deg (real 18.6), 33.9 -> 22.2 (real 15.3). The scale-1 failures noted below were the explicit tanh couple (chatter at the 5/2.5 ms steps), not this application.",
+    "scale (2026-10-29): 0 = off, the MJCF native friction (0.2/0.1 N m) and damping (0.05 N m s/rad) stay. At scale 1 SONIC cannot stand still or stop: planner stop 7 steps and not still in 8 s (0.25: still after 1.7 s, like 0), walk_to_target seeds 2-5 fail 4/4 (pass 4/4 at 0), the AURA clothes rollout drifts 0.42-0.76 m before the policy starts. Set the scale measured on the real G1 (debug/tasks/walk_to_target/rollouts.md).",
+    "Official motor-type reference, not measured on this robot or certified as power-off friction.",
+    "Joint mapping follows the plant (SONIC training/deploy actuators): hip pitch is N7520-22.5 since 2026-10-29; Unitree lists N7520-14.3, the real motor label is unverified.",
+    "Ankles and waist roll/pitch sum two equal-speed N5020 motors, matching the current 2x armature approximation; linkage Jacobians are not modeled.",
+    "Replaces native dry friction and passive damping on body joints only; controller kd and hand joints are unchanged."
+  ],
+  "motors": {
+    "N7520_14p3": {
+      "dry_friction_nm": 1.6,
+      "viscous_damping_nm_s_per_rad": 0.16,
+      "activation_velocity_rad_s": 0.01
+    },
+    "N7520_22p5": {
+      "dry_friction_nm": 2.4,
+      "viscous_damping_nm_s_per_rad": 0.24,
+      "activation_velocity_rad_s": 0.01
+    },
+    "N5020_16": {
+      "dry_friction_nm": 0.6,
+      "viscous_damping_nm_s_per_rad": 0.06,
+      "activation_velocity_rad_s": 0.01
+    },
+    "W4010_25": {
+      "dry_friction_nm": 0.6,
+      "viscous_damping_nm_s_per_rad": 0.06,
+      "activation_velocity_rad_s": 0.01
+    }
+  },
+  "joint_groups": [
+    {
+      "motor": "N7520_14p3",
+      "equivalent_motor_count": 1,
+      "joints": [
+        "left_hip_yaw_joint",
+        "right_hip_yaw_joint",
+        "waist_yaw_joint"
+      ]
+    },
+    {
+      "motor": "N7520_22p5",
+      "equivalent_motor_count": 1,
+      "joints": [
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_knee_joint",
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_knee_joint"
+      ]
+    },
+    {
+      "motor": "N5020_16",
+      "equivalent_motor_count": 1,
+      "joints": [
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint"
+      ]
+    },
+    {
+      "motor": "W4010_25",
+      "equivalent_motor_count": 1,
+      "joints": [
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint"
+      ]
+    },
+    {
+      "motor": "N5020_16",
+      "equivalent_motor_count": 2,
+      "joints": [
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_ankle_pitch_joint",
+        "right_ankle_roll_joint",
+        "waist_roll_joint",
+        "waist_pitch_joint"
+      ]
+    }
+  ],
+  "application": "mujoco_native"
+}

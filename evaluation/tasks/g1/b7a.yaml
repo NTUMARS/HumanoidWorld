@@ -1,0 +1,23 @@
+# b7 BlackLinen off the hook into the hamper
+id: b7a
+robot: g1
+task_config: null      # expert argv inside the runner
+task_text: "Walk to the clothes stand, take the black garment off the hanger with the right hand and drop it into the laundry hamper."  # B7_INSTRUCTION in the runner (dataset meta/tasks.jsonl)
+scene: eai_room_fridge_001
+assets: [runtime_g1, scene:eai_room_fridge_001, rooms:b6b7_e]
+runner:
+  kind: queue
+  plain: evaluation/runners/b7_policy_eval.py --policy {policy} --seed {seed} --output {output}
+  generalization: evaluation/runners/b7_gen_eval.py --garment black --policy {policy} --seed {seed} --output {output}
+seeds: {plain: 700000, generalization: 701000}
+pipeline: b7_generalization  # A..E interleaved in blocks (run.py seeds_for)
+budget_s: 45
+reference_policy: ACT/b7black_leaddrop_b512_s4000
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data for training (evaluation/train.py --task b7a); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/b7-black-clothes-hamper
+  revision: 8f2ca8bbf609405aee07fe8984cd0d320c6b3111
+  episodes: '0:100'
+  contract: g1_sonic_dfx6
+  baseline: {policy: act, steps: 4000, batch_size: 512, seed: 0}
+  note: "history squashed 2026-11-28 (the baseline's lead-drop commit 619f342 is gone); 107 episodes, the baseline trained on 0:100"

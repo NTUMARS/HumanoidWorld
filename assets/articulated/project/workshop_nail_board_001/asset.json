@@ -1,0 +1,78 @@
+{
+  "id": "articulated:project:workshop_nail_board_001",
+  "type": "articulated",
+  "source": "Project-authored pine nail board with one round-head nail (hammer-and-nail task, A15 prototype)",
+  "status": "built_not_fixture_or_robot_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/workshop_nail_board_001/nail_board.usda",
+    "builder": "assets/objects/project/workshop_claw_hammer_001/build_usd.py"
+  },
+  "body_names": [
+    "board",
+    "nail"
+  ],
+  "joint_names": [
+    "nail_slide"
+  ],
+  "geometry": {
+    "board_size_m": [
+      0.12,
+      0.12,
+      0.05
+    ],
+    "board_top_m": 0.05,
+    "nail_head_radius_m": 0.012,
+    "nail_head_height_m": 0.004,
+    "nail_length_m": 0.09,
+    "nail_shank_radius_m": 0.003,
+    "nail_frame": "origin at the head top centre",
+    "start_head_above_board_m": 0.035,
+    "travel_m": 0.03,
+    "end_head_above_board_m": 0.005
+  },
+  "joint": {
+    "name": "nail_slide",
+    "type": "prismatic",
+    "axis": "board +Z",
+    "range_m": [
+      -0.03,
+      0.0
+    ],
+    "drive": {
+      "stiffness_n_m": 20000.0,
+      "damping_n_s_m": 5.0,
+      "armature_kg": 0.1,
+      "target_m": 0.0
+    },
+    "ratchet": {
+      "slip_force_n": 10.0,
+      "direction": -1.0,
+      "applied_by": "experiment config ratchet_joints (h2_sonic_sharpa_sim.py, humanoid_newton.engine.ratchet_joint)"
+    },
+    "model": "Stick-slip: the stiff drive (2e4 N/m, 5 N s/m, 0.1 kg armature) is the wood's elastic hold and its target moves down whenever the drive force exceeds the slip force, 10 N (H2 probe sweeps 2026-11-23: blows of the 0.4 kg hammer at 10 N drove 4-7 mm each, 4 blows in all; 12 N: 2-5 mm, 10 blows; 25 N: under 2 mm per blow and the blows shook the hammer out of the fist). Isolated test at 25 N: gravity 0.02 mm in 2 s, a 10 N press 0.5 mm elastic. MuJoCo frictionloss crept (20 mm in 2 s under gravity) and was replaced. A mechanism model for task logic, not wood mechanics."
+  },
+  "physics": {
+    "board_mass_kg": 0.35,
+    "nail_mass_kg": 0.05,
+    "friction": "grip 1.0 / steel 0.5 / pine 0.8",
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "condim": 4,
+    "priority": 1,
+    "note": "contact model of the pour-water pitcher and the glaze bottle"
+  },
+  "limitations": [
+    "The nail is 50 g (real: about 15 g); the slide carries 0.1 kg armature for the stiff drive at 2 ms.",
+    "Only the nail head collides; the shank is visual.",
+    "A blow at an angle drives the nail only through the axial component of the contact force; nail bending is not modelled."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "object:project:empty_pet_bottle_001",
+  "type": "object",
+  "source": "Project Blender model with source-based dimensions and hollow tetrahedral wall",
+  "source_url": "https://www.petainer.com/sv/pet-plastic-bottles/water-bottles/500ml-refillable-beverage-bottle-straight-28mm-pco",
+  "status": "local_two_cuboid_gpu_passed_not_robot_or_material_calibrated",
+  "files": {
+    "visual_usd": "assets/objects/project/empty_pet_bottle_001/empty_pet_bottle_001.usdc",
+    "visual_glb": "assets/objects/project/empty_pet_bottle_001/empty_pet_bottle_001.glb",
+    "deformable_tetrahedral": "assets/objects/project/empty_pet_bottle_001/physics/empty_pet_bottle_001_hollow_tetrahedral.npz",
+    "material": "assets/objects/project/empty_pet_bottle_001/physics/material.json",
+    "build_script": "assets/objects/project/household_props_002/export_hollow_solid_visuals.py",
+    "legacy_deformable_surface": "assets/objects/project/empty_pet_bottle_001/physics/empty_pet_bottle_001_surface.npz",
+    "legacy_material": "assets/objects/project/empty_pet_bottle_001/physics/material_surface_legacy.json"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "description": "Open, capless 500 ml class bottle; 65 mm diameter, 228 mm high; reinforced neck finish",
+  "physics": {
+    "material": "blow-moulded PET",
+    "mass_kg": 0.043,
+    "young_pa": 2000000000.0,
+    "poisson": 0.38,
+    "wall_thickness_m": 0.0007,
+    "bottom_thickness_m": 0.0012,
+    "yield_strain_estimate": 0.04,
+    "material_volume_m3": 3.1965160609558466e-05,
+    "implied_density_kg_m3": 1345.2145767458403,
+    "particle_count": 970,
+    "tetrahedron_count": 2838,
+    "surface_triangle_count": 1936,
+    "solver": "Newton 1.5.1 VBD tetrahedral solid",
+    "calibration": "Local two-cuboid GPU grip/lift/shake gate passed; physical force-displacement and G1 hand validation pending",
+    "neck_thickness_m": 0.0022,
+    "neck_height_m": 0.017
+  },
+  "validation_report": "debug/reports/household_hollow_solid_gpu_20261001.md",
+  "validation_result": "debug/outputs/household_thicker_solid_20261001_09/bottle_neck_22mm_full_06n_rotation_invariant.json",
+  "physical_limits": "The tetrahedral asset passed an isolated two-cuboid GPU test. The catalog and visual-only test platform do not automatically bind it to the home scene; physical force-displacement, pad friction, yield/plasticity, and G1 hand behavior are not calibrated."
+}

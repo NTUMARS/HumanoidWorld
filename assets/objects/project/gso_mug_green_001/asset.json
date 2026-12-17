@@ -1,0 +1,65 @@
+{
+  "id": "object:project:gso_mug_green_001",
+  "type": "object",
+  "source": "Google Scanned Objects photo scan 'Cole Hardware Mug, Classic Blue (a teal-green glazed stoneware mug)' (GSO model Cole_Hardware_Mug_Classic_Blue); rigid asset built by build_usd.py through infra/assets/build_gso_mug.py",
+  "source_url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Cole_Hardware_Mug_Classic_Blue",
+  "author": "Google LLC (Google Scanned Objects)",
+  "license": "CC-BY-4.0; https://creativecommons.org/licenses/by/4.0/",
+  "license_status": "CC BY 4.0, attribution required: Copyright 2020 Google LLC; modified (levelled, re-centred, texture resized, colliders and physics added)",
+  "status": "registered_scan_rigid_build_checked_task_not_qualified",
+  "files": {
+    "newton_usd": "assets/objects/project/gso_mug_green_001/gso_mug_green.usdc",
+    "visual_usd": "assets/objects/project/gso_mug_green_001/gso_mug_green.usdc",
+    "texture": "assets/objects/project/gso_mug_green_001/textures/albedo.jpg",
+    "source_archive": "assets/objects/project/gso_mug_green_001/source/Cole_Hardware_Mug_Classic_Blue.zip",
+    "source_provenance": "assets/objects/project/gso_mug_green_001/source/provenance.json",
+    "builder": "assets/objects/project/gso_mug_green_001/build_usd.py",
+    "shared_builder": "infra/assets/build_gso_mug.py",
+    "build_report": "assets/objects/project/gso_mug_green_001/build_report.json",
+    "readme": "assets/objects/project/gso_mug_green_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "centre of the body's bottom (foot plane); +Z the mug axis, open end up"
+  },
+  "geometry": {
+    "height_m": 0.0944,
+    "body_diameter_m": 0.1276,
+    "rim_diameter_m": 0.1266,
+    "base_diameter_m": 0.0741,
+    "handle_reach_from_axis_m": 0.1036,
+    "handle_direction_deg": 4.8
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.35,
+    "center_of_mass_m": [
+      0.0066,
+      0.0006,
+      0.0449
+    ],
+    "friction": {
+      "static": 0.5,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "collision": "Two convex hulls: the body (32-gon prism circumscribed about the scanned wall's radius profile, handle excluded) and the handle (hull of its scanned vertices, so the handle's opening is filled)",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.005,
+    "parameter_status": "Geometry measured from the GSO scan (metric); mass is an estimate for a mug of this type, not weighed; centre of mass and inertia assume a uniform shell over the scanned surface; friction 0.5 (glazed ceramic on wood) is an estimate",
+    "recommended_layout": "collision_approximation: authored (convex hulls); as triangle meshes a mug dropped 6 cm onto the tray base sank through it on the GPU Newton-contact path"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "visual": "UsdGeom.Mesh /MugGreen/visual/scan with the scanned UV texture (UsdPreviewSurface, roughness 0.3)",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Mass and friction are estimates; replace MASS_KG and FRICTION in build_usd.py with measurements.",
+    "The body collider is solid: nothing can enter the mug (it is never filled in the tasks).",
+    "The handle hull fills the handle's opening: fingers cannot pass through the handle.",
+    "The scan's texture carries some baked shading from the capture rig."
+  ]
+}

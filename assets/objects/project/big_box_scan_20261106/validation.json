@@ -1,0 +1,90 @@
+{
+  "rigid_bodies": 1,
+  "collision_shapes": 1,
+  "mass_kg": [
+    1.0
+  ],
+  "collision_mu": [
+    0.5
+  ],
+  "rest_root_pose": [
+    -1.617595302150221e-07,
+    -1.1676157263273979e-10,
+    -1.707247611193452e-05,
+    8.313042865776168e-16,
+    -2.822539726290009e-15,
+    -2.4552216271352123e-13,
+    1.0
+  ],
+  "low_force_n": 1.0,
+  "low_force_displacement_m": 0.00016328372294083238,
+  "high_force_n": 6.376500129699707,
+  "high_force_displacement_m": 0.06601588428020477,
+  "final_pose": [
+    0.08682047575712204,
+    -1.1676164202167882e-10,
+    -1.7075450159609318e-05,
+    1.6390522833168068e-18,
+    -2.4064607945240013e-11,
+    -2.4572271301037674e-13,
+    1.0
+  ],
+  "passed": true,
+  "asset_sha256": "9908fac99f04b02a263bab35bb60470de205784cc53551ab6db64890b78b93c5",
+  "dt_s": 0.005,
+  "solver": "Newton 1.5.1 / MuJoCo 3.11.0 CPU",
+  "stacked_box_on_trolley": {
+    "passed": true,
+    "body_labels": [
+      "/Trolley",
+      "/BigBox"
+    ],
+    "body_poses": [
+      [
+        -8.891242032404989e-06,
+        -2.563446145891629e-13,
+        -3.4220087400171906e-05,
+        -1.496904583092504e-17,
+        -6.101503004174447e-06,
+        -4.871447212631552e-13,
+        1.0
+      ],
+      [
+        0.014049467630684376,
+        4.8045040304057e-14,
+        0.16474798321723938,
+        2.6169673512378972e-17,
+        -6.102134193497477e-06,
+        -5.442472305618694e-14,
+        1.0
+      ]
+    ],
+    "box_bottom_minus_platform_top_m": -2.03549861907959e-05,
+    "total_mass_kg": 6.0
+  },
+  "visual_review": {
+    "renderer": "canonical splat_render RealTimePathTracing 16 spp, 32 still steps",
+    "views": [
+      "plus_x",
+      "minus_x",
+      "plus_y",
+      "minus_y",
+      "top",
+      "bottom"
+    ],
+    "reviewed": true,
+    "scope": "Copied opposite panels close source scan holes; original edge fuzz remains."
+  },
+  "visual_face_completion": {
+    "physics_unchanged": true,
+    "physics_digest_sha256": "2b8ecc67c0527230af6ac434eab3b638b0d6465c0b5e3fea833184b3ab9a2d3e",
+    "copies": {
+      "plus_x": "minus_x",
+      "minus_y": "plus_y",
+      "bottom": "top"
+    },
+    "visual_review": "six orthogonal OVRTX views reviewed; holes filled using opposite observed panels; source edge fuzz remains"
+  },
+  "original_physics_probe_asset_sha256": "98899b7ec5b05051273854cf4d1bed5cc6e8991028337d461df347bd09cc360a",
+  "physics_results_reused_reason": "The serialized rigid-body, mass, inertia, collider and physics-material attributes are exactly equal to the original tested asset; only ParticleField visual data changed."
+}

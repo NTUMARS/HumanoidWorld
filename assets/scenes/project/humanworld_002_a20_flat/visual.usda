@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "Room"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Room"
+{
+    matrix4d xformOp:transform = ( (-0.7660444431189782, 0.6427876096865391, 0.0, 0.0), (-0.6427876096865393, -0.766044443118978, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (-10.512756955975654, -0.8665305987544208, 1.4008400440216064, 1.0) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Scan" (
+        doc = "kosmo_assets 11_002_industrial_equipment_room: the splats of HumanWorld scan 002 (task-scenes scenes/002), under the HumanWorld scene.usd's Y-up to Z-up rotation; the collision is derived from the scan's own collisions.usdc (collision.usdc, derivation.json)"
+        prepend references = @../../../external/kosmo_assets/environments/11_002_industrial_equipment_room/gaussian.usdz@</World/Gaussians>
+    )
+    {
+        matrix4d xformOp:transform = ((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}

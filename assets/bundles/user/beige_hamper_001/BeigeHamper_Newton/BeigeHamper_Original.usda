@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    subLayers = [
+        @BeigeHamper.usd@
+    ]
+)
+
+over "Hamper" (
+    variants = {
+        string assetFinish = "sourceOnly"
+    }
+)
+{
+    over "ScanFrame"
+    {
+        over "Gaussians" (
+            variants = {
+                string scanAppearance = "original"
+            }
+        )
+        {
+        }
+    }
+}
+

@@ -1,0 +1,243 @@
+#usda 1.0
+(
+    defaultPrim = "nail_board"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "nail_board" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def "materials"
+    {
+        def Material "plywood"
+        {
+            token outputs:surface.connect = </nail_board/materials/plywood/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </nail_board/materials/plywood/diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </nail_board/materials/plywood/normal.outputs:rgb>
+                float inputs:roughness.connect = </nail_board/materials/plywood/roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "st"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./../../../bundles/poly_haven/plywood/plywood_diff_1k.jpg@
+                float2 inputs:st.connect = </nail_board/materials/plywood/st.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./../../../bundles/poly_haven/plywood/plywood_rough_1k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </nail_board/materials/plywood/st.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @./../../../bundles/poly_haven/plywood/plywood_nor_gl_1k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </nail_board/materials/plywood/st.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "steel"
+        {
+            token outputs:surface.connect = </nail_board/materials/steel/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.62, 0.62, 0.64)
+                float inputs:metallic = 1
+                float inputs:roughness = 0.33
+                token outputs:surface
+            }
+        }
+    }
+
+    def "physics_materials"
+    {
+        def Material "plywood" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:torsionalFriction = 0.01
+            float physics:dynamicFriction = 0.8
+            float physics:restitution = 0
+            float physics:staticFriction = 0.8
+        }
+
+        def Material "steel" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:torsionalFriction = 0.01
+            float physics:dynamicFriction = 0.5
+            float physics:restitution = 0
+            float physics:staticFriction = 0.5
+        }
+    }
+
+    def Xform "board" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, 0.0225)
+        float3 physics:diagonalInertia = (0.00035, 0.00063, 0.00086)
+        float physics:mass = 0.35
+
+        def "visual"
+        {
+            def Mesh "block" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.07, -0.05, 0), (0.07, 0.05, 0.045)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+                rel material:binding = </nail_board/materials/plywood>
+                point3f[] points = [(-0.07, -0.05, 0.045), (0.07, -0.05, 0.045), (0.07, 0.05, 0.045), (-0.07, 0.05, 0.045), (-0.07, 0.05, 0), (0.07, 0.05, 0), (0.07, -0.05, 0), (-0.07, -0.05, 0), (-0.07, -0.05, 0), (0.07, -0.05, 0), (0.07, -0.05, 0.045), (-0.07, -0.05, 0.045), (0.07, 0.05, 0), (-0.07, 0.05, 0), (-0.07, 0.05, 0.045), (0.07, 0.05, 0.045), (-0.07, 0.05, 0), (-0.07, -0.05, 0), (-0.07, -0.05, 0.045), (-0.07, 0.05, 0.045), (0.07, -0.05, 0), (0.07, 0.05, 0), (0.07, 0.05, 0.045), (0.07, -0.05, 0.045)]
+                texCoord2f[] primvars:st = [(0, 0), (0.56, 0), (0.56, 0.4), (0, 0.4), (0, 0), (0.56, 0), (0.56, 0.4), (0, 0.4), (0, 0), (0.56, 0), (0.56, 0.18), (0, 0.18), (0, 0), (0.56, 0), (0.56, 0.18), (0, 0.18), (0, 0), (0.4, 0), (0.4, 0.18), (0, 0.18), (0, 0), (0.4, 0), (0.4, 0.18), (0, 0.18)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+        }
+
+        def "collision"
+        {
+            def Cube "block" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </nail_board/physics_materials/plywood> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.14, 0.1, 0.045)
+                double3 xformOp:translate = (0, 0, 0.0225)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Xform "nail" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, -0.02)
+        float3 physics:diagonalInertia = (0.000002, 0.000002, 0.000001)
+        float physics:mass = 0.05
+        double3 xformOp:translate = (0, 0, 0.08)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def "visual"
+        {
+            def Mesh "head" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 24, 24]
+                int[] faceVertexIndices = [0, 1, 25, 24, 1, 2, 26, 25, 2, 3, 27, 26, 3, 4, 28, 27, 4, 5, 29, 28, 5, 6, 30, 29, 6, 7, 31, 30, 7, 8, 32, 31, 8, 9, 33, 32, 9, 10, 34, 33, 10, 11, 35, 34, 11, 12, 36, 35, 12, 13, 37, 36, 13, 14, 38, 37, 14, 15, 39, 38, 15, 16, 40, 39, 16, 17, 41, 40, 17, 18, 42, 41, 18, 19, 43, 42, 19, 20, 44, 43, 20, 21, 45, 44, 21, 22, 46, 45, 22, 23, 47, 46, 23, 0, 24, 47, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+                rel material:binding = </nail_board/materials/steel>
+                point3f[] points = [(0.0045, 0, -0.0025), (0.0043466664, 0.0011646857, -0.0025), (0.0038971144, 0.00225, -0.0025), (0.0031819805, 0.0031819805, -0.0025), (0.00225, 0.0038971144, -0.0025), (0.0011646857, 0.0043466664, -0.0025), (2.7554552e-19, 0.0045, -0.0025), (-0.0011646857, 0.0043466664, -0.0025), (-0.00225, 0.0038971144, -0.0025), (-0.0031819805, 0.0031819805, -0.0025), (-0.0038971144, 0.00225, -0.0025), (-0.0043466664, 0.0011646857, -0.0025), (-0.0045, 5.5109104e-19, -0.0025), (-0.0043466664, -0.0011646857, -0.0025), (-0.0038971144, -0.00225, -0.0025), (-0.0031819805, -0.0031819805, -0.0025), (-0.00225, -0.0038971144, -0.0025), (-0.0011646857, -0.0043466664, -0.0025), (-8.266366e-19, -0.0045, -0.0025), (0.0011646857, -0.0043466664, -0.0025), (0.00225, -0.0038971144, -0.0025), (0.0031819805, -0.0031819805, -0.0025), (0.0038971144, -0.00225, -0.0025), (0.0043466664, -0.0011646857, -0.0025), (0.0045, 0, 0), (0.0043466664, 0.0011646857, 0), (0.0038971144, 0.00225, 0), (0.0031819805, 0.0031819805, 0), (0.00225, 0.0038971144, 0), (0.0011646857, 0.0043466664, 0), (2.7554552e-19, 0.0045, 0), (-0.0011646857, 0.0043466664, 0), (-0.00225, 0.0038971144, 0), (-0.0031819805, 0.0031819805, 0), (-0.0038971144, 0.00225, 0), (-0.0043466664, 0.0011646857, 0), (-0.0045, 5.5109104e-19, 0), (-0.0043466664, -0.0011646857, 0), (-0.0038971144, -0.00225, 0), (-0.0031819805, -0.0031819805, 0), (-0.00225, -0.0038971144, 0), (-0.0011646857, -0.0043466664, 0), (-8.266366e-19, -0.0045, 0), (0.0011646857, -0.0043466664, 0), (0.00225, -0.0038971144, 0), (0.0031819805, -0.0031819805, 0), (0.0038971144, -0.00225, 0), (0.0043466664, -0.0011646857, 0)]
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "shank" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 12, 12]
+                int[] faceVertexIndices = [0, 1, 13, 12, 1, 2, 14, 13, 2, 3, 15, 14, 3, 4, 16, 15, 4, 5, 17, 16, 5, 6, 18, 17, 6, 7, 19, 18, 7, 8, 20, 19, 8, 9, 21, 20, 9, 10, 22, 21, 10, 11, 23, 22, 11, 0, 12, 23, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+                rel material:binding = </nail_board/materials/steel>
+                point3f[] points = [(0.00165, 0, -0.061), (0.001428942, 0.000825, -0.061), (0.000825, 0.001428942, -0.061), (1.0103336e-19, 0.00165, -0.061), (-0.000825, 0.001428942, -0.061), (-0.001428942, 0.000825, -0.061), (-0.00165, 2.0206672e-19, -0.061), (-0.001428942, -0.000825, -0.061), (-0.000825, -0.001428942, -0.061), (-3.031001e-19, -0.00165, -0.061), (0.000825, -0.001428942, -0.061), (0.001428942, -0.000825, -0.061), (0.00165, 0, -0.0025), (0.001428942, 0.000825, -0.0025), (0.000825, 0.001428942, -0.0025), (1.0103336e-19, 0.00165, -0.0025), (-0.000825, 0.001428942, -0.0025), (-0.001428942, 0.000825, -0.0025), (-0.00165, 2.0206672e-19, -0.0025), (-0.001428942, -0.000825, -0.0025), (-0.000825, -0.001428942, -0.0025), (-3.031001e-19, -0.00165, -0.0025), (0.000825, -0.001428942, -0.0025), (0.001428942, -0.000825, -0.0025)]
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Cone "tip" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.004
+                rel material:binding = </nail_board/materials/steel>
+                double radius = 0.00165
+                float xformOp:rotateX = 180
+                double3 xformOp:translate = (0, 0, -0.063)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+            }
+        }
+
+        def "collision"
+        {
+            def Mesh "head" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [30, 13, 14, 30, 13, 29, 28, 13, 29, 28, 13, 12, 25, 9, 10, 25, 10, 26, 25, 9, 8, 25, 24, 8, 3, 9, 8, 3, 15, 0, 3, 11, 12, 3, 5, 4, 3, 7, 8, 3, 1, 0, 3, 15, 14, 3, 1, 2, 3, 11, 10, 3, 9, 10, 3, 13, 12, 3, 13, 14, 3, 5, 6, 3, 7, 6, 17, 1, 0, 17, 16, 0, 31, 15, 0, 31, 16, 0, 31, 15, 14, 31, 30, 14, 27, 11, 10, 27, 10, 26, 27, 11, 12, 27, 28, 12, 21, 5, 6, 21, 6, 22, 23, 7, 6, 23, 6, 22, 23, 24, 8, 23, 7, 8, 18, 3, 2, 18, 3, 19, 18, 1, 2, 18, 17, 1, 20, 31, 16, 20, 25, 26, 20, 17, 16, 20, 21, 22, 20, 27, 26, 20, 30, 29, 20, 28, 29, 20, 25, 24, 20, 23, 22, 20, 31, 30, 20, 27, 28, 20, 18, 19, 20, 23, 24, 20, 18, 17, 20, 3, 4, 20, 3, 19, 20, 5, 4, 20, 21, 5]
+                rel material:binding:physics = </nail_board/physics_materials/steel> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                custom int mjc:condim = 4
+                custom int mjc:priority = 1
+                custom float[] mjc:solimp = [0.99, 0.999, 0.001, 0.5, 2]
+                custom float2 mjc:solref = (0.004, 1)
+                custom float newton:contactGap = 0
+                custom float newton:contactMargin = 0
+                custom int newton:maxHullVertices = 32
+                uniform token physics:approximation = "convexHull"
+                point3f[] points = [(0.0045, 0, -0.0025), (0.004157458, 0.0017220754, -0.0025), (0.0031819805, 0.0031819805, -0.0025), (0.0017220754, 0.004157458, -0.0025), (2.7554552e-19, 0.0045, -0.0025), (-0.0017220754, 0.004157458, -0.0025), (-0.0031819805, 0.0031819805, -0.0025), (-0.004157458, 0.0017220754, -0.0025), (-0.0045, 5.5109104e-19, -0.0025), (-0.004157458, -0.0017220754, -0.0025), (-0.0031819805, -0.0031819805, -0.0025), (-0.0017220754, -0.004157458, -0.0025), (-8.266366e-19, -0.0045, -0.0025), (0.0017220754, -0.004157458, -0.0025), (0.0031819805, -0.0031819805, -0.0025), (0.004157458, -0.0017220754, -0.0025), (0.0045, 0, 0), (0.004157458, 0.0017220754, 0), (0.0031819805, 0.0031819805, 0), (0.0017220754, 0.004157458, 0), (2.7554552e-19, 0.0045, 0), (-0.0017220754, 0.004157458, 0), (-0.0031819805, 0.0031819805, 0), (-0.004157458, 0.0017220754, 0), (-0.0045, 5.5109104e-19, 0), (-0.004157458, -0.0017220754, 0), (-0.0031819805, -0.0031819805, 0), (-0.0017220754, -0.004157458, 0), (-8.266366e-19, -0.0045, 0), (0.0017220754, -0.004157458, 0), (0.0031819805, -0.0031819805, 0), (0.004157458, -0.0017220754, 0)]
+                uniform token purpose = "guide"
+            }
+        }
+    }
+
+    def PhysicsPrismaticJoint "nail_slide" (
+        prepend apiSchemas = ["PhysicsDriveAPI:linear"]
+    )
+    {
+        float drive:linear:physics:damping = 5
+        float drive:linear:physics:stiffness = 20000
+        float drive:linear:physics:targetPosition = 0
+        uniform token drive:linear:physics:type = "force"
+        custom float newton:armature = 0.1
+        custom float newton:limitDamping = 200
+        custom float newton:limitStiffness = 20000
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </nail_board/board>
+        rel physics:body1 = </nail_board/nail>
+        point3f physics:localPos0 = (0, 0, 0.08)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -0.031
+        float physics:upperLimit = 0
+    }
+}
+

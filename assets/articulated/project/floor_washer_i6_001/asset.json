@@ -1,0 +1,84 @@
+{
+  "id": "articulated:project:floor_washer_i6_001",
+  "type": "articulated",
+  "source": "Project-authored Blender model based on the user-provided product image and public product specifications",
+  "source_url": "https://www.lazada.sg/products/pdp-i1823514617.html",
+  "reference_model": "Tineco FLOOR ONE i6 Stretch appearance; this is an unbranded approximation, not an OEM model",
+  "status": "authored_not_validated",
+  "files": {
+    "blender": "assets/articulated/project/floor_washer_i6_001/floor_washer_i6_001.blend",
+    "visual_usd": "assets/articulated/project/floor_washer_i6_001/floor_washer_i6_001.usda",
+    "physics_mjcf": "assets/articulated/project/floor_washer_i6_001/physics/floor_washer_i6_001.xml",
+    "preview": "assets/articulated/project/floor_washer_i6_001/preview.png",
+    "build_script": "assets/articulated/project/floor_washer_i6_001/build_blender.py",
+    "readme": "assets/articulated/project/floor_washer_i6_001/README.md",
+    "newton_demo": "assets/articulated/project/floor_washer_i6_001/run_newton.py",
+    "mujoco_demo": "assets/articulated/project/floor_washer_i6_001/run_mujoco.py"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "reference_overall_dimensions_m": [
+      0.267,
+      0.221,
+      1.104
+    ],
+    "nominal_mass_kg": 4.5
+  },
+  "interaction": {
+    "root_mode": "free",
+    "grasp_region": "main_body/hand_grip_right_collision (narrow D-loop, one-hand grip)",
+    "joints": [
+      {
+        "name": "steering_yaw",
+        "type": "revolute",
+        "axis": "world/local Z at floorhead neck",
+        "range_rad": [
+          -0.62,
+          0.62
+        ],
+        "purpose": "Yaw steering driven by lateral hand torque at the grip"
+      },
+      {
+        "name": "handle_pitch",
+        "type": "revolute",
+        "axis": "local X at floorhead neck",
+        "range_rad": [
+          0.524,
+          0.785
+        ],
+        "purpose": "Operating handle recline limited to 45–60 degrees above the floor"
+      },
+      {
+        "name": "brush_spin",
+        "type": "continuous revolute",
+        "axis": "local X through roller",
+        "purpose": "Passive roller motion against the floor"
+      },
+      {
+        "name": "left_wheel_spin",
+        "type": "continuous revolute",
+        "axis": "local X through left support wheel",
+        "purpose": "Passive wheel rotation during push/pull"
+      },
+      {
+        "name": "right_wheel_spin",
+        "type": "continuous revolute",
+        "axis": "local X through right support wheel",
+        "purpose": "Passive wheel rotation during push/pull"
+      }
+    ]
+  },
+  "representations": {
+    "visual": "Blender-authored USDA mesh collection with generated status display texture",
+    "physics": "MJCF articulation with per-link visual meshes and simplified convex/primitive collision proxies"
+  },
+  "validation": {
+    "catalog_metadata": "passed",
+    "mjcf_compile": "passed_mujoco_3.11.0",
+    "newton_visual_and_contact": "passed_model_load_and_floor_contact_newton_1.5.1",
+    "inspire_hand_grasp": "D-loop contact observed in trials",
+    "newton_interactive_control": "standalone_assisted_demo_passed",
+    "mujoco_native_viewer": "opened_mujoco_3.11.0"
+  }
+}

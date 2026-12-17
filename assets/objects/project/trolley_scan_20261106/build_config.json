@@ -1,0 +1,108 @@
+{
+  "name": "trolley_scan_20261106",
+  "kind": "trolley",
+  "asset_id": "object:project:trolley_scan_20261106",
+  "source_scan": "assets/bundles/user/trolley_scan_20261106/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+  "source_sha256": "c89f7092d8e99cf1adb15a80ebc68d79bf0481923318112699a185a1a8ffe851",
+  "source_provenance": "assets/bundles/user/trolley_scan_20261106/provenance.json",
+  "scan_frame": {
+    "floor_origin_scan_m": [
+      -0.03,
+      -0.498,
+      -1.126161201021487
+    ],
+    "level_quat_xyzw": [
+      0.009580301979938432,
+      0.00327770879933935,
+      0.0,
+      0.9999487359054963
+    ],
+    "yaw_rad": 4.253367387110181,
+    "center_level_rotated_xy_m": [
+      0.11976830615957629,
+      0.013670526421366722
+    ]
+  },
+  "visual": {
+    "min_opacity": 0.05,
+    "max_splat_scale_m": 0.025,
+    "remove_floor_splats": true,
+    "floor_reject_height_m": 0.03
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 5.0,
+    "mass_evidence": "Engineering placeholder; not weighed. Box contents unknown; trolley assumed unloaded. Replace mass_kg after measurement.",
+    "friction": {
+      "static": 0.55,
+      "dynamic": 0.45,
+      "restitution": 0.0
+    },
+    "friction_evidence": "Uncalibrated engineering estimates for cardboard / coated platform contact; material-pair coefficients require real calibration.",
+    "wheel_mass_kg": 0.12,
+    "caster_mass_kg": 0.07,
+    "wheel_friction": {
+      "static": 1.0,
+      "dynamic": 0.8,
+      "restitution": 0.0
+    },
+    "rolling_friction_nm": 0.005,
+    "rolling_damping_nms_rad": 0.002,
+    "swivel_friction_nm": 0.01,
+    "swivel_damping_nms_rad": 0.002,
+    "wheels_locked": true
+  },
+  "assumptions": [
+    "Dimensions use the unchanged scan metric scale and a fitted floor; no real ruler calibration.",
+    "Mass, centre of mass and inertia are engineering estimates, not measurements.",
+    "Friction coefficients are engineering estimates, not measured material-pair data.",
+    "Only the isolated source object is exported; missing/occluded geometry is represented by analytic collision primitives.",
+    "Task delivery pinned in assets/box_to_trolley_distribution.json; original archives remain on the source workstation.",
+    "Handle folding is locked in the upright scanned pose; no folding joint is authored.",
+    "Owner instruction: wheels locked by default. All parts belong to one dynamic rigid body; no rolling/swivel joints and no world anchor.",
+    "Wheel/fork dimensions and the 1.0 static / 0.8 dynamic tyre friction are uncalibrated estimates.",
+    "Dark tyres are partially occluded in the scan and retain Gaussian reconstruction noise; wheel collision is an analytic approximation.",
+    "Small deck slots, ribs and rounded corners are approximated by a solid platform collider; the upper handle opening remains open."
+  ],
+  "geometry": {
+    "platform_size_xy_m": [
+      0.5941730604771588,
+      0.39922307269315516
+    ],
+    "platform_top_m": 0.16480255834294716,
+    "platform_thickness_m": 0.035,
+    "handle_top_m": 0.8169086371964972,
+    "handle_x_line": [
+      -0.11576911707033107,
+      -0.1973459470609071
+    ],
+    "handle_half_width_m": 0.171,
+    "handle_radius_m": 0.01,
+    "panel_z_m": 0.448,
+    "panel_height_m": 0.092,
+    "wheel_radius_m": 0.046,
+    "wheel_width_m": 0.026,
+    "caster_pivot_z_m": 0.12680255834294715,
+    "caster_trail_m": 0.012,
+    "caster_pivots_xy_m": [
+      [
+        -0.2370865302385794,
+        -0.1496115363465776
+      ],
+      [
+        -0.2370865302385794,
+        0.1496115363465776
+      ],
+      [
+        0.2370865302385794,
+        -0.1496115363465776
+      ],
+      [
+        0.2370865302385794,
+        0.1496115363465776
+      ]
+    ],
+    "collision": "Box platform, capsule handle, panel, fork boxes, four cylinder tyres; open handle clearance preserved",
+    "scale_status": "platform and handle scan-derived; wheel/fork dimensions approximate"
+  }
+}

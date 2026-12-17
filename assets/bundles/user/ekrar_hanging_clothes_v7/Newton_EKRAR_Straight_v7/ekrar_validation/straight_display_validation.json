@@ -1,0 +1,119 @@
+{
+  "physical_files_identical_to_validated_v6": {
+    "physics_config.json": true,
+    "BlackLinen/BlackLinen.usd": true,
+    "GreenLinen/GreenLinen.usd": true,
+    "ekrar_validation/settled_start.npz": true,
+    "ekrar_scene.py": true
+  },
+  "physics_simulation_class_identical": true,
+  "inherited_physics_validation": "Original v6 16 s hanging + push and 5 s free drop, unchanged physical files and solver code. This v7 changes appearance binding only.",
+  "appearance_checks": {
+    "startup": {
+      "BlackLinen": {
+        "top65mm_rigid_shape_rms_m": 0.0011224652171951883,
+        "display_contact_max_m": 0.009316405946707795
+      },
+      "GreenLinen": {
+        "top65mm_rigid_shape_rms_m": 0.00032451959737783367,
+        "display_contact_max_m": 0.005617235572529929
+      }
+    },
+    "8s": {
+      "BlackLinen": {
+        "top65mm_rigid_shape_rms_m": 0.001094998167116551,
+        "display_contact_max_m": 0.010003302424585726
+      },
+      "GreenLinen": {
+        "top65mm_rigid_shape_rms_m": 0.00026848009470713984,
+        "display_contact_max_m": 0.0057149234683664
+      }
+    },
+    "16s": {
+      "BlackLinen": {
+        "top65mm_rigid_shape_rms_m": 0.001081040503209846,
+        "display_contact_max_m": 0.010396335986104111
+      },
+      "GreenLinen": {
+        "top65mm_rigid_shape_rms_m": 0.00024025541413914622,
+        "display_contact_max_m": 0.005641178033506158
+      }
+    },
+    "floor": {
+      "BlackLinen": {
+        "top65mm_rigid_shape_rms_m": 0.008975818195506127,
+        "display_contact_max_m": 0.0,
+        "floor_max_change_vs_v6_m": 0.0
+      },
+      "GreenLinen": {
+        "top65mm_rigid_shape_rms_m": 0.013237944442992887,
+        "display_contact_max_m": 0.0,
+        "floor_max_change_vs_v6_m": 0.0
+      }
+    }
+  },
+  "contact_checks": {
+    "8s": {
+      "BlackLinen": {
+        "proxy_wrap_winding": -1.0,
+        "proxy_clearance_m": 0.0015730514432547773,
+        "axis_plane_intersection_fraction": 0.4132691292120226,
+        "physical_surface_min_signed_m": 0.001956870679561097,
+        "physical_samples_over_3mm_inside": 0,
+        "visible_fold_centers_inside_rod": 0,
+        "visible_fold_gaussians": 1542,
+        "raw_gaussians_retained": 12930,
+        "maximum_display_contact_correction_m": 0.010003307784230938,
+        "source_neckline_recovered": false,
+        "shaft_rays_checked": 65,
+        "cloth_intersections_inside_shaft": 0
+      },
+      "GreenLinen": {
+        "proxy_wrap_winding": -1.0,
+        "proxy_clearance_m": 0.0017178951738444723,
+        "axis_plane_intersection_fraction": 0.31741289251141086,
+        "physical_surface_min_signed_m": 0.0018469982150080427,
+        "physical_samples_over_3mm_inside": 0,
+        "visible_fold_centers_inside_rod": 0,
+        "visible_fold_gaussians": 1444,
+        "raw_gaussians_retained": 27168,
+        "maximum_display_contact_correction_m": 0.005714921390091847,
+        "source_neckline_recovered": false,
+        "shaft_rays_checked": 65,
+        "cloth_intersections_inside_shaft": 0
+      }
+    },
+    "16s": {
+      "BlackLinen": {
+        "proxy_wrap_winding": -1.0,
+        "proxy_clearance_m": 0.0015626260512592843,
+        "axis_plane_intersection_fraction": 0.4199419188137286,
+        "physical_surface_min_signed_m": 0.0018845319222462117,
+        "physical_samples_over_3mm_inside": 0,
+        "visible_fold_centers_inside_rod": 0,
+        "visible_fold_gaussians": 1542,
+        "raw_gaussians_retained": 12930,
+        "maximum_display_contact_correction_m": 0.01039634066869205,
+        "source_neckline_recovered": false,
+        "shaft_rays_checked": 65,
+        "cloth_intersections_inside_shaft": 0
+      },
+      "GreenLinen": {
+        "proxy_wrap_winding": -1.0,
+        "proxy_clearance_m": 0.0017021851782414391,
+        "axis_plane_intersection_fraction": 0.32276247916151884,
+        "physical_surface_min_signed_m": 0.0018536805178418438,
+        "physical_samples_over_3mm_inside": 0,
+        "visible_fold_centers_inside_rod": 0,
+        "visible_fold_gaussians": 1444,
+        "raw_gaussians_retained": 27168,
+        "maximum_display_contact_correction_m": 0.005641178396981325,
+        "source_neckline_recovered": false,
+        "shaft_rays_checked": 65,
+        "cloth_intersections_inside_shaft": 0
+      }
+    }
+  },
+  "limitation": "Gaussian appearance follows relative motion of inferred contact proxy; its visible rest shape differs from the contact mesh. This is not recovered real garment topology.",
+  "passed": true
+}

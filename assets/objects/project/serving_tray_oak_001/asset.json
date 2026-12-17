@@ -1,0 +1,106 @@
+{
+  "id": "object:project:serving_tray_oak_001",
+  "type": "object",
+  "source": "Project-built procedural oak serving tray with two lipped end boards (build_usd.py) for task tray_carry (lip grasp spec 2026-11-24), textured with the Poly Haven CC0 white_oak_veneer scanned PBR maps",
+  "source_url": "https://polyhaven.com/a/white_oak_veneer",
+  "license": "Geometry: project-owned; textures: CC0-1.0 (Poly Haven, attribution appreciated: 'Powered by Poly Haven')",
+  "status": "registered_procedural_rigid_build_checked_task_not_qualified",
+  "files": {
+    "newton_usd": "assets/objects/project/serving_tray_oak_001/serving_tray_oak.usdc",
+    "visual_usd": "assets/objects/project/serving_tray_oak_001/serving_tray_oak.usdc",
+    "texture_diffuse": "assets/objects/project/serving_tray_oak_001/textures/white_oak_veneer_diff_1k.jpg",
+    "texture_normal_gl": "assets/objects/project/serving_tray_oak_001/textures/white_oak_veneer_nor_gl_1k.jpg",
+    "texture_roughness": "assets/objects/project/serving_tray_oak_001/textures/white_oak_veneer_rough_1k.jpg",
+    "texture_manifest": "assets/materials/polyhaven/home_001/manifest.json",
+    "builder": "assets/objects/project/serving_tray_oak_001/build_usd.py",
+    "build_report": "assets/objects/project/serving_tray_oak_001/build_report.json",
+    "readme": "assets/objects/project/serving_tray_oak_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre; X the long axis (ears at +-X), Y the width"
+  },
+  "geometry": {
+    "body_size_m": [
+      0.4,
+      0.28
+    ],
+    "overall_m": [
+      0.54,
+      0.28,
+      0.156
+    ],
+    "corner_radius_m": 0.015,
+    "base_plate_z_m": [
+      0.0,
+      0.01
+    ],
+    "side_walls": {
+      "thickness_m": 0.012,
+      "top_z_m": 0.055
+    },
+    "end_boards": {
+      "thickness_m": 0.014,
+      "top_z_m": 0.156,
+      "outer_face_x_m": 0.2,
+      "visual_top": "rounded 6 mm, falls 10 mm from the centre to the corners (collider a full box to 0.156)"
+    },
+    "inner_size_m": [
+      0.372,
+      0.256,
+      0.045
+    ],
+    "lips": {
+      "z_m": [
+        0.12,
+        0.156
+      ],
+      "x_m": [
+        0.2,
+        0.27
+      ],
+      "protrusion_m": 0.07,
+      "width_m": 0.13,
+      "thickness_m": 0.016,
+      "outer_corner_radius_m": 0.025,
+      "clear_below_lips": "nothing below z 0.140 at |x| > 0.200"
+    }
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.7,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.053
+    ],
+    "diagonal_inertia_kg_m2": [
+      0.007325,
+      0.020578,
+      0.023868
+    ],
+    "friction": {
+      "static": 0.5,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "collision": "Seven box-shaped convex hulls with square corners: base, two side walls, two end boards (full box to z 0.156), two lips",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.005,
+    "parameter_status": "Dimensions are the design values (exact); mass 0.70 kg and friction 0.5 are estimates; uniform density over the collision boxes",
+    "recommended_layout": "collision_approximation: authored (convex hulls); as triangle meshes, mugs dropped 6 cm onto the base sank through it on the GPU Newton-contact path"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "visual": "Seven UsdGeom.Mesh boards (base, side walls, end boards, lips) with eased edges and metric UVs; UsdPreviewSurface lacquered oak (diffuse, OpenGL normal, roughness maps)",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Procedural, not a scan of a real tray; the dimensions are design values.",
+    "Visual corners and edges are rounded; the colliders are square boxes (up to 4 mm beyond the visual at the body's outer corners, up to 7 mm at the lips' outer corners).",
+    "0.70 kg is lighter than solid oak of this volume (about 2 kg); replace MASS_KG with a measurement if a real tray is used.",
+    "The boards are separate visual meshes that overlap at hidden joints (same material)."
+  ]
+}

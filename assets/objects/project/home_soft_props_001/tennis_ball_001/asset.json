@@ -1,0 +1,26 @@
+{
+  "id": "object:project:soft_tennis_ball_001",
+  "type": "object",
+  "source": "existing test-platform 1000-vertex surface",
+  "status": "low_mesh_deformable_surface_runtime_30_step_smoke_grasp_unverified",
+  "files": {
+    "newton_usd": "assets/objects/project/home_soft_props_001/tennis_ball_001/visual.usda",
+    "deformable_surface": "assets/objects/project/home_soft_props_001/tennis_ball_001/surface.npz",
+    "base_color_texture": "assets/objects/project/home_soft_props_001/tennis_ball_001/textures/base_color.png"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "mass_kg": 0.0577,
+    "young_pa": 50000000.0,
+    "thickness_m": 0.0004,
+    "poisson": 0.35,
+    "sealed": true,
+    "particle_count": 1000,
+    "triangle_count": 1996,
+    "solver": "Newton VBD cloth shell via coupled MJWarp/VBD"
+  }
+}

@@ -1,0 +1,20 @@
+#usda 1.0
+(
+    defaultPrim = "hardcover_book_001"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "hardcover_book_001" (
+    customData = {
+        string closed_book_tetrahedral_npz = "physics/hardcover_book_001_closed_tetrahedral.npz"
+    }
+)
+{
+    def Xform "visual" (
+        prepend references = @hardcover_book_001.usdc@
+    )
+    {
+    }
+}
+

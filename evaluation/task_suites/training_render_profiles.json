@@ -1,0 +1,482 @@
+{
+  "A3": {
+    "dataset": "a3-fridge-open-expert-v4",
+    "records": 83,
+    "metadata_sha256": "541c8089fddcbf6892e72924e661f609e936340d07aacf922dd7a413b96b89c1",
+    "views": {
+      "ego_view": {
+        "mount": "head",
+        "device": "Intel RealSense D455 colour imager (Isaac rsd455.usd display)",
+        "calibrated": false,
+        "resolution": [
+          640,
+          480
+        ],
+        "K": [
+          [
+            376.72453850819767,
+            0.0,
+            320.0
+          ],
+          [
+            0.0,
+            376.72453850819767,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": {
+          "model": "none",
+          "coefficients": []
+        },
+        "fov_deg": [
+          80.69094375281911,
+          65.0
+        ],
+        "parent_body": "torso_link",
+        "parent_body_label": "/World/envs/env_0/g1/torso_link",
+        "extrinsics": {
+          "convention": "T_parent_camera maps camera coordinates (OpenCV optical axes: x right, y down, z forward) to the parent body frame (x forward, y left, z up), metres",
+          "T_parent_camera": [
+            [
+              -0.052335956243,
+              -0.718353970313,
+              0.693706365128,
+              0.086276819
+            ],
+            [
+              -0.998629534755,
+              0.037647336323,
+              -0.036355610071,
+              -0.011267997
+            ],
+            [
+              0.0,
+              -0.694658370282,
+              -0.719339800509,
+              0.406677035
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            0.086276819,
+            -0.011267997,
+            0.406677035
+          ],
+          "quaternion_wxyz": [
+            0.257862162585,
+            -0.638231248832,
+            0.672555405353,
+            -0.271730021994
+          ]
+        },
+        "yaw_deg": -3.0,
+        "pitch_down_deg": 46.000000014,
+        "roll_deg": 0.0,
+        "image_rotation_deg": 0,
+        "stored_upright": true,
+        "usd_lens": {
+          "focal_length_mm": 21.19075529108612,
+          "horizontal_aperture_mm": 36.0,
+          "vertical_aperture_mm": 27.0,
+          "clipping_range_m": [
+            0.01,
+            1000.0
+          ]
+        }
+      },
+      "chest": {
+        "mount": "chest",
+        "device": "Intel RealSense D455 colour imager (Isaac rsd455.usd display)",
+        "calibrated": false,
+        "resolution": [
+          640,
+          480
+        ],
+        "K": [
+          [
+            376.72453850819767,
+            0.0,
+            320.0
+          ],
+          [
+            0.0,
+            376.72453850819767,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": {
+          "model": "none",
+          "coefficients": []
+        },
+        "fov_deg": [
+          80.69094375281911,
+          65.0
+        ],
+        "parent_body": "torso_link",
+        "parent_body_label": "/World/envs/env_0/g1/torso_link",
+        "extrinsics": {
+          "convention": "T_parent_camera maps camera coordinates (OpenCV optical axes: x right, y down, z forward) to the parent body frame (x forward, y left, z up), metres",
+          "T_parent_camera": [
+            [
+              -0.052335956243,
+              -0.224642767274,
+              0.973034724352,
+              0.061993744
+            ],
+            [
+              -0.998629534755,
+              0.011773028565,
+              -0.050994589069,
+              0.011218499
+            ],
+            [
+              0.0,
+              -0.974370064662,
+              -0.224951054877,
+              0.315879241
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            0.061993744,
+            0.011218499,
+            0.315879241
+          ],
+          "quaternion_wxyz": [
+            0.428510798419,
+            -0.538711905862,
+            0.567683899649,
+            -0.451556162842
+          ]
+        },
+        "yaw_deg": -3.0,
+        "pitch_down_deg": 13.000000031,
+        "roll_deg": 0.0,
+        "image_rotation_deg": 180,
+        "stored_upright": true,
+        "usd_lens": {
+          "focal_length_mm": 21.19075529108612,
+          "horizontal_aperture_mm": 36.0,
+          "vertical_aperture_mm": 27.0,
+          "clipping_range_m": [
+            0.01,
+            1000.0
+          ]
+        }
+      }
+    },
+    "background_profile": {
+      "background_asset": "scene:project:eai_room_fridge_001",
+      "background_field": "visual_usd",
+      "sha256": "027a5b778cd5c3d4a2f1c09d840ae4d473d5e5c43389fae699cd5b56813ad29b",
+      "overlay_layers": [
+        {
+          "path": "assets/bundles/user/eai_room_fridge_001/a3a7_carpet_floor_overlay_v1.usdc",
+          "sha256": "4fd7fbd6f6fed584bea3ad587b40b858354941f9dad19cc21afd419f91609d41"
+        }
+      ],
+      "note": "the shared EAI background plus the carpet floor colour of the training renders: composes to visual_carpet_v1_usd (sha256 781549729fae38f907aca3ec2745ff62b674451f9f4e2b4c0eac4f589ff93725, github db3aa481, hf cb5420a7) attribute for attribute (evaluation/task_suites/build_carpet_overlay.py)"
+    },
+    "visibility_profile": {
+      "revision": "b4_b10_handle_visibility_20261113",
+      "camera_delta_pitch_yaw_deg": {
+        "ego_view": [
+          -10.0,
+          -3.0
+        ],
+        "chest": [
+          5.0,
+          -3.0
+        ]
+      },
+      "fill": {
+        "name": "b4_kitchen_bounce",
+        "position_m": [
+          -4.98,
+          -3.24,
+          1.92
+        ],
+        "target_m": [
+          -6.35,
+          -2.7,
+          1.08
+        ],
+        "width_m": 0.58,
+        "height_m": 0.42,
+        "intensity": 25000.0,
+        "temperature_k": 5600
+      },
+      "calibrated_to_real_camera": false
+    },
+    "camera_look": {
+      "revision": "867ecc3103fb75002adc1c19632119032af54a40",
+      "files": {
+        "assets/robots/g1/camera_look/chest_lut.npz": "6e56e642efea38f5afbb3af8156ca4f3b5386715534571ab4e1b6b1c8b671cf8",
+        "assets/robots/g1/camera_look/ego_view_lut.npz": "aefdf6ceb4e941d69511db46da439ae162dbaef089b7ad7f261861d129e144e4"
+      },
+      "chest_uses_head_color_mapping": true
+    },
+    "robot_display": {
+      "file": "g1_inspire_display.usdc",
+      "sha256": "808cada206cdc60745b7d380b3aa87c25bc71ea086597b39ee3656b669ca55d2"
+    },
+    "motor_gain_scales": {
+      "kp": "4,10=1.5",
+      "kd": "4,10=1.5"
+    }
+  },
+  "A7": {
+    "dataset": "a7-cabinet-close-expert-v4",
+    "records": 85,
+    "metadata_sha256": "1961661aa2b65c051b7fc23ed0935ad18208b2b3430f7c5a540687bbd941889c",
+    "views": {
+      "ego_view": {
+        "mount": "head",
+        "device": "Intel RealSense D455 colour imager (Isaac rsd455.usd display)",
+        "calibrated": false,
+        "resolution": [
+          640,
+          480
+        ],
+        "K": [
+          [
+            376.72453850819767,
+            0.0,
+            320.0
+          ],
+          [
+            0.0,
+            376.72453850819767,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": {
+          "model": "none",
+          "coefficients": []
+        },
+        "fov_deg": [
+          80.69094375281911,
+          65.0
+        ],
+        "parent_body": "torso_link",
+        "parent_body_label": "/World/envs/env_0/g1/torso_link",
+        "extrinsics": {
+          "convention": "T_parent_camera maps camera coordinates (OpenCV optical axes: x right, y down, z forward) to the parent body frame (x forward, y left, z up), metres",
+          "T_parent_camera": [
+            [
+              -0.052335956243,
+              -0.718353970313,
+              0.693706365128,
+              0.086276819
+            ],
+            [
+              -0.998629534755,
+              0.037647336323,
+              -0.036355610071,
+              -0.011267997
+            ],
+            [
+              0.0,
+              -0.694658370282,
+              -0.719339800509,
+              0.406677035
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            0.086276819,
+            -0.011267997,
+            0.406677035
+          ],
+          "quaternion_wxyz": [
+            0.257862162585,
+            -0.638231248832,
+            0.672555405353,
+            -0.271730021994
+          ]
+        },
+        "yaw_deg": -3.0,
+        "pitch_down_deg": 46.000000014,
+        "roll_deg": 0.0,
+        "image_rotation_deg": 0,
+        "stored_upright": true,
+        "usd_lens": {
+          "focal_length_mm": 21.19075529108612,
+          "horizontal_aperture_mm": 36.0,
+          "vertical_aperture_mm": 27.0,
+          "clipping_range_m": [
+            0.01,
+            1000.0
+          ]
+        }
+      },
+      "chest": {
+        "mount": "chest",
+        "device": "Intel RealSense D455 colour imager (Isaac rsd455.usd display)",
+        "calibrated": false,
+        "resolution": [
+          640,
+          480
+        ],
+        "K": [
+          [
+            376.72453850819767,
+            0.0,
+            320.0
+          ],
+          [
+            0.0,
+            376.72453850819767,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": {
+          "model": "none",
+          "coefficients": []
+        },
+        "fov_deg": [
+          80.69094375281911,
+          65.0
+        ],
+        "parent_body": "torso_link",
+        "parent_body_label": "/World/envs/env_0/g1/torso_link",
+        "extrinsics": {
+          "convention": "T_parent_camera maps camera coordinates (OpenCV optical axes: x right, y down, z forward) to the parent body frame (x forward, y left, z up), metres",
+          "T_parent_camera": [
+            [
+              -0.052335956243,
+              -0.224642767274,
+              0.973034724352,
+              0.061993744
+            ],
+            [
+              -0.998629534755,
+              0.011773028565,
+              -0.050994589069,
+              0.011218499
+            ],
+            [
+              0.0,
+              -0.974370064662,
+              -0.224951054877,
+              0.315879241
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            0.061993744,
+            0.011218499,
+            0.315879241
+          ],
+          "quaternion_wxyz": [
+            0.428510798419,
+            -0.538711905862,
+            0.567683899649,
+            -0.451556162842
+          ]
+        },
+        "yaw_deg": -3.0,
+        "pitch_down_deg": 13.000000031,
+        "roll_deg": 0.0,
+        "image_rotation_deg": 180,
+        "stored_upright": true,
+        "usd_lens": {
+          "focal_length_mm": 21.19075529108612,
+          "horizontal_aperture_mm": 36.0,
+          "vertical_aperture_mm": 27.0,
+          "clipping_range_m": [
+            0.01,
+            1000.0
+          ]
+        }
+      }
+    },
+    "background_profile": {
+      "background_asset": "scene:project:eai_room_fridge_001",
+      "background_field": "visual_usd",
+      "sha256": "027a5b778cd5c3d4a2f1c09d840ae4d473d5e5c43389fae699cd5b56813ad29b",
+      "overlay_layers": [
+        {
+          "path": "assets/bundles/user/eai_room_fridge_001/a3a7_carpet_floor_overlay_v1.usdc",
+          "sha256": "4fd7fbd6f6fed584bea3ad587b40b858354941f9dad19cc21afd419f91609d41"
+        }
+      ],
+      "note": "the shared EAI background plus the carpet floor colour of the training renders: composes to visual_carpet_v1_usd (sha256 781549729fae38f907aca3ec2745ff62b674451f9f4e2b4c0eac4f589ff93725, github db3aa481, hf cb5420a7) attribute for attribute (evaluation/task_suites/build_carpet_overlay.py)"
+    },
+    "visibility_profile": {
+      "revision": "b4_b10_handle_visibility_20261113",
+      "camera_delta_pitch_yaw_deg": {
+        "ego_view": [
+          -10.0,
+          -3.0
+        ],
+        "chest": [
+          5.0,
+          -3.0
+        ]
+      },
+      "fill": {
+        "name": "b4_kitchen_bounce",
+        "position_m": [
+          -4.98,
+          -3.24,
+          1.92
+        ],
+        "target_m": [
+          -6.35,
+          -2.7,
+          1.08
+        ],
+        "width_m": 0.58,
+        "height_m": 0.42,
+        "intensity": 25000.0,
+        "temperature_k": 5600
+      },
+      "calibrated_to_real_camera": false
+    },
+    "motor_gain_scales": {
+      "kp": "4,10=1.5",
+      "kd": "4,10=1.5"
+    }
+  }
+}

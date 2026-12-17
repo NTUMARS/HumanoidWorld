@@ -1,0 +1,25 @@
+{
+  "id": "object:project:umbrella_scan_004",
+  "type": "object",
+  "source": "A30 source package (a30_umbrella_stand)",
+  "status": "a30_registered",
+  "files": {
+    "newton_usd": "assets/objects/project/umbrella_scan_004/umbrella_scan_004.usda",
+    "visual_usd": "assets/objects/project/umbrella_scan_004/umbrella_scan_004.usda"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.005
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "runtime_generation": false
+  }
+}

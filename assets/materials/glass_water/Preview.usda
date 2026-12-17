@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset"
+{
+    def Xform "Cup" (
+        prepend references = @glass_cup/Asset.usdc@
+    )
+    {
+        double3 xformOp:translate = (0.1, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "Bottle" (
+        prepend references = @glass_bottle_water/Asset.usdc@
+    )
+    {
+        double3 xformOp:translate = (-0.14, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+

@@ -1,0 +1,20 @@
+{
+  "id": "object:project:elastic_tennis_ball_001",
+  "type": "object",
+  "source": "User-supplied tennis_ball_newton_asset derived from HQ PBR Tennis Ball by Lucian Pavel",
+  "source_url": "https://opengameart.org/content/hq-pbr-tennis-ball",
+  "source_sha256": "57c0d348eb63868af80dd3410ef8389ad4456f21a595a67ee251af44dfe16e42",
+  "license": "CC0 (source model and texture)",
+  "status": "home_001_visual_only_tetrahedral_physics_not_integrated",
+  "files": {
+    "visual_usd": "assets/objects/project/elastic_tennis_ball_001/home_visual.usda",
+    "source_soft_usd": "assets/objects/project/elastic_tennis_ball_001/tennis_ball_newton.usdc",
+    "base_color_texture": "assets/objects/project/elastic_tennis_ball_001/tennis_ball_base_color.png"
+  },
+  "source_license_file": "assets/objects/project/elastic_tennis_ball_001/SOURCE_LICENSE.txt",
+  "source_soft_data": "assets/objects/project/elastic_tennis_ball_001/tennis_ball_data.npz",
+  "source_info": "assets/objects/project/elastic_tennis_ball_001/source_ASSET_INFO.json",
+  "units": {"length": "metre", "up_axis": "Z"},
+  "physics": {"source_model": "Newton tetrahedral soft body", "diameter_m": 0.067, "source_mass_kg": 0.057, "source_tetrahedra": 960},
+  "physical_limits": "The home visual adapter deactivates the tetrahedral SimulationMesh. The three sofa copies are visual only; home_001 does not run this asset's elastic contact, rolling resistance, or ball-to-sofa support physics."
+}

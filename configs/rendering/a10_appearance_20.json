@@ -1,0 +1,207 @@
+{
+ "schema_version": 1,
+ "algorithm": "scene_appearance_v1",
+ "description": "20 A10 domain-randomization appearance conditions, scene_appearance_v1 only (light intensity, colour temperature, scan RGB gain, camera EV). The four reviewed presets are kept verbatim as a00-a03. Distractors, texture, camera pose and sensor noise are NOT represented by this algorithm.",
+ "presets": {
+  "a00_normal": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": null,
+   "scan_rgb_gain": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "camera_exposure_ev": null
+  },
+  "a01_lighting": {
+   "light_intensity_scale": 0.12,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    0.28,
+    0.28,
+    0.28
+   ],
+   "camera_exposure_ev": -2.0
+  },
+  "a02_color": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 14000.0,
+   "scan_rgb_gain": [
+    0.7039244174957275,
+    0.8278329968452454,
+    1.0796602964401245
+   ],
+   "camera_exposure_ev": null
+  },
+  "a03_overexposure": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    1.95,
+    1.95,
+    1.95
+   ],
+   "camera_exposure_ev": 2.0
+  },
+  "a04_dim1": {
+   "light_intensity_scale": 0.65,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    0.78,
+    0.78,
+    0.78
+   ],
+   "camera_exposure_ev": -0.6
+  },
+  "a05_dim2": {
+   "light_intensity_scale": 0.42,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    0.58,
+    0.58,
+    0.58
+   ],
+   "camera_exposure_ev": -1.1
+  },
+  "a06_dim3": {
+   "light_intensity_scale": 0.26,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    0.42,
+    0.42,
+    0.42
+   ],
+   "camera_exposure_ev": -1.6
+  },
+  "a07_dim4": {
+   "light_intensity_scale": 0.08,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "camera_exposure_ev": -2.5
+  },
+  "a08_temp3000": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 3000.0,
+   "scan_rgb_gain": [
+    1.12,
+    0.95,
+    0.74
+   ],
+   "camera_exposure_ev": null
+  },
+  "a09_temp4200": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 4200.0,
+   "scan_rgb_gain": [
+    1.06,
+    0.99,
+    0.86
+   ],
+   "camera_exposure_ev": null
+  },
+  "a10_temp9000": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 9000.0,
+   "scan_rgb_gain": [
+    0.86,
+    0.95,
+    1.05
+   ],
+   "camera_exposure_ev": null
+  },
+  "a11_temp12000": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 12000.0,
+   "scan_rgb_gain": [
+    0.76,
+    0.88,
+    1.06
+   ],
+   "camera_exposure_ev": null
+  },
+  "a12_temp16000": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 16000.0,
+   "scan_rgb_gain": [
+    0.66,
+    0.82,
+    1.12
+   ],
+   "camera_exposure_ev": null
+  },
+  "a13_bright1": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    1.35,
+    1.35,
+    1.35
+   ],
+   "camera_exposure_ev": 0.6
+  },
+  "a14_bright2": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "camera_exposure_ev": 1.1
+  },
+  "a15_bright3": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 6500.0,
+   "scan_rgb_gain": [
+    2.2,
+    2.2,
+    2.2
+   ],
+   "camera_exposure_ev": 2.4
+  },
+  "a16_mixed1": {
+   "light_intensity_scale": 0.45,
+   "light_temperature_k": 3000.0,
+   "scan_rgb_gain": [
+    0.72,
+    0.6,
+    0.46
+   ],
+   "camera_exposure_ev": -1.0
+  },
+  "a17_mixed2": {
+   "light_intensity_scale": 0.3,
+   "light_temperature_k": 12000.0,
+   "scan_rgb_gain": [
+    0.4,
+    0.48,
+    0.62
+   ],
+   "camera_exposure_ev": -1.4
+  },
+  "a18_mixed3": {
+   "light_intensity_scale": 1.0,
+   "light_temperature_k": 4200.0,
+   "scan_rgb_gain": [
+    1.45,
+    1.32,
+    1.1
+   ],
+   "camera_exposure_ev": 1.2
+  },
+  "a19_mixed4": {
+   "light_intensity_scale": 0.55,
+   "light_temperature_k": 16000.0,
+   "scan_rgb_gain": [
+    0.52,
+    0.66,
+    0.92
+   ],
+   "camera_exposure_ev": -0.8
+  }
+ }
+}

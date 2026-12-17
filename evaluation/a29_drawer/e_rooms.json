@@ -1,0 +1,272 @@
+{
+ "doc": "a29_wall2.py OUT.json ROOM...: A29 E placements, the cabinet against a wall (kosmo_<id> scenes, collision.usda boxes).\n\nA29 task frame (configs/tasks/a20_drawer_close.yaml in eai_room_fridge_001): the robot at (-5.45, -3.30) facing\nsouth (yaw -90); cabinet lower_cabinets_side_1 at (-5.25, -5.1173) yaw 90.14, front y -4.81, back y -5.42,\nx -5.5..-5.0. Robot frame (forward f, left l): cabinet f 1.51..2.12, l -0.05..0.45.\nKept when (5 cm grid): the cabinet box free of boxes 0.05-1.0 m (2.5 cm pad); within 10 cm behind its back, boxes\n0.3-1.5 m high along >= 80 % of its width (a wall or furniture face, not open floor); within 15 cm beside it, at\nleast one side touches something (tucked in, not alone in the room) - reported, not required; the robot working area\nf -0.35..1.49, l -0.5..0.6 >= 0.10 m from boxes 0.10-1.9 m; the frame slid back until the cabinet is 3-5 cm off the face behind it (face straight within 8 cm); indoors (rays in 16 directions, >= 14 meet a box\nwithin 8 m). Ranked by: side touching first, then working-area clearance. Up to 10 per room >= 0.5 m apart.\nSearch: evaluation/a29_drawer/tools/e_wall_search.py on the scenes' collision.usda boxes (2026-12-14). Chosen (owner\n2026-12-14: five rooms, the cabinet against a wall, not in a walkway): four residences and the sofa showroom; 079 / 081 /\n089 fit no placement with the working area clear, 029 none indoors. Up to five placements per room with >= 0.15 m\nworking-area clearance, side-touching first; 10 rows per room, cycling them.",
+ "base": {
+  "robot_xy_m": [
+   -5.45,
+   -3.3
+  ],
+  "yaw_deg": -90.0
+ },
+ "rooms": [
+  {
+   "scene": "kosmo_080_residence",
+   "kosmo_id": "080",
+   "valid_placements": 97,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -5.675,
+      -1.233
+     ],
+     "yaw_deg": 175,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.453
+    },
+    {
+     "robot_xy_m": [
+      -3.575,
+      -4.033
+     ],
+     "yaw_deg": 175,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.15
+    },
+    {
+     "robot_xy_m": [
+      -3.55,
+      -4.94
+     ],
+     "yaw_deg": 180,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.15
+    },
+    {
+     "robot_xy_m": [
+      -4.8,
+      -3.69
+     ],
+     "yaw_deg": 270,
+     "back_cover": 1.0,
+     "side_touch": false,
+     "margin_m": 0.15
+    },
+    {
+     "robot_xy_m": [
+      -4.3,
+      -3.69
+     ],
+     "yaw_deg": 270,
+     "back_cover": 1.0,
+     "side_touch": false,
+     "margin_m": 0.15
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_082_furnished_residence",
+   "kosmo_id": "082",
+   "valid_placements": 108,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -6.86,
+      1.26
+     ],
+     "yaw_deg": 180,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.35
+    },
+    {
+     "robot_xy_m": [
+      -4.733,
+      3.582
+     ],
+     "yaw_deg": 170,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.25
+    },
+    {
+     "robot_xy_m": [
+      -4.66,
+      4.26
+     ],
+     "yaw_deg": 180,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.25
+    },
+    {
+     "robot_xy_m": [
+      -8.212,
+      2.035
+     ],
+     "yaw_deg": 265,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.15
+    },
+    {
+     "robot_xy_m": [
+      -6.261,
+      3.951
+     ],
+     "yaw_deg": 350,
+     "back_cover": 1.0,
+     "side_touch": false,
+     "margin_m": 0.224
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_085_residence",
+   "kosmo_id": "085",
+   "valid_placements": 19,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -2.86,
+      0.119
+     ],
+     "yaw_deg": 5,
+     "back_cover": 0.81,
+     "side_touch": true,
+     "margin_m": 0.354
+    },
+    {
+     "robot_xy_m": [
+      -2.015,
+      -0.059
+     ],
+     "yaw_deg": 285,
+     "back_cover": 1.0,
+     "side_touch": false,
+     "margin_m": 0.381
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_086_furnished_residence",
+   "kosmo_id": "086",
+   "valid_placements": 100,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      1.225,
+      0.967
+     ],
+     "yaw_deg": 175,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.4
+    },
+    {
+     "robot_xy_m": [
+      5.1,
+      4.31
+     ],
+     "yaw_deg": 90,
+     "back_cover": 0.86,
+     "side_touch": true,
+     "margin_m": 0.18
+    },
+    {
+     "robot_xy_m": [
+      4.149,
+      5.373
+     ],
+     "yaw_deg": 5,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.15
+    },
+    {
+     "robot_xy_m": [
+      -0.228,
+      0.83
+     ],
+     "yaw_deg": 350,
+     "back_cover": 0.86,
+     "side_touch": false,
+     "margin_m": 0.25
+    },
+    {
+     "robot_xy_m": [
+      5.8,
+      5.26
+     ],
+     "yaw_deg": 180,
+     "back_cover": 1.0,
+     "side_touch": false,
+     "margin_m": 0.2
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_040_sofa_showroom",
+   "kosmo_id": "040",
+   "valid_placements": 101,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      1.59,
+      2.15
+     ],
+     "yaw_deg": 270,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.412
+    },
+    {
+     "robot_xy_m": [
+      -4.533,
+      -1.211
+     ],
+     "yaw_deg": 205,
+     "back_cover": 0.86,
+     "side_touch": true,
+     "margin_m": 0.18
+    },
+    {
+     "robot_xy_m": [
+      -6.176,
+      -1.312
+     ],
+     "yaw_deg": 320,
+     "back_cover": 1.0,
+     "side_touch": true,
+     "margin_m": 0.18
+    },
+    {
+     "robot_xy_m": [
+      2.386,
+      2.285
+     ],
+     "yaw_deg": 310,
+     "back_cover": 1.0,
+     "side_touch": false,
+     "margin_m": 0.64
+    },
+    {
+     "robot_xy_m": [
+      -4.818,
+      -0.763
+     ],
+     "yaw_deg": 210,
+     "back_cover": 1.0,
+     "side_touch": false,
+     "margin_m": 0.559
+    }
+   ]
+  }
+ ]
+}

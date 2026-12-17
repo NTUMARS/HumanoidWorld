@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "Room"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Room"
+{
+    matrix4d xformOp:transform = ( (0.02181488503456171, 0.999762027079909, 0, 0), (-0.9997620270799089, 0.021814885034561568, 0, 0), (0, 0, 1, 0), (-3.219999999999996, 1.995, 1.3611512122382734, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Scan" (
+        doc = "kosmo_assets 10_080_residential_interior in place of HumanWorld scan 080 (rooms from the 25 kosmo_assets environments), under the HumanWorld scene.usd's Y-up to Z-up rotation; the collision stays derived from the scan's own collisions.usdc (collision.usdc, derivation.json)"
+        prepend references = @../../../external/kosmo_assets/environments/10_080_residential_interior/gaussian.usdz@</World/Gaussians>
+    )
+    {
+        matrix4d xformOp:transform = ((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}

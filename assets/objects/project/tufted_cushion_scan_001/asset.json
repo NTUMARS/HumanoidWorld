@@ -1,0 +1,75 @@
+{
+  "id": "object:project:tufted_cushion_scan_001",
+  "type": "object",
+  "source": "Owner's 2026-11-01 Gaussian-splat scan of the real b4 cushion (Drive interactive_assets/1101_cushion.zip); soft tetrahedral asset built by build_usd.py",
+  "status": "registered_scan_soft_volume_plate_test_reproduced_task_not_qualified",
+  "files": {
+    "newton_usd": "assets/objects/project/tufted_cushion_scan_001/tufted_cushion_scan.usdc",
+    "visual_usd": "assets/objects/project/tufted_cushion_scan_001/tufted_cushion_scan.usdc",
+    "deformable_volume": "assets/objects/project/tufted_cushion_scan_001/volume.npz",
+    "deformable_visual": "assets/objects/project/tufted_cushion_scan_001/visual.npz",
+    "physics_parameters": "assets/objects/project/tufted_cushion_scan_001/physics.json",
+    "source_scan": "assets/bundles/user/tufted_cushion_scan_20261101/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+    "source_provenance": "assets/bundles/user/tufted_cushion_scan_20261101/provenance.json",
+    "builder": "assets/objects/project/tufted_cushion_scan_001/build_usd.py",
+    "build_report": "assets/objects/project/tufted_cushion_scan_001/build_report.json",
+    "readme": "assets/objects/project/tufted_cushion_scan_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre of the lying cushion (particle contact skin at z 0); +Z the slub-woven (patterned) front, +Y towards the tied edge"
+  },
+  "geometry": {
+    "outline_m": [
+      0.374,
+      0.363
+    ],
+    "thickness_m": 0.065,
+    "seam_m": 0.015,
+    "particles": 1700,
+    "tetrahedra": 6912
+  },
+  "physics": {
+    "body_type": "deformable_volume",
+    "parameters_source": "files.physics_parameters",
+    "contact_stiffness_n_per_m": 50000.0,
+    "contact_margin_m": 0.004,
+    "rigid_body_particle_contact_buffer_size": 16384,
+    "parameter_status": "Mass weighed by the owner (239 g); Young's modulus from reproducing the owner's plate test (1 kg plate, 15 cm across, about 5 cm deep); Poisson ratio, damping and friction are estimates",
+    "proxy_mass_scale": 100.0,
+    "full_surface_contact": false,
+    "coupling_note": "Newton 1.5.1 MuJoCo-VBD proxy coupling: at the default proxy mass and with edge/face rigid-soft contact a resting rigid body is held up (plate test 0.16 cm vs pure VBD 2.7 cm, or it falls through); mass scale 100 and particle-only contact reproduce pure VBD at a 1.25 ms coupled step (task physics num_substeps 4); 2.5/5 ms diverge. Contact radius 12 mm on the coarse mesh (2.4 cm particle spacing), the particle surface inset by it (2026-11-02 20:30; README Coarse inset mesh); on the earlier fine mesh 2 mm let the INSPIRE thumb hook inside the seam. Full-surface (edge/face) rigid-soft contact was tried on the coarse mesh (2026-11-02 22:33): the asset tests held (37.4 deg, 2.73 cm) but the INSPIRE links sank deeper into the cushion in task b4 (up to 74 mm against 53 mm, evaluation/runners/b4_hand_penetration.py): particle-only stays."
+  },
+  "runtime": {
+    "loader": "soft_volume",
+    "visual_mesh_prim": "mesh",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "One uniform elastic fill: the 3x3 tufting is averaged into a smooth pillow profile, its stitched dimples are not modelled.",
+    "The ties are deleted; the laundry tag is kept as display splats only.",
+    "The splats are authored invisible: the rest-pose field would not follow the deforming cushion. Robot cameras show the coloured tetrahedral surface until a deforming splat renderer uses the splat binding in visual.npz.",
+    "v2 particle reset/recording and offline deformed-volume export are not implemented yet."
+  ],
+  "display": {
+    "colour_gain": 1.6,
+    "reason": "The scan's baked splat colours (capture, the cushion hanging on a drying rack) render the cushion darker than the real one in the eai room: in the calibrated fixed camera of the real demo (real_task/b4_cushion/b4_demo_third1.mp4, 1 s) the cushion's mean luminance is 1.14 times the duvet's white squares (90th percentile of the bed patch), in the handheld demo (b4_demo_third2.mp4, first frame) 1.06; the sim render of the same calibrated camera reads 0.89 (b4 policy run 20261104_021017_policy3, room view). Hue matches (R/B 1.17 real, 1.15 sim). Gain 1.10/0.89 = 1.24 on the colour (0.5 + C0 SH), clipped to [0, 1], applied by rendering/soft_volume_splats.py (offline and live displays alike); physics unchanged (2026-11-04).",
+    "contrast": 0.55,
+    "reason_2026_11_11": "Against the 29 real pillow demos' robot views (HF wb-chaise-pillow-to-bedhead-sonic-v11-first30, evaluation/runners/task_data/b4/20261111_real_vs_sim): the real cushion in the head view reads luminance 218-236, saturation 0.05-0.06, B-R -12, its shading p5-p95 175-248; the scan's baked colours (gain 1.24) under the auto-exposure look read 195, 0.166, -32, 131-238 with olive-brown rack shadows and a yellow cast. Splats keep their baked light (the room's lights do not relight them), so the baked shading is compressed about the median (contrast 0.7), the chroma scaled to 0.6 and the gain raised 1.24 -> 1.43 (rendering/soft_volume_splats.py). Display only; physics unchanged. A first render at contrast 0.5 / saturation 0.35 read 225 / 0.022 / B-R -1 (flat, too neutral; the real tufts' shading gone), hence 0.7 / 0.6.",
+ "tint": [0.025, -0.003, -0.1],
+ "shoulder": 0.85,
+ "despeckle": {"share": 0.85, "neighbours": 24},
+    "shade_floor": 0.6,
+    "cast_shadows": {"below_frac": 0.5},
+    "reason_2026_11_13": "B4 candidate 28054: pixels flickered on the cushion where the right thumb pressed it; a real cushion does not. The chunks' display moves smoothly there (0.6 mm and 0.004 relight intensity at most back and forth between frames, CPU replay of ChunkFit + ChunkDent), so the specks were rendered: with every chunk casting, the top surface shadowed its own neighbour chunks while the finger pressed it (they tilt and overlap by a millimetre), dark specks that came and went. Measured on 28054 frames 135-160, head view (evaluation/runners/task_data/b4/20261111_real_vs_sim/speck_test): dark specks on the cushion interior per frame 89.5 (all chunks casting, self-shadow distance 70), 16.4 without cast shadows, 42.3 at distance 120, 11.9 at 200; the bed band under the near edge against no shadow 0.887, 0.910 (120), 0.946 (200). cast_shadows {facing_up_max 0.5} (only chunks whose rest normal's z is at most 0.5, the sides and bottom, cast) with the profile's distance 40: 13.3 specks per frame (the no-shadow level) and 0.916 on the bed. While carried the hanging face no longer renders a grey lower half (closer to the real carried cushion, bright with soft fold shading; chest view specks 2.2 -> 0.1 per frame). Display only; physics unchanged. Later the same day: the facing-up rule leaned on each chunk's normal from the local plane of the scan's splats, and that noise let 192 chunks of the upper half cast (185 of the 402 at 50-75 % height). cast_shadows {below_frac 0.5} lets the lower half cast instead (704 chunks, by rest height): under b4's lighting v3, specks 16.0 per frame (none casting 14.6, facing-up 15.5) and the bed band 0.936 (facing-up 0.940).",
+    "reason_2026_11_12": "the sim cushion looked like a flat picture laid on the bed; the real pillow shows relief and a shadow on the bed under its edges. Measured on real episode 12 against the pose-solved sim start (evaluation/runners/task_data/b4/20261111_real_vs_sim/proxy_test): at gain 1.43 the whole cushion sat above the head view's top response knot (exposed 184 -> 249), so its shading was flattened (interior luminance p5 242 against the real 219, chest view mean 186 against 164, R-B +3 against +16). The look-independent measure is the cushion against the bedspread's white squares (90th percentile of a bed patch): 1.27 (head) and 1.25 (chest) in real episode 12's first frame, 1.0 in the raw render at gain 1.34. colour_gain 1.75 with saturation 1.2 gives 1.2 under b4's fill lighting and cast shadows (the shadows keep the rendered cushion below clipping); the task's camera look is fitted after it (a look fitted before a gain change flattens the cushion). shade_floor 0.88 lifts the scan's dark floaters at the tufts, which showed as dirt specks once the cushion was no longer overexposed; cast_shadows lets the cushion's splats cast shadows (primvars:doNotCastShadows false): the bed just under its near edge renders 0.70 of its unshadowed luminance. The Gaussian self-shadow distance of the render profile (rendering/splat_render.py, 70) keeps the cushion's own surface from mottling (grey smudges at the renderer's default; at 30 still on the hanging cushion's face during the carry). Tried and dropped: shadow meshes inside the splat shell (the renderer shades a splat black inside or under a mesh, and 28 % of the opaque splats lie inside the particle surface; a mid-surface sheet, a dish, a rim band and a visible body all left black specks, flat patches or no visible shadow; proxy_test/shadow_proxy_experiments.patch). Display only; physics unchanged. relight (side 0.6, down 0.45): the baked splats keep the capture's light whatever way the cushion faces, so its puffs, tuft lines and rounded edges read flat; each 2 cm display chunk gets its own ParticleFieldEmissive material whose emission_intensity follows the chunk's world normal per frame (1 facing up, 0.6 sideways, 0.45 down; the normal is the local plane of the scan's opaque splats, which tilt 22 deg median on the top against 1 deg for the smooth particle surface). An overhead light's term with room fill: the hanging cushion's vertical faces render at about 0.6, not dark (rendering/soft_volume_splats._relight_chunk).",
+    "reason_2026_11_13_look": "in the head view the sim cushion was far too bright, one flat white, its colour off the real one. Measured (evaluation/runners/task_data/b4/20261111_real_vs_sim/look_fit_v3, real episode 12 against the pose-solved sim start, masks checked by eye): at colour_gain 1.75 the per-channel clip left 57 % of the opaque splats pure white and only the darker ones cream, shade_floor 0.88 flattened another 28 %, so the display held 0.90-1.0 and the darker parts read yellow-orange; the real cushion is an even pinkish cream with soft relief (head interior luminance p5/p25/p50 231/244/250). Now: tint (every splat its luminance times 1 + tint, one even colour), shoulder 0.85 (a soft roll-off to 1 instead of the clip), despeckle {share 0.85, neighbours 24} (an isolated dark floater lifted to 0.85 of its 24 nearest opaque neighbours' median, 5 % of the splats; broad shading kept) in place of the high shade_floor (now 0.6, a safety net), contrast 0.55 (the scan's baked drying-rack bands at contrast 1 read as dark grooves), colour_gain 1.6 and relight.scale 1.15 (brightness through the emission term, which clips nothing). The tint was set from two renders against the real mean colour in both views. The robot views' luminance curves are fitted after it (assets/robots/g1/camera_look/auto_exposure.json tasks.b4 luma_curve; docs/robot_view_colour_alignment.md). Display only; physics unchanged.",
+ "relight": {
+  "side": 0.6,
+  "down": 0.45,
+  "scale": 1.15
+ }
+  }
+}

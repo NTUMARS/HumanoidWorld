@@ -1,0 +1,58 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def "background" (
+        prepend references = @../../../bundles/user/eai_room_fridge_001/room_without_fridge_or_upper_doors.usdc@
+    )
+    {
+    }
+
+    def "floor" (
+        prepend references = @collision.usda@
+    )
+    {
+    }
+
+    def Xform "refrigerator" (
+        prepend references = @../../../articulated/project/eai_panasonic_refrigerator_001/eai_panasonic_refrigerator_001.usda@
+    )
+    {
+        float3 xformOp:rotateXYZ = (0, 0, -1.2)
+        double3 xformOp:translate = (-6.4566, -2.4405, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    def Xform "upper_cabinets_left_1" (
+        prepend references = @../../../articulated/project/upper_cabinets_left_1/upper_cabinets_left_1.usda@
+    )
+    {
+        float3 xformOp:rotateXYZ = (0, 0, -1.2)
+        double3 xformOp:translate = (-6.703, -5.195, 1.5)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    def Xform "upper_cabinets_left_2" (
+        prepend references = @../../../articulated/project/upper_cabinets_left_2/upper_cabinets_left_2.usda@
+    )
+    {
+        float3 xformOp:rotateXYZ = (0, 0, -1.2)
+        double3 xformOp:translate = (-6.691, -3.975, 1.5)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    def Xform "upper_cabinets_left_3" (
+        prepend references = @../../../articulated/project/upper_cabinets_left_3/upper_cabinets_left_3.usda@
+    )
+    {
+        float3 xformOp:rotateXYZ = (0, 0, -1.2)
+        double3 xformOp:translate = (-6.677, -2.785, 1.5)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+}
+

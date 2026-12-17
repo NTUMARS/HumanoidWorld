@@ -1,0 +1,34 @@
+{
+  "id": "scene:project:eai_room_001",
+  "type": "scene",
+  "source": "User-provided scan 'B3', captured 2026-10-13, levelled from EAI capture",
+  "status": "g1_clear_lane_floor_walk_and_obstacle_stop_checked_not_navigation_task_validated",
+  "files": {
+    "visual_usd": "assets/bundles/user/eai_room_001/background_floor_flat.usdc",
+    "collision_usd": "assets/scenes/project/eai_room_001/collision.usda"
+  },
+  "coordinate_policy": "Source frame; Z-up; floor slab top at floor_z; metre scale nominal",
+  "collision_floor": {
+    "bounds_xy_m": [
+      -6.65,
+      -5.743,
+      1.2,
+      1.057
+    ],
+    "top_z_source_units": 0.0,
+    "thickness_source_units": 0.1,
+    "friction": 0.7,
+    "restitution": 0.0,
+    "contact_gap": 0.0,
+    "contact_margin": 0.0
+  },
+  "limitations": [
+    "Floor: one horizontal slab (top z = 0, 7.85 x 6.8 m) spanning the spawn room's scanned floor; walls and furniture: 2386 static boxes from the scan mesh (2.5D, 5 cm grid, box tops within 2 cm of the measured cell tops, unquantized); overhangs are solid and glass walls are missing.",
+    "Visual floor flattened per 10 cm cell onto z = 0 (background_floor_flat.usdc, from background.usdc): floor splats in cells deviating 3 mm-2.5 cm were shifted vertically; nothing above the local floor + 3 cm moved; 93 cells beyond 2.5 cm (wall bases) left as scanned.",
+    "The source capture was made in an occupied room. Use the cleaned release snapshot.",
+    "The visual payload is git-ignored; install it with `bash install.sh --scene eai_room_001`."
+  ],
+  "validation_document": "assets/GAUSSIAN_SCENES.md",
+  "build": "gs_splat_to_usd.py <B3>/ply-result/point_cloud/iteration_100/point_cloud.ply <out>.usdc --min-opacity 0 --up 0.0085 -0.0032 1 --floor-origin 0 0 -1.096 (floor plane fitted to <B3>/mesh/mesh_raw.ply); gs_walk_scene_setup.py --mesh <B3>/mesh/mesh_raw.ply --centre -3 -2 --radius 6; gs_scan_collision.py eai_room_001 <B3>/mesh/mesh_raw.ply (obstacle boxes); gs_align_scan_floor.py eai_room_001 <B3>/mesh/mesh_raw.ply (visual floor onto z = 0)",
+  "walk_evidence": "debug/outputs/gs_walk_b3_room_20261014/"
+}

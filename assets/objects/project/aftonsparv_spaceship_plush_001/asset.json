@@ -1,0 +1,62 @@
+{
+  "id": "object:project:aftonsparv_spaceship_plush_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry from IKEA product specification and visual reference",
+  "source_revision": "ikea_sunlight_001_20261006_refined",
+  "status": "gpu_two_box_soft_grasp_lift_shake_passed",
+  "files": {
+    "usd": "assets/objects/project/aftonsparv_spaceship_plush_001/aftonsparv_spaceship_plush_001.usdc",
+    "newton_usd": "assets/objects/project/aftonsparv_spaceship_plush_001/aftonsparv_spaceship_plush_001.usdc",
+    "glb": "assets/objects/project/aftonsparv_spaceship_plush_001/aftonsparv_spaceship_plush_001.glb",
+    "texture": "assets/objects/project/aftonsparv_spaceship_plush_001/textures/base_color.png",
+    "preview": "assets/objects/project/aftonsparv_spaceship_plush_001/preview.png",
+    "ovrtx_preview": "assets/objects/project/aftonsparv_spaceship_plush_001/ovrtx_preview.png",
+    "physics": "assets/objects/project/aftonsparv_spaceship_plush_001/physics/material.json",
+    "mesh_stats": "assets/objects/project/aftonsparv_spaceship_plush_001/mesh_stats.json",
+    "builder": "assets/objects/project/ikea_sunlight_001/build_blender.py",
+    "specification": "assets/objects/project/ikea_sunlight_001/specs.json",
+    "source_records": "assets/objects/project/ikea_sunlight_001/source_records.json",
+    "readme": "assets/objects/project/ikea_sunlight_001/README.md",
+    "tetrahedral_mesh": "assets/objects/project/aftonsparv_spaceship_plush_001/physics/deformable_core.npz",
+    "visual_surface": "assets/objects/project/aftonsparv_spaceship_plush_001/physics/visual_surface.npz"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "body_type": "deformable",
+    "mass_kg": 0.2425,
+    "nominal_outer_size_m": [
+      0.4,
+      0.4,
+      0.16
+    ],
+    "static_friction_estimate": 0.75,
+    "dynamic_friction_estimate": 0.6,
+    "mass_evidence": "engineering proxy: IKEA packaged weight × 0.97; unpackaged product not weighed",
+    "friction_evidence": "material-pair engineering estimate, not an IKEA SKU measurement",
+    "geometry": "tetrahedral effective solid"
+  },
+  "appearance_reference_url": "https://www.ikea.com/sg/en/p/aftonsparv-soft-toy-spaceship-multicolour-60551635/",
+  "artwork_source_url": null,
+  "ikea_article_number": "605.516.35",
+  "order_row": 21,
+  "ordered_quantity": 2,
+  "limitations": [
+    "Nominal dimensions may include documented estimated secondary extents",
+    "Mass is inferred from packaged weight; friction and inertia are engineering estimates",
+    "Triangle budget limits silhouette detail; plush moduli remain uncalibrated estimates"
+  ],
+  "local_validation_evidence": {
+    "video": "datasets/ikea_sunlight_plush_grasps_001/aftonsparv_spaceship_plush_001_grasp_success.mp4",
+    "summary": "datasets/ikea_sunlight_plush_grasps_001/aftonsparv_spaceship_plush_001_result.json",
+    "trace": "datasets/ikea_sunlight_plush_grasps_001/aftonsparv_spaceship_plush_001_trace.json",
+    "minimum_lift_during_shake_m": 0.10947191715240479,
+    "maximum_planar_slip_m": 0.008982543617608443,
+    "mesh_content_sha256": "65252d6cb0210ad3082c72ee114b13d5fa13e4de3dfc19c0c09b8026ba7a2923",
+    "material_parameters_sha256": "8230affc07a3bec0c9687dcdbce26152e04e7a1808c9c3575649f4233f0390f9"
+  }
+}

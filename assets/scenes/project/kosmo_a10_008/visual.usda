@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Scene"
+{
+    matrix4d xformOp:transform = ( (0.9999623108567045, 0.00003191580830866268, -0.008681926485555718, 0), (0.00003191580830866268, 0.9999729731500658, 0.007352003182736613, 0), (0.008681926485555718, -0.007352003182736613, 0.9999352840067703, 0), (0.010508221266211093, -0.00889854070091678, 1.2146942131710678, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Room" (
+        prepend references = @../../../bundles/user/office_break_bar_001/008_fixed/008fixed.usd@
+    )
+    {
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 2.220446049250313e-16, -1, 0), (0, 1, 2.220446049250313e-16, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        over "Gaussians"
+        {
+            over "gaussians"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+        }
+    }
+}
+

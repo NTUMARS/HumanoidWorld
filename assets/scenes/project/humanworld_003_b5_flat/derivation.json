@@ -1,0 +1,99 @@
+{
+  "scene": "003",
+  "source": "cache/humanworld_scenes/usd/003/scene.usd",
+  "source_sha256": "9269fc144fcb6faf6a444d55f5e3d71486756d0fcf34abd797c81dc74b38c283",
+  "source_triangles": 3974728,
+  "original_triangles_retained": 3966099,
+  "floor_triangles_clipped_or_removed": 8629,
+  "boundary_fragment_triangles": 1273,
+  "flat_task_rectangle_xy_m": [
+    [
+      -2.520000023841858,
+      -5.670083953142166
+    ],
+    [
+      -1.279999976158142,
+      -2.4919807805187535
+    ]
+  ],
+  "top_z_m": 0.0,
+  "thickness_m": 1.0,
+  "friction": 0.7,
+  "room_transform_row_vector": [
+    [
+      -0.9222009716704516,
+      0.38671096163682056,
+      0.0,
+      0.0
+    ],
+    [
+      -0.3867109616368205,
+      -0.9222009716704517,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -7.4799999999999995,
+      1.4249999999999978,
+      1.1373406420595258,
+      1.0
+    ]
+  ],
+  "furniture_decimation": false,
+  "placement_check": {
+    "geometry": "Retained scan triangles inside the level task rectangle",
+    "z_band_m": [
+      0.0,
+      1.65
+    ],
+    "xy_boundary_tolerance_m": 1e-06,
+    "intersecting_triangles": 0
+  },
+  "floor_prim": "floor_collision",
+  "collision_usdc_sha256": "a31af0f808fffa2b70c977c82981f7a4b941f51dc6aca4b19fe9a4be4dd88b51",
+  "collision_usdc_bytes": 55929949,
+  "source_collision_sha256": "a79efe3f9386d2088ff659ca683256596881a8a5d925df71e071cfa2716dcfbd",
+  "source_floor_z_m": -1.1666981028030243,
+  "task_to_normalized_room_transform_row_vector": [
+    [
+      -0.922200971670452,
+      -0.38671096163682067,
+      0.0,
+      0.0
+    ],
+    [
+      0.38671096163682067,
+      -0.922200971670452,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -7.449126388427449,
+      -1.5784616084130265,
+      0.029357460743498633,
+      1.0
+    ]
+  ],
+  "start_sampling_rectangle_xy_m": [
+    [
+      -2.520000023841858,
+      -5.670083953142166
+    ],
+    [
+      -1.279999976158142,
+      -2.6719807805187537
+    ]
+  ]
+}

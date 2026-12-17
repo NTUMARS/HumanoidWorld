@@ -1,0 +1,52 @@
+{
+  "id": "object:project:square_tea_bottle_500ml_001",
+  "type": "object",
+  "source": "Project-authored procedural geometry from the user's photos and measurements of a 500 mL square green-tea bottle (2026-10-17); labels and brand marks omitted on purpose",
+  "source_revision": "build_bottle.py 2026-10-17",
+  "license_status": "Project-authored; no vendor geometry, label artwork or brand mark",
+  "status": "authored_render_check_pending_grasp_unverified",
+  "files": {
+    "usd": "assets/objects/project/square_tea_bottle_500ml_001/square_tea_bottle_500ml_001.usda",
+    "newton_usd": "assets/objects/project/square_tea_bottle_500ml_001/square_tea_bottle_500ml_001.usda",
+    "builder": "assets/objects/project/square_tea_bottle_500ml_001/build_bottle.py",
+    "build_report": "assets/objects/project/square_tea_bottle_500ml_001/build_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "geometry": {
+    "height_with_cap_m": 0.204,
+    "body_m": [
+      0.064,
+      0.064
+    ],
+    "cap_diameter_m": 0.04,
+    "fill_height_m": 0.183,
+    "body_corner_radius_m_estimate": 0.01,
+    "profile": "rounded-square body 5-128 mm, shoulder to a 42 mm round neck 139-176 mm, neck ring, 40 mm cap 186-204 mm"
+  },
+  "appearance": {
+    "liquid": "OmniGlass, IOR 1.34, colour (0.80, 0.565, 0.16) per 62 mm, calibrated on the photos' 62 mm shoulder band (observed transmittance 0.74, 0.52, 0.15 against white)",
+    "cap": "opaque white plastic",
+    "labels": "none (user request)"
+  },
+  "physics": {
+    "mass_kg": 0.523,
+    "center_of_mass_m": [
+      0,
+      0,
+      0.088
+    ],
+    "collision": "64 x 64 x 135 mm body box plus a radius 21 mm neck capsule spanning Z=135..204 mm (guide purpose); matches the current USD and build_report.json"
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  },
+  "limitations": [
+    "Body corner radius and the exact shoulder are estimates from two frontal photos; the outer-profile liquid volume is 0.60 L against the nominal 0.50 L",
+    "No separate PET wall, ribs or label; the liquid surface stands in for the bottle surface",
+    "Grasp, friction and robot handling not validated"
+  ]
+}

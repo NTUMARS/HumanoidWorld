@@ -1,0 +1,24 @@
+{
+  "id": "object:project:plastic_tote_blue_lid_001",
+  "type": "object",
+  "source": "Industrial Storage Unit 3D Models ALC6441 by Daniel Rosehill; Newton rigid-body adaptation supplied in Newton_Plastic_Boxes",
+  "source_url": "https://github.com/danielrosehill/storage-box-3d-models/tree/main/models/ALC6441",
+  "source_revision": "2a99c56862721365b823b5a11503236f2eeaa6a2",
+  "source_sha256": "90bab01a18ce45e10dac38eac20bdf796506066e84c01ea8a2800542a393a178",
+  "license": "CC BY 4.0, Daniel Rosehill",
+  "status": "home_scene_registered_cpu_newton_import_checked_robot_unvalidated",
+  "files": {
+    "newton_usd": "assets/objects/project/plastic_tote_blue_lid_001/alc6441_newton.usda",
+    "license": "assets/objects/project/plastic_tote_blue_lid_001/LICENSE_ALC6441.txt"
+  },
+  "units": {"length": "metre", "up_axis": "Z", "origin": "center_xy_lowest_z_zero"},
+  "physics": {
+    "mass_kg": 4.246,
+    "lid": "fixed to body",
+    "colliders": "eleven convex parts; lid leaves and four tabs follow the visible outer bounds",
+    "static_friction": 0.6,
+    "dynamic_friction": 0.45,
+    "material_parameters": "estimated; not measured"
+  },
+  "limitations": ["Independent lid opening is not modeled", "Home robot contact and grasp behavior are unvalidated"]
+}

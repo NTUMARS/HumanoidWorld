@@ -1,0 +1,76 @@
+Three-tier trolley (scanned) - Newton package v3.8
+
+Preview
+Run python run_newton.py (or the bundled preview launcher) and open http://127.0.0.1:8098/; --port changes the port.
+Views: whole trolley, frame back, handle close-up, casters close-up, lower two tiers, middle tier and its underside,
+grid seam. Comparison toggles show the scan before colour fixes, before repair, before stray-point cleanup and before
+the tray repair.
+"Drop test objects": one box, cylinder and ball per tier (9 objects, about 1.04 kg), pauses automatically once they
+settle. "Loaded push test": same objects, then forward and rightward pushes with the camera following, pauses after
+7 s of simulation. "Reset" removes the test objects. Test objects exist only in the preview and test scripts, not in
+Trolley.usda.
+
+Appearance
+The scanned frame and trays keep the original reflections, wear and colour variation; only anomalous white scan points
+are corrected locally. The side frames, top frame and lower-tier patches use a surface texture synthesised from the
+scan, with no invented wear. The scan only provides baked appearance and cannot recover unmeasured gloss parameters.
+The middle tier is 5 closed, opaque tray plates and the bottom-tier patches are explicitly opaque, so the lower tiers
+are not see-through; 15,336 leftover stray display points on those surfaces are removed. All 10 tray plates are closed:
+1,386 vertical rays all hit both the upper and lower surfaces. The new middle-tier surface matches the existing
+collision surface exactly.
+The two handles and four posts are rebuilt as two continuous side frames; on each side two posts run from the caster
+plates through all three tiers and join the top handle in one closed mesh. 24,739 scan points replaced by rebuilt
+surfaces are hidden by default. Rebuilt cross-sections and fillets are estimated from the scan.
+The top tier's edge is a continuous black trim with aligned corners and small chamfers; all 318 wire ends are embedded
+in it. The top grid has 159 separate wire colliders (not a solid plate) with real through holes; wire diameter is
+estimated at 1.1 mm from the edge scan and is not a measurement of the occluded area.
+Each caster has a clear swivel plate, offset fork, axle, tyre, hub and mounting plate (11,992 triangles in total). The
+1,074 blurry caster scan points are hidden by default. Original scan data is always kept and every appearance change is
+reversible.
+
+Joints and validation
+Each swivel has an unlimited Z-axis revolute joint and each wheel an independent X-axis rolling joint; all are passive.
+Caster visuals follow their rigid bodies. Pushing is driven by real external forces with no scripted motion.
+Collision for the trays, side walls, posts and handles is aligned with the visible surfaces (the old side wall
+contact offset of up to about 21.7 mm is fixed).
+Passed: drops on all three tiers, 12 side-wall contacts, loaded push, small ball through / large ball held by the top
+grid, wheel rolling and swivel, trolley at rest and against a wall, and each caster swivelling more than a full turn
+under a small torque with the frame held in the air. Max instantaneous contact penetration of test objects about
+1.9 mm; lowest support offset during settling and pushing about 0.45 mm, a numerical error of the soft contact solver.
+Rerun: python cargo_collision.py; python validate_asset.py; python validate_casters.py (swivel only). Full data in
+validation/.
+
+Main files
+Trolley.usda: USD entry; keep it next to Trolley.usdc.
+Trolley.usdc: scanned appearance, top grid, caster models, 9 rigid bodies, 8 passive revolute joints and compound
+colliders.
+caster_visuals: GLBs in local coordinates per frame, fork and wheel; placing them all at the world origin does not give
+an assembled caster.
+USD variants casterAppearance (reconstructed / original_scan) and topAppearance (restored_grid / original_scan) only
+change the display; joints and contacts are the same.
+newton_trolley.py / example_integration.py: scene import function and example.
+top_grid.glb / .obj / .ply: standalone top grid; grid_geometry.npz: wire end points and radii.
+original_gaussians.ply: extracted original scan data, still in source coordinates; source_indices.npy: source scene
+indices.
+visuals.npz: original Gaussian data bound per rigid body, with reversible display masks.
+edge_removed_scan_indices.npy, lower_edge_removed_scan_indices.npy: indices removed by the top and lower edge cleanups.
+manifest.json, lower_cleanup_report.json, caster_reconstruction_report.json: parameters and rebuild records.
+collision_proxy.ply: collision mesh for inspection. Do not merge the trolley into one convex hull, which would fill the
+space between tiers and the grid holes.
+qa: before/after and caster previews; SHA256.json: file checksums.
+
+Physics and appearance limits
+Metres, kilograms, seconds, Z up. Estimated empty mass 5.23 kg; frame about 0.54 x 0.33 x 0.88 m.
+Tyre radius 29 mm, width 17 mm. Caster positions, offsets and physics parameters are scan-assisted estimates, not
+measured.
+Swivel plates, forks and hubs are reconstructed visuals. Fork collision uses the original simplified structure; tyre
+contact shapes and mass/inertia follow the validated model.
+The frame and trays are Gaussian scans with capture lighting baked in; mesh-only viewers cannot show the full scanned
+body.
+Stairs, impacts, overload, structural deformation and penetration by arbitrary small fast objects are not validated.
+Masses are estimates and do not represent a rated load.
+
+Environment
+Python 3.13; python -m pip install -r requirements.txt.
+The launcher prefers a .venv in this folder, then the user's Newton environment, then NEWTON_PYTHON.
+Normal time step 1/600 s; the small-ball grid test uses 1/2400 s with stiffer contact.

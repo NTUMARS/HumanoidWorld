@@ -1,0 +1,94 @@
+{
+  "pedal": {
+    "pivot_m": [
+      0.0,
+      -0.09999999999999973,
+      0.03500000000000087
+    ],
+    "axis_source_face_tags": [
+      1,
+      54,
+      126,
+      127
+    ],
+    "source": "Matching cylindrical pin surfaces in supplied assembly",
+    "axis_positive": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "source_pose_tilt_deg": 23.408068370187486,
+    "zero_basis": "Foot contact plane leveled from CAD; photo-based rest estimate, not a measured rest angle.",
+    "center_of_mass_m": [
+      -1.0409571998795353e-17,
+      -0.13945677217243388,
+      0.03492186928290056
+    ],
+    "inertia_per_kg_m2": [
+      [
+        0.00024693086514241503,
+        2.870455963896903e-19,
+        7.909906830866681e-20
+      ],
+      [
+        2.870455963896903e-19,
+        0.00163720046317507,
+        -1.0828517751325254e-06
+      ],
+      [
+        7.909906830866681e-20,
+        -1.082851775132633e-06,
+        0.0018187594952255664
+      ]
+    ]
+  },
+  "lid": {
+    "pivot_m": [
+      0.0,
+      0.13699999999999962,
+      0.6029999999999998
+    ],
+    "axis_source_face_tags": [
+      80,
+      81,
+      83,
+      107
+    ],
+    "source": "Matching cylindrical pin surfaces in supplied assembly",
+    "axis_positive": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "zero_basis": "Flat closed lid; source vertical illustrative pose rotated about the supplied pin axis.",
+    "center_of_mass_m": [
+      -5.4896996691374925e-17,
+      0.0115879983133515,
+      0.6129269095232581
+    ],
+    "inertia_per_kg_m2": [
+      [
+        0.006333848402305838,
+        -7.172523738589125e-18,
+        -1.153984716678097e-19
+      ],
+      [
+        -7.172523738589125e-18,
+        0.009817233144922565,
+        7.60572915927819e-05
+      ],
+      [
+        -1.153984716678097e-19,
+        7.60572915927819e-05,
+        0.016083793955488253
+      ]
+    ]
+  },
+  "pedal_limit_deg": 20.0,
+  "lid_limit_deg": 85.0,
+  "angle_ratio": 4.25,
+  "lid_source_open_deg": 90.0,
+  "source": "pedal_bin.STEP",
+  "mapping": "lid_open_deg = 4.25 * pedal_down_deg, clamped to 0..20 and 0..85",
+  "root_object": "Assembly"
+}

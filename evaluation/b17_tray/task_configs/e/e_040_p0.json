@@ -1,0 +1,269 @@
+{
+ "schema_version": 2,
+ "id": "tray_carry_bar",
+ "instruction": "Carry the tray with the two mugs from the bar island to the booth table.",
+ "scene": "kosmo_040_sofa_showroom",
+ "physics_profile": "office_bar_sole_outline",
+ "layout": {
+  "robot_start": {
+   "position_xy_m": [
+    -4.905,
+    -1.113
+   ],
+   "yaw_deg": 210.0
+  },
+  "add_instances": [
+   {
+    "name": "tray_001",
+    "asset_id": "object:project:serving_tray_oak_001",
+    "position_m": [
+     -6.204,
+     -1.863,
+     0.8184
+    ],
+    "rotation_deg": [
+     0.0,
+     0.0,
+     300.0
+    ],
+    "collision_approximation": "authored"
+   },
+   {
+    "name": "mug_a_001",
+    "asset_id": "object:project:gso_mug_white_001",
+    "position_m": [
+     -6.249,
+     -1.7851,
+     0.8294
+    ],
+    "rotation_deg": [
+     0.0,
+     0.0,
+     390.0
+    ],
+    "collision_approximation": "authored"
+   },
+   {
+    "name": "mug_b_001",
+    "asset_id": "object:project:gso_mug_yellow_001",
+    "position_m": [
+     -6.1565,
+     -1.9453,
+     0.8294
+    ],
+    "rotation_deg": [
+     0.0,
+     0.0,
+     210.0
+    ],
+    "collision_approximation": "authored"
+   }
+  ],
+  "add_fixed_objects": [
+   {
+    "name": "start_cabinet",
+    "asset_id": "articulated:project:eai_lower_cabinets_side_1_counter",
+    "loader": "articulated_usd",
+    "position_m": [
+     -6.0135,
+     -1.753,
+     0.035
+    ],
+    "rotation_deg": [
+     0,
+     0,
+     30
+    ]
+   },
+   {
+    "name": "table_001",
+    "asset_id": "object:project:eai_b3_desk_75cm_001",
+    "loader": "rigid_usd",
+    "position_m": [
+     -1.65,
+     -1.564,
+     0.0
+    ],
+    "rotation_deg": [
+     0.0,
+     0.0,
+     200.0
+    ]
+   }
+  ]
+ },
+ "randomization": {
+  "L1": {
+   "objects": {
+    "tray_001": {
+     "xy_m": [
+      0.05,
+      0.05
+     ],
+     "yaw_deg": 15.0,
+     "with_instances": [
+      "mug_a_001",
+      "mug_b_001"
+     ]
+    },
+    "mug_a_001": {
+     "xy_m": [
+      0.01,
+      0.01
+     ],
+     "yaw_deg": 30.0
+    },
+    "mug_b_001": {
+     "xy_m": [
+      0.01,
+      0.01
+     ],
+     "yaw_deg": 30.0
+    }
+   }
+  },
+  "L3": {
+   "robot": {
+    "xy_m": [
+     0.2,
+     0.2
+    ],
+    "yaw_deg": 20.0,
+    "xy_limit_m": 0.2
+   }
+  }
+ },
+ "success": {
+  "radius_m": 0.05,
+  "yaw_tol_deg": 6.0,
+  "table_top_z_m": 0.75,
+  "table_centre_xy_m": [
+   -1.65,
+   -1.564
+  ],
+  "table_size_xy_m": [
+   1.2,
+   0.75
+  ],
+  "table_yaw_deg": 200.0,
+  "table_margin_m": 0.02,
+  "rest_z_tol_m": 0.012,
+  "tray_tilt_max_deg": 5.0,
+  "mug_tilt_max_deg": 10.0,
+  "mug_tipped_deg": 25.0,
+  "rest_speed_mps": 0.02,
+  "rest_window_s": 0.5,
+  "release_clearance_m": 0.02,
+  "drop_z_m": 0.5
+ },
+ "expert": {
+  "tray": "tray_001",
+  "mugs": [
+   "mug_a_001",
+   "mug_b_001"
+  ],
+  "lip_under_z_m": 0.14,
+  "lip_top_z_m": 0.156,
+  "end_face_x_m": 0.2,
+  "lip_tip_x_m": 0.27,
+  "lip_half_width_m": 0.065,
+  "speed_mps": 0.4,
+  "slow_from_m": 0.0,
+  "slow_speed_mps": 0.25,
+  "carry_speed_mps": 0.3,
+  "counter_reach_m": 0.45,
+  "stance_side_aim_m": -0.02,
+  "stance_side_tol_m": 0.035,
+  "stance_depth_tol_m": 0.08,
+  "counter_coast_s": 0.41,
+  "correct_speed_mps": 0.25,
+  "correct_timeout_s": 3.0,
+  "raise_above_m": 0.02,
+  "raise_out_m": 0.07,
+  "raise_reach_m": 0.4,
+  "raise_track_m": 0.06,
+  "face_goal_within_m": 0.9,
+  "counter_via_back_m": 0.35,
+  "counter_max_walks": 1,
+  "raise_from_to_m": [
+   0.9,
+   1.7
+  ],
+  "palm_gap_m": 0.03,
+  "splay_deg": 10.0,
+  "ready_out_m": 0.08,
+  "under_m": 0.02,
+  "lift_m": 0.05,
+  "view_turn_s": 0.4,
+  "orient_s": 1.2,
+  "approach_s": 0.6,
+  "raise_min_s": 1.5,
+  "orient_settle_s": 0.2,
+  "converge_tol_m": 0.015,
+  "orient_converge_s": 1.0,
+  "approach_converge_s": 0.8,
+  "stance_corrections": 1,
+  "approach_retries": 0,
+  "approach_retry_s": 1.6,
+  "approach_closed_loop": true,
+  "lift_s": 0.8,
+  "hold_cmd": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.2,
+   1.0
+  ],
+  "close_s": 0.4,
+  "carry_z_m": 1.03,
+  "carry_reach_m": 0.38,
+  "level_s": 0.6,
+  "carry_drop_m": 0.09,
+  "back_off_xy_m": [
+   -5.82,
+   -3.05
+  ],
+  "back_off_radius_m": 0.12,
+  "back_speed_mps": 0.35,
+  "turn_rate_deg_s": 40.0,
+  "carry_s": 1.2,
+  "place_centre_xy_m": [
+   1.494,
+   0.675
+  ],
+  "place_yaw_deg": 33.4,
+  "exit_turn_to_table": true,
+  "counter_step_back_m": 0.45,
+  "turn_lower_from": 0.0,
+  "step_back_lower_share": 0.5,
+  "table_via_back_m": 0.7,
+  "place_side_m": 0.035,
+  "table_reach_m": 0.4,
+  "place_pelvis_z_m": 0.0,
+  "place_margin_across_m": 0.3,
+  "place_margin_m": 0.23,
+  "place_above_m": 0.025,
+  "place_s": 1.2,
+  "lower_s": 1.4,
+  "lower_extra_m": 0.04,
+  "release_down_m": 0.012,
+  "release_roll_rad": 0.15,
+  "release_swing_rad": 0.45,
+  "release_down_steps": 3,
+  "release_s": 0.6,
+  "retract_s": 1.0,
+  "step_back_m": 0.35
+ },
+ "episode": {
+  "max_duration_s": 70.0
+ },
+ "qa": {
+  "movable_objects": [
+   "tray_001",
+   "mug_a_001",
+   "mug_b_001"
+  ],
+  "min_pelvis_z_m": 0.6
+ }
+}

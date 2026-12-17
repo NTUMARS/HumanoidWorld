@@ -1,0 +1,30 @@
+{
+  "id": "object:eval:parcel_a11_smaller_carton",
+  "type": "object",
+  "source": "assets/objects/project/small_box_scan_001_scale_080/carton.usda uniformly scaled by 0.9",
+  "license": "CC-BY-4.0",
+  "files": {
+    "newton_usd": "assets/objects/eval/parcel_a11_smaller_carton/carton.usda"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "geometry": {
+    "size_m": [
+      0.1647173316855353,
+      0.06296141540716663,
+      0.1719713003897667
+    ]
+  },
+  "physics": {
+    "mass_kg": 0.0729,
+    "mass_basis": "Uniformly scaled volume at constant density",
+    "static_friction": 0.6,
+    "dynamic_friction": 0.6
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  }
+}

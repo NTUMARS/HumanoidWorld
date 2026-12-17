@@ -1,0 +1,33 @@
+{
+  "id": "object:project:chip_barrel_scan_001",
+  "type": "object",
+  "source": "Owner's 2026-11-01 Gaussian-splat scan of the real chip barrel (Drive interactive_assets/1101_chip_barrel.zip); rigid asset built by build_usd.py",
+  "status": "registered_scan_rigid_build_checked_task_not_qualified",
+  "files": {
+    "newton_usd": "assets/objects/project/chip_barrel_scan_001/chip_barrel_scan.usdc",
+    "visual_usd": "assets/objects/project/chip_barrel_scan_001/chip_barrel_scan.usdc",
+    "source_scan": "assets/bundles/user/chip_barrel_scan_20261101/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+    "source_provenance": "assets/bundles/user/chip_barrel_scan_20261101/provenance.json",
+    "builder": "assets/objects/project/chip_barrel_scan_001/build_usd.py",
+    "build_report": "assets/objects/project/chip_barrel_scan_001/build_report.json",
+    "readme": "assets/objects/project/chip_barrel_scan_001/README.md"
+  },
+  "units": {"length": "metre", "mass": "kilogram", "up_axis": "Z", "origin": "bottom centre; +Z the barrel axis, open end up"},
+  "geometry": {"diameter_m": 0.066, "rim_diameter_m": 0.0824, "height_m": 0.256, "gaussians": 5919},
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.202,
+    "friction": {"static": 0.5, "dynamic": 0.5, "restitution": 0.0},
+    "collision": "One straight convex 48-gon cylinder 66 mm across, base to top; the 5 mm rolled lip is left out",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.005,
+    "parameter_status": "Scan geometry measured (scan metric scale); mass 202 g, the real robot's barrel; the extra 78 g is ballast at the bottom, the empty barrel's 3:1 wall/bottom split and friction 0.5 are estimates"
+  },
+  "runtime": {"loader": "rigid_usd", "visual": "ParticleField3DGaussianSplat /ChipBarrel/visual", "runtime_generation": false},
+  "limitations": [
+    "The bottom (on the table during the scan) is not seen; the wall's straight radius is extended to it.",
+    "The visual is straightened, its wall rounded to one radius and the 1.5-9.5 cm bands filled with copied wall splats (build_usd.shape_visual); not measured.",
+    "Rigid; the open end's interior is not modelled for contact (nothing enters it in the tasks).",
+    "Friction and the empty barrel's wall/bottom split are not measured; replace FRICTION and EMPTY_WALL_SHARE in build_usd.py with measurements (the 78 g ballast sits at the base)."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "package_manifest_checked": 28,
+  "liner_surfaces_package_m": {
+    "lower": {
+      "floor": 0.0850857143094028,
+      "ceiling": 0.8709142877301987,
+      "back_y": 0.17000000178813934
+    },
+    "freezer": {
+      "floor": 1.002085715667266,
+      "ceiling": 1.3679143283207975,
+      "back_y": 0.17000000178813934
+    }
+  },
+  "freezer_floor_to_shelf_underside_m": {
+    "package": 0.1804,
+    "built": 0.2404
+  },
+  "removed_package_parts": 3,
+  "shelf_group_parts": 30,
+  "glass_meshes_with_fast_refraction_shadow": 116,
+  "collision_boxes": {
+    "cabinet": 31,
+    "upper_door": 63,
+    "lower_door": 82,
+    "skipped_thin": 144
+  },
+  "walls": [
+    "back",
+    "side_left",
+    "side_right",
+    "bottom",
+    "divider",
+    "top"
+  ],
+  "joints": [
+    {
+      "joint": "upper_hinge",
+      "door": "upper_door",
+      "hinge_fridge_m": [
+        -0.048,
+        0.2485,
+        0.955
+      ],
+      "mass_kg_estimate": 4.0,
+      "limits_deg": [
+        0,
+        100
+      ]
+    },
+    {
+      "joint": "lower_hinge",
+      "door": "lower_door",
+      "hinge_fridge_m": [
+        -0.048,
+        0.2485,
+        0.05
+      ],
+      "mass_kg_estimate": 7.0,
+      "limits_deg": [
+        0,
+        100
+      ]
+    }
+  ]
+}

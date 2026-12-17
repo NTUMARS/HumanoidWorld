@@ -1,0 +1,31 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "EKRAR" (
+        prepend references = @Newton_EKRAR_Straight_v7/EKRAR_Hanging_Clothes.usd@</World/EKRAR>
+    )
+    {
+        def Xform "BlackLinen" (
+            prepend references = @Newton_EKRAR_Straight_v7/EKRAR_Hanging_Clothes.usd@</World/BlackLinen>
+        )
+        {
+            matrix4d xformOp:transform:front_pole_rehang = ( (0.9320990985178708, 0.35725841780132866, 0.05964640351491339, 0), (-0.3581917118724885, 0.9336324392125066, 0.00540055515306234, 0), (-0.05375842341465016, -0.02639869997170949, 0.9982049591901329, 0), (0.05796755540569179, 0.06014491119977236, 0.006957016227348234, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:front_pole_rehang", "xformOp:translate", "xformOp:orient"]
+        }
+
+        def Xform "GreenLinen" (
+            prepend references = @Newton_EKRAR_Straight_v7/EKRAR_Hanging_Clothes.usd@</World/GreenLinen>
+        )
+        {
+            matrix4d xformOp:transform:front_pole_rehang = ( (0.5384594603652999, -0.7974191700192794, -0.2723675399691997, 0), (0.8404270720907208, 0.5316806778083952, 0.10487131801509883, 0), (0.06118615889340126, -0.2853740074550747, 0.956461149147681, 0), (0.0032428114919989814, 0.43684474882089896, 0.08973777271955719, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform:front_pole_rehang", "xformOp:translate", "xformOp:orient"]
+        }
+    }
+}
+

@@ -1,0 +1,373 @@
+schema_version: 2
+id: eai_door_greet
+instruction: Walk to the kitchen-side glass door and face it before grasping.
+  Pull it inward with the right hand, follow the moving door, and stand beside
+  the opening while retaining the handle. Keep the left arm relaxed and hanging
+  by the side throughout, the torso upright, and both wrists natural. Keep the
+  interacting right hand visible in the head or torso camera.
+scene: eai_room_fridge_001
+layout:
+  keep_articulated: true
+  robot_start:
+    position_xy_m:
+    - -3.65
+    - -1.03
+    yaw_deg: 180.0
+  fixed_object_initial_joint_deg:
+    kitchen_door:
+      hinge: 0.0
+expert:
+  status: development_prototype_not_qualified
+  door_instance: kitchen_door
+  door_asset_id: articulated:project:eai_glass_door_kitchen_001
+  hand: right
+  perform_welcome: false
+  grasp_axis_sign: 1.0
+  gesture_hand: left
+  dock_xy_m:
+  - -4.90
+  - -1.17
+  dock_max_walks: 1
+  dock_yaw_deg: 180.0
+  approach_facing_offset_rad: 0.0
+  pull_facing_yaw_deg: 180.0
+  speed_mps: 0.5
+  # 0.30 m/s uses nearly all of the pull budget.
+  pull_speed_mps: 0.35
+  pull_still_speed_mps: 0.05
+  body_path_inset_m: 0.0
+  stationary_mode: 0
+  stationary_height_m: 0.78
+  presentation_mode: 0
+  presentation_settle_s: 3.0
+  final_stance_timeout_s: 8.0
+  waist_reference_rad:
+  - 0.0
+  - 0.0
+  - 0.0
+  approach_waist_reference_rad:
+  - 0.0
+  - 0.0
+  - 0.0
+  transport_waist_reference_rad:
+  - 0.0
+  - 0.0
+  - 0.0
+  transport_waist_s: 0.6
+  waist_yaw_feedback_gain_per_s: 0.0
+  waist_yaw_feedback_filter_s: 0.2
+  approach_posture_settle_s: 0.0
+  torso_follow_door: false
+  docking_settle_s: 1.0
+  walk_radius_m: 0.03
+  walk_yaw_tolerance_deg: 2.0
+  grip_height_m: 0.98
+  grasp_web_offset_local_m:
+  - -0.012
+  - 0.0
+  - 0.0
+  grasp_offset_candidates_local:
+    x_m: [-0.016, -0.012, -0.008, -0.004, 0.0, 0.004]
+    y_m: [-0.004, 0.0, 0.004]
+    z_m: [-0.04, -0.02, 0.0, 0.02, 0.04]
+  power_hand_command:
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.0
+  retained_hand_command:
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.0
+  contact_geometry_opening:
+  - 0.55
+  - 0.55
+  - 0.55
+  - 0.55
+  - 0.5
+  - 0.0
+  retained_grip_ramp_s: 1.0
+  wrist_reference_rad:
+  - 0.0
+  - 0.0
+  wrist_yaw_excursion_rad: 0.2
+  held_bar_reference_ik: true
+  held_bar_prefer_outward_elbow: true
+  right_elbow_joint_range_rad:
+  - -0.8
+  - 1.5
+  empty_walk_arm_transition_s: 0.8
+  pregrasp_retreat_m: 0.035
+  pregrasp_retreat_toward_body: false
+  prefer_pane_clearance: true
+  pregrasp_stance_reference_pd: true
+  measured_point_stance_support: true
+  stance_support_geometry: registered_soles
+  pregrasp_stance_handoff_s: 0.6
+  pregrasp_settle_handoff_before_walk: true
+  transport_upright_waist_pd: false
+  prewalk_upright_waist_pd: true
+  closure_measured_load_compensation: false
+  closure_hold_measured_open_pose: true
+  closure_track_measured_bar: true
+  closure_contact_timing: true
+  closure_settled_precontact: true
+  closure_thumb_preload_s: 0.0
+  closure_load_smoothing_s: 0.1
+  hand_clearance_roll_rad: 0.8
+  hand_clearance_s: 0.6
+  staging_joints:
+    waist_yaw_joint: 0.0
+    right_shoulder_pitch_joint: 0.3
+    right_shoulder_roll_joint: -0.45
+    right_shoulder_yaw_joint: 0.0
+    right_elbow_joint: 0.45
+    right_wrist_roll_joint: 0.0
+    right_wrist_pitch_joint: 0.0
+    right_wrist_yaw_joint: 0.0
+  free_hand_joints:
+    left_shoulder_pitch_joint: 0.2
+    left_shoulder_roll_joint: 0.3
+    left_shoulder_yaw_joint: 0.0
+    # Registered FK lowers the empty hand beside the thigh with a slight bend;
+    # the native seed's .6 rad elbow leaves the forearm in a ready posture.
+    left_elbow_joint: 1.1
+    left_wrist_roll_joint: 0.0
+    left_wrist_pitch_joint: 0.0
+    left_wrist_yaw_joint: 0.0
+  gesture_pose:
+    forward_m: 0.3
+    camera_view: ego_view
+    camera_margin_fraction: 0.09
+    height_m: 1.0
+    shoulder_pitch_range_rad:
+    - -1.6
+    - 0.2
+    elbow_joint_range_rad:
+    - -1.0
+    - 0.6
+    natural_seed_joints_rad:
+    - -0.65
+    - 0.9
+    - -1.2
+    - -0.7
+    - -1.97
+    additional_natural_seeds:
+    - joints_rad:
+      - -0.65
+      - 1.1
+      - -1.1
+      - -0.9
+      - -1.9
+    - joints_rad:
+      - -0.65
+      - 1.1
+      - -1.1
+      - -0.9
+      - -1.8
+    - joints_rad:
+      - -0.55
+      - 1.1
+      - -1.1
+      - -0.9
+      - -1.8
+    - joints_rad:
+      - -0.55
+      - 1.1
+      - -1.1
+      - -0.9
+      - -1.7
+    - joints_rad:
+      - -0.45
+      - 1.1
+      - -1.1
+      - -0.9
+      - -1.9
+    - joints_rad:
+      - -0.45
+      - 1.1
+      - -1.1
+      - -0.9
+      - -1.8
+    - joints_rad:
+      - -0.65
+      - 1.25
+      - -1.1
+      - -1.0
+      - -1.9
+    - joints_rad:
+      - -0.45
+      - 1.1
+      - -1.1
+      - -0.9
+      - -1.7
+    - joints_rad:
+      - -0.65
+      - 1.1
+      - -1.2
+      - -0.9
+      - -1.7
+  staging_s: 0.9
+  walk_staging_distance_m: 0.55
+  walk_staging_s: 0.8
+  walk_open_preshape: true
+  waist_prepare_s: 1.2
+  reach_s: 1.2
+  orient_min_s: 0.2
+  approach_s: 0.6
+  stopped_verify_s: 0.3
+  stopped_verify_timeout_s: 6.0
+  closure_s: 0.6
+  pull_angle_deg: 70.0
+  pull_angle_tolerance_deg: 2.0
+  pull_rate_rad_s: 0.2
+  standing_pull_lag_deg: 6.6
+  require_measured_side_on_handoff: true
+  standing_pull_rate_rad_s: 0.2
+  body_command_hold_s: 0.8
+  body_face_backwards_along_path: false
+  pull_heading_offset_rad: 0.0
+  pull_heading_prepare_deg: 30.0
+  pull_force_ramp_s: 0.5
+  pull_slowdown_s: 1.0
+  initial_pull_stride: true
+  initial_step_preroll_s: 0.0
+  stream_door_strides: false
+  stream_arc_deg: 100.0
+  stream_heading_turn_gain: 0.9
+  stream_torso_pitch_rad: 0.0
+  stream_body_frame_torso: true
+  stream_steps: 12
+  stream_swing_height_m: 0.14
+  stream_orbit_contraction_m: 0.0
+  stream_final_orbit_contraction_m: 0.0
+  stream_contraction_peak_deg: 45.0
+  stream_radius_inset_m: 0.06
+  stream_radial_steering_gain: 2.0
+  stream_max_steering_rad: 0.45
+  stream_steering_ramp_s: 0.5
+  door_locomotion_mode: 1
+  pull_timeout_s: 36.0
+  transport_rate_smoothing_s: 0.3
+  handle_force_smoothing_s: 0.0
+  handle_angle_feedback_scale: 3.0
+  handle_angle_integral_time_s: 1.0
+  decouple_native_arm_reference: false
+  pull_reference_lead_rad: 0.015
+  open_hold_timeout_s: 8.0
+  gesture_s: 2.0
+  gesture_hold_s: 6.0
+  third_person_eye_m:
+  - -3.0
+  - -2.2
+  - 1.65
+  third_person_target_m:
+  - -4.65
+  - -0.35
+  - 1.0
+  detail_eye_m:
+  - -3.7
+  - -0.1
+  - 1.65
+  detail_target_m:
+  - -4.75
+  - -0.45
+  - 1.05
+  balanced_stream_stop: true
+  dock_slow_from_m: 0.5
+  dock_slow_speed_mps: 0.3
+  dock_straight_segment: true
+  dock_coast_m: 0.15
+  transport_free_hand_joints: {}
+  stream_first_swing: right
+  stream_foot_orbit_offsets:
+    right_m: 0.17
+    left_m: -0.05
+  left_pose_tracking_gain_per_s: 0.0
+  keep_free_arm_resting: true
+  balanced_stop_torso_pitch_rad: 0.05
+  balanced_stop_transition_s: 1.5
+  balanced_stop_pelvis_height_weight: 0.0
+  stop_torso_pitch_feedback_gain_per_s: 0.3
+  stop_torso_pitch_target_rad: 0.07
+  stop_torso_pitch_deadband_rad: 0.02
+  stop_torso_feedback_update_s: 0.5
+  stop_torso_feedback_ramp_s: 0.5
+  balanced_stop_flat_feet: true
+  balanced_stop_match_support_height: true
+  balanced_stop_load_compensation: true
+  open_stop_motion_feedforward: true
+  native_pregrasp_posture: true
+  held_grasp_full_pose: false
+  measured_bar_tracking: true
+  coordinated_loaded_turn: false
+  stream_initial_shift_s: 0.6
+  native_early_side_stop: true
+  native_balanced_side_stop: true
+  native_stop_retain_measured_com: true
+  native_predict_balanced_brake: false
+  native_stop_sole_support_center: true
+  native_stop_settle_soles_before_turn: true
+  native_stop_native_sole_settle: false
+  native_stop_follow_heading: false
+  # Upright waist motor
+  # control is limited to its loaded prewalk handoff, preserving native gait.
+  final_stance_reference_pd: true
+  final_stance_reference_scope: full
+  balanced_stop_face_bar: false
+  balanced_stop_turn_rate_rad_s: 0.4
+  grasp_confirm_timeout_s: 2.0
+  empty_walk_joints:
+    left_shoulder_pitch_joint: 0.2
+    left_shoulder_roll_joint: 0.2
+    left_shoulder_yaw_joint: 0.0
+    left_elbow_joint: 0.6
+    left_wrist_roll_joint: 0.0
+    left_wrist_pitch_joint: 0.0
+    left_wrist_yaw_joint: 0.0
+    right_shoulder_pitch_joint: 0.2
+    right_shoulder_roll_joint: -0.2
+    right_shoulder_yaw_joint: 0.0
+    right_elbow_joint: 0.6
+    right_wrist_roll_joint: 0.0
+    right_wrist_pitch_joint: 0.0
+    right_wrist_yaw_joint: 0.0
+  default_arm_pose_source: whole_body_controller/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/policy_parameters.hpp
+  walk_locomotion_mode: 1
+  dock_walk_goal_xy_m:
+  - -4.92
+  - -1.24
+  dock_face_goal_within_m: 0.1
+  dock_face_travel: false
+  dock_final_turn: false
+  pregrasp_redock: true
+  pregrasp_redock_final_turn: true
+  pregrasp_redock_speed_mps: 0.2
+  pregrasp_redock_coast_s: 0.1
+  pregrasp_redock_settle_s: 0.6
+  track_initial_body_heading: true
+  body_heading_feedback_gain: 1.0
+randomization:
+  L3:
+    robot:
+      xy_m: [0.03, 0.03]
+      yaw_deg: 3.0
+success:
+  door_open_deg: 65.0
+  open_hold_s: 0.5
+  gesture_hold_s: 1.5
+  palm_up_min_cos: 0.65
+  gesture_forearm_right_min_cos: 0.95
+  gesture_forearm_max_tilt_deg: 8.0
+  gesture_elbow_min_bend_deg: 45.0
+  body_door_follow_max_lag_deg: 15.0
+episode:
+  max_duration_s: 60.0
+qa:
+  movable_objects:
+  - kitchen_door

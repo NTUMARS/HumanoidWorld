@@ -1,0 +1,6 @@
+# Policy environments. A deploy.yml names one with `env: <name>`; its interpreter is .venvs/<name>/bin/python in this
+# checkout (HB_ENV_<NAME>=/path/to/python overrides it). `bash install.sh --policy-env <name>` creates it from the
+# robot runtime's Python 3.12 and evaluation/policy/envs/<name>.txt.
+baselines:
+  requirements: evaluation/policy/envs/baselines.txt
+  families: [ACT, DP, FMDiT, FLASH, ODEMLP, ODEDiT, ODEMLP_H2]

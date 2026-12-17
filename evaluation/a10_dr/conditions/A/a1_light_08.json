@@ -1,0 +1,29 @@
+{
+ "schema_version": 1,
+ "name": "a1_light_08",
+ "category": "A1",
+ "note": "Main light (ceiling downlight nearest the lane) moved and boosted, all lights re-gained and re-coloured, dome lowered; the unlit scan follows through a mild display gain (a1_appearance.json).",
+ "appearance": {
+  "config": "a1_appearance.json",
+  "preset": "a1_light_08"
+ },
+ "display": {
+  "lights": {
+   "intensity_scale": 0.55,
+   "temperature_k": 3200,
+   "dome_intensity_scale": 0.2,
+   "main_light": {
+    "nearest_xy_m": [
+     -4.0,
+     -2.8
+    ],
+    "offset_m": [
+     -0.6,
+     0.9,
+     0.0
+    ],
+    "intensity_scale": 3.2
+   }
+  }
+ }
+}

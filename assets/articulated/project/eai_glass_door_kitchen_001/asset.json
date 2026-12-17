@@ -1,0 +1,29 @@
+{
+  "id": "articulated:project:eai_glass_door_kitchen_001",
+  "type": "articulated",
+  "source": "eai scan scan (scene:project:eai_room_001): exact splat subset of the kitchen-side door beside the 'A CLEAN PLACE' sign leaf (frosted pattern, notices, handles, fittings); project-authored collision, hinge and floor spring",
+  "status": "fixture_validated_robot_opening_not_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/eai_glass_door_kitchen_001/eai_glass_door_kitchen_001.usda",
+    "build_report": "assets/articulated/project/eai_glass_door_kitchen_001/build_report.json",
+    "front_texture": "assets/bundles/user/eai_glass_doors_001/kitchen_door_front.png",
+    "leaf_splats_audit": "assets/bundles/user/eai_glass_doors_001/kitchen_door_leaf.usdc"
+  },
+  "body_names": [
+    "frame",
+    "leaf"
+  ],
+  "joint_names": [
+    "hinge"
+  ],
+  "source_asset": "scene:project:eai_room_fridge_001",
+  "authoring_config": "configs/scenes/eai_room_fridge_001.json",
+  "validation_document": "docs/3dgs_assets_pipeline/03_4_glass_and_mirrors.md",
+  "limitations": [
+    "Opens only into the room (user: both doors are pulled inward); hinge side inferred from the handle",
+    "Leaf mass and floor-spring stiffness/damping are estimates",
+    "Fixture probes do not establish robot opening",
+    "Leaf front is a baked texture from the scan (fixed view, no refraction); handles are authored steel bars"
+  ],
+  "description": "Frameless glass kitchen-side door beside the 'A CLEAN PLACE' sign of the eai room on a revolute hinge with a floor-spring closer."
+}

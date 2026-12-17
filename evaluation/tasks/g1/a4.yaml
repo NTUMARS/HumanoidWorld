@@ -1,0 +1,21 @@
+# A4 hanging garment: walk to the drying rack by the window and take the hanging garment down (main abab301a / 2965bfc9;
+# evaluation/task_suites/a4, runner evaluation/runners/a4_gen_eval.py). Test interface only: no reference model is
+# published, bring your own (--policy). The grip pin is on (configs/tasks/a4.yaml), as in the training data.
+id: a4
+robot: g1
+task_config: configs/tasks/a4.yaml
+scene: sharpa90_laundry_075
+assets: [runtime_g1, scene:eai_room_fridge_001]  # the drying rack and the A distractors come with the EAI apartment
+prepare:  # the room's picture from task-scenes scenes_clean/075 (built once); E: five kosmo_assets captures (10 / 11 / 12 / 20 / 25)
+- evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py --ensure
+- evaluation/runners/task_data/a4/tools/generalization/fetch_kosmo.py assets/external/kosmo_assets
+runner: {kind: task_suites, task: A4, input: assets/external/kosmo_assets}
+budget_s: 60
+reference_policy: null
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data for training (evaluation/train.py --task a4); no baseline recipe is published yet
+  dataset: humanoid-benchmark/a4-garment-off-rack
+  revision: a9fc974d929b0ec96f9fc5535d51b7f31d283bc5
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act}

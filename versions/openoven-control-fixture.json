@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "task_id": "simple/G1WholebodyOpenOvenTeleop-v0",
+  "dataset": "USC-PSI-Lab/psi-data",
+  "revision": "92da00fe58b90ecfaaa30a096ff6b9b9090feb26",
+  "source_archive": {
+    "path": "simple-teleop/G1WholebodyOpenOvenTeleop-v0.zip",
+    "bytes": 177358507,
+    "advertised_lfs_sha256": "efc7fd1a993ac2a800188188cb25febabc31b3f01e677001e7625e12612966cc",
+    "full_archive_downloaded": false,
+    "full_archive_sha256_locally_verified": false,
+    "source_url": "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/resolve/92da00fe58b90ecfaaa30a096ff6b9b9090feb26/simple-teleop/G1WholebodyOpenOvenTeleop-v0.zip"
+  },
+  "selected_episode": {
+    "outer_archive": "simple-teleop/G1WholebodyOpenOvenTeleop-v0.zip",
+    "nested_member": "G1WholebodyOpenOvenTeleop-v0/G1WholebodyOpenOvenTeleop2-v0.zip",
+    "nested_member_local_header_offset": 87,
+    "nested_member_data_offset": 207,
+    "nested_member_bytes": 132311370,
+    "nested_member_advertised_crc32": "b9a57340",
+    "nested_full_crc_locally_verified": false,
+    "parquet_member": {
+      "name": "G1WholebodyOpenOvenTeleop-v0/level-0/data/chunk-000/episode_000000.parquet",
+      "compression": 8,
+      "crc32": "14066727",
+      "compressed_bytes": 576995,
+      "bytes": 656511,
+      "offset": 96487529
+    },
+    "parquet_payload_http_range": [
+      96487872,
+      97064866
+    ],
+    "parquet_payload_sha256": "90ea91d78578e5cafeabd119d6e70f4612f3e6db3d6da666d50b8abbc8537d23",
+    "parquet_extracted": {
+      "path": "members/teleop2/G1WholebodyOpenOvenTeleop-v0/level-0/data/chunk-000/episode_000000.parquet",
+      "bytes": 656511,
+      "sha256": "a0c29d87549e1f70558dcb39ed08db46418080501e8e798e22250dee205eb14b",
+      "crc32": "14066727"
+    },
+    "parquet_crc32_locally_verified": true,
+    "frames": 599,
+    "fps": 50,
+    "action_width": 43,
+    "recorded_sonic_token_width": null,
+    "is_postprocess": false
+  },
+  "data_relative_path": "demos/simple-teleop/G1WholebodyOpenOvenTeleop-v0/level-0",
+  "files_sha256": {
+    "meta/info.json": "f3db4768ae9f1ba7b8cc95bb827cc1677d3ba5544eb557444f6f3a19e3c48746",
+    "meta/episodes.jsonl": "cffb222d209c5da3f621b371cc943eacbad597eab3b12d840e9894a3fafd9317",
+    "data/chunk-000/episode_000000.parquet": "a0c29d87549e1f70558dcb39ed08db46418080501e8e798e22250dee205eb14b"
+  },
+  "episode_index": 0,
+  "source_frames": 599,
+  "fps": 50,
+  "action_type": "decoupled_wbc",
+  "action_width": 43,
+  "sonic_tokens_available": false,
+  "smoke_actions": 30,
+  "subset_only": true
+}

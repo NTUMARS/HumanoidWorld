@@ -1,0 +1,40 @@
+# A7, close the open cabinet door: the task's settings on top of the shared initial scene
+# (configs/tasks/eai_kitchen_initial_scene.yaml; how the two combine: evaluation/task_suites/task_config.py).
+#   python -m evaluation.task_suites.prepare --task A7 ...   downloads what is listed here
+#   python -m evaluation.task_suites.run_suite --task A7 ... runs the 350 cases through the common queue
+# To evaluate another layout, copy this file, edit `layout` and pass --task-config <copy> to run_suite.
+schema_version: 2
+id: a7
+instruction: Use the right hand to close the open cabinet door, then withdraw.
+initial_scene: configs/tasks/eai_kitchen_initial_scene.yaml
+scene_id: b10_cabinet_close
+episode: {budget_s: 30}
+
+# The task's recorded start (physics settings, SONIC neutral reference, start snapshot), versioned in this repository.
+initial_state:
+  repository_path: evaluation/task_suites/reference/a7
+
+layout:
+  # Nominal robot base pose (x, y, z m; roll, pitch, yaw deg); the cases offset it (a7/cases.py).
+  robot_start: {position_m: [-5.12, -2.75, 0.7847], rotation_deg: [0.0, 0.0, 178.8]}
+  # Overrides of the shared scene's fixtures: the task's cabinet opens to the right on a 100-degree hinge with a weak
+  # magnetic catch; the cases set its initial door angle (a7/cases.py, scene_cases.py).
+  fixed_objects:
+    - name: lower_cabinets_left_3
+      adapter_usd: assets/articulated/project/lower_cabinets_left_3/b10_right_hinge_100deg.usda
+      joint_behaviors:
+        - {kind: magnetic_door, joint: right_hinge, closed_rad: 0.0, open_rad: 1.5707963267948966, engage_fraction: 0.022222222222222223, hold_open_fraction: 0.0, capture_only: true, stiffness_nm_per_rad: [36.0, 36.0], decay_per_rad: 0.0, damping_nm_s_per_rad: 3.9}
+      initial_joint_deg: {left_hinge: 0.0, right_hinge: 95.39221221440357}
+
+downloads:
+  # Files the evaluation needs beyond install.sh: missing assets come from this pinned asset dataset and are checked
+  # against evaluation/task_suites/training_asset_hashes.json (files already present, e.g. tracked in git, are kept).
+  assets: {dataset: humanoid-benchmark/humanoid-benchmark-assets, revision: 533b2b73817e63ef14c04ec7089912d6bcb3ae5a,
+           include: ['assets/bundles/user/eai_room_fridge_001/**',            # the kitchen scan
+                     'assets/bundles/user/eai_room_001/**',                     # its floor
+                     'assets/bundles/user/eai_pedal_bin_001/**',                # the kitchen's pedal bin
+                     'assets/bundles/user/eai_panasonic_refrigerator_001/**',   # the refrigerator package
+                     'assets/articulated/project/eai_panasonic_refrigerator_001/**',
+                     'assets/articulated/project/eai_panasonic_refrigerator_righthand3_*/**']}
+  # The benchmark checkpoints (HF repository, revision and path of each model)
+  checkpoints: evaluation/task_suites/checkpoints_20261128.json

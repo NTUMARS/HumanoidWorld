@@ -1,0 +1,64 @@
+{
+  "id": "object:project:rice_roll_scan_big_1101_002",
+  "type": "object",
+  "source": "Approved 1101 large rice scan; rounded source-colour visual with legacy scene-frame alignment",
+  "source_sha256": "de26b6352721e778aaa0262b5d46132f4cf5669b05f66c1b5377af0f2ada5726",
+  "status": "owner_approved_appearance_registered_and_shared_scene_compiled; full_task_with_new_asset_pending",
+  "files": {
+    "newton_usd": "assets/objects/project/rice_roll_scan_big_1101_002/rice_roll_rigid.usdc",
+    "visual_usd": "assets/objects/project/rice_roll_scan_big_1101_002/visual/rice_roll_visual.usdc",
+    "build_report": "assets/objects/project/rice_roll_scan_big_1101_002/build_report.json",
+    "source_archive": "assets/bundles/user/big_rice_scan_1101/1101_big_rice_roll.zip",
+    "source_visual_arrays": "assets/bundles/user/big_rice_scan_1101/larger_rice_roll_prepared.npz",
+    "builder": "evaluation/runners/import_big_rice_scan_1101_accepted.py",
+    "readme": "assets/objects/project/rice_roll_scan_big_1101_002/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "Matches legacy rice object axes and geometric centre; local Z long axis"
+  },
+  "geometry": {
+    "size_xyz_m": [
+      0.07569272190432214,
+      0.056378550827503204,
+      0.13231053411625135
+    ],
+    "collision_size_xyz_m": [
+      0.07569272190432214,
+      0.05637855082750321,
+      0.13231053411625135
+    ],
+    "collision_vertex_count": 96,
+    "collision_triangle_count": 188,
+    "support_plane_count": 50,
+    "visual_vertex_count": 18721,
+    "visual_triangle_count": 36480
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.296,
+    "mass_source": "Owner measured 296 g",
+    "friction": {
+      "static": 0.5,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "collision": "One closed 50-plane source-visual support envelope; existing registered builder",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.0,
+    "inertia": "Uniform closed-hull inertia recomputed for new dimensions and measured mass"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "visual_mesh_prim": "visual/surface",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Near-cylinder surface is a scan-core approximation, not recovered original topology.",
+    "Source colour retains capture lighting; underside extrapolated; no new optical detail invented.",
+    "Friction is inherited nominal, not newly measured.",
+    "No new robot grasp or full-task success is inherited from V27."
+  ]
+}

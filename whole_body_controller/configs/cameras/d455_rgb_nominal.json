@@ -1,0 +1,17 @@
+{
+  "name": "RealSense D455 RGB nominal pinhole",
+  "calibration_status": "nominal_from_spec_not_device_calibration",
+  "source": "https://www.realsenseai.com/products/real-sense-depth-camera-d455f/",
+  "source_note": "D455 RGB nominal FOV 90 x 65 degrees; fx/fy inferred independently, not factory calibration.",
+  "width": 1280,
+  "height": 800,
+  "fx": 640.0,
+  "fy": 627.8742308469962,
+  "cx": 640.0,
+  "cy": 400.0,
+  "output_width": 640,
+  "output_height": 400,
+  "projection": "undistorted_pinhole",
+  "distortion_note": "Lens distortion, exposure and sensor noise are not simulated. Compare to undistorted real RGB.",
+  "extrinsics_note": "Head mount from the team CAD on the G1 rev_1_0 torso_link (src/humanoid_newton/rendering/head_camera.py); not measured device extrinsics."
+}

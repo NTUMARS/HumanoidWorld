@@ -1,0 +1,8 @@
+# ODEDiT (evaluation/baselines ode_dit). No released checkpoint: train one with
+#   .venvs/baselines/bin/python evaluation/train.py --task <task> --policy ode_dit --name <name>
+# and evaluate it as --policy ODEDiT/<name> (resolved from checkpoints/ODEDiT/<name>/; no entry needed below).
+policy_name: ODEDiT
+env: baselines
+action_space: sonic_dfx6
+config: {execution_steps: null}
+checkpoints: {}

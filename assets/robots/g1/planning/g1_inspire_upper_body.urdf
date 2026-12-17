@@ -1,0 +1,417 @@
+<robot name="pelvis">
+  <link name="pelvis">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/pelvis_contour_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/pelvis_contour_link.STL"/></geometry></collision>
+  </link>
+  <link name="left_hip_pitch_link">
+    <visual><origin xyz="6.50521303e-19 0 0" rpy="0 -0 1.38777878e-17"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_pitch_link.STL"/></geometry></visual>
+    <collision><origin xyz="6.50521303e-19 0 0" rpy="0 -0 1.38777878e-17"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_pitch_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hip_pitch_joint" type="revolute"><origin xyz="0 0.064452 -0.1027" rpy="0 -0 0"/><parent link="pelvis"/><child link="left_hip_pitch_link"/><axis xyz="0 1 0"/><limit lower="-2.5307" upper="2.8798" effort="100" velocity="10"/></joint>
+  <link name="left_hip_roll_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.81400576e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_roll_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 1.81400576e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_roll_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hip_roll_joint" type="revolute"><origin xyz="0 0.052 -0.030465" rpy="0 -0.174899984 0"/><parent link="left_hip_pitch_link"/><child link="left_hip_roll_link"/><axis xyz="1 0 0"/><limit lower="-0.5236" upper="2.9671" effort="100" velocity="10"/></joint>
+  <link name="left_hip_yaw_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_yaw_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_hip_yaw_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hip_yaw_joint" type="revolute"><origin xyz="0.025001 0 -0.12412" rpy="0 -0 0"/><parent link="left_hip_roll_link"/><child link="left_hip_yaw_link"/><axis xyz="0 0 1"/><limit lower="-2.7576" upper="2.7576" effort="100" velocity="10"/></joint>
+  <link name="left_knee_link">
+    <visual><origin xyz="0 0 0" rpy="0 -6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_knee_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_knee_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_knee_joint" type="revolute"><origin xyz="-0.078273 0.0021489 -0.17734" rpy="0 0.174899984 0"/><parent link="left_hip_yaw_link"/><child link="left_knee_link"/><axis xyz="0 1 0"/><limit lower="-0.087267" upper="2.8798" effort="100" velocity="10"/></joint>
+  <link name="left_ankle_pitch_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_ankle_pitch_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_ankle_pitch_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_ankle_pitch_joint" type="revolute"><origin xyz="0 -9.4445e-05 -0.30001" rpy="0 -0 0"/><parent link="left_knee_link"/><child link="left_ankle_pitch_link"/><axis xyz="0 1 0"/><limit lower="-0.87267" upper="0.5236" effort="100" velocity="10"/></joint>
+  <link name="left_ankle_roll_link">
+  </link>
+  <joint name="left_ankle_roll_joint" type="revolute"><origin xyz="0 0 -0.017558" rpy="0 -0 0"/><parent link="left_ankle_pitch_link"/><child link="left_ankle_roll_link"/><axis xyz="1 0 0"/><limit lower="-0.2618" upper="0.2618" effort="100" velocity="10"/></joint>
+  <link name="right_hip_pitch_link">
+    <visual><origin xyz="-2.16840434e-19 0 0" rpy="0 -6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_pitch_link.STL"/></geometry></visual>
+    <collision><origin xyz="-2.16840434e-19 0 0" rpy="0 -6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_pitch_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hip_pitch_joint" type="revolute"><origin xyz="0 -0.064452 -0.1027" rpy="0 -0 0"/><parent link="pelvis"/><child link="right_hip_pitch_link"/><axis xyz="0 1 0"/><limit lower="-2.5307" upper="2.8798" effort="100" velocity="10"/></joint>
+  <link name="right_hip_roll_link">
+    <visual><origin xyz="0 0 0" rpy="0 1.85940673e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_roll_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 1.85940673e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_roll_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hip_roll_joint" type="revolute"><origin xyz="0 -0.052 -0.030465" rpy="0 -0.174899984 0"/><parent link="right_hip_pitch_link"/><child link="right_hip_roll_link"/><axis xyz="1 0 0"/><limit lower="-2.9671" upper="0.5236" effort="100" velocity="10"/></joint>
+  <link name="right_hip_yaw_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_yaw_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_hip_yaw_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hip_yaw_joint" type="revolute"><origin xyz="0.025001 0 -0.12412" rpy="0 -0 0"/><parent link="right_hip_roll_link"/><child link="right_hip_yaw_link"/><axis xyz="0 0 1"/><limit lower="-2.7576" upper="2.7576" effort="100" velocity="10"/></joint>
+  <link name="right_knee_link">
+    <visual><origin xyz="0 0 0" rpy="0 6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_knee_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_knee_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_knee_joint" type="revolute"><origin xyz="-0.078273 -0.0021489 -0.17734" rpy="0 0.174899984 0"/><parent link="right_hip_yaw_link"/><child link="right_knee_link"/><axis xyz="0 1 0"/><limit lower="-0.087267" upper="2.8798" effort="100" velocity="10"/></joint>
+  <link name="right_ankle_pitch_link">
+    <visual><origin xyz="0 4.5400966e-19 0" rpy="0 -0 1.11022302e-16"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_ankle_pitch_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 4.5400966e-19 0" rpy="0 -0 1.11022302e-16"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_ankle_pitch_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_ankle_pitch_joint" type="revolute"><origin xyz="0 9.4445e-05 -0.30001" rpy="0 -0 0"/><parent link="right_knee_link"/><child link="right_ankle_pitch_link"/><axis xyz="0 1 0"/><limit lower="-0.87267" upper="0.5236" effort="100" velocity="10"/></joint>
+  <link name="right_ankle_roll_link">
+  </link>
+  <joint name="right_ankle_roll_joint" type="revolute"><origin xyz="0 0 -0.017558" rpy="0 -0 0"/><parent link="right_ankle_pitch_link"/><child link="right_ankle_roll_link"/><axis xyz="1 0 0"/><limit lower="-0.2618" upper="0.2618" effort="100" velocity="10"/></joint>
+  <link name="waist_yaw_link">
+  </link>
+  <joint name="waist_yaw_joint" type="revolute"><origin xyz="0 0 0" rpy="0 -0 0"/><parent link="pelvis"/><child link="waist_yaw_link"/><axis xyz="0 0 1"/><limit lower="-2.618" upper="2.618" effort="100" velocity="10"/></joint>
+  <link name="waist_roll_link">
+  </link>
+  <joint name="waist_roll_joint" type="revolute"><origin xyz="-0.0039635 0 0.044" rpy="0 -0 0"/><parent link="waist_yaw_link"/><child link="waist_roll_link"/><axis xyz="1 0 0"/><limit lower="-0.174532925" upper="0.174532925" effort="100" velocity="10"/></joint>
+  <link name="torso_link">
+    <visual><origin xyz="0 0 0" rpy="0 -8.47032947e-20 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/torso_link_rev_1_0.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -8.47032947e-20 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/torso_link_rev_1_0.STL"/></geometry></collision>
+    <visual><origin xyz="0.0039635 0 -0.044" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/logo_link.STL"/></geometry></visual>
+    <collision><origin xyz="0.0039635 0 -0.044" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/logo_link.STL"/></geometry></collision>
+    <visual><origin xyz="0.0039635 0 -0.044" rpy="0 -5.5531509e-19 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/head_link.STL"/></geometry></visual>
+    <collision><origin xyz="0.0039635 0 -0.044" rpy="0 -5.5531509e-19 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/head_link.STL"/></geometry></collision>
+  </link>
+  <joint name="waist_pitch_joint" type="revolute"><origin xyz="0 0 0" rpy="0 -0 0"/><parent link="waist_roll_link"/><child link="torso_link"/><axis xyz="0 1 0"/><limit lower="-0.174532925" upper="0.174532925" effort="100" velocity="10"/></joint>
+  <link name="left_shoulder_pitch_link">
+  </link>
+  <joint name="left_shoulder_pitch_joint" type="revolute"><origin xyz="0.0039563 0.10022 0.24778" rpy="0.279309063 5.49488985e-05 -0.000191589978"/><parent link="torso_link"/><child link="left_shoulder_pitch_link"/><axis xyz="0 1 0"/><limit lower="-3.0892" upper="2.6704" effort="100" velocity="10"/></joint>
+  <link name="left_shoulder_roll_link">
+  </link>
+  <joint name="left_shoulder_roll_joint" type="revolute"><origin xyz="0 0.038 -0.013831" rpy="-0.279250519 0 0"/><parent link="left_shoulder_pitch_link"/><child link="left_shoulder_roll_link"/><axis xyz="1 0 0"/><limit lower="-1.5882" upper="2.2515" effort="100" velocity="10"/></joint>
+  <link name="left_shoulder_yaw_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_shoulder_yaw_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_shoulder_yaw_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_shoulder_yaw_joint" type="revolute"><origin xyz="0 0.00624 -0.1032" rpy="0 -0 0"/><parent link="left_shoulder_roll_link"/><child link="left_shoulder_yaw_link"/><axis xyz="0 0 1"/><limit lower="-2.618" upper="2.618" effort="100" velocity="10"/></joint>
+  <link name="left_elbow_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_elbow_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_elbow_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_elbow_joint" type="revolute"><origin xyz="0.015783 0 -0.080518" rpy="0 -0 0"/><parent link="left_shoulder_yaw_link"/><child link="left_elbow_link"/><axis xyz="0 1 0"/><limit lower="-1.0472" upper="2.0944" effort="100" velocity="10"/></joint>
+  <link name="left_wrist_roll_link">
+    <visual><origin xyz="0 0 1.03573601e-18" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_roll_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 1.03573601e-18" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_roll_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_wrist_roll_joint" type="revolute"><origin xyz="0.1 0.00188791 -0.01" rpy="0 -0 0"/><parent link="left_elbow_link"/><child link="left_wrist_roll_link"/><axis xyz="1 0 0"/><limit lower="-1.97222" upper="1.97222" effort="100" velocity="10"/></joint>
+  <link name="left_wrist_pitch_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_pitch_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_pitch_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_wrist_pitch_joint" type="revolute"><origin xyz="0.038 0 0" rpy="0 -0 0"/><parent link="left_wrist_roll_link"/><child link="left_wrist_pitch_link"/><axis xyz="0 1 0"/><limit lower="-1.61443" upper="1.61443" effort="100" velocity="10"/></joint>
+  <link name="left_wrist_yaw_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_yaw_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/left_wrist_yaw_link.STL"/></geometry></collision>
+  </link>
+  <joint name="left_wrist_yaw_joint" type="revolute"><origin xyz="0.046 0 0" rpy="0 -0 0"/><parent link="left_wrist_pitch_link"/><child link="left_wrist_yaw_link"/><axis xyz="0 0 1"/><limit lower="-1.61443" upper="1.61443" effort="100" velocity="10"/></joint>
+  <link name="left_hand_base_link">
+    <visual><origin xyz="0.0124026678 0.0690814278 -0.0185014368" rpy="-2.14661081e-17 1.57079633 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/plam.STL"/></geometry></visual>
+    <collision><origin xyz="0.0124026678 0.0690814278 -0.0185014368" rpy="-2.14661081e-17 1.57079633 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/plam.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/L_wrist_cylinder_from_unitree.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/L_wrist_cylinder_from_unitree.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_0.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_0.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_1.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_1.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 1.08420217e-19 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_2.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 1.08420217e-19 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_2.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_3.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_3.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_4.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_4.STL"/></geometry></collision>
+    <visual><origin xyz="8.67361738e-19 0 0" rpy="0 -0 1.38777878e-17"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_5.STL"/></geometry></visual>
+    <collision><origin xyz="8.67361738e-19 0 0" rpy="0 -0 1.38777878e-17"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_5.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 6.9388939e-18"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_6.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 6.9388939e-18"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_6.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_7.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_7.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 8.67361738e-19 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_8.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 8.67361738e-19 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_8.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_9.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_9.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 6.50521303e-19" rpy="0 4.18502039e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_10.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 6.50521303e-19" rpy="0 4.18502039e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_10.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_11.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_11.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 1.90819582e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_12.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 1.90819582e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_12.STL"/></geometry></collision>
+    <visual><origin xyz="8.67361738e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_15.STL"/></geometry></visual>
+    <collision><origin xyz="8.67361738e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/l_hand_base_collision_15.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_base_link_fixed" type="fixed"><origin xyz="0.0737805412 0.000987227687 0.0140557448" rpy="-0.000422378671 -0.00032947815 -1.57096037"/><parent link="left_wrist_yaw_link"/><child link="left_hand_base_link"/></joint>
+  <link name="left_hand_thumb_proximal_base">
+    <visual><origin xyz="2.16840434e-19 0 0" rpy="0 0 -5.55111512e-17"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_1.STL"/></geometry></visual>
+    <collision><origin xyz="2.16840434e-19 0 0" rpy="0 0 -5.55111512e-17"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_1.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_thumb_yaw_joint" type="revolute"><origin xyz="0.015000004 0.0343 0.00640000025" rpy="-1.57079633 -0 0"/><parent link="left_hand_base_link"/><child link="left_hand_thumb_proximal_base"/><axis xyz="0 0 1"/><limit lower="0" upper="1.310384" effort="100" velocity="10"/></joint>
+  <link name="left_hand_thumb_proximal">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_2.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.0130465538 0.0313855611 0.00799913311" rpy="3.13815947 1.56040995 -0.950105981"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0130465538 0.0313855611 0.00799913311" rpy="3.13815947 1.56040995 -0.950105981"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_thumb_pitch_joint" type="revolute"><origin xyz="0.0107038256 -0.00903759464 -0.0065" rpy="1.57079633 -0 -1.30899694"/><parent link="left_hand_thumb_proximal_base"/><child link="left_hand_thumb_proximal"/><axis xyz="0 0 1"/><limit lower="0" upper="0.523477" effort="100" velocity="10"/></joint>
+  <link name="left_hand_thumb_intermediate">
+    <visual><origin xyz="0 0 0" rpy="0 2.77555756e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_3.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 2.77555756e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_3.STL"/></geometry></collision>
+    <visual><origin xyz="0.00507003293 0.0118736037 0.00749998785" rpy="-3.1415926 1.55312581 -1.04754416"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00507003293 0.0118736037 0.00749998785" rpy="-3.1415926 1.55312581 -1.04754416"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_rubber_2.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_thumb_intermediate_joint" type="revolute"><origin xyz="0.0415838804 0.0375080549 0.0005" rpy="0 -0 0"/><parent link="left_hand_thumb_proximal"/><child link="left_hand_thumb_intermediate"/><axis xyz="0 0 1"/><limit lower="0" upper="0.606844" effort="100" velocity="11.425"/><mimic joint="left_hand_thumb_pitch_joint" multiplier="1.1425" offset="0"/></joint>
+  <link name="left_hand_thumb_distal">
+    <visual><origin xyz="0 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_4.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_4.STL"/></geometry></collision>
+    <visual><origin xyz="0.00161799622 0.00970901341 0.00599999825" rpy="3.14153053 1.53480155 -0.558130416"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_rubber_3.STL"/></geometry></visual>
+    <collision><origin xyz="0.00161799622 0.00970901341 0.00599999825" rpy="3.14153053 1.53480155 -0.558130416"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_rubber_3.STL"/></geometry></collision>
+    <visual><origin xyz="0.00691339731 0.01564085 0.00600001084" rpy="-1.57077977 1.57078369 0.732694949"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.00691339731 0.01564085 0.00600001084" rpy="-1.57077977 1.57078369 0.732694949"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.0162646891 0.0179853715 0.00599992323" rpy="-3.13258926 1.556993 -1.92891587"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.0162646891 0.0179853715 0.00599992323" rpy="-3.13258926 1.556993 -1.92891587"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_thumb_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_thumb_distal_joint" type="revolute"><origin xyz="0.018393439 0.0132218952 0.0015" rpy="0 -0 0"/><parent link="left_hand_thumb_intermediate"/><child link="left_hand_thumb_distal"/><axis xyz="0 0 1"/><limit lower="0" upper="0.450032812" effort="100" velocity="10"/><mimic joint="left_hand_thumb_pitch_joint" multiplier="0.857789" offset="0"/></joint>
+  <link name="left_hand_index_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621282 0.0154754544 -0.00589908997" rpy="-1.63725526 1.57076103 -1.57077917"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621282 0.0154754544 -0.00589908997" rpy="-1.63725526 1.57076103 -1.57077917"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_index_joint" type="revolute"><origin xyz="-0.0022453 0.10413 0.018118" rpy="0.034907 -0 0"/><parent link="left_hand_base_link"/><child link="left_hand_index_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="left_hand_index_intermediate">
+    <visual><origin xyz="-2.8460307e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_2.STL"/></geometry></visual>
+    <collision><origin xyz="-2.8460307e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00701471042 0.0124857132 -0.00505570909" rpy="-1.45082094 1.56380581 -1.57079635"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00701471042 0.0124857132 -0.00505570909" rpy="-1.45082094 1.56380581 -1.57079635"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.0154431139 0.0354297271 -0.00518607699" rpy="-1.38113031 1.56417046 -1.57079613"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.0154431139 0.0354297271 -0.00518607699" rpy="-1.38113031 1.56417046 -1.57079613"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.0131911733 0.0431875366 -0.00525731201" rpy="-1.57464158 -0.00847769445 -0.536276686"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.0131911733 0.0431875366 -0.00525731201" rpy="-1.57464158 -0.00847769445 -0.536276686"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_index_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_index_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 -0.0008" rpy="0 -0 0"/><parent link="left_hand_index_proximal"/><child link="left_hand_index_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="left_hand_index_joint" multiplier="1.1169" offset="0"/></joint>
+  <link name="left_hand_middle_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621183 0.0154753072 -0.0058999977" rpy="-1.63824435 1.57079546 -1.5717701"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621183 0.0154753072 -0.0058999977" rpy="-1.63824435 1.57079546 -1.5717701"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_middle_joint" type="revolute"><origin xyz="-0.00224533002 0.1047 -0.00119999814" rpy="0 -0 0"/><parent link="left_hand_base_link"/><child link="left_hand_middle_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="left_hand_middle_intermediate">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_2.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00728447582 0.0125178676 -0.00500175022" rpy="-1.42206068 1.56574951 -1.57079639"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00728447582 0.0125178676 -0.00500175022" rpy="-1.42206068 1.56574951 -1.57079639"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.016759449 0.0389068911 -0.00508238749" rpy="-1.42876183 1.56569772 -1.5723179"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.016759449 0.0389068911 -0.00508238749" rpy="-1.42876183 1.56569772 -1.5723179"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.0146501432 0.0465960985 -0.00515229418" rpy="-1.57054888 -0.0115194651 -0.618450746"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.0146501432 0.0465960985 -0.00515229418" rpy="-1.57054888 -0.0115194651 -0.618450746"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_middle_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_middle_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 -0.0008" rpy="0 -0 0"/><parent link="left_hand_middle_proximal"/><child link="left_hand_middle_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="left_hand_middle_joint" multiplier="1.1169" offset="0"/></joint>
+  <link name="left_hand_ring_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621183 0.0154753072 -0.0058999977" rpy="-1.63824435 1.57079546 -1.5717701"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621183 0.0154753072 -0.0058999977" rpy="-1.63824435 1.57079546 -1.5717701"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_ring_joint" type="revolute"><origin xyz="-0.00224533183 0.104505255 -0.0204370178" rpy="-0.0523598775 0 0"/><parent link="left_hand_base_link"/><child link="left_hand_ring_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="left_hand_ring_intermediate">
+    <visual><origin xyz="-2.8460307e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_2.STL"/></geometry></visual>
+    <collision><origin xyz="-2.8460307e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00685339413 0.012369348 -0.00508520214" rpy="1.57079633 1.51843645 1.57079633"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00685339413 0.012369348 -0.00508520214" rpy="1.57079633 1.51843645 1.57079633"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.0153639465 0.0352807236 -0.00543466468" rpy="-1.37754768 1.55652097 -1.57079639"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.0153639465 0.0352807236 -0.00543466468" rpy="-1.37754768 1.55652097 -1.57079639"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.0131398237 0.0430463621 -0.00552442141" rpy="-1.58497596 -0.00195156559 -0.539919809"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.0131398237 0.0430463621 -0.00552442141" rpy="-1.58497596 -0.00195156559 -0.539919809"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_ring_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_ring_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 -0.0008" rpy="0 -0 0"/><parent link="left_hand_ring_proximal"/><child link="left_hand_ring_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="left_hand_ring_joint" multiplier="1.1169" offset="0"/></joint>
+  <link name="left_hand_pinky_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621183 0.0154753072 -0.0058999977" rpy="-1.63823321 1.57079546 -1.57175896"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621183 0.0154753072 -0.0058999977" rpy="-1.63823321 1.57079546 -1.57175896"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_pinky_joint" type="revolute"><origin xyz="-0.00224533364 0.103303989 -0.0396374817" rpy="-0.104719755 0 0"/><parent link="left_hand_base_link"/><child link="left_hand_pinky_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="left_hand_pinky_intermediate">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_2.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00605975882 0.0120279983 -0.0051000109" rpy="3.14068811 1.57007207 3.13379721"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00605975882 0.0120279983 -0.0051000109" rpy="3.14068811 1.57007207 3.13379721"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.012393066 0.0277953899 -0.00510450868" rpy="1.81040165 1.57079569 1.56919159"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.012393066 0.0277953899 -0.00510450868" rpy="1.81040165 1.57079569 1.56919159"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.00986972985 0.0355304315 -0.00510263752" rpy="-1.57079512 4.91001956e-07 -0.386202203"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.00986972985 0.0355304315 -0.00510263752" rpy="-1.57079512 4.91001956e-07 -0.386202203"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/left_little_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="left_hand_pinky_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 -0.0008" rpy="0 -0 0"/><parent link="left_hand_pinky_proximal"/><child link="left_hand_pinky_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="left_hand_pinky_joint" multiplier="1.1169" offset="0"/></joint>
+  <link name="right_shoulder_pitch_link">
+  </link>
+  <joint name="right_shoulder_pitch_joint" type="revolute"><origin xyz="0.0039563 -0.10021 0.24778" rpy="-0.279309063 5.49488985e-05 0.000191589978"/><parent link="torso_link"/><child link="right_shoulder_pitch_link"/><axis xyz="0 1 0"/><limit lower="-3.0892" upper="2.6704" effort="100" velocity="10"/></joint>
+  <link name="right_shoulder_roll_link">
+  </link>
+  <joint name="right_shoulder_roll_joint" type="revolute"><origin xyz="0 -0.038 -0.013831" rpy="0.279250519 -0 0"/><parent link="right_shoulder_pitch_link"/><child link="right_shoulder_roll_link"/><axis xyz="1 0 0"/><limit lower="-2.2515" upper="1.5882" effort="100" velocity="10"/></joint>
+  <link name="right_shoulder_yaw_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_shoulder_yaw_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_shoulder_yaw_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_shoulder_yaw_joint" type="revolute"><origin xyz="0 -0.00624 -0.1032" rpy="0 -0 0"/><parent link="right_shoulder_roll_link"/><child link="right_shoulder_yaw_link"/><axis xyz="0 0 1"/><limit lower="-2.618" upper="2.618" effort="100" velocity="10"/></joint>
+  <link name="right_elbow_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_elbow_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_elbow_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_elbow_joint" type="revolute"><origin xyz="0.015783 0 -0.080518" rpy="0 -0 0"/><parent link="right_shoulder_yaw_link"/><child link="right_elbow_link"/><axis xyz="0 1 0"/><limit lower="-1.0472" upper="2.0944" effort="100" velocity="10"/></joint>
+  <link name="right_wrist_roll_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_roll_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_roll_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_wrist_roll_joint" type="revolute"><origin xyz="0.1 -0.00188791 -0.01" rpy="0 -0 0"/><parent link="right_elbow_link"/><child link="right_wrist_roll_link"/><axis xyz="1 0 0"/><limit lower="-1.97222" upper="1.97222" effort="100" velocity="10"/></joint>
+  <link name="right_wrist_pitch_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_pitch_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_pitch_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_wrist_pitch_joint" type="revolute"><origin xyz="0.038 0 0" rpy="0 -0 0"/><parent link="right_wrist_roll_link"/><child link="right_wrist_pitch_link"/><axis xyz="0 1 0"/><limit lower="-1.61443" upper="1.61443" effort="100" velocity="10"/></joint>
+  <link name="right_wrist_yaw_link">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_yaw_link.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/meshes/right_wrist_yaw_link.STL"/></geometry></collision>
+  </link>
+  <joint name="right_wrist_yaw_joint" type="revolute"><origin xyz="0.046 0 0" rpy="0 -0 0"/><parent link="right_wrist_pitch_link"/><child link="right_wrist_yaw_link"/><axis xyz="0 0 1"/><limit lower="-1.61443" upper="1.61443" effort="100" velocity="10"/></joint>
+  <link name="right_hand_base_link">
+    <visual><origin xyz="-0.0127026875 0.0690813614 0.0114985605" rpy="-3.92523058e-17 -1.57079633 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/plam.STL"/></geometry></visual>
+    <collision><origin xyz="-0.0127026875 0.0690813614 0.0114985605" rpy="-3.92523058e-17 -1.57079633 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/plam.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/R_wrist_cylinder_from_unitree.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/R_wrist_cylinder_from_unitree.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_0.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_0.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_1.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_1.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_2.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_2.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 2.60208521e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_3.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 2.60208521e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_3.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_4.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_4.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 0 -5.20417043e-18"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_5.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 -5.20417043e-18"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_5.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 6.9388939e-18"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_6.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 6.9388939e-18"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_6.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -5.20417043e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_7.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -5.20417043e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_7.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_8.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -6.9388939e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_8.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_9.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_9.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_10.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_10.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -6.77626358e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_11.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -6.77626358e-18 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_11.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -1.49687662e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_12.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -1.49687662e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_12.STL"/></geometry></collision>
+    <visual><origin xyz="2.60208521e-18 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_13.STL"/></geometry></visual>
+    <collision><origin xyz="2.60208521e-18 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_13.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 -5.42101086e-19" rpy="0 -3.2959746e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_14.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 -5.42101086e-19" rpy="0 -3.2959746e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_14.STL"/></geometry></collision>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_15.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/r_hand_base_collision_15.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_base_link_fixed" type="fixed"><origin xyz="0.0737495836 -0.00122407642 -0.0160180043" rpy="0.00027121908 0.000551725424 -1.5711854"/><parent link="right_wrist_yaw_link"/><child link="right_hand_base_link"/></joint>
+  <link name="right_hand_thumb_proximal_base">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_1.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_1.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_thumb_yaw_joint" type="revolute"><origin xyz="-0.015300004 0.0343 0.0364000002" rpy="1.57079633 -0 -3.14159265"/><parent link="right_hand_base_link"/><child link="right_hand_thumb_proximal_base"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.310384" effort="100" velocity="10"/></joint>
+  <link name="right_hand_thumb_proximal">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_2.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_2.STL"/></geometry></collision>
+    <visual><origin xyz="-0.0130465538 0.0313855611 0.00799913311" rpy="-3.13815947 1.56040995 -2.19148667"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="-0.0130465538 0.0313855611 0.00799913311" rpy="-3.13815947 1.56040995 -2.19148667"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_thumb_pitch_joint" type="revolute"><origin xyz="0.0107038256 0.00903759464 -0.0065" rpy="1.57079633 -0 -1.83259571"/><parent link="right_hand_thumb_proximal_base"/><child link="right_hand_thumb_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="0.523477" effort="100" velocity="10"/></joint>
+  <link name="right_hand_thumb_intermediate">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_3.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_3.STL"/></geometry></collision>
+    <visual><origin xyz="-0.00507003293 0.0118736037 0.00749998785" rpy="3.1415926 1.55312581 -2.09404849"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="-0.00507003293 0.0118736037 0.00749998785" rpy="3.1415926 1.55312581 -2.09404849"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_rubber_2.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_thumb_intermediate_joint" type="revolute"><origin xyz="-0.0415838804 0.0375080549 0.0005" rpy="0 -0 0"/><parent link="right_hand_thumb_proximal"/><child link="right_hand_thumb_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="0.606844" effort="100" velocity="11.425"/><mimic joint="right_hand_thumb_pitch_joint" multiplier="1.1425" offset="0"/></joint>
+  <link name="right_hand_thumb_distal">
+    <visual><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_4.STL"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 -0 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_4.STL"/></geometry></collision>
+    <visual><origin xyz="-0.00161799622 0.00970901341 0.00599999825" rpy="-3.14145333 1.55262781 -2.54991787"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_rubber_3.STL"/></geometry></visual>
+    <collision><origin xyz="-0.00161799622 0.00970901341 0.00599999825" rpy="-3.14145333 1.55262781 -2.54991787"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_rubber_3.STL"/></geometry></collision>
+    <visual><origin xyz="-0.00691339731 0.01564085 0.00600001084" rpy="1.57081121 1.57078373 2.48542749"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_pad.STL"/></geometry></visual>
+    <collision><origin xyz="-0.00691339731 0.01564085 0.00600001084" rpy="1.57081121 1.57078373 2.48542749"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_pad.STL"/></geometry></collision>
+    <visual><origin xyz="-0.0162646891 0.0179853715 0.00599992323" rpy="0.00901913678 1.55701716 1.94693669"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_tip.STL"/></geometry></visual>
+    <collision><origin xyz="-0.0162646891 0.0179853715 0.00599992323" rpy="0.00901913678 1.55701716 1.94693669"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_thumb_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_thumb_distal_joint" type="revolute"><origin xyz="-0.018393439 0.0132218952 0.0015" rpy="0 -0 0"/><parent link="right_hand_thumb_intermediate"/><child link="right_hand_thumb_distal"/><axis xyz="0 0 -1"/><limit lower="0" upper="0.450032812" effort="100" velocity="10"/><mimic joint="right_hand_thumb_pitch_joint" multiplier="0.857789" offset="0"/></joint>
+  <link name="right_hand_index_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621282 0.0154754544 0.00589908997" rpy="1.50433739 1.57076103 1.57081349"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621282 0.0154754544 0.00589908997" rpy="1.50433739 1.57076103 1.57081349"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_index_joint" type="revolute"><origin xyz="0.00194532821 0.104130654 0.0481177844" rpy="3.10668607 -2.15352618e-26 -3.14159265"/><parent link="right_hand_base_link"/><child link="right_hand_index_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="right_hand_index_intermediate">
+    <visual><origin xyz="-2.8460307e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_2.STL"/></geometry></visual>
+    <collision><origin xyz="-2.8460307e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00701471042 0.0124857132 0.00505570909" rpy="1.69077172 1.56380581 1.5707963"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00701471042 0.0124857132 0.00505570909" rpy="1.69077172 1.56380581 1.5707963"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.0154431139 0.0354297271 0.00518607699" rpy="1.76046234 1.56417046 1.57079652"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.0154431139 0.0354297271 0.00518607699" rpy="1.76046234 1.56417046 1.57079652"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.0131911733 0.0431875366 0.00525731201" rpy="-1.56695108 0.00847769581 -0.536276688"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.0131911733 0.0431875366 0.00525731201" rpy="-1.56695108 0.00847769581 -0.536276688"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_index_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_index_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 0.0008" rpy="0 -0 0"/><parent link="right_hand_index_proximal"/><child link="right_hand_index_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="right_hand_index_joint" multiplier="1.1169" offset="0"/></joint>
+  <link name="right_hand_middle_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621183 0.0154753072 0.0058999977" rpy="1.5033483 1.57079546 1.56982256"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621183 0.0154753072 0.0058999977" rpy="1.5033483 1.57079546 1.56982256"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_middle_joint" type="revolute"><origin xyz="0.00194533002 0.1047 0.0288000018" rpy="3.14159265 -2.46870303e-38 -3.14159265"/><parent link="right_hand_base_link"/><child link="right_hand_middle_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="right_hand_middle_intermediate">
+    <visual><origin xyz="-2.71050543e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_2.STL"/></geometry></visual>
+    <collision><origin xyz="-2.71050543e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00728447582 0.0125178676 0.00500175022" rpy="1.71953197 1.56574951 1.57079626"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00728447582 0.0125178676 0.00500175022" rpy="1.71953197 1.56574951 1.57079626"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.016759449 0.0389068911 0.00508238749" rpy="1.71283082 1.56569772 1.56927476"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.016759449 0.0389068911 0.00508238749" rpy="1.71283082 1.56569772 1.56927476"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.0146501432 0.0465960985 0.00515229418" rpy="-1.57104378 0.0115194651 -0.618450746"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.0146501432 0.0465960985 0.00515229418" rpy="-1.57104378 0.0115194651 -0.618450746"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_middle_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_middle_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 0.0008" rpy="0 -0 0"/><parent link="right_hand_middle_proximal"/><child link="right_hand_middle_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="right_hand_middle_joint" multiplier="1.1169" offset="0"/></joint>
+  <link name="right_hand_ring_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621183 0.0154753072 0.0058999977" rpy="1.50335944 1.57079546 1.5698337"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621183 0.0154753072 0.0058999977" rpy="1.50335944 1.57079546 1.5698337"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_ring_joint" type="revolute"><origin xyz="0.00194533183 0.104505255 0.00956298213" rpy="-3.08923278 -1.23181086e-25 -3.14159265"/><parent link="right_hand_base_link"/><child link="right_hand_ring_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="right_hand_ring_intermediate">
+    <visual><origin xyz="-2.8460307e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_2.STL"/></geometry></visual>
+    <collision><origin xyz="-2.8460307e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00685339413 0.012369348 0.00508520214" rpy="1.6943549 1.55693797 1.57079632"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00685339413 0.012369348 0.00508520214" rpy="1.6943549 1.55693797 1.57079632"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.0153639465 0.0352807236 0.00543466468" rpy="1.76404497 1.55652097 1.57079626"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.0153639465 0.0352807236 0.00543466468" rpy="1.76404497 1.55652097 1.57079626"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.0131398237 0.0430463621 0.00552442141" rpy="-1.55661669 0.00195156559 -0.539919809"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.0131398237 0.0430463621 0.00552442141" rpy="-1.55661669 0.00195156559 -0.539919809"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_ring_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_ring_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 0.0008" rpy="0 -0 0"/><parent link="right_hand_ring_proximal"/><child link="right_hand_ring_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="right_hand_ring_joint" multiplier="1.1169" offset="0"/></joint>
+  <link name="right_hand_pinky_proximal">
+    <visual><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_1.STL"/></geometry></visual>
+    <collision><origin xyz="3.25260652e-19 0 0" rpy="0 -5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_1.STL"/></geometry></collision>
+    <visual><origin xyz="0.0109621183 0.0154753072 0.0058999977" rpy="1.50337057 1.57079546 1.56984483"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_rubber_1.STL"/></geometry></visual>
+    <collision><origin xyz="0.0109621183 0.0154753072 0.0058999977" rpy="1.50337057 1.57079546 1.56984483"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_rubber_1.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_pinky_joint" type="revolute"><origin xyz="0.00194533364 0.103303989 -0.00963748174" rpy="-3.0368729 -7.32488658e-26 -3.14159265"/><parent link="right_hand_base_link"/><child link="right_hand_pinky_proximal"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.344277" effort="100" velocity="10"/></joint>
+  <link name="right_hand_pinky_intermediate">
+    <visual><origin xyz="-4.33680869e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_2.STL"/></geometry></visual>
+    <collision><origin xyz="-4.33680869e-19 0 0" rpy="0 5.55111512e-17 0"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.00605975882 0.0120279983 0.0051000109" rpy="-1.56303693 1.57079568 -1.56992783"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_rubber_2.STL"/></geometry></visual>
+    <collision><origin xyz="0.00605975882 0.0120279983 0.0051000109" rpy="-1.56303693 1.57079568 -1.56992783"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_rubber_2.STL"/></geometry></collision>
+    <visual><origin xyz="0.0123930692 0.0277953899 0.00510000056" rpy="-1.32912647 1.57079568 -1.57033653"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_pad.STL"/></geometry></visual>
+    <collision><origin xyz="0.0123930692 0.0277953899 0.00510000056" rpy="-1.32912647 1.57079568 -1.57033653"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_pad.STL"/></geometry></collision>
+    <visual><origin xyz="0.00986973176 0.0355304315 0.00509999549" rpy="-1.57079755 -4.90397236e-07 -0.386202203"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_tip.STL"/></geometry></visual>
+    <collision><origin xyz="0.00986973176 0.0355304315 0.00509999549" rpy="-1.57079755 -4.90397236e-07 -0.386202203"/><geometry><mesh filename="whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/right_little_tip.STL"/></geometry></collision>
+  </link>
+  <joint name="right_hand_pinky_intermediate_joint" type="revolute"><origin xyz="0.00711888977 0.0313339104 0.0008" rpy="0 -0 0"/><parent link="right_hand_pinky_proximal"/><child link="right_hand_pinky_intermediate"/><axis xyz="0 0 -1"/><limit lower="0" upper="1.59562" effort="100" velocity="11.169"/><mimic joint="right_hand_pinky_joint" multiplier="1.1169" offset="0"/></joint>
+</robot>

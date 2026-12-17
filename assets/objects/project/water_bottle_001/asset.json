@@ -1,0 +1,26 @@
+{
+  "id": "object:project:water_bottle_001",
+  "type": "object",
+  "source": "Project-authored procedural household prop",
+  "status": "newton_cpu_gpu_contact_tested_grasp_unverified",
+  "files": {
+    "authoring": "src/humanoid_newton/assets/household_props.py"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "physics": {
+    "mass_kg": 0.35,
+    "primitive_colliders": 3,
+    "collision_mesh_triangles": 0
+  },
+  "runtime": {
+    "compiler": "home_v1",
+    "standalone_usd": false
+  },
+  "limitations": [
+    "Imported into Newton by the home compiler; no registered grasp-success evaluator",
+    "No actual G1 grasp validation"
+  ]
+}

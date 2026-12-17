@@ -1,0 +1,171 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "garbage_bin"
+    {
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def Xform "geom" (
+            prepend references = @../../../../../assets/bundles/user/eai_pedal_bin_001/teammate_package_20261018/asset/pedal_bin.usdc@
+        )
+        {
+            matrix4d xformOp:transform = ( (-1, 1.2246467991473532e-16, 0, 0), (-1.2246467991473532e-16, -1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            over "Assembly"
+            {
+                over "PedalPivot" (
+                    active = false
+                )
+                {
+                }
+
+                over "LidPivot" (
+                    active = false
+                )
+                {
+                }
+
+                over "Body_STEP"
+                {
+                    bool physics:rigidBodyEnabled = 0
+
+                    over "Body_STEP"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+                }
+            }
+
+            over "Joints" (
+                active = false
+            )
+            {
+            }
+        }
+
+        def Xform "pedal"
+        {
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0.1, 0.035, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            def Xform "geom" (
+                prepend references = @../../../../../assets/bundles/user/eai_pedal_bin_001/teammate_package_20261018/asset/pedal_bin.usdc@
+            )
+            {
+                matrix4d xformOp:transform = ( (-1, 1.2246467991473532e-16, 0, 0), (-1.2246467991473532e-16, -1, 0, 0), (0, 0, 1, 0), (0, -0.1, -0.035, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Assembly"
+                {
+                    over "Body_STEP" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "EKO_low_relief_logo" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "LidPivot" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "PedalPivot"
+                    {
+                        bool physics:rigidBodyEnabled = 0
+
+                        over "Pedal_STEP_3"
+                        {
+                            over "Pedal_STEP_3"
+                            {
+                                bool physics:collisionEnabled = 0
+                            }
+                        }
+
+                        over "Pedal_STEP_4"
+                        {
+                            over "Pedal_STEP_4"
+                            {
+                                bool physics:collisionEnabled = 0
+                            }
+                        }
+                    }
+                }
+
+                over "Joints" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+
+        def Xform "cover"
+        {
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -0.137, 0.603, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            def Xform "geom" (
+                prepend references = @../../../../../assets/bundles/user/eai_pedal_bin_001/teammate_package_20261018/asset/pedal_bin.usdc@
+            )
+            {
+                matrix4d xformOp:transform = ( (-1, 1.2246467991473532e-16, 0, 0), (-1.2246467991473532e-16, -1, 0, 0), (0, 0, 1, 0), (0, 0.137, -0.603, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                over "Assembly"
+                {
+                    over "Body_STEP" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "EKO_low_relief_logo" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "PedalPivot" (
+                        active = false
+                    )
+                    {
+                    }
+
+                    over "LidPivot"
+                    {
+                        bool physics:rigidBodyEnabled = 0
+
+                        over "Lid_STEP"
+                        {
+                            over "Lid_STEP"
+                            {
+                                bool physics:collisionEnabled = 0
+                            }
+                        }
+                    }
+                }
+
+                over "Joints" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,97 @@
+# a9, pedal press. The robot starts empty-handed in
+# the open floor east of the EKO pedal bin, walks up to it, stands with the left foot in line with the pedal, presses
+# the pedal with the left foot and holds it: the episode ends with the foot on the pedal and the lid open at least
+# success.lid_open_deg (the assignment's 45 deg). No cart, no waste: the task is b6's walk to the bin and its press
+# without the pick and the drop, and the class reuses b6's stance and press (src/humanoid_newton/tasks/a9.py).
+# Values marked "b6" are b6's (configs/tasks/b6.yaml, where the runs that measured them are quoted); values changed for
+# a9 quote their own runs (evaluation/runners/task_data/a9/README.md).
+# Field reference: configs/tasks/_template.yaml. Check without a GPU: bash scripts/hb.sh check a9
+schema_version: 2
+id: a9
+instruction: Walk to the pedal bin and step on its pedal with the left foot to open the lid.
+scene: eai_room_fridge_001
+# b6: the G1 with its foot collision along the visible sole and the hard floor; with the stock four sole spheres the
+# foot passed under the 4.5 cm pedal plate.
+physics_profile: eai_fridge_pico_collection_sole_outline
+
+layout:
+  keep_articulated: true  # the EKO pedal bin (scene name garbage_bin), centre [-5.16, -1.988], pedal towards +x
+  articulated_floating: true  # b6: the real bin stands loose on the floor (5 kg root body)
+  # 1.5 m east of the press stance on its line (y -1.85), facing west: the walk is straight and ends with the left foot
+  # in line with the pedal (see expert.bin_stance). b6 starts at this x on y -1.999, facing the bin's centre; the floor
+  # between is free (b6's cart is not loaded).
+  robot_start: {position_xy_m: [-3.189, -1.85], yaw_deg: 180.0}
+
+# Randomization (every episode draws each item once, x and y separately): the robot start +-30 cm each way and
+# +-20 deg (L3); the bin's place +-15 cm (expert.bin_place, drawn with level L1 by a9._place_bin: the bin is the
+# scene's articulated prop, which the shared L1 does not reach). The lid's opening is not randomized: every press
+# goes to the pedal's stop.
+randomization:
+  # The robot's start +-30 cm is over the shared cap of 20 cm
+  # (runtime/task_randomization.py LIMITS): widened for this task only.
+  limits: {robot_xy_m: 0.30}
+  L3:
+    robot: {xy_m: [0.30, 0.30], yaw_deg: 20.0}
+
+success:
+  radius_m: 0.05     # walk_to defaults
+  yaw_tol_deg: 5.0
+  lid_open_deg: 45.0
+  hold_s: 1.0
+  pedal_min_deg: 10.0   # "the pedal effectively operated": the pedal hinge at least this far down under the left foot
+  still_mps: 0.10       # balanced at the end: the pelvis slower than this
+  prop_tol_m: 0.005     # the bin's root within this of its start (the collection's prop tolerance)
+
+expert:
+  speed_mps: 0.4
+  bin_place: {x_m: [-0.15, 0.15], y_m: [-0.15, 0.15], clearance_m: 0.0005, max_draws: 50}
+  real_arms:
+    ready_stable_s: 5.0
+    ready_max_s: 15.0
+    ready_stand_s: 0.3
+    start_left: {shoulder_pitch: 0.371, shoulder_roll: 0.151, shoulder_yaw: -0.075, elbow: -0.282, wrist_roll: -0.446, wrist_pitch: 0.018, wrist_yaw: 0.204}
+    start_right: {shoulder_pitch: 0.345, shoulder_roll: -0.108, shoulder_yaw: 0.071, elbow: -0.166, wrist_roll: 0.54, wrist_pitch: -0.12, wrist_yaw: 0.083}
+  bin_stance: {xy_m: [-4.64, -1.86], yaw_deg: 180.0, radius_m: 0.07, along_tol_m: 0.10, coast_s: 0.5, coast_m: 0.275,
+               max_walks: 1}
+  bin_walk: {slow_from_m: 0.45, slow_speed_mps: 0.25, aim_past_m: 0.13, yaw_tol_deg: 8.0,
+             turn_timeout_s: 1.6, turn_after_corrections: true, settle_s: 0.2, still_max_s: 1.2,
+             turn_step_s: 0.5, turn_calm_s: 0.25,
+             face_travel: false, lead_deg: 0.0, lead_m: 0.6, lead_fade_m: 0.5}
+  press:
+    ankle_x_m: -5.03
+    land_ankle_x_m: -4.875
+    step_short_m: 0.16
+    step_min_m: 0.30
+    ankle_x_min_m: -5.08
+    keep_settle: true
+    settle_keep_s: 0.0
+    pedal_y_m: -1.988
+    line_gain: 0.70
+    line_bias_m: 0.068
+    toe_lead_deg: 0.0
+    line_max_m: 0.16
+    torso_turn_rad: 0.0
+    hold_s: 4.0
+    hold_margin_s: 1.3
+    miss_after_s: 1.0
+    retries: 0
+    step: {swing_height_m: 0.14, over_clearance_m: 0.10, touch_pitch_deg: 0.0, return_speed: 1.5, recover_s: 0.5,
+           shift_s: 0.7, shift_fraction: 1.1, press_com_fraction: 0.4}
+    ik: {pelvis_z_weight: 60.0}
+    knee_min_rad: 0.2
+    # b6: the left foot onto its press start in a short step when the walk left it more than tolerance_m off.
+    align:
+      ankle_x_m: -4.70
+      tolerance_m: 0.25
+      overshoot_m: 0.03
+      hold_s: 0.3
+      step: {swing_height_m: 0.20, over_clearance_m: 0.10, touch_pitch_deg: 0.0, press_pitch_deg: 0.0,
+             heel_ground_penetration_m: 0.0, press_heel_lift_m: 0.0, press_pelvis_drop_m: 0.0,
+             press_com_fraction: 0.5, weight_forward_s: 0.5, touch_s: 0.3}
+
+episode:
+  max_duration_s: 60.0  # one press takes about 12 s; presses again after a missed one
+
+qa:
+  movable_objects: []  # nothing is carried; the bin's root must stay (its lid and pedal are joints, not free bodies)
+  min_pelvis_z_m: 0.6

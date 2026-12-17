@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "algorithm": "scene_appearance_v1",
+  "preset": "overexposure",
+  "parameters": {
+    "light_intensity_scale": 1.0,
+    "light_temperature_k": 6500.0,
+    "scan_rgb_gain": [
+      1.95,
+      1.95,
+      1.95
+    ],
+    "camera_exposure_ev": 2.0
+  },
+  "config": {
+    "path": "eai_appearance_v1.json",
+    "sha256": "a62e9dac764c180a3f8a26a915331fd2d2cc82a1eb140e7d6b649f3ccdf7e5bc"
+  },
+  "scope": "fixed_per_episode_shared_head_chest",
+  "physical_splat_relighting": false
+}

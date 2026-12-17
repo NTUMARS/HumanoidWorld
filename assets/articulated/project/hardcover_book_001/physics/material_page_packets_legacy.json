@@ -1,0 +1,21 @@
+{
+  "material": "three equivalent book-paper page packets",
+  "mass_kg": 0.4,
+  "young_pa": 200000000.0,
+  "young_basis": "Uncalibrated effective packet stiffness; not single-sheet paper modulus",
+  "poisson": 0.3,
+  "packet_thickness_m": 0.006,
+  "packet_count": 3,
+  "material_volume_m3": 0.0005214240725554979,
+  "implied_density_kg_m3": 767.1299064494686,
+  "reference_bulk_cm3_g": 1.25,
+  "yield_strain_estimate": 0.015,
+  "particle_count": 936,
+  "tetrahedron_count": 2376,
+  "surface_triangle_count": 1860,
+  "fixed_vertex_count": 72,
+  "solver": "Newton 1.5.1 VBD tetrahedral solid",
+  "calibration": "GPU closed-book gravity rest with lower-cover and inter-packet contact passed; page turning and gripper contact pending",
+  "attachment_body_usd_path": "/hardcover_book_001/visual/hardcover_book_001_spine",
+  "attachment_mode": "fixed spine-edge vertices in isolated test; dynamic two-way spine coupling pending"
+}

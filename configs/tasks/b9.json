@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "kind": "household_task",
+  "id": "b9",
+  "difficulty": "B",
+  "name": "clothes_to_hamper",
+  "display_name": "Put the clothes into the laundry hamper",
+  "instruction": "Take a garment from the clothes rack and throw it into the laundry hamper.",
+  "execution_contract": "household_manipulation_v1",
+  "readiness": "definition_only",
+  "executable": false,
+  "scene_bindings": {},
+  "team_list": {
+    "source": "Notion Tasks (2026-10-06)",
+    "scene": null,
+    "generalization": null,
+    "notes": "Scene not specified; a sub-task of c5. The eai_room_fridge_001 layout (coat rack, hamper, small black round table) belongs to this task and appears only when this task is loaded."
+  },
+  "required_roles": {
+    "garment": "A garment (deformable; asset missing).",
+    "rack": "eai_room_fridge_001: IKEA EKRAR clothes stand (object:project:eai_ekrar_hanging_clothes_001) with two VBD garments installed by evaluation/runners/eai_cloth_runtime.py.",
+    "hamper": "Laundry hamper (basket assets as rigid stand-ins). eai_room_fridge_001: beige hamper (object:project:eai_beige_hamper_001)."
+  },
+  "scene_requirements": [],
+  "parameters": {},
+  "initial_conditions": [
+    "Garment hangs on the rack; hamper on the floor."
+  ],
+  "stages": [
+    {
+      "id": "take_garment",
+      "action": "pick",
+      "roles": [
+        "garment",
+        "rack"
+      ],
+      "instruction": "Take the garment from the rack.",
+      "completion_conditions": [
+        "Garment held clear of the rack."
+      ]
+    },
+    {
+      "id": "throw_in",
+      "action": "insert_and_release",
+      "roles": [
+        "garment",
+        "hamper"
+      ],
+      "instruction": "Throw it into the hamper.",
+      "completion_conditions": [
+        "Garment inside the hamper."
+      ]
+    }
+  ],
+  "final_conditions": [
+    "Garment inside the hamper; robot remains standing."
+  ],
+  "evaluation": {
+    "kind": "household_stages",
+    "success_evaluator": "household_v1",
+    "automatic_evaluation_status": "requires_scene_evidence"
+  },
+  "pending": [
+    "Qualify the registered physical roles; missing roles remain explicit.",
+    "Qualify controller motions, support contacts and whole-body balance.",
+    "Calibrate measured stage and final-state thresholds using positive and negative recorded trajectories.",
+    "Cloth asset and soft-solver coupling.",
+    "Qualify the registered rack and basket layout for cloth hanging and collection.",
+    "Qualify the numeric cloth pickup/containment/release adapter with a registered garment, exact native particle patches and positive/negative physics trajectories; missing cloth evidence remains insufficient_evidence.",
+    "Explicit 0.3 s pickup and 0.5 s insertion fact dwells mirror provisional household contract defaults; calibrate them with physical trajectories."
+  ],
+  "scene_layouts": {
+    "eai_room_fridge_001": {
+      "keep_articulated": true,
+      "background_fields": {
+        "background_field": "visual_sofa_north50_usd",
+        "collision_field": "collision_sofa_north50_usd"
+      },
+      "add_instances": [
+        {
+          "name": "ekrar_hanging_clothes",
+          "asset_id": "object:project:eai_ekrar_hanging_clothes_001",
+          "adapter_usd": "assets/objects/project/eai_ekrar_hanging_clothes_001/EKRAR_clothes_rigid.usda",
+          "loader": "rigid_usd",
+          "position_m": [0.63, -3.042, 0.0],
+          "mass_kg": 5.2,
+          "rotation_deg": [
+            0.0,
+            0.0,
+            -90.0
+          ]
+        },
+        {
+          "name": "beige_hamper",
+          "asset_id": "object:project:eai_beige_hamper_001",
+          "adapter_usd": "assets/objects/project/eai_beige_hamper_001/BeigeHamper_lined.usda",
+          "loader": "rigid_usd",
+          "position_m": [0.371, -3.027, 0.0],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            -90.0
+          ]
+        },
+        {
+          "name": "black_side_table",
+          "asset_id": "object:project:eai_black_side_table_001",
+          "loader": "rigid_usd",
+          "position_m": [
+            -0.886,
+            -3.038,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "robot_start": {
+        "position_xy_m": [
+          -2.25,
+          -3.058
+        ],
+        "yaw_deg": 0.0
+      }
+    }
+  },
+  "checker": {
+    "schema_version": 1,
+    "object_role": "garment",
+    "destination": "hamper",
+    "evidence": {
+      "kind": "cloth",
+      "object_role": "garment",
+      "source": "rack",
+      "destination": "hamper"
+    },
+    "stages": [
+      {
+        "id": "pick",
+        "kind": "fact",
+        "measurement_key": "cloth_pickup",
+        "dwell_s": 0.3
+      },
+      {
+        "id": "insert",
+        "kind": "fact",
+        "measurement_key": "cloth_inserted",
+        "requires": [
+          "pick"
+        ],
+        "dwell_s": 0.5,
+        "requires_mode": "completed"
+      }
+    ],
+    "final_stages": [
+      "insert"
+    ]
+  }
+}

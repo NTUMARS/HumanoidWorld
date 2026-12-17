@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "household_task",
+  "id": "b12",
+  "difficulty": "B",
+  "name": "return_cushion_to_sofa",
+  "display_name": "Put the cushion back on the sofa",
+  "instruction": "Pick up the sofa cushion lying at the edge of the bed and put it back in its place on the sofa.",
+  "execution_contract": "household_manipulation_v1",
+  "readiness": "definition_only",
+  "executable": false,
+  "scene_bindings": {},
+  "team_list": {
+    "source": "Owner request 2026-10-21 (not in the Notion table)",
+    "scene": "eai_room_fridge_001",
+    "generalization": null,
+    "notes": "The sofa's leftmost cushion is cut out of the scan as a graspable soft body; it starts at the bed's edge and goes back to its empty slot on the sofa"
+  },
+  "required_roles": {
+    "cushion": "The eai sofa's west back cushion (object:project:eai_sofa_cushion_001): completed scan splats and a soft tetrahedral body (evaluation/runners/eai_pillow_runtime.py, one-way VBD coupling).",
+    "bed": "The scanned bed (room collision columns); support at the start.",
+    "sofa": "The scanned sofa (center_sofa collision pieces); its west back slot, emptied by the cut, is the destination."
+  },
+  "scene_requirements": [],
+  "parameters": {
+    "cushion_placements": {
+      "eai_room_fridge_001": {
+        "cushion_start": {
+          "position_m": [-0.6, -4.2475, 0.615],
+          "rotation_deg": [0.0, 180.0, 0.0],
+          "note": "Lying on its back at the bed's north edge, front face up, top seam towards the room (+y) at y -4.0, over the bed's rounded edge (collision columns 0.30-0.45 m) so a thumb fits under it; centre 1.5 cm above its resting height (it settles)"
+        },
+        "cushion_home": {
+          "position_m": [-2.8898, -0.9442, 0.5688],
+          "rotation_deg": [134.34, -1.37, 171.74],
+          "note": "Scanned pose on the sofa (asset geometry.scan_pose): bottom seam forward on the seat, leaning back on the back panel"
+        }
+      }
+    }
+  },
+  "initial_conditions": [
+    "Cushion lies at the bed's edge; its slot on the sofa is empty."
+  ],
+  "stages": [
+    {
+      "id": "pick_cushion",
+      "action": "pick",
+      "roles": ["cushion", "bed"],
+      "instruction": "Pick the cushion up from the bed's edge.",
+      "completion_conditions": ["Cushion held clear of the bed."]
+    },
+    {
+      "id": "carry_cushion",
+      "action": "carry",
+      "roles": ["cushion"],
+      "instruction": "Carry it to the back of the sofa.",
+      "completion_conditions": ["Cushion held above its slot."]
+    },
+    {
+      "id": "place_cushion",
+      "action": "place_and_release",
+      "roles": ["cushion", "sofa"],
+      "instruction": "Put it back in its slot on the sofa.",
+      "completion_conditions": ["Cushion rests in its slot on the seat, leaning on the back panel."]
+    }
+  ],
+  "final_conditions": [
+    "Cushion rests in its slot on the sofa; robot remains standing; no other object moved."
+  ],
+  "evaluation": {
+    "kind": "household_stages",
+    "success_evaluator": "household_v1",
+    "automatic_evaluation_status": "requires_scene_evidence"
+  },
+  "pending": [
+    "Soft cushion material (Young modulus, damping, mass) is an engineering estimate; no compression or weighing test.",
+    "One-way coupling: the cushion does not push back on the robot (0.5 kg).",
+    "Numeric checker for the soft cushion's pick and placement (slot occupancy, rest) is not registered.",
+    "Qualify controller motions, contacts and whole-body balance with recorded trajectories."
+  ],
+  "scene_layouts": {
+    "eai_room_fridge_001": {
+      "keep_articulated": true,
+      "background_fields": {
+        "background_field": "visual_sofa_cushion_cut_usd",
+        "collision_field": "collision_sofa_original_usd"
+      },
+      "robot_start": {
+        "position_xy_m": [-0.6, -2.8],
+        "yaw_deg": -90.0
+      }
+    }
+  }
+}

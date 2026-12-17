@@ -1,0 +1,154 @@
+{
+  "output": {
+    "path": "assets/objects/project/ceramic_studio_power_strip_001/ceramic_studio_power_strip.usda",
+    "sha256": "d998658f78474476d735fa5b211af168011013c08cc62a975096d9a391cbd391",
+    "size_bytes": 833899
+  },
+  "colliders": [
+    {
+      "path": "/PowerStrip/collision/strip",
+      "size_m": [
+        0.3,
+        0.06,
+        0.036
+      ],
+      "centre_m": [
+        0.24,
+        -0.17,
+        0.018
+      ],
+      "bounds_m": [
+        [
+          0.09,
+          -0.2,
+          0.0
+        ],
+        [
+          0.39,
+          -0.14,
+          0.036
+        ]
+      ]
+    },
+    {
+      "path": "/PowerStrip/collision/plug",
+      "size_m": [
+        0.026,
+        0.015,
+        0.032
+      ],
+      "centre_m": [
+        0.1395,
+        -0.17,
+        0.052
+      ],
+      "bounds_m": [
+        [
+          0.1265,
+          -0.1775,
+          0.036
+        ],
+        [
+          0.1525,
+          -0.1625,
+          0.068
+        ]
+      ]
+    }
+  ],
+  "outlets": [
+    {
+      "index": 0,
+      "centre_m": [
+        0.1395,
+        -0.17,
+        0.036
+      ]
+    },
+    {
+      "index": 1,
+      "centre_m": [
+        0.20550000000000002,
+        -0.17,
+        0.036
+      ]
+    },
+    {
+      "index": 2,
+      "centre_m": [
+        0.2715,
+        -0.17,
+        0.036
+      ]
+    },
+    {
+      "index": 3,
+      "centre_m": [
+        0.3375,
+        -0.17,
+        0.036
+      ]
+    }
+  ],
+  "fixed": true,
+  "friction": 0.5,
+  "mass_kg": 0.45,
+  "center_of_mass_m": [
+    0.24,
+    -0.17,
+    0.018
+  ],
+  "diagonal_inertia_kg_m2": [
+    0.0002,
+    0.0035,
+    0.0036
+  ],
+  "geometry": {
+    "strip_size_m": [
+      0.3,
+      0.06,
+      0.036
+    ],
+    "strip_centre_xy_m": [
+      0.24,
+      -0.17
+    ],
+    "plug_centre_m": [
+      0.1395,
+      -0.17,
+      0.052
+    ],
+    "lamp_cord_radius_m": 0.003,
+    "strip_cord_radius_m": 0.0035,
+    "lamp_cord_start_m": [
+      0.0253,
+      -0.0308,
+      0.005
+    ],
+    "lamp_cord_end_m": [
+      0.1395,
+      -0.17,
+      0.063
+    ],
+    "lamp_cord_length_m": 0.26153765707208015,
+    "strip_cord_length_m": 1.6046881745217585,
+    "strip_cord_lowest_m": -1.18,
+    "strip_cord_edge_y_m": -0.562,
+    "table_edge_y_m": -0.302,
+    "floor_z_m": -1.18
+  },
+  "frame": "origin at the bulb socket origin (base bottom centre on the tabletop); +Z up",
+  "builder": {
+    "path": "assets/objects/project/ceramic_studio_power_strip_001/build_usd.py",
+    "sha256": "e6ba9551c9918b06152c105ae5d276bcb0577f2bd623e57098ad55f434cada40",
+    "size_bytes": 18878
+  },
+  "helpers": {
+    "path": "assets/objects/project/ceramic_studio_green_rack_001/build_usd.py",
+    "sha256": "058e92f24c237370fa7edb179a5637082c3e93a2fa950e89ddd55c3325e36a33",
+    "size_bytes": 20207
+  },
+  "runtime_generation": false,
+  "source": "Project-authored procedural geometry; no third-party content",
+  "collision_scope": "Convex boxes for the strip and the plug; the cords are visual only"
+}

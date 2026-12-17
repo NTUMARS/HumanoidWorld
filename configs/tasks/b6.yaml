@@ -1,0 +1,204 @@
+# b6, pedal-bin disposal. The expert walks to the cart, grasps the waste (a scanned chip barrel) from the side with
+# the right hand, carries it to the press stance, presses the pedal with the left foot (streamed whole-body motion),
+# drops the waste upright into the open bin, steps off the pedal and stands while the lid closes.
+# Field reference: configs/tasks/_template.yaml. Check without a GPU: bash scripts/hb.sh check b6
+schema_version: 2
+id: b6
+instruction: Pick up the chip barrel from the cart, walk to the pedal bin, step on its pedal and drop it in.
+scene: eai_room_fridge_001
+# The G1 with its foot collision along the visible sole (infra/assets/g1_sole_outline_mjcf.py): with the stock four
+# sole spheres the foot passes under the 4.5 cm pedal plate.
+physics_profile: eai_fridge_pico_collection_sole_outline
+
+# The three-tier cart east of the bin, the waste standing on its top tier (wire grid top 0.771 m) against the cart's
+# south rim, the robot starting in the open floor east of the cart. The bin's free root: the real bin stands loose.
+layout:
+  keep_articulated: true  # the EKO pedal bin (scene name garbage_bin), centre [-5.16, -1.988]
+  articulated_floating: true
+  # Start pose and spread match the majority of the real demonstrations (registered first chest frames).
+  robot_start: {position_xy_m: [-3.075, -2.10], yaw_deg: 172.0}
+  # The scanned chip barrel: 72.8 mm across, rim 82 mm, 256 mm tall, open top, 202 g. Upright on the top tier, its wall
+  # 2.8 cm north of the cart's south rim (touching the rim, a lifted barrel drags the cart).
+  add_instances:
+    - name: waste_can_001
+      asset_id: object:project:chip_barrel_scan_001
+      loader: rigid_usd
+      position_m: [-4.187, -1.505, 0.772]
+      rotation_deg: [0.0, 0.0, 0.0]
+    - name: three_tier_cart_001
+      asset_id: articulated:project:eai_three_tier_cart_001
+      loader: articulated_usd
+      position_m: [-4.083, -1.425, 0.0]
+      rotation_deg: [0.0, 0.0, 0.0]
+
+# L1: the barrel rides the cart (carry); its own interval is relative to the cart. Ranges were fixed so that every
+# cell keeps >= 10 % expert completion. y >= -2 cm: further south the barrel stands on the rim and falls off.
+# The cart is moved by translation only.
+randomization:
+  L1:
+    limit_xy_m: 0.31
+    spacing_exempt: [three_tier_cart_001]  # its origin is the tier centre: the 8 cm origin spacing would cut a hole there
+    carry: {three_tier_cart_001: [waste_can_001]}  # the barrel rides the cart; its own interval below is relative to the cart
+    objects:
+      waste_can_001: {xy_m: [[-0.09, 0.16], [-0.02, 0.06]], yaw_deg: 0.0}
+      three_tier_cart_001: {xy_m: [[-0.12, 0.2], [-0.12, 0.2]], yaw_deg: 0.0}
+  L3:
+    robot: {xy_m: [0.15, 0.15], yaw_deg: 7.0}  # uniform, sd 0.087 m / 4.0 deg = the real majority's 0.09-0.11 m / 4.3 deg (0.15 m is the L3 limit)
+
+success:
+  # walk_to acceptance (pelvis) and run_reward(): the can held by opposed thumb and finger contacts, raised at least
+  # lift_min_m above its start; the cart and the bin unmoved; the robot standing.
+  radius_m: 0.05
+  yaw_tol_deg: 5.0
+  lift_min_m: 0.03
+
+expert:
+  speed_mps: 0.4  # SONIC slow walk
+  hand: right
+  object: waste_can_001
+  # Stance pick (used without pick_walk): stance south of the can facing north (+y), the can 0.36 m ahead of the pelvis
+  # and 0.18 m to its right. One slow walk, no sideways corrections (a correction step next to the cart lurches into
+  # it). SONIC coasts about 0.9 s after a stop at 0.2 m/s: the stop is predicted from it.
+  pick_stance: {xy_m: [-4.367, -1.8875], yaw_deg: 90.0, radius_m: 0.03, speed_mps: 0.2, max_walks: 1, coast_s: 0.9}
+  # Waypoint 0.26 m south of the pick stance, facing it: the walk from the start passes the cart at 0.4 m or more.
+  pick_approach: {xy_m: [-4.367, -2.1375], yaw_deg: 90.0, radius_m: 0.10, max_walks: 1, yaw_tol_deg: 180.0}
+  # Walk-by pick (b6._walk_take_and_carry): the robot walks up, takes the barrel on the way with at most a short pause,
+  # and walks on to the bin. The press stance faces west on the line y -1.867, which passes the barrel to its right.
+  pick_walk:
+    # yaw_deg: the real grasp heading (registered real grasp-time chest frames: 155, sd 10). The heading also keeps the
+    # reaching hand in view of the head camera and the forearm clear of the cart's handle bar.
+    yaw_deg: 155.0
+    ready_mode: real
+    forward_m: 0.40
+    lateral_m: 0.20
+    radius_m: 0.06
+    coast_s: 0.5
+    facing_rate_deg_s: 30.0
+    slow_from_m: 0.45
+    slow_speed_mps: 0.25
+    slowdown_per_s: 0.0  # 0: off (b6 passes None to walk_to)
+    aim_offset_m: [-0.078, 0.000]
+    aim_back_per_start_deg_m: 0.0015  # 1.5 mm back along 125 deg per degree of start yaw
+    aim_start_yaw_ref_deg: 170.0  # over this (b6._walk_take_and_carry)
+    step_if_off_m: 0.07  # the corrective step from this far past or across the stance (b6.PICK_STEP_M)
+    step_if_short_m: 0.10  # ... or this far short of it
+    settle_s: 0.0
+    still_max_s: 0.6
+    arrive_arm_still: true
+    anchor_offset_m: [0.08, 0.06]
+    ready_back_m: 0.10
+    ready_up_m: 0.03  # over the cart's rim while walking in (b6.READY_RIM_CLEAR_M)
+    raise_from_m: 1.6
+    raise_to_m: 0.15
+    ready_lower_from_m: 0.25
+    ready_lower_s: 0.9
+    learn_ready_bias: true  # SONIC's static offset of the raised arm, learned while it holds the pass pose on the walk in
+    pass_raise_min_m: 0.06  # the hand rides in at least 6 cm over the ready pose (SONIC's walking arm sags 4-10 cm)
+    raise_s: 0.6
+    lower_after_m: 0.0
+    lower_s: 1.2
+    carry_out: true
+    # The walk from the cart to the press stance (b6._walk_take_and_carry).
+    bin_walk: {slow_from_m: 0.45, slow_speed_mps: 0.25, slowdown_per_s: 0.0, aim_offset_m: [-0.015, 0.0],
+               yaw_tol_deg: 3.0, turn_timeout_s: 1.6, turn_after_corrections: true, settle_s: 0.25,
+               turn_step_s: 0.5, turn_calm_s: 0.25,
+               hold_facing_max_s: 1.2,
+               facing_rate_deg_s: 40.0,
+               stance: {xy_m: [-4.68, -1.915], yaw_deg: 178.0, along_tol_m: 0.06, radius_m: 0.07,
+                        support_ankle_max_m: 4.66, support_ankle_margin_m: 0.02, support_step: false,
+                        support_step_overshoot_m: 0.03},
+               face_travel: true, lead_deg: 12.0, lead_m: 0.6, lead_fade_m: 0.5}
+    # The grasp from the walk-by stop: slide in from the ready pose, close, lift.
+    grasp: {approach_speed_mps: 0.05, pregrasp_at_ready: true, approach_pause_m: 0.0, pregrasp_back_m: 0.06, pregrasp_up_m: 0.03, transit_line_mps: 0.07, correct_gain: 0.5,
+            correct_every: 15, close_s: 0.8, lift_speed_mps: 0.15, lift_settle_s: 0.0, slide_settle_s: 0.5,
+            transit_settle_s: 0.25, transit_min_s: 0.8, slide_from_plan: true, reaim_steps: 2, hold_s: 0.0, lift_m: 0.11,
+            slide_path_gain: 0.0, rebias_slide: true, open_loop: false,
+            lift_natural: true, deep_m: 0.03, close_cmd: [0.5, 0.5, 0.5, 0.5, 0.5, 0.0]}
+    draw_back_walking: {forward_m: 0.27, lateral_m: 0.00, base_z_m: 0.84, down_z_m: 0.76, seconds: 0.8, level_z_m: 0.94,
+                        level_s: 0.55, level_via: 3}
+    keep_lifted: false
+
+  end_after_release_s: 3.9  # the real demos end 3.9 s after the hand opens (median of 30)
+  real_arms:
+    start_s: 2.3  # standing transition at the start: the real demos stand 2.6 s before the first step (median, 30 demos)
+    start_left: {shoulder_pitch: 0.371, shoulder_roll: 0.151, shoulder_yaw: -0.075, elbow: -0.282, wrist_roll: -0.446, wrist_pitch: 0.018, wrist_yaw: 0.204}
+    start_right: {shoulder_pitch: 0.345, shoulder_roll: -0.108, shoulder_yaw: 0.071, elbow: -0.166, wrist_roll: 0.54, wrist_pitch: -0.12, wrist_yaw: 0.083}
+    reach_left: {shoulder_pitch: 0.296, shoulder_roll: 0.191, shoulder_yaw: 0.025, elbow: -0.39, wrist_roll: -0.351, wrist_pitch: -0.008, wrist_yaw: 0.19}
+    reach_right: {shoulder_pitch: 0.247, shoulder_roll: -0.126, shoulder_yaw: -0.11, elbow: -0.113, wrist_roll: 0.225, wrist_pitch: 0.08, wrist_yaw: 0.067}
+    end_s: 1.0
+    end_left: {shoulder_pitch: 0.321, shoulder_roll: 0.122, shoulder_yaw: -0.064, elbow: -0.336, wrist_roll: -0.396, wrist_pitch: -0.019, wrist_yaw: 0.238}
+    end_right: {shoulder_pitch: 0.299, shoulder_roll: -0.126, shoulder_yaw: 0.07, elbow: -0.179, wrist_roll: 0.549, wrist_pitch: -0.118, wrist_yaw: 0.144}
+    grasp_left: {shoulder_pitch: 0.311, shoulder_roll: 0.195, shoulder_yaw: 0.075, elbow: -0.403, wrist_roll: -0.342, wrist_pitch: 0.002, wrist_yaw: 0.187}
+    grasp_right: {shoulder_pitch: 0.146, shoulder_roll: -0.136, shoulder_yaw: -0.162, elbow: 0.084, wrist_roll: 0.216, wrist_pitch: 0.069, wrist_yaw: -0.115}
+  free_arm: {shoulder_pitch: 0.271, shoulder_roll: 0.146, shoulder_yaw: -0.045, elbow: -0.369, wrist_roll: -0.316, wrist_pitch: -0.052, wrist_yaw: 0.192}
+  object_radius_m: 0.033  # the 66 mm collider (build_report collision_radius_m)
+  grasp_retries: 2  # attempts after a failed one that left the barrel upright on an unmoved cart (b6._waste_state)
+  grasp_height_m: 0.155
+  approach_pause_m: 0.05
+  correct_gain: 0.7
+  correct_every: 50
+  approach_speed_mps: 0.03
+  pause_settle_s: 1.0
+  turn_rate_deg_s: 70.0
+  lift_m: 0.08  # the can's base 8 cm above the wire grid before the hand draws back over the cart's rim
+  lift_speed_mps: 0.10
+  lift_settle_s: 0.3
+  carry: {forward_m: 0.30, lateral_m: -0.15, settle_s: 0.3, speed_mps: 0.20}
+  walk_carry: {forward_m: 0.30, lateral_m: -0.10, base_z_m: 0.76}  # the real hold is 0.29 ahead, 0.10 right of the pelvis (30 demos)
+  # The press stance: pelvis within along_tol_m along the heading of x -4.72; outside it the press misses the lid opening.
+  bin_stance: {xy_m: [-4.72, -1.867], yaw_deg: 180.0, radius_m: 0.03, coast_s: 0.8, along_tol_m: 0.025}
+  # The left-foot press (expert.whole_body.step_reference): the ankle target on the pedal. Both arms keep their
+  # streamed pose through the press (the right one holds the can).
+  press:
+    # The plate stands 3.1 cm out of the bin front (x -5.026..-4.995 m, top 0.045 m); the sole-outline foot's toe
+    # (0.137 m ahead of the ankle) must land on that strip. SONIC lands the swing foot short of the reference, so the
+    # ankle target is past the plate's edge; the toe touches the bin's front wall by about 1 mm (see README).
+    ankle_x_m: -5.00
+    keep_settle: true
+    # Keep only the reference's last settle_keep_s of standing, in which SONIC enters streamed motion.
+    settle_keep_s: 0.25
+    # Heel line: 2 cm towards +y of the plate's middle (SONIC sets the foot about 2 cm to the -y side).
+    line_y_m: -1.928
+    step: {swing_height_m: 0.20, over_clearance_m: 0.16, touch_pitch_deg: 0.0, return_speed: 1.5, recover_s: 0.5,
+           shift_s: 0.4, press_com_fraction: 0.4}
+    ik: {pelvis_z_weight: 60.0}
+    align:
+      ankle_x_m: -4.70
+      tolerance_m: 0.25
+      overshoot_m: 0.03
+      hold_s: 0.3
+      step: {swing_height_m: 0.20, over_clearance_m: 0.10, touch_pitch_deg: 0.0, press_pitch_deg: 0.0,
+             heel_ground_penetration_m: 0.0, press_heel_lift_m: 0.0, press_pelvis_drop_m: 0.0,
+             press_com_fraction: 0.5, weight_forward_s: 0.5, touch_s: 0.3}
+  # The lid (sweep radius 0.252 m about its hinge at x -5.297, z 0.603) must miss the can as it opens: over x the
+  # sweep reaches z 0.603 + sqrt(0.252^2 - (x + 5.297)^2), 0.82 m at the can's back edge over the basket centre, below
+  # its base at release_m's 0.90 m. The hand holds the can forward with the elbow out as the real G1 does.
+  drop:
+    waist_turn_rad: 0.30
+    release_m: [-5.18, -1.988, 0.90]  # the can's base at the release: over the basket centre (world)
+    # press_shift: the predicted shift of the held can during the press (heading frame); the lift aims at release_m
+    # less this shift.
+    press_shift: {forward_m: 0.08, lateral_gain: 1.58, lateral_m: 0.059}
+    # The hand draws back as the fingers open, so the barrel's rim clears the opening hand.
+    release_pull_m: 0.05
+    release_pull_s: 0.15
+    margin_m: 0.01
+    can_radius_m: 0.041  # the barrel's rim (its widest)
+    hold_s: 3.0
+    release_after_s: 0.5
+    # lift_in_hold (b6._press_lift_drop): the real robot's order, the press with the can beside the bin, then the lift
+    # over the opening in the hold. false: the lift before the press (b6._press_and_drop).
+    lift_in_hold: true
+    # The can's base while the foot presses: beside the bin, its rim outside the lid's side so the opening lid misses it;
+    # at the walking hold's height so the barrel stays put while the foot presses.
+    beside_m: [-5.04, -1.698, 0.76]
+    # The can's base at the release when the lift is in the hold: about 12 cm over the rim, in front of the open lid.
+    release_low_m: [-5.16, -2.013, 0.74]
+  lid_closed_deg: 5.0
+  lid_open_deg: 60.0  # the fingers open over the bin only with the lid at least this open (else a notice, the can kept)
+
+episode:
+  max_duration_s: 120.0  # presses again after a missed one (b6.PRESS_RETRIES)
+
+qa:
+  movable_objects: [waste_can_001]

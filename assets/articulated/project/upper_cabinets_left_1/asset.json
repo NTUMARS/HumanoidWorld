@@ -1,0 +1,69 @@
+{
+  "id": "articulated:project:eai_upper_cabinets_left_1",
+  "type": "articulated",
+  "source": "User-provided EAI scan scan; exact door-front Gaussian subsets and baked textures; project-authored hollow cabinet, shelves, frame and colliding hinged doors",
+  "status": "integrated_fixture_validated_robot_opening_not_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/upper_cabinets_left_1/upper_cabinets_left_1.usda",
+    "left_front_texture": "assets/articulated/project/upper_cabinets_left_1/upper_cabinets_left_1_left_front.png",
+    "left_front_splats": "assets/bundles/user/eai_room_fridge_001/upper_cabinets/upper_cabinets_left_1_left_front.usdc",
+    "right_front_texture": "assets/articulated/project/upper_cabinets_left_1/upper_cabinets_left_1_right_front.png",
+    "right_front_splats": "assets/bundles/user/eai_room_fridge_001/upper_cabinets/upper_cabinets_left_1_right_front.usdc"
+  },
+  "body_names": [
+    "cabinet",
+    "left_door",
+    "right_door"
+  ],
+  "joint_names": [
+    "left_hinge",
+    "right_hinge"
+  ],
+  "source_asset": "scene:project:eai_room_fridge_001",
+  "authoring_config": "configs/scenes/eai_room_fridge_001.json",
+  "validation_document": "docs/3dgs_assets_pipeline/03_1_2_eai_upper_cabinets.md",
+  "geometry": {
+    "width_m": 1.19,
+    "height_m": 1.1,
+    "depth_m": 0.36,
+    "door_thickness_m_estimate": 0.018,
+    "wall_thickness_m_estimate": 0.018,
+    "shelves_z_local_m_estimate": [
+      0.37,
+      0.74
+    ],
+    "hinge_limits_deg": {
+      "left": [
+        -90,
+        0
+      ],
+      "right": [
+        0,
+        90
+      ]
+    }
+  },
+  "placement": {
+    "scene": "eai_room_fridge_001",
+    "position_m": [
+      -6.703,
+      -5.195,
+      1.5
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      -1.2
+    ]
+  },
+  "evidence": {
+    "build_report": "debug/outputs/eai_upper_cabinets_integration_build_20261016_214000/build_report.json",
+    "fixture_probe": "debug/outputs/eai_upper_cabinets_integration_build_20261016_214000/room_and_fridge_physics_probe.json",
+    "report": "debug/reports/eai_upper_cabinets_2026-10-16.md"
+  },
+  "limitations": [
+    "Cabinet dimensions and interior are scan/photo fits or estimates",
+    "Baked fronts do not preserve view-dependent Gaussian appearance",
+    "No handle or robot/PICO door-opening validation"
+  ]
+}

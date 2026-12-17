@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = """The EKRAR stand with one garment on it (task a4, 2026-12-02: "a garment hangs on the drying rack by the
+window"). The clothes task's rigid-collision adapter EKRAR_clothes_rigid.usda unchanged (body, mass, colliders, tube
+capsules, visuals), with the black linen garment's display deactivated: its Gaussian splats and proxy mesh carry no
+physics (no collision or mass schema), so the stand's body is the same. The green garment's splats stay; a task that
+simulates that garment (layout.add_garments) hides them at render time (rendering/garment_display.py)."""
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World" (
+    prepend references = @./EKRAR_clothes_rigid.usda@</World>
+)
+{
+    over "EKRAR"
+    {
+        over "BlackLinen" (
+            active = false
+        )
+        {
+        }
+    }
+}

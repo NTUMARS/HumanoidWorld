@@ -1,0 +1,593 @@
+{
+  "asset_id": "object:project:tufted_cushion_scan_001",
+  "owner_test": "0.8 kg load, 8 cm across, on the middle: about 4 cm",
+  "cover_n_per_m": null,
+  "plate": {
+    "mass_kg": 0.8,
+    "diameter_m": 0.08
+  },
+  "dt_s": 0.000625,
+  "vbd_iterations": 5,
+  "coupling_iterations": 1,
+  "settle_s": 3.0,
+  "target_compression_m": 0.04,
+  "young_for_target_pa": 421.0167964744434,
+  "rows": [
+    {
+      "young_pa": 360.0,
+      "plate_through": false,
+      "free_middle_top_m": 0.05888334661722183,
+      "plate_bottom_m": 0.017437685281038284,
+      "compression_m": 0.04344566133618355,
+      "settled_max_speed_mps": 0.0016970140859484673,
+      "free_trace": [
+        {
+          "t": 0.2,
+          "middle_top_m": 0.05881006643176079,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.06884264200925827
+        },
+        {
+          "t": 0.4,
+          "middle_top_m": 0.058707091957330704,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.01390760112553835
+        },
+        {
+          "t": 0.6,
+          "middle_top_m": 0.0587540939450264,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0300708319991827
+        },
+        {
+          "t": 0.8,
+          "middle_top_m": 0.058784179389476776,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.008222882635891438
+        },
+        {
+          "t": 1.0,
+          "middle_top_m": 0.05880830064415932,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.008168509230017662
+        },
+        {
+          "t": 1.2,
+          "middle_top_m": 0.058826446533203125,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.005228033754974604
+        },
+        {
+          "t": 1.4,
+          "middle_top_m": 0.05884014070034027,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0012839242117479444
+        },
+        {
+          "t": 1.6,
+          "middle_top_m": 0.05885089561343193,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0011564923916012049
+        },
+        {
+          "t": 1.8,
+          "middle_top_m": 0.05885923653841019,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.000801189336925745
+        },
+        {
+          "t": 2.0,
+          "middle_top_m": 0.05886576697230339,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0007665224256925285
+        },
+        {
+          "t": 2.2,
+          "middle_top_m": 0.058871060609817505,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0007273218361660838
+        },
+        {
+          "t": 2.4,
+          "middle_top_m": 0.05887515842914581,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0008276465232484043
+        },
+        {
+          "t": 2.6,
+          "middle_top_m": 0.05887851491570473,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0011620863806456327
+        },
+        {
+          "t": 2.8,
+          "middle_top_m": 0.05888114497065544,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0010745362378656864
+        },
+        {
+          "t": 3.0,
+          "middle_top_m": 0.05888334661722183,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.001171114738099277
+        }
+      ],
+      "loaded_trace": [
+        {
+          "t": 0.2,
+          "middle_top_m": 0.01536137517541647,
+          "plate_bottom_m": 0.016549380496144295,
+          "max_speed_mps": 0.5399928689002991
+        },
+        {
+          "t": 0.4,
+          "middle_top_m": 0.016292601823806763,
+          "plate_bottom_m": 0.017970070242881775,
+          "max_speed_mps": 0.3285478353500366
+        },
+        {
+          "t": 0.6,
+          "middle_top_m": 0.01981632597744465,
+          "plate_bottom_m": 0.021788062527775764,
+          "max_speed_mps": 0.14296166598796844
+        },
+        {
+          "t": 0.8,
+          "middle_top_m": 0.01250618975609541,
+          "plate_bottom_m": 0.014482006430625916,
+          "max_speed_mps": 0.07076333463191986
+        },
+        {
+          "t": 1.0,
+          "middle_top_m": 0.018217772245407104,
+          "plate_bottom_m": 0.020204711705446243,
+          "max_speed_mps": 0.030946843326091766
+        },
+        {
+          "t": 1.2,
+          "middle_top_m": 0.013825399801135063,
+          "plate_bottom_m": 0.01581623964011669,
+          "max_speed_mps": 0.011319915764033794
+        },
+        {
+          "t": 1.4,
+          "middle_top_m": 0.016683390364050865,
+          "plate_bottom_m": 0.018669437617063522,
+          "max_speed_mps": 0.0045553469099104404
+        },
+        {
+          "t": 1.6,
+          "middle_top_m": 0.014823712408542633,
+          "plate_bottom_m": 0.016807103529572487,
+          "max_speed_mps": 0.02769390679895878
+        },
+        {
+          "t": 1.8,
+          "middle_top_m": 0.015901057049632072,
+          "plate_bottom_m": 0.017878400161862373,
+          "max_speed_mps": 0.002848217962309718
+        },
+        {
+          "t": 2.0,
+          "middle_top_m": 0.015269690193235874,
+          "plate_bottom_m": 0.017245570197701454,
+          "max_speed_mps": 0.0024236347526311874
+        },
+        {
+          "t": 2.2,
+          "middle_top_m": 0.015588085167109966,
+          "plate_bottom_m": 0.017559565603733063,
+          "max_speed_mps": 0.0019885324873030186
+        },
+        {
+          "t": 2.4,
+          "middle_top_m": 0.015427706763148308,
+          "plate_bottom_m": 0.0173957459628582,
+          "max_speed_mps": 0.0014360552886500955
+        },
+        {
+          "t": 2.6,
+          "middle_top_m": 0.015487942844629288,
+          "plate_bottom_m": 0.01745276153087616,
+          "max_speed_mps": 0.0011478228261694312
+        },
+        {
+          "t": 2.8,
+          "middle_top_m": 0.015490925870835781,
+          "plate_bottom_m": 0.01745537668466568,
+          "max_speed_mps": 0.0007573317270725965
+        },
+        {
+          "t": 3.0,
+          "middle_top_m": 0.015474855899810791,
+          "plate_bottom_m": 0.017437685281038284,
+          "max_speed_mps": 0.0016970140859484673
+        }
+      ]
+    },
+    {
+      "young_pa": 440.0,
+      "plate_through": false,
+      "free_middle_top_m": 0.06023464351892471,
+      "plate_bottom_m": 0.023205211386084557,
+      "compression_m": 0.03902943213284016,
+      "settled_max_speed_mps": 0.005333000794053078,
+      "free_trace": [
+        {
+          "t": 0.2,
+          "middle_top_m": 0.05993648245930672,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.044018298387527466
+        },
+        {
+          "t": 0.4,
+          "middle_top_m": 0.05996066704392433,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.011172283440828323
+        },
+        {
+          "t": 0.6,
+          "middle_top_m": 0.06004776433110237,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.003189133945852518
+        },
+        {
+          "t": 0.8,
+          "middle_top_m": 0.060101307928562164,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0039724623784422874
+        },
+        {
+          "t": 1.0,
+          "middle_top_m": 0.060129329562187195,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.01317583117634058
+        },
+        {
+          "t": 1.2,
+          "middle_top_m": 0.060152601450681686,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.007889790460467339
+        },
+        {
+          "t": 1.4,
+          "middle_top_m": 0.06017011031508446,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0016384340124204755
+        },
+        {
+          "t": 1.6,
+          "middle_top_m": 0.060185592621564865,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.006357536185532808
+        },
+        {
+          "t": 1.8,
+          "middle_top_m": 0.0601959303021431,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.011730498634278774
+        },
+        {
+          "t": 2.0,
+          "middle_top_m": 0.060205236077308655,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0011820374056696892
+        },
+        {
+          "t": 2.2,
+          "middle_top_m": 0.06021365895867348,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0008792455191724002
+        },
+        {
+          "t": 2.4,
+          "middle_top_m": 0.06022052839398384,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0008308867109008133
+        },
+        {
+          "t": 2.6,
+          "middle_top_m": 0.06022629141807556,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.001199093647301197
+        },
+        {
+          "t": 2.8,
+          "middle_top_m": 0.06023087725043297,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0009689824073575437
+        },
+        {
+          "t": 3.0,
+          "middle_top_m": 0.06023464351892471,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0011197333224117756
+        }
+      ],
+      "loaded_trace": [
+        {
+          "t": 0.2,
+          "middle_top_m": 0.0027437747921794653,
+          "plate_bottom_m": 0.004650197923183441,
+          "max_speed_mps": 0.08994365483522415
+        },
+        {
+          "t": 0.4,
+          "middle_top_m": 0.03310653567314148,
+          "plate_bottom_m": 0.034980423748493195,
+          "max_speed_mps": 0.08178458362817764
+        },
+        {
+          "t": 0.6,
+          "middle_top_m": 0.015959611162543297,
+          "plate_bottom_m": 0.017902592197060585,
+          "max_speed_mps": 0.08423413336277008
+        },
+        {
+          "t": 0.8,
+          "middle_top_m": 0.023420818150043488,
+          "plate_bottom_m": 0.025399303063750267,
+          "max_speed_mps": 0.0742652416229248
+        },
+        {
+          "t": 1.0,
+          "middle_top_m": 0.020931687206029892,
+          "plate_bottom_m": 0.022904595360159874,
+          "max_speed_mps": 0.03963083773851395
+        },
+        {
+          "t": 1.2,
+          "middle_top_m": 0.021020591259002686,
+          "plate_bottom_m": 0.022998502478003502,
+          "max_speed_mps": 0.021215973421931267
+        },
+        {
+          "t": 1.4,
+          "middle_top_m": 0.021674692630767822,
+          "plate_bottom_m": 0.023650256916880608,
+          "max_speed_mps": 0.009465424343943596
+        },
+        {
+          "t": 1.6,
+          "middle_top_m": 0.02094907872378826,
+          "plate_bottom_m": 0.02290351130068302,
+          "max_speed_mps": 0.025432655587792397
+        },
+        {
+          "t": 1.8,
+          "middle_top_m": 0.021530883386731148,
+          "plate_bottom_m": 0.023484664037823677,
+          "max_speed_mps": 0.009169604629278183
+        },
+        {
+          "t": 2.0,
+          "middle_top_m": 0.02116665430366993,
+          "plate_bottom_m": 0.023120654746890068,
+          "max_speed_mps": 0.003353109583258629
+        },
+        {
+          "t": 2.2,
+          "middle_top_m": 0.021352175623178482,
+          "plate_bottom_m": 0.023302486166357994,
+          "max_speed_mps": 0.01847177743911743
+        },
+        {
+          "t": 2.4,
+          "middle_top_m": 0.02126043662428856,
+          "plate_bottom_m": 0.023204011842608452,
+          "max_speed_mps": 0.0025543400552123785
+        },
+        {
+          "t": 2.6,
+          "middle_top_m": 0.02128649316728115,
+          "plate_bottom_m": 0.02322344295680523,
+          "max_speed_mps": 0.0022983464878052473
+        },
+        {
+          "t": 2.8,
+          "middle_top_m": 0.02128359116613865,
+          "plate_bottom_m": 0.023213082924485207,
+          "max_speed_mps": 0.0021652558352798223
+        },
+        {
+          "t": 3.0,
+          "middle_top_m": 0.02128169871866703,
+          "plate_bottom_m": 0.023205211386084557,
+          "max_speed_mps": 0.005333000794053078
+        }
+      ]
+    },
+    {
+      "young_pa": 600.0,
+      "plate_through": false,
+      "free_middle_top_m": 0.062144722789525986,
+      "plate_bottom_m": 0.03121197037398815,
+      "compression_m": 0.032932752415537836,
+      "settled_max_speed_mps": 0.020006410777568817,
+      "free_trace": [
+        {
+          "t": 0.2,
+          "middle_top_m": 0.06174652650952339,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.1097939983010292
+        },
+        {
+          "t": 0.4,
+          "middle_top_m": 0.062007319182157516,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.015588019043207169
+        },
+        {
+          "t": 0.6,
+          "middle_top_m": 0.062044717371463776,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.03606884554028511
+        },
+        {
+          "t": 0.8,
+          "middle_top_m": 0.062064845114946365,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.004064079839736223
+        },
+        {
+          "t": 1.0,
+          "middle_top_m": 0.062085602432489395,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.006631600204855204
+        },
+        {
+          "t": 1.2,
+          "middle_top_m": 0.062101323157548904,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.00755448080599308
+        },
+        {
+          "t": 1.4,
+          "middle_top_m": 0.06211334839463234,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.003464318346232176
+        },
+        {
+          "t": 1.6,
+          "middle_top_m": 0.06212193891406059,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0033131015952676535
+        },
+        {
+          "t": 1.8,
+          "middle_top_m": 0.06212988495826721,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0021647587418556213
+        },
+        {
+          "t": 2.0,
+          "middle_top_m": 0.062136270105838776,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.001795348827727139
+        },
+        {
+          "t": 2.2,
+          "middle_top_m": 0.06214112788438797,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0018993844278156757
+        },
+        {
+          "t": 2.4,
+          "middle_top_m": 0.06214490160346031,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.0019107359694316983
+        },
+        {
+          "t": 2.6,
+          "middle_top_m": 0.062147416174411774,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.004262424074113369
+        },
+        {
+          "t": 2.8,
+          "middle_top_m": 0.062146447598934174,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.002929765498265624
+        },
+        {
+          "t": 3.0,
+          "middle_top_m": 0.062144722789525986,
+          "plate_bottom_m": null,
+          "max_speed_mps": 0.010995195247232914
+        }
+      ],
+      "loaded_trace": [
+        {
+          "t": 0.2,
+          "middle_top_m": 0.01245797984302044,
+          "plate_bottom_m": 0.014381397515535355,
+          "max_speed_mps": 0.044211823493242264
+        },
+        {
+          "t": 0.4,
+          "middle_top_m": 0.03763837739825249,
+          "plate_bottom_m": 0.03953886777162552,
+          "max_speed_mps": 0.13489176332950592
+        },
+        {
+          "t": 0.6,
+          "middle_top_m": 0.028027474880218506,
+          "plate_bottom_m": 0.029998259618878365,
+          "max_speed_mps": 0.10300742089748383
+        },
+        {
+          "t": 0.8,
+          "middle_top_m": 0.02825077995657921,
+          "plate_bottom_m": 0.030225662514567375,
+          "max_speed_mps": 0.04719311743974686
+        },
+        {
+          "t": 1.0,
+          "middle_top_m": 0.030651431530714035,
+          "plate_bottom_m": 0.032626956701278687,
+          "max_speed_mps": 0.009669209830462933
+        },
+        {
+          "t": 1.2,
+          "middle_top_m": 0.02847842499613762,
+          "plate_bottom_m": 0.03045244701206684,
+          "max_speed_mps": 0.005435477010905743
+        },
+        {
+          "t": 1.4,
+          "middle_top_m": 0.029537931084632874,
+          "plate_bottom_m": 0.03150755912065506,
+          "max_speed_mps": 0.007355493493378162
+        },
+        {
+          "t": 1.6,
+          "middle_top_m": 0.029247384518384933,
+          "plate_bottom_m": 0.031209954991936684,
+          "max_speed_mps": 0.004337511491030455
+        },
+        {
+          "t": 1.8,
+          "middle_top_m": 0.029173536226153374,
+          "plate_bottom_m": 0.031130628660321236,
+          "max_speed_mps": 0.0017076522344723344
+        },
+        {
+          "t": 2.0,
+          "middle_top_m": 0.029323671013116837,
+          "plate_bottom_m": 0.03127326816320419,
+          "max_speed_mps": 0.005189922638237476
+        },
+        {
+          "t": 2.2,
+          "middle_top_m": 0.029220085591077805,
+          "plate_bottom_m": 0.03116714395582676,
+          "max_speed_mps": 0.0063389684073626995
+        },
+        {
+          "t": 2.4,
+          "middle_top_m": 0.029269076883792877,
+          "plate_bottom_m": 0.03121352754533291,
+          "max_speed_mps": 0.010281008668243885
+        },
+        {
+          "t": 2.6,
+          "middle_top_m": 0.029255462810397148,
+          "plate_bottom_m": 0.03119599260389805,
+          "max_speed_mps": 0.006202410906553268
+        },
+        {
+          "t": 2.8,
+          "middle_top_m": 0.029246976599097252,
+          "plate_bottom_m": 0.031183810904622078,
+          "max_speed_mps": 0.033333782106637955
+        },
+        {
+          "t": 3.0,
+          "middle_top_m": 0.02928127907216549,
+          "plate_bottom_m": 0.03121197037398815,
+          "max_speed_mps": 0.020006410777568817
+        }
+      ]
+    }
+  ]
+}

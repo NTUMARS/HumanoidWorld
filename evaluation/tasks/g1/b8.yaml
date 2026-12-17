@@ -1,0 +1,28 @@
+# b8 table wipe. plain: per-seed inputs under configs/examples/b8_policy_evaluation/plain50_inputs/<seed>/.
+# A-E: main's B8 suite (seeds 200-499, configs/examples/b8_generalization_plan.json, main debug/tasks/b8/README.md
+# "Generalization seed plan"), materialized once by evaluation/runners/b8_generalization_prepare.py into
+# cache/b8_generalization/manifest.json. E: the five A20 rooms (003 / 080 / 085 and kosmo 079 / 002 for the original 064 / 088;
+# rooms only from the 25 kosmo_assets environments), ten cases each.
+id: b8
+robot: g1
+task_config: configs/tasks/b8.yaml
+scene: eai_room_fridge_001
+assets: [runtime_g1, scene:eai_room_fridge_001, task:b8, rooms:a20b5_e]
+runner:
+  kind: queue
+  plain: evaluation/runners/b8_policy_eval.py --policy {policy} --seed {seed} --budget-s 60 --task-config configs/examples/b8_policy_evaluation/plain50_inputs/{seed}/b8.yaml --effects configs/examples/b8_policy_evaluation/plain50_inputs/{seed}/effects.json --output {output}
+  generalization: evaluation/runners/b8_policy_eval.py --policy {policy} --seed {seed} --budget-s 60 --generalization-manifest cache/b8_generalization/manifest.json --generalization-case {name} --output {output}
+seeds: {plain: 101, generalization: 200}
+budget_s: 60
+reference_policy: FLASH/b8_b512_s12000
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+prepare:  # the 300 A-E inputs (skipped when the manifest exists); E also needs the A20 / B5 room collision layers
+- {categories: [A, B, C, D, E], run: evaluation/runners/b8_generalization_prepare.py --runtime --output cache/b8_generalization --if-missing}
+- {categories: [E], run: evaluation/runners/fetch_humanworld_collisions.py}
+- {categories: [E], run: evaluation/runners/basket_generalization_scenes.py --collision-only --task all}
+train:  # the expert data for training (evaluation/train.py --task b8); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/b8-table-wipe
+  revision: 3b2e6180508f84f70fda8b33cd3e41c14225f0b5
+  episodes: '0:100'
+  contract: g1_sonic_dfx6
+  baseline: {policy: flash, steps: 12000, batch_size: 512, seed: 42}

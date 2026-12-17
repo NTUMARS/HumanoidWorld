@@ -1,0 +1,103 @@
+{
+  "task": "example_transfer_basket",
+  "catalog_task": "A20",
+  "models": [
+    "GR00TBasket/basket_trimv2_step2000",
+    "PsiZero/basket_trimv2_step2000"
+  ],
+  "rollouts_per_model": 8,
+  "total_planned_rollouts": 16,
+  "time_budget_sim_seconds": 60,
+  "base_state": "data/example_transfer_basket/20261109_current_model_01/episodes/000/attempt_15/episode",
+  "conditions": {
+    "basket_position": {
+      "reference": "World-axis offsets from the nominal basket and source-table center",
+      "nominal_xy_m": [-2.50, -4.25],
+      "axis_offset_cm": 10.0,
+      "diagonal_offset_per_axis_cm": 4.5,
+      "support_pose": "At the 10 cm axis offsets, raise the outer side of the basket slightly so its base can settle on the glass and steel rim."
+    }
+  },
+  "cases": [
+    {
+      "id": "B21",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [-10.0, 0.0],
+      "absolute_xy_m": [-2.60, -4.25],
+      "basket_support_pose": {
+        "z_m": 0.5729066681221053,
+        "quat_xyzw": [0.0, 0.01439466179436654, 0.0, 0.999896391488551]
+      },
+      "policy_seed": 200
+    },
+    {
+      "id": "B22",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [10.0, 0.0],
+      "absolute_xy_m": [-2.40, -4.25],
+      "basket_support_pose": {
+        "z_m": 0.5729066068295492,
+        "quat_xyzw": [0.0, -0.01439434737582339, 0.0, 0.9998963960149192]
+      },
+      "policy_seed": 200
+    },
+    {
+      "id": "B23",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [0.0, -10.0],
+      "absolute_xy_m": [-2.50, -4.35],
+      "basket_support_pose": {
+        "z_m": 0.5729066068295492,
+        "quat_xyzw": [-0.014394347375823487, 0.0, 0.0, 0.9998963960149192]
+      },
+      "policy_seed": 200
+    },
+    {
+      "id": "B24",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [0.0, 10.0],
+      "absolute_xy_m": [-2.50, -4.15],
+      "basket_support_pose": {
+        "z_m": 0.5729066681221053,
+        "quat_xyzw": [0.01439466179436651, 0.0, 0.0, 0.999896391488551]
+      },
+      "policy_seed": 200
+    },
+    {
+      "id": "B25",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [-4.5, -4.5],
+      "absolute_xy_m": [-2.545, -4.295],
+      "policy_seed": 200
+    },
+    {
+      "id": "B26",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [-4.5, 4.5],
+      "absolute_xy_m": [-2.545, -4.205],
+      "policy_seed": 200
+    },
+    {
+      "id": "B27",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [4.5, -4.5],
+      "absolute_xy_m": [-2.455, -4.295],
+      "policy_seed": 200
+    },
+    {
+      "id": "B28",
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [4.5, 4.5],
+      "absolute_xy_m": [-2.455, -4.205],
+      "policy_seed": 200
+    }
+  ]
+}

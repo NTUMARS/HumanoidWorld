@@ -1,0 +1,66 @@
+{
+  "id": "articulated:project:eai_black_office_chair_001",
+  "type": "articulated",
+  "source": "User-supplied interactive_assets collection, interactive_assets/black_chair.zip",
+  "source_package": {
+    "archive_path": "interactive_assets/black_chair.zip",
+    "archive_sha256": "3131250476e3ce2a7f695063c5b414f4cf5c375d035d0a0a7a7c8ba761a0362e",
+    "bundle_path": "assets/bundles/user/eai_black_office_chair_001"
+  },
+  "license_status": "CC-BY-4.0",
+  "status": "framework_integrated_contact_unqualified",
+  "files": {
+    "visual_usd": "assets/bundles/user/eai_black_office_chair_001/chair/chair.usda",
+    "collision_usd": "assets/bundles/user/eai_black_office_chair_001/chair/motion/chair_with_collisions.usda",
+    "physics_parameters": "assets/bundles/user/eai_black_office_chair_001/chair/motion/parameters.json",
+    "rig_parameters": "assets/bundles/user/eai_black_office_chair_001/chair/motion/rig.json",
+    "collision_geometry": "assets/bundles/user/eai_black_office_chair_001/chair/motion/full_collisions.json",
+    "source_controller": "assets/bundles/user/eai_black_office_chair_001/chair/chair_dynamics.py",
+    "source_loader": "assets/bundles/user/eai_black_office_chair_001/chair/load_physics.py",
+    "package_manifest": "assets/bundles/user/eai_black_office_chair_001/chair/manifest.json",
+    "source_readme": "assets/bundles/user/eai_black_office_chair_001/chair/README.md",
+    "import_provenance": "assets/bundles/user/interactive_assets_20261101/import_manifest.json",
+    "newton_usd": "assets/articulated/project/eai_black_office_chair_001/office_chair.usda",
+    "adapter_generator": "infra/assets/office_chair_adapter.py",
+    "adapter_provenance": "assets/articulated/project/eai_black_office_chair_001/adapter_provenance.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "evidence": "Source chair README and USD metadata; original scan scale is retained."
+  },
+  "physics": {
+    "body_type": "articulated_rigid_source",
+    "runtime_integration": "shared_articulated_usd",
+    "parameter_status": "Source modelling assumptions, not measured calibration"
+  },
+  "limitations": [
+    "Source geometry, textures and source files are unchanged; offline USD adapter authors source-model masses and passive joints.",
+    "Source sliding friction 0.75, central swivel friction 18 Nm and damping 25 Nms/rad are reference estimates, not measured calibration.",
+    "B5 replaces the earlier NVIDIA chair. Robot grasp, retention and under-table push remain physically unqualified."
+  ],
+  "related_assets": [
+    "object:project:office_chair_scan_001"
+  ],
+  "interaction": {
+    "root_body": "Base",
+    "grasp_body": "Base/SeatPivot",
+    "task_frame_in_grasp_body": {
+      "position_m": [
+        -0.007063931364322571,
+        0.007648499561284614,
+        -0.30307051753997816
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    "front_axis_source": "+Y",
+    "task_front_axis": "+X",
+    "passive_hinges": 16,
+    "mass_kg": 12.0
+  }
+}

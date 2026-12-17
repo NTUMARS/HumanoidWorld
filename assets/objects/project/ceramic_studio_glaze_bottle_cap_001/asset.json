@@ -1,0 +1,90 @@
+{
+  "id": "object:project:ceramic_studio_glaze_bottle_cap_001",
+  "type": "object",
+  "source": "Procedural 60 mm ribbed screw cap of the studio glaze bottles (project-authored)",
+  "status": "registered_rigid_convex_proxy_screw_coupling_task_owned_robot_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_studio_glaze_bottle_cap_001/glaze_bottle_cap.usda",
+    "builder": "assets/objects/project/ceramic_studio_glaze_bottle_001/build_usd.py",
+    "build_report": "assets/objects/project/ceramic_studio_glaze_bottle_cap_001/build_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "skirt bottom centre; local +Z is the cap axis"
+  },
+  "geometry": {
+    "radius_m": 0.03,
+    "height_m": 0.02,
+    "ribs": 60,
+    "seated_origin_height_m": 0.1185,
+    "top_height_seated_m": 0.1385,
+    "seated_origin_height_by_bottle_m": {
+      "object:project:ceramic_studio_glaze_bottle_001": 0.1185,
+      "object:project:ceramic_studio_glaze_bottle_002": 0.1585
+    },
+    "visual_shell": {
+      "wall_m": 0.0012,
+      "top_plate_m": 0.0025,
+      "liner_m": 0.002,
+      "inner_radius_m": 0.0288,
+      "thread_crest_radius_m": 0.027800000000000002
+    }
+  },
+  "appearance": {
+    "cap": "orange polypropylene, 60 ribs; a hollow shell (visual): 1.2 mm skirt wall, 2.5 mm top plate, two-start internal thread matching the 500 mL bottle finish",
+    "liner": "white 2 mm liner disc under the top plate",
+    "tick": "white radial tick on the top along +X (shows the turn)",
+    "note": "2026-11-05 night: visual meshes only; the collider (solid 24-sided prism), mass and inertia unchanged"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.015,
+    "collision": "24-sided prism (circumscribed)",
+    "friction": 1.0,
+    "torsional_friction_m": 0.01,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "collision_approximation": "authored",
+    "placement": "add_instances",
+    "runtime_generation": false
+  },
+  "pairs_with": [
+    "object:project:ceramic_studio_glaze_bottle_001",
+    "object:project:ceramic_studio_glaze_bottle_002"
+  ],
+  "thread": {
+    "object:project:ceramic_studio_glaze_bottle_001": {
+      "turns_to_seat": 1.0,
+      "lead_m": 0.0035,
+      "seat_height_m": 0.1185,
+      "mouth_height_m": 0.122
+    },
+    "object:project:ceramic_studio_glaze_bottle_002": {
+      "turns_to_seat": 0.15,
+      "lead_m": 0.0035,
+      "seat_height_m": 0.1585,
+      "mouth_height_m": 0.159025
+    },
+    "note": "cap origin heights above the bottle origin; the unscrewed cap rests at mouth_height_m; the task config owns the thread"
+  },
+  "limitations": [
+    "Procedural asset authored for the H2 + Sharpa bottle-cap task (2026-11-04); not a scanned product.",
+    "The thread is the task-owned virtual screw coupling (part = cap, receptacle = bottle), not geometry."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "object:project:parcel_light_grip_001",
+  "type": "object",
+  "source": "Poly Haven Cardboard Box 01 by Rahul Chaudhary; https://polyhaven.com/a/cardboard_box_01",
+  "license": "CC0-1.0; https://polyhaven.com/license",
+  "status": "cpu_composition_verified_robot_handling_unverified",
+  "files": {
+    "usd": "assets/objects/project/parcel_light_grip_001/parcel.usda",
+    "newton_usd": "assets/objects/project/parcel_light_grip_001/parcel.usda",
+    "source_usd": "assets/objects/project/sculpture_parcel_001/source/cardboard_box_01_2k.usdc",
+    "source_manifest": "assets/objects/project/sculpture_parcel_001/source_manifest.json",
+    "build_report": "assets/objects/project/parcel_light_grip_001/build_report.json",
+    "builder": "infra/assets/prepare_sculpture_parcel.py"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "geometry": {
+    "size_m": [
+      0.32,
+      0.4,
+      0.44
+    ],
+    "source_adaptation": "Target carton bounds; original Poly Haven source reused"
+  },
+  "physics": {
+    "mass_kg": 0.6,
+    "mass_basis": "C5 demo setting, 2026-11-05; not a measured real parcel",
+    "collision": "Enclosing 32 x 40 x 44 cm parcel",
+    "static_friction": 1.2,
+    "dynamic_friction": 1.2,
+    "restitution": 0.0
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  },
+  "limitations": [
+    "No robot grasp, lift, retention or placement validation yet",
+    "An enclosing box approximates the worn source mesh",
+    "Payloads are local; no HF distribution release has been made"
+  ],
+  "notes": "Lighter, higher-friction variant of sculpture_parcel_012. Same dimensions and immutable Poly Haven visual source; no duplicated texture payload."
+}

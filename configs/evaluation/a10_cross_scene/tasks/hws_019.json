@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "id": "trolley_push",
+  "instruction": "Walk naturally to the purple platform trolley with open hands, approach its handle slowly and directly, grasp with both hands, then push straight until the platform is alongside the cardboard box ahead and to the side, stop, open both hands and withdraw slightly from the handle.",
+  "scene": "hws_019",
+  "physics_profile": "trolley_scan_contact",
+  "layout": {
+    "keep_articulated": true,
+    "robot_start": {
+      "position_xy_m": [
+        -5.635631985904841,
+        7.9179013105636065
+      ],
+      "yaw_deg": 49.998934771371545
+    },
+    "add_instances": [
+      {
+        "name": "trolley",
+        "asset_id": "articulated:project:scan_platform_trolley_1106",
+        "loader": "articulated_usd",
+        "collision_approximation": "authored",
+        "position_m": [
+          -4.414308467713198,
+          9.373363046203533,
+          0.002
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          49.99893477137155
+        ]
+      }
+    ],
+    "add_fixed_objects": [
+      {
+        "name": "alignment_box",
+        "asset_id": "object:project:parcel_light_grip_001",
+        "loader": "rigid_usd",
+        "position_m": [
+          -3.1005619689498642,
+          9.772199023752052,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          49.99893477137155
+        ]
+      }
+    ]
+  },
+  "randomization": {
+    "L1": {
+      "objects": {
+        "trolley": {
+          "xy_m": [
+            0.02,
+            0.02
+          ],
+          "yaw_deg": 2.0
+        }
+      }
+    },
+    "L3": {
+      "robot": {
+        "xy_m": [
+          0.03,
+          0.03
+        ],
+        "yaw_deg": 3.0
+      }
+    }
+  },
+  "expert": {
+    "hands": [
+      "left",
+      "right"
+    ],
+    "stance_lateral_offset_m": 0.0,
+    "speed_mps": 0.45,
+    "push_speed_mps": 0.45,
+    "approach_locomotion_mode": 1,
+    "push_locomotion_mode": 1,
+    "extra_swing_lift_m": 0.04,
+    "swing_reference_height_m": 0.06,
+    "swing_reference_ramp_s": 0.08,
+    "dock_behind_handle_m": 0.36,
+    "approach_max_walks": 1,
+    "approach_coast_m": 0.15,
+    "approach_straight_segment": true,
+    "approach_face_travel": false,
+    "start_arm_posture": {
+      "wrist_roll": 1.4,
+      "wrist_pitch": 0.0,
+      "wrist_yaw": 0.0
+    },
+    "native_empty_hand_walk": false,
+    "empty_arm_transition_s": 0.6,
+    "arm_ready_distance_m": 0.55,
+    "arm_ready_s": 0.8,
+    "arm_ready_posture": {
+      "shoulder_pitch": 0.5,
+      "shoulder_roll": 0.15,
+      "shoulder_yaw": 0.0,
+      "elbow": -0.4,
+      "wrist_roll": 1.4,
+      "wrist_pitch": 0.0,
+      "wrist_yaw": 0.0
+    },
+    "align_waist_to_trolley": true,
+    "interaction_waist_pitch_rad": 0.1,
+    "interaction_waist_roll_rad": 0.0,
+    "grip_axis_weight": 0.3,
+    "stance_settle_s": 0.8,
+    "pregrasp_s": 2.8,
+    "pregrasp_settle_s": 0.4,
+    "approach_radius_m": 0.06,
+    "approach_settle_s": 1.5,
+    "approach_face_goal_within_m": 0.7,
+    "free_arm_posture": {
+      "shoulder_pitch": 0.2,
+      "shoulder_roll": 0.1,
+      "shoulder_yaw": 0.0,
+      "elbow": 1.0,
+      "wrist_roll": 0.0,
+      "wrist_pitch": 0.0,
+      "wrist_yaw": 0.0
+    },
+    "reach_s": 2.0,
+    "pregrasp_retreat_m": 0.04,
+    "closure_s": 1.4,
+    "grip_finish_s": 0.6,
+    "complete_power_grasp": false,
+    "closure_preload_fraction": 0.03,
+    "closure_settle_s": 0.4,
+    "contact_closure_step": 0.01,
+    "contact_closure_step_s": 0.18,
+    "enclosure_settle_s": 0.6,
+    "closure_command": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.0
+    ],
+    "alignment_reference": "alignment_box",
+    "push_force_link": "wrist_roll_link",
+    "push_speed_filter_s": 0.1,
+    "push_velocity_time_constant_s": 0.15,
+    "steering_heading_time_constant_s": 0.2,
+    "steering_lookahead_m": 0.35,
+    "steering_filter_s": 0.08,
+    "grasp_pose_guidance": true,
+    "stop_target_blend_s": 0.4,
+    "push_gap_gain_n_per_m": 100.0,
+    "stop_velocity_time_constant_s": 0.15,
+    "stop_position_time_constant_s": 0.3,
+    "push_gap_m": 0.48,
+    "final_stand_s": 2.5,
+    "release_unload_s": 0.4,
+    "release_open_s": 0.6,
+    "release_open_timeout_s": 1.5,
+    "release_withdraw_s": 0.4,
+    "release_final_stand_s": 0.4,
+    "review_cameras": {
+      "overview": {
+        "anchor": "pelvis",
+        "eye_offset_m": [
+          0.8,
+          1.15,
+          0.55
+        ],
+        "target_offset_m": [
+          -0.25,
+          0.0,
+          -0.15
+        ]
+      },
+      "grip": {
+        "anchor": "handle",
+        "eye_offset_m": [
+          0.55,
+          0.45,
+          0.25
+        ],
+        "target_offset_m": [
+          0.0,
+          0.0,
+          -0.015
+        ]
+      }
+    }
+  },
+  "success": {
+    "distance_tolerance_m": 0.05,
+    "lateral_tolerance_m": 0.08,
+    "stopped_speed_mps": 0.03
+  },
+  "episode": {
+    "max_duration_s": 60
+  },
+  "qa": {
+    "movable_objects": [
+      "trolley"
+    ]
+  }
+}

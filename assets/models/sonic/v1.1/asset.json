@@ -1,0 +1,17 @@
+{
+  "id": "model:sonic:v1.1",
+  "type": "model",
+  "source": "Existing delivered SONIC v1.1 policy",
+  "files": {
+    "deployment_parameters": "whole_body_controller/gear_sonic_deploy/src/g1/g1_deploy_onnx_ref/include/policy_parameters.hpp",
+    "encoder": "whole_body_controller/gear_sonic_deploy/policy/sonic_v1_1/model_encoder.onnx",
+    "decoder": "whole_body_controller/gear_sonic_deploy/policy/sonic_v1_1/model_decoder.onnx",
+    "observations": "whole_body_controller/gear_sonic_deploy/policy/sonic_v1_1/observation_config.yaml"
+  },
+  "status": "delivered_via_existing_lfs_paths",
+  "motor_gain_scales": {
+    "kp": "4,10=1.5",
+    "kd": "4,10=1.5"
+  },
+  "motor_gain_scales_source": "NVIDIA's tested SONIC v1.1 deployment tuning (GEAR-SONIC model card, 'SONIC v1.1 inference'): ankle pitch, hardware motors 4 and 10, kp and kd times 1.5; the owner's real robot runs it (2026-11-05) and the delivered control panel passes it (whole_body_controller/whole_body_controller/sonic/deployment_args.py)"
+}

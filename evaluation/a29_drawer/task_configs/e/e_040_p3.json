@@ -1,0 +1,99 @@
+{
+ "schema_version": 2,
+ "id": "a20_drawer_close",
+ "instruction": "Walk to the cabinet beside the worktop and close its pulled-out top drawer. Approach with both hands open, raising the left hand on the way, stop square in front of the cabinet, lay the open hand on the drawer front and push it home in one motion, then take the hand away and stand. Keep the pushing hand visible in the head or torso camera.",
+ "scene": "kosmo_040_sofa_showroom",
+ "physics_profile": "eai_fridge_pico_collection",
+ "layout": {
+  "robot_start": {
+   "position_xy_m": [
+    2.386,
+    2.285
+   ],
+   "yaw_deg": 310.0
+  },
+  "fixed_object_initial_joint_deg": {
+   "lower_cabinets_side_1": {
+    "top_drawer_slide": 8.594366926962348
+   }
+  },
+  "robot_initial_joints_deg": {
+   "waist_yaw_joint": -0.3,
+   "waist_roll_joint": -0.1,
+   "waist_pitch_joint": 0.9,
+   "left_shoulder_pitch_joint": 11.9,
+   "left_shoulder_roll_joint": 12.9,
+   "left_shoulder_yaw_joint": -0.8,
+   "left_elbow_joint": 30.8,
+   "left_wrist_roll_joint": -1.9,
+   "left_wrist_pitch_joint": -0.5,
+   "left_wrist_yaw_joint": -0.3,
+   "right_shoulder_pitch_joint": 10.8,
+   "right_shoulder_roll_joint": -12.6,
+   "right_shoulder_yaw_joint": 2.9,
+   "right_elbow_joint": 34.1,
+   "right_wrist_roll_joint": 3.5,
+   "right_wrist_pitch_joint": 1.0,
+   "right_wrist_yaw_joint": -0.1
+  },
+  "add_fixed_objects": [
+   {
+    "name": "lower_cabinets_side_1",
+    "asset_id": "articulated:project:eai_lower_cabinets_side_1",
+    "loader": "articulated_usd",
+    "position_m": [
+     3.7073,
+     1.0214,
+     0.035
+    ],
+    "rotation_deg": [
+     0,
+     0,
+     130.14
+    ]
+   }
+  ]
+ },
+ "randomization": {
+  "L3": {
+   "robot": {
+    "xy_m": [
+     0.2,
+     0.2
+    ],
+    "yaw_deg": 10.0,
+    "xy_limit_m": 0.2
+   }
+  }
+ },
+ "success": {
+  "drawer_initial_open_m": 0.15,
+  "closed_open_m": 0.01,
+  "closed_hold_s": 0.3,
+  "other_drawers_moved_m": 0.005,
+  "cabinet_moved_m": 0.005,
+  "hand_clearance_m": 0.08
+ },
+ "expert": {
+  "cabinet": "lower_cabinets_side_1",
+  "drawer_joint": "top_drawer_slide",
+  "other_drawer_joints": [
+   "middle_drawer_slide",
+   "bottom_drawer_slide"
+  ],
+  "drawer_body": "top_drawer",
+  "front_panel_centre_local_m": [
+   -0.01,
+   0.0,
+   0.0
+  ],
+  "front_panel_half_size_m": [
+   0.009,
+   0.2485,
+   0.1185
+  ]
+ },
+ "episode": {
+  "max_duration_s": 30.0
+ }
+}

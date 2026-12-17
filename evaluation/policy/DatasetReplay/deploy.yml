@@ -1,0 +1,20 @@
+# DatasetReplay: an expert dataset served through the policy interface (model.py), the check of a task's evaluation
+# interface; not a model. Run the task's runner with the seed an episode was recorded with, e.g.
+#   debug/newton/a1_policy_eval.py --policy DatasetReplay/a1_untrimmed --seed 322558 --output <dir>
+# A checkpoint is a G1 LeRobot v2.1 dataset folder with meta/sim_episodes.jsonl (the untrimmed export: the
+# stall-trimmed release skips frames). It needs numpy and pyarrow only: the simulation interpreter serves it.
+policy_name: DatasetReplay
+python: .venv_sim/bin/python
+action_space: sonic_dfx6
+checkpoints:
+  # A1 bread into the microwave: the 100 episodes of humanoid-benchmark/a1-bread-microwave v1 before the stall trim
+  # (data/a1_batches/final_100/lerobot_untrimmed, the `hb export` of final_100/screened); commanded hands (g1_sonic_cmd)
+  a1_untrimmed: data/a1_batches/final_100/lerobot_untrimmed
+  a1_untrimmed_measured:
+    path: data/a1_batches/final_100/lerobot_untrimmed
+    config:
+      hands: measured
+default_checkpoint: a1_untrimmed
+config:
+  hands: cmd   # cmd: teleop.inspire_*_hand_cmd (g1_sonic_cmd); measured: observation.inspire_*_hand_state
+  rows: 16

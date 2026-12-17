@@ -1,0 +1,182 @@
+{
+  "collision_shape": "flat-base",
+  "support_plane_count": 50,
+  "flat_support_patch": {
+    "local_normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "width_m": 0.02304962541229793,
+    "length_m": 0.10601808968324575,
+    "area_m2": 0.002443677254126222,
+    "com_height_m": 0.028189275067320385,
+    "minimum_static_tip_angle_deg": 22.236549526395322
+  },
+  "sampled_distance_to_original_visual_hull_max_m": 0.003446539873818619,
+  "error_scope": "Collider vertices/triangle centres versus convex hull of 2048 deterministic accepted-visual samples; not a global bound",
+  "rigid_bodies": 1,
+  "convex_colliders": 1,
+  "soft_particles": 0,
+  "tetrahedra": 0,
+  "collision_vertices": 96,
+  "collision_triangles": 188,
+  "bounds_m": [
+    [
+      -0.03784636175950323,
+      -0.028189275501861486,
+      -0.014605269808986125
+    ],
+    [
+      0.0378463601448189,
+      0.028189275325641725,
+      0.11770526430726522
+    ]
+  ],
+  "size_xyz_m": [
+    0.07569272190432214,
+    0.05637855082750321,
+    0.13231053411625135
+  ],
+  "convex_volume_m3": 0.00042408128319385924,
+  "mass_kg": 0.296,
+  "center_of_mass_m": [
+    -6.52987901670292e-10,
+    2.583213402825841e-10,
+    0.05154999805290101
+  ],
+  "inertia_kg_m2": [
+    [
+      0.0004442983810654538,
+      2.6435334949341618e-20,
+      3.2888317397660044e-12
+    ],
+    [
+      2.6435334949341618e-20,
+      0.000488724632204636,
+      -1.939488216575183e-19
+    ],
+    [
+      3.2888317397660044e-12,
+      -1.939488216575183e-19,
+      0.0001617168127075056
+    ]
+  ],
+  "asset_id": "object:project:rice_roll_scan_big_1101_002",
+  "mass_source": "Owner measured 296 g",
+  "source_archive_sha256": "de26b6352721e778aaa0262b5d46132f4cf5669b05f66c1b5377af0f2ada5726",
+  "accepted_visual": "evaluation/runners/task_data/microwave_rice_ball/real_alignment/a283_big_rice_1101_v1/rounded_covariance_texture_v4/rice_roll_source_covariance.usdc",
+  "accepted_visual_sha256": "51a4f9ee7a5124e584453eab3fa4488706e7c0fbe0a7321ab56c0c7dba8618ec",
+  "appearance_bytes_unchanged": true,
+  "accepted_texture_sha256": "ba74cf7eab0c41eee0419cbf28bfac5f945bb3a5c382ce74a764dc014c0b1f1d",
+  "accepted_visual_to_legacy_object_transform": [
+    [
+      0.9829962198228931,
+      0.0,
+      0.18362579288842462,
+      0.004446229733557997
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.02818927532564172
+    ],
+    [
+      -0.18362579288842462,
+      0.0,
+      0.9829962198228931,
+      -0.029501819748128336
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "visual_size_xyz_m": [
+    0.07569272190432214,
+    0.056378550827503204,
+    0.13231053411625135
+  ],
+  "friction": {
+    "static": 0.5,
+    "dynamic": 0.5,
+    "restitution": 0.0
+  },
+  "geometry_source": "Approved scan-core fitted near-cylinder; native metric scale, no rescaling",
+  "physics_source": "Existing registered rice rigid loader, 50-plane collider builder and contact model; uniform-solid inertia recomputed at measured mass",
+  "old_scene_pose": {
+    "name": "rice_ball",
+    "asset_id": "object:project:rice_roll_drive_rigid_001",
+    "position_m": [
+      -2.3535499972123053,
+      -5.145008437782526,
+      0.7790322535783052
+    ],
+    "rotation_deg": [
+      -90.0,
+      0.0,
+      -90.0
+    ],
+    "loader": "rigid_usd"
+  },
+  "new_scene_pose": {
+    "name": "rice_ball",
+    "asset_id": "object:project:rice_roll_scan_big_1101_002",
+    "position_m": [
+      -2.3535499972123053,
+      -5.145008437782526,
+      0.7790322535783052
+    ],
+    "rotation_deg": [
+      -90.0,
+      0.0,
+      -90.0
+    ],
+    "loader": "rigid_usd",
+    "collision_approximation": "authored"
+  },
+  "scene_pose_exactly_preserved": true,
+  "old_and_new_geometric_center_world_m": [
+    -2.302000000031605,
+    -5.145008437782526,
+    0.7790322535783052
+  ],
+  "world_visual_bounds_m": [
+    [
+      -2.3681552670212915,
+      -5.1828547979273445,
+      0.7508429782526634
+    ],
+    [
+      -2.23584473290504,
+      -5.107162076023022,
+      0.8072215290801666
+    ]
+  ],
+  "world_collision_bounds_m": [
+    [
+      -2.3681552670212915,
+      -5.1828547979273445,
+      0.7508429782526634
+    ],
+    [
+      -2.23584473290504,
+      -5.107162076023022,
+      0.8072215290801668
+    ]
+  ],
+  "output": {
+    "path": "assets/objects/project/rice_roll_scan_big_1101_002/rice_roll_rigid.usdc",
+    "sha256": "472f71aac279cb0ae70bf011cc73564d853ba6c6501e104e33ff8aec2a6941c0"
+  },
+  "visual": {
+    "path": "assets/objects/project/rice_roll_scan_big_1101_002/visual/rice_roll_visual.usdc",
+    "sha256": "51a4f9ee7a5124e584453eab3fa4488706e7c0fbe0a7321ab56c0c7dba8618ec"
+  },
+  "physics_steps": 0,
+  "robot_grasp_validated": false,
+  "full_task_qualified": false
+}

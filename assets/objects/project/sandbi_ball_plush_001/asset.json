@@ -1,0 +1,62 @@
+{
+  "id": "object:project:sandbi_ball_plush_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry from IKEA product specification and visual reference",
+  "source_revision": "ikea_sunlight_001_20261006_refined",
+  "status": "gpu_two_box_soft_grasp_lift_shake_passed",
+  "files": {
+    "usd": "assets/objects/project/sandbi_ball_plush_001/sandbi_ball_plush_001.usdc",
+    "newton_usd": "assets/objects/project/sandbi_ball_plush_001/sandbi_ball_plush_001.usdc",
+    "glb": "assets/objects/project/sandbi_ball_plush_001/sandbi_ball_plush_001.glb",
+    "texture": "assets/objects/project/sandbi_ball_plush_001/textures/base_color.png",
+    "preview": "assets/objects/project/sandbi_ball_plush_001/preview.png",
+    "ovrtx_preview": "assets/objects/project/sandbi_ball_plush_001/ovrtx_preview.png",
+    "physics": "assets/objects/project/sandbi_ball_plush_001/physics/material.json",
+    "mesh_stats": "assets/objects/project/sandbi_ball_plush_001/mesh_stats.json",
+    "builder": "assets/objects/project/ikea_sunlight_001/build_blender.py",
+    "specification": "assets/objects/project/ikea_sunlight_001/specs.json",
+    "source_records": "assets/objects/project/ikea_sunlight_001/source_records.json",
+    "readme": "assets/objects/project/ikea_sunlight_001/README.md",
+    "tetrahedral_mesh": "assets/objects/project/sandbi_ball_plush_001/physics/deformable_core.npz",
+    "visual_surface": "assets/objects/project/sandbi_ball_plush_001/physics/visual_surface.npz"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "body_type": "deformable",
+    "mass_kg": 0.0475,
+    "nominal_outer_size_m": [
+      0.11,
+      0.11,
+      0.11
+    ],
+    "static_friction_estimate": 0.75,
+    "dynamic_friction_estimate": 0.6,
+    "mass_evidence": "engineering proxy: IKEA packaged weight × 0.95; unpackaged product not weighed",
+    "friction_evidence": "material-pair engineering estimate, not an IKEA SKU measurement",
+    "geometry": "tetrahedral effective solid"
+  },
+  "appearance_reference_url": "https://www.ikea.com/sg/en/p/sandbi-soft-toy-ball-multicolour-50564474/",
+  "artwork_source_url": null,
+  "ikea_article_number": "505.644.74",
+  "order_row": 22,
+  "ordered_quantity": 2,
+  "limitations": [
+    "Nominal dimensions may include documented estimated secondary extents",
+    "Mass is inferred from packaged weight; friction and inertia are engineering estimates",
+    "Triangle budget limits silhouette detail; plush moduli remain uncalibrated estimates"
+  ],
+  "local_validation_evidence": {
+    "video": "datasets/ikea_sunlight_plush_grasps_001/sandbi_ball_plush_001_grasp_success.mp4",
+    "summary": "datasets/ikea_sunlight_plush_grasps_001/sandbi_ball_plush_001_result.json",
+    "trace": "datasets/ikea_sunlight_plush_grasps_001/sandbi_ball_plush_001_trace.json",
+    "minimum_lift_during_shake_m": 0.11079388856887817,
+    "maximum_planar_slip_m": 0.004261834333787483,
+    "mesh_content_sha256": "f6f5e1f885c67819a5f90b686aa580ae4c912cee1cd3e1608a98e5756766be26",
+    "material_parameters_sha256": "cf2d9a214abf7e699b2e50451efcd44810b820aad2b75f4f4362385944fa4d16"
+  }
+}

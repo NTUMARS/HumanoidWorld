@@ -1,0 +1,75 @@
+{
+  "id": "object:project:eai_sofa_cushion_001",
+  "type": "object",
+  "source": "West back cushion of the eai sofa, cut from the eai room scan (sofa/cushion_west_scan.usdc, evaluation/runners/gs_sofa_cushion.py); completed by mirroring its scanned front half onto the back and its top cap onto the bottom",
+  "status": "experimental_soft_tet_body",
+  "files": {
+    "splats_usd": "assets/objects/project/eai_sofa_cushion_001/eai_sofa_cushion_001_splats.usdc",
+    "tet_mesh": "assets/objects/project/eai_sofa_cushion_001/tet_mesh.npz",
+    "scan_subset_usd": "assets/bundles/user/eai_room_fridge_001/sofa/cushion_west_scan.usdc"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "box centre; u width, v height (top rim +v), w thickness (front face -w)"
+  },
+  "geometry": {
+    "half_extents_m": [
+      0.3401,
+      0.2475,
+      0.0962
+    ],
+    "gaussians": 11920,
+    "body": {
+      "half_thickness_m": 0.07,
+      "seam_half_thickness_m": 0.012,
+      "profile_power": 6,
+      "face_cell_m": 0.04,
+      "layers": 4
+    },
+    "vertices": 1170,
+    "tetrahedra": 4896,
+    "tet_volume_m3": 0.03792,
+    "scan_pose": [
+      [
+        -0.98935,
+        0.11734,
+        0.08609,
+        -2.88985
+      ],
+      [
+        0.14355,
+        0.68926,
+        0.71015,
+        -0.94419
+      ],
+      [
+        0.02399,
+        0.71495,
+        -0.69877,
+        0.56883
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "physics": {
+    "body_type": "soft_tetrahedral",
+    "mass_kg": 0.5,
+    "density_kg_m3": 13.184,
+    "young_modulus_pa": 6000.0,
+    "poisson_ratio": 0.3,
+    "damping_pa_s": 2.0,
+    "mass_evidence": "Estimate for a fibre-filled sofa back cushion of this size; not weighed"
+  },
+  "limitations": [
+    "Back half and bottom are mirrored, not scanned.",
+    "Material values are engineering estimates (no compression test).",
+    "The physics body is a fitted pillow shape; the splats follow its tetrahedra (renderer)."
+  ]
+}

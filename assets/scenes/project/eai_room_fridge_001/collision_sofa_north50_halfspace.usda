@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "eai_room_001"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Optional solid-ground collision representation. References the current EAI scan obstacles and physics material; replaces only the finite floor cube by a Z-up halfspace at the same top surface. No obstacle, friction, contact softness or visual changes."
+)
+
+def Xform "eai_room_001" (
+    prepend references = @collision_sofa_north50.usda@</eai_room_001>
+)
+{
+    def Plane "floor_collision"
+    {
+        uniform token axis = "Z"
+        double width = 8.85
+        double length = 6.8
+        double3 xformOp:translate = (-3.225, -2.343, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

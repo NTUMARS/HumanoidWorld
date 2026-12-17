@@ -1,0 +1,38 @@
+{
+  "id": "scene:project:sharpa90_laundry_075",
+  "type": "scene",
+  "source": "Sharpa-90 scanned scene 075, KS-IN-RS-XS-R0-F1_04_202610281356 (public laundry room); files from the HF dataset humanoid-benchmark/task-scenes, scenes/075 (075_gaussians.ply, 075_usd.zip; revision 1026ccbc)",
+  "status": "built_not_robot_validated",
+  "files": {
+    "visual_usd": "assets/bundles/user/sharpa90_laundry_075/background_clean.usdc",
+    "visual_clean_usd": "assets/bundles/user/sharpa90_laundry_075/background_clean.usdc",
+    "collision_usd": "assets/scenes/project/sharpa90_laundry_075/collision.usda",
+    "build_report": "assets/scenes/project/sharpa90_laundry_075/build_report.json"
+  },
+  "coordinate_policy": "The delivered scene.usd frame (scanner x, z, -y), lifted so that the laundry room's median scan floor is z = 0; Z-up, metres; the room's walls stand at -9.1 deg to the axes (nothing is turned)",
+  "collision_floor": {
+    "bounds_xy_m": [
+      -8.6,
+      -3.4,
+      3.2,
+      2.4
+    ],
+    "top_z_m": 0.0,
+    "thickness_m": 0.1,
+    "friction": 0.7,
+    "restitution": 0.0,
+    "contact_gap": 0.0,
+    "contact_margin": 0.0,
+    "height_source": "median of the scan mesh's floor points on the open floor before the washers (10-90 % within 1.5 cm)"
+  },
+  "limitations": [
+    "Walls, plinths, washers and fixtures collide as 2.5D floor-standing boxes from the scan mesh's vertices (5 cm cells along the walls, tops to 2 cm up to 0.3 m and to 10 cm above, tops above 1.5 m full height); overhangs are solid.",
+    "Only the laundry room has obstacle boxes; the corridor before its door has the floor slab alone.",
+    "The washers are static display and static boxes; a task replaces one by its articulated asset and opens that region (evaluation/runners/task_data/a4/tools/scene/build_scene.py OPEN_UV).",
+    "The visible floor is the scan's own (not flattened to the slab); the dark floor mats are in the picture, not in the collision.",
+    "The display file is git-ignored and not in assets/distribution.json: every checkout builds it from the cleaned scan on HF (evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py)."
+  ],
+  "build": "collision.usda and build_report.json (committed): PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_data/a4/tools/scene/build_scene.py, from the first scan (scenes/075). The display: evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py (its docstring).",
+  "visual_clean": "visual_usd and visual_clean_usd name one file: the picture built from the group's cleaned scan, humanoid-benchmark/task-scenes scenes_clean/075/075_gaussians.ply (revision df5f89e7, 2026-12-04; SHA-256 c188367c...; the washing machines' brand marks painted over: 54 057 splats recoloured, no position, scale, rotation or opacity changed, so the collision is the same). Built by evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py; task a4 takes it with layout.background_fields {background_field: visual_clean_usd}. The first scan's picture (brand marks) is not delivered.",
+  "validation_document": "evaluation/runners/task_data/a4/README.md"
+}

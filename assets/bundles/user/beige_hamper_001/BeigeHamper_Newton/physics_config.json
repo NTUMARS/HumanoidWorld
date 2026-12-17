@@ -1,0 +1,21 @@
+{
+  "rigid_body": true,
+  "mass_kg": 1.0,
+  "mass_status": "ASSUMED, not identifiable from the scan",
+  "static_friction": 0.6,
+  "dynamic_friction": 0.5,
+  "restitution": 0.0,
+  "friction_status": "ASSUMED; depends on the contacting surface; requires measurement",
+  "shell_collision_thickness_m": 0.004,
+  "frame_radius_m": 0.006,
+  "thickness_status": "Approximate collision thickness; not a measured material property",
+  "scale_status": "Source scan coordinate units treated as metres; no independent physical measurement supplied",
+  "contact_margin_m": 0.0,
+  "contact_gap_m": 0.0,
+  "contact_stiffness": 62500.0,
+  "contact_damping": 500.0,
+  "mujoco_solref": [0.004, 1.0],
+  "contact_parameters_status": "Numerical rigid-contact settings, not measured material stiffness",
+  "gravity_m_s2": 9.81,
+  "calibrated": false
+}

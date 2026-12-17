@@ -1,0 +1,214 @@
+# b4, quilted cushion from the bed to the sofa. The start state, the demo motion and the evidence for the numbers
+# below: evaluation/runners/task_data/b4/README.md. Field reference: configs/tasks/_template.yaml.
+# Check without a GPU: bash scripts/hb.sh check b4
+schema_version: 2
+id: b4
+instruction: Take the cushion from the bed and put it on the sofa.
+scene: eai_room_fridge_001
+# The sole-outline G1 with 8 physics substeps: the soft cushion's MuJoCo-VBD coupling is stable at 0.625 ms only
+# (plate test, assets/objects/project/tufted_cushion_scan_001/README.md).
+physics_profile: eai_fridge_pico_collection_b4_soft
+
+layout:
+  robot_start: {position_xy_m: [-0.742, -3.664], yaw_deg: -90.0}
+  background_fields: {background_field: visual_carpet_v1_usd, collision_field: collision_bed_rail_usd}
+  lighting: {revision: eai_b4_upper_fill_v3, dome_intensity: 676.8, dome_lower: 0.3, area_intensity_scale: 0.864,
+             area_shaping: true}
+  add_fixed_objects:
+    - {name: b3_desk, asset_id: object:project:eai_b3_desk_75cm_001, loader: rigid_usd, position_m: [-1.9, -5.275, 0.0],
+       rotation_deg: [0.0, 0.0, 180.0],
+       adapter_usd: assets/objects/project/eai_b3_desk_75cm_001/eai_b3_desk_75cm_b4_view.usda}
+    - {name: office_chair, asset_id: 'articulated:project:eai_black_office_chair_001', loader: articulated_usd,
+       position_m: [-2.20, -5.01, 0.0], rotation_deg: [0.0, 0.0, 180.0]}
+  add_instances:
+    # The scanned cushion lying flat, patterned face up, tied edge towards the robot (+y): its near edge 18.5 cm in
+    # from the bed's side (y -4.00 with the duvet; the demo photos, and 18 cm in real episode 12's first head frame),
+    # its foot-side edge 23 cm from the foot end (x -1.22); the bed's
+    # collision tops under it are 0.507-0.549 m, it starts 5 mm above the highest and settles.
+    - name: cushion_001
+      asset_id: object:project:tufted_cushion_scan_001
+      loader: soft_volume
+      position_m: [-0.798, -4.3665, 0.554]
+      rotation_deg: [0.0, 0.0, 0.0]
+
+randomization:
+  L3:
+    robot: {xy_m: [0.20, 0.20], yaw_deg: 15.0, corner_cut: 2.4}
+
+success:
+  # The chaise seat's collision top (z 0.436 m): the cushion lies on it, no overhang.
+  seat_min_xy_m: [-2.07, -1.665]
+  seat_max_xy_m: [-1.14, -1.15]
+  on_seat_fraction: 0.95  # of the cushion's bottom particles over the seat
+  # The demo's place on the chaise (front-right, by the arm), kept fully on the collision seat.
+  target_xy_m: [-1.36, -1.44]
+  target_radius_m: 0.15
+  face_up_max_deg: 45.0
+  rest_speed_mps: 0.02  # every particle, over the last rest_window_s
+  rest_window_s: 0.5
+  release_clearance_m: 0.03  # every hand link this far from the cushion's particles over the last rest_window_s
+  floor_z_m: 0.03  # a particle this low has reached the floor: a drop, the expert fails
+
+expert:
+  start_arm_left_rad: [0.356, 0.206, -0.141, -0.091, -0.288, 0.134, 0.036]
+  start_arm_right_rad: [0.274, -0.192, 0.184, 0.020, 0.330, 0.082, -0.049]
+  start_hands: [1.0, 1.0, 1.0, 1.0, 1.0, 0.0]  # INSPIRE (pinky, ring, middle, index, thumb bend, thumb rotation)
+  start_waist_rad: [0.0, 0.0, 0.125]
+  # With L3 (randomized starts) each seed starts from one real demo's first-frame arms (left 7, right 7; MJCF order,
+  # rad), the episode number after #: the real starts' spread (the wrist rolls -0.86..0.11 left) instead of one median.
+  start_arm_samples:
+    - [0.357, 0.204, 0.082, -0.048, -0.034, 0.118, 0.077, 0.275, -0.203, 0.076, 0.022, 0.313, 0.142, -0.133]  # 0
+    - [0.32, 0.2, -0.085, -0.014, 0.106, 0.09, 0.135, 0.273, -0.216, 0.07, 0.105, 0.15, 0.041, -0.152]  # 1
+    - [0.419, 0.192, -0.2, -0.08, -0.283, 0.06, -0.05, 0.432, -0.195, 0.256, -0.013, 0.307, 0.062, 0.129]  # 2
+    - [0.383, 0.227, -0.227, -0.175, -0.33, 0.149, -0.13, 0.353, -0.244, 0.235, -0.198, 0.372, 0.078, -0.03]  # 3
+    - [0.381, 0.234, -0.21, -0.131, -0.247, 0.238, 0.007, 0.299, -0.205, 0.192, -0.028, 0.303, 0.033, -0.096]  # 4
+    - [0.333, 0.165, -0.152, -0.019, -0.458, 0.194, -0.005, 0.262, -0.15, 0.205, 0.087, 0.443, 0.205, 0.018]  # 5
+    - [0.322, 0.228, -0.083, -0.26, 0.281, 0.152, 0.086, 0.271, -0.236, 0.125, -0.112, 0.34, 0.105, -0.055]  # 6
+    - [0.36, 0.221, 0.014, -0.105, -0.329, 0.002, 0.005, 0.266, -0.2, 0.118, 0.105, 0.203, -0.012, -0.22]  # 7
+    - [0.32, 0.187, -0.117, -0.131, -0.23, 0.081, 0.144, 0.276, -0.184, 0.158, -0.013, 0.501, 0.063, -0.106]  # 8
+    - [0.324, 0.227, -0.176, -0.133, -0.223, 0.133, 0.017, 0.291, -0.184, 0.137, -0.049, 0.06, 0.016, -0.113]  # 9
+    - [0.321, 0.226, -0.074, -0.291, -0.173, 0.14, 0.117, 0.234, -0.202, 0.175, -0.129, 0.321, 0.06, -0.022]  # 10
+    - [0.36, 0.222, -0.038, -0.214, -0.031, -0.029, 0.043, 0.3, -0.183, 0.109, -0.005, 0.191, -0.031, -0.175]  # 11
+    - [0.317, 0.209, 0.031, -0.136, -0.047, 0.004, 0.086, 0.258, -0.189, 0.099, 0.019, 0.286, -0.083, -0.044]  # 12
+    - [0.403, 0.152, -0.018, -0.076, -0.503, 0.094, -0.066, 0.349, -0.156, 0.101, 0.12, 0.577, 0.151, 0.051]  # 13
+    - [0.332, 0.142, -0.007, -0.127, -0.438, 0.281, 0.028, 0.281, -0.18, 0.12, 0.019, 0.379, 0.211, 0.045]  # 14
+    - [0.376, 0.209, -0.192, -0.092, -0.291, 0.299, -0.126, 0.322, -0.184, 0.147, 0.11, 0.458, 0.263, -0.043]  # 15
+    - [0.337, 0.172, -0.046, -0.093, -0.21, 0.002, -0.092, 0.31, -0.158, 0.086, -0.021, 0.372, 0.053, 0.036]  # 16
+    - [0.368, 0.205, -0.16, -0.089, -0.285, 0.304, -0.055, 0.282, -0.184, 0.246, 0.042, 0.479, 0.188, -0.088]  # 17
+    - [0.295, 0.231, -0.131, -0.049, -0.349, 0.322, 0.134, 0.264, -0.235, 0.169, 0.017, 0.6, 0.256, -0.044]  # 18
+    - [0.387, 0.148, -0.005, -0.072, -0.261, 0.239, 0.021, 0.314, -0.185, 0.077, 0.186, 0.267, 0.062, 0.046]  # 19
+    - [0.282, 0.207, -0.191, 0.299, -0.481, 0.078, 0.067, 0.226, -0.198, 0.273, 0.299, 0.376, -0.026, -0.16]  # 20
+    - [0.268, 0.219, -0.124, -0.093, -0.128, 0.059, 0.145, 0.18, -0.201, 0.256, 0.066, 0.068, 0.086, -0.095]  # 21
+    - [0.25, 0.224, -0.073, -0.172, -0.322, 0.147, 0.075, 0.119, -0.267, 0.235, -0.199, -0.092, 0.326, -0.233]  # 22
+    - [0.356, 0.165, -0.196, 0.134, -0.51, 0.136, 0.071, 0.255, -0.151, 0.219, 0.251, 0.291, 0.061, -0.041]  # 23
+    - [0.365, 0.189, -0.254, 0.016, -0.494, 0.089, -0.002, 0.27, -0.179, 0.287, 0.065, 0.285, 0.181, -0.074]  # 24
+    - [0.374, 0.181, -0.267, 0.037, -0.599, 0.218, 0.003, 0.307, -0.213, 0.266, 0.017, 0.414, 0.149, 0.06]  # 25
+    - [0.405, 0.18, -0.175, -0.042, -0.242, 0.066, -0.051, 0.306, -0.162, 0.317, 0.027, 0.375, 0.04, 0.061]  # 27
+    - [0.364, 0.2, -0.29, 0.051, -0.858, 0.202, 0.147, 0.263, -0.222, 0.36, 0.194, 0.657, 0.171, -0.111]  # 28
+    - [0.34, 0.212, -0.268, 0.023, -0.45, 0.234, 0.112, 0.245, -0.184, 0.273, 0.133, 0.374, 0.12, -0.151]  # 29
+  object: cushion_001
+  speed_mps: 0.5
+  back_speed_mps: 0.3  # backwards (at SONIC's 0.25 floor it stood 1-2.7 s before the first step, 13:30, 14:12)
+  step_back_m: 0.25
+  bed: {yaw_deg: -90.0, stance_y_m: -3.78,
+       radius_m: 0.08, speed_mps: 0.3, max_walks: 1, coast_s: 0.3, yaw_tol_deg: 4.0,
+        side_y_m: -3.993, face_travel: false, constant_speed: true, stance_left_m: 0.19,
+       
+        settle_s: 0.3, arms_s: 0.8,  # K16: the free (left) forearm forward from the walk to the bed on, as the real demos
+        walk_arm_left_rad: [0.36, 0.20, -0.13, -0.09, -0.29, 0.14, 0.03],
+        foot_clear_m: 0.0, foot_step_extra_m: 0.05, foot_lift_m: 0.10, foot_shift_s: 0.4, foot_swing_s: 0.35,
+        foot_settle_s: 0.2,
+        calm_mps: 0.05, calm_max_s: 0.8}
+  grasp:
+    finger_pitch_deg: 15.0
+    along_m: -0.05  # the pinch place from the edge's middle, to the robot's left
+    along_follow: {min_m: -0.08, max_m: 0.04}
+    seam_window_m: 0.025  # seam particles within this of the pinch place, along the edge
+    thumb_in_m: -0.009  # the thumb tip from the seam's outer particles: 3 mm off the edge's contact
+    thumb_clear_m: 0.004  # thumb tip above the bed's collision top before it bends under the edge
+    thumb_half_m: 0.008  # thumb tip half thickness below the seam's bottom
+    ready_back_m: 0.15  # the crouch's hand pose: oriented, clear of the cushion and the bed
+    ready_up_m: 0.10
+    pregrasp_back_m: 0.07
+    pregrasp_up_m: 0.02
+    pelvis_z_m: 0.72
+    torso_pitch_rad: 0.58
+    knee_min_rad: 0.4  # both knees bent at least this (a staggered stance otherwise kept one leg straight)
+    knee_clear_m: 0.0
+    crouch_s: 1.0
+    orient_s: 0.4
+    settle_s: 0.2
+    crouch_ready_frac: 0.6  # of the pelvis drop and lean at the ready pose; deepening on to the near pose (one stream)
+    near_back_m: 0.025  # the thumbs closed-loop just before the seam (no contact) before the last few cm
+    near_up_m: 0.005
+    near_s: 0.4
+    approach_s: 0.5
+    correct_s: 0.25  # each closed-loop correction pass (b4._converge)
+    correct_passes: 1
+    free_hold: false
+    free_left_m: 0.26
+    free_up_m: 0.20
+    free_back_m: 0.0
+    preshape: [1.0, 1.0, 1.0, 1.0, 1.0, 0.0]
+    approach_passes: 1  # closed-loop corrections of the thumb at the edge
+    press_m: 0.0
+    press_s: 0.4
+    slide_in_m: 0.0
+    slide_s: 0.5
+    slide_passes: 2
+    tuck: [1.0, 1.0, 1.0, 1.0, 0.2, 0.0]
+    tuck_s: 0.35
+    pinch: [0.5, 0.5, 0.5, 0.5, 0.5, 0.0]
+    hold: [0.5, 0.5, 0.5, 0.5, 0.5, 0.0]
+    hold_s: 0.2
+    regrasp_fingers: 3  # held by fewer fingers, the hand takes the edge again regrasp_in_m deeper
+    regrasp_in_m: 0.01
+    regrasp_tries: 0
+    close_s: 0.45
+    close_check_s: 0.25
+    settle_wait: true
+    settle_timeout_s: 1.2
+    lift_m: 0.06
+    lift_s: 0.6
+  carry: {arm_right_rad: [-0.1, -0.2, -0.1, -0.45, -0.5, 0.0, 0.0],
+          walk_arm_right_rad: [0.0, -0.2, -0.1, -0.30, -0.5, 0.0, 0.0], lower_s: 1.0,
+          free_arm_left_rad: [0.35, 0.22, -0.31, -0.15, -0.68, 0.17, -0.13], stand_s: 1.3, stand_keys: 4,  # real carry: the free forearm forward
+          settle_s: 0.15, min_rise_m: 0.25}
+  sofa: {stance_xy_m: [-1.475, -1.867],  # with the target 5 cm right (-1.37): the hand's place in the torso frame kept
+         ready_m: 0.6, ready_arm_right_rad: [-0.6, -0.2, -0.1, 0.6, -0.5, 0.0, 0.0], yaw_deg: 66.0, radius_m: 0.10, max_walks: 1, yaw_tol_deg: 4.0, turn_deg_s: 75.0,
+         turn_tol_deg: 20.0, turn_s: 4.0, turn_walk_mps: 0.45, turn_left: false, coast_s: 0.45, face_travel: true,
+         settle_s: 0.3, via_xy_m: [-1.50, -2.35],
+         turn_travel_max_deg: 90.0, turn_in_place: true,
+         face_goal_within_m: 0.6}  # the walk corrects the rest of the heading
+  place:
+    target_xy_m: [-1.37, -1.38]
+    far_edge_m: 0.19  # the lower edge lands this far beyond the target centre
+    edge_passes: 1
+    edge_tol_m: 0.02
+    seat_z_m: 0.436  # chaise seat collision top
+    front_xy_m: [-1.36, -1.665]  # the seat cushion's front (collision): the laid edge stays inside it
+    base_front_y_m: -1.735  # the frame's front panel below the seat: the shins' keep-out plane
+    knee_clear_m: 0.03
+    over_clear_m: 0.08
+    over_raise_max_m: 0.05  # the over pose at most this far above the carry, within the one reach forward
+    press_m: 0.06  # lowering continues at most this far past touching (stops on the measured landing)
+    land_tol_m: 0.015
+    set_down_m: 0.04  # the held edge lowered this much more once the lower edge is on the seat
+    set_down_s: 0.4
+    pelvis_z_m: 0.70
+    hold_heading: true  # the place and the release keep the arrival heading
+    adapt: {ahead_m: 0.46, left_m: 0.09, max_m: 0.05}  # the target at the arrival's comfortable reach
+    torso_pitch_rad: 0.05
+    waist_pitch_max_rad: 0.12
+    over_reach_max_m: 0.65
+    square_max_deg: 0.0  # off (224042 laid it on its side); >0: the hand turns about the vertical to square the cushion
+    over_s: 1.3
+    dip_comp_m: 0.08  # the over reference this much above the over pose: SONIC's hand sank about 10 cm below it in
+    over_passes: 1  # closed-loop corrections of the over pose
+    correct_s: 0.3
+    lower_s: 1.0
+    lay_thumb_z_m: 0.50  # the thumb tip under the held edge 6 cm above the seat (0.44), the edge 3-5 cm above it: at 0.47
+    lay_keys: 3  # waypoints of the arc, passed without stopping
+    lay_stretch: 1.0  # the arc's end radius over its start (1.05 pulled it back over the seat front, 05:54)
+    lay_s: 1.6
+    front_margin_m: 0.05  # the held edge laid at least this far inside the seat's front (it went 5 cm past it)
+    lay_passes: 1  # closed-loop corrections of the lay's end on the measured thumb (5 cm high without, 13:30)
+    lay_centre_ahead_m: 0.14  # the lay ends with the thumb this far behind the aim
+    settle_s: 0.2
+    adjust_passes: 0  # the laid cushion slid along the seat to the aim while still held, if more than adjust_tol_m
+    adjust_tol_m: 0.03
+    adjust_s: 0.6
+  release: {stand_first_s: 1.2, stand_first_fold: 0.5, planner_return_s: 2.2, retract_relaxed: true, wrist_first_s: 0.5, mid_arm_right_rad: [0.2, -0.2, 0.2, 0.3, 0.0, 0.0, 0.0], hold_s: 0.15, relax: [0.6, 0.6, 0.6, 0.6, 1.0, 0.0], relax_s: 0.3,
+            unhook: [1.0, 1.0, 1.0, 1.0, 1.0, 0.0],
+            unhook_s: 0.4, first_up_m: -0.02, first_back_m: 0.05, thumb_out_m: 0.03, slide_passes: 3,
+            slide_s: 0.7, slide_extra_m: 0.06, slide_tol_m: 0.02,
+            lift_off_m: 0.06, lift_off_s: 0.4, up_m: 0.04, back_m: 0.04, out_m: 0.05, retract_s: 1.0, stand_s: 2.0, settle_s: 0.2, rest_wait_s: 3.0,
+            end_arm_left_rad: [0.007, 0.282, -0.575, 1.035, 0.049, 0.051, 0.013]}
+
+episode:
+  max_duration_s: 40.0
+
+qa:
+  min_pelvis_z_m: 0.45  # the demo squats at the bed and leans at the sofa
+
+camera_look: auto_exposure

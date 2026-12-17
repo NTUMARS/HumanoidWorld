@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "factory_equipment_room_001",
+  "compiler": "gaussian_floor_v1",
+  "background_asset": "scene:project:factory_equipment_room_001",
+  "background_field": "visual_usd",
+  "collision_field": "collision_usd",
+  "light_intensity": 1000,
+  "distant_lights": [
+    {
+      "name": "ceiling_key",
+      "direction": [
+        0.25,
+        0.15,
+        -0.96
+      ],
+      "intensity": 2500,
+      "angle_deg": 12.0,
+      "color_rgb": [
+        1.0,
+        0.98,
+        0.95
+      ]
+    }
+  ],
+  "lighting_note": "Props and the robot must cast shadows. The dome alone lights meshes evenly and casts none; a soft near-vertical key (the hall's roof lights, 12 deg wide) gives the robot, the carton and the trolley contact shadows on the scanned floor (inserted scans cast them through author_inserted_splat_shadows). Appearance fit, not measured photometry.",
+  "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
+  "robot_initial_pose": {
+    "position": [
+      -7.0,
+      -3.0,
+      0.793
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      180.0
+    ],
+    "ground_height_m": 0
+  },
+  "instances": []
+}

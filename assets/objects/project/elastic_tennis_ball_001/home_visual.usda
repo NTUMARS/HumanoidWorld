@@ -1,0 +1,17 @@
+#usda 1.0
+(
+    defaultPrim = "TennisBall"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "TennisBall" (
+    prepend references = @tennis_ball_newton.usdc@</TennisBall>
+)
+{
+    over "SimulationMesh" (
+        active = false
+    )
+    {
+    }
+}

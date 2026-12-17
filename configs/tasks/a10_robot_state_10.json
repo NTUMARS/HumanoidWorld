@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "description": "A10 robot-state conditions: the arm posture the robot starts in. Each entry goes into a task config as layout.robot_initial_joints_deg, which overrides the seeded standing pose per joint, in degrees, by the robot's own joint names; unknown names raise rather than being ignored. d00_default applies no override and is the control. Magnitudes stay inside what a standing G1 holds (shoulder +-25, roll +-18, elbow up to 45), so the condition tests tolerance to a different starting pose rather than fall recovery.",
+ "applies_to": "layout.robot_initial_joints_deg",
+ "units": "degrees",
+ "conditions": {
+  "d00_default": {},
+  "d01_both_raised": {
+   "left_shoulder_pitch_joint": -25,
+   "right_shoulder_pitch_joint": -25
+  },
+  "d02_both_back": {
+   "left_shoulder_pitch_joint": 18,
+   "right_shoulder_pitch_joint": 18
+  },
+  "d03_elbows_bent": {
+   "left_elbow_joint": 45,
+   "right_elbow_joint": 45
+  },
+  "d04_arms_out": {
+   "left_shoulder_roll_joint": 18,
+   "right_shoulder_roll_joint": -18
+  },
+  "d05_arms_in": {
+   "left_shoulder_roll_joint": -10,
+   "right_shoulder_roll_joint": 10
+  },
+  "d06_right_raised": {
+   "right_shoulder_pitch_joint": -25,
+   "right_elbow_joint": 30
+  },
+  "d07_left_raised": {
+   "left_shoulder_pitch_joint": -25,
+   "left_elbow_joint": 30
+  },
+  "d08_asym_reach": {
+   "left_shoulder_pitch_joint": -18,
+   "left_shoulder_roll_joint": 12,
+   "left_elbow_joint": 25,
+   "right_shoulder_pitch_joint": 10,
+   "right_shoulder_roll_joint": -6
+  },
+  "d09_ready_pose": {
+   "left_shoulder_pitch_joint": -12,
+   "left_shoulder_roll_joint": 8,
+   "left_elbow_joint": 35,
+   "right_shoulder_pitch_joint": -12,
+   "right_shoulder_roll_joint": -8,
+   "right_elbow_joint": 35
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/EGalahad/sim2real",
+  "inspected_revision": "0962762449a902eae0646d108cd57b355d79e093",
+  "inspection_date": "2026-09-25",
+  "compatibility": {
+    "motion": "canonical G1 ZMQ stream on TCP 28701",
+    "robot_io": "LowState/LowCmd ZMQ ABI on TCP 5590/5591",
+    "pico_controller": "binary PICO button state on TCP 5592",
+    "hand_grip": "binary normalized grip state on TCP 5593"
+  },
+  "selection": "Runtime validation is feature-based; this revision is inspected evidence, not an automatic installer pin.",
+  "artifacts": "Policy YAML/ONNX files remain externally managed and are not downloaded by this project."
+}

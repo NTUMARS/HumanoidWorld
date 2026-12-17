@@ -1,0 +1,54 @@
+{
+  "id": "object:project:ceramic_studio_green_rack_001",
+  "type": "object",
+  "source": "Project-authored procedural steel rack styled after the green painted rack in Ceramic Studio (SuperSplat 13b9a601); owner request 2026-10-31",
+  "license": "Project-authored; no third-party geometry, textures or scan data",
+  "status": "registered_fixed_rack_robot_use_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_studio_green_rack_001/ceramic_studio_green_rack.usda",
+    "builder": "assets/objects/project/ceramic_studio_green_rack_001/build_usd.py",
+    "build_report": "assets/objects/project/ceramic_studio_green_rack_001/build_report.json"
+  },
+  "units": {
+    "length": "nominal metre (Ceramic Studio scale)",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "floor centre; +X along the width, +Y toward the open front"
+  },
+  "geometry": {
+    "width_m": 0.8,
+    "depth_m": 0.36,
+    "shelf_tops_m": [
+      0.1,
+      0.415,
+      0.73,
+      1.05
+    ],
+    "top_shelf_m": 1.05,
+    "back_rail_top_m": 1.17,
+    "height_reference": "Top shelf at 1.05 m, H2's hip height: a side reach with the top-down bulb grasp keeps the elbow under the shoulder (2026-10-31 IK study); front posts stop at the top shelf, back posts carry one rail"
+  },
+  "physics": {
+    "body_type": "fixed",
+    "scene_binding": "add_fixed_objects",
+    "friction": 0.6,
+    "mass_kg": 14.0,
+    "mass_evidence": "Unmeasured placeholder; the body is fixed to the world",
+    "diagonal_inertia_kg_m2": [
+      2.32,
+      1.72,
+      0.9
+    ]
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "collision_approximation": "authored",
+    "placement": "add_fixed_objects",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Collision is one convex box per post, shelf pan, rail and brace; shelf pans are solid from the lip edge to the shelf surface.",
+    "The clay pots, vase, bowls and cups on the lower shelves are visual decor without collision; they are part of the fixed asset.",
+    "The paint colour was matched by eye to the scanned rack under the studio lighting; it is not a measured albedo."
+  ]
+}

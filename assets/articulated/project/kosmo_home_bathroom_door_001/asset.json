@@ -1,0 +1,58 @@
+{
+  "id": "articulated:project:kosmo_home_bathroom_door_001",
+  "type": "articulated",
+  "source": "Kosmo v1 home_1 (JoeyYuzy/humanoidBench kosmo_v1/home_1/usd/interactive_metal_handle_v8.usdc, revision c4e852846f7e634ab7b574cff054ac4bf63b5a0a, pbr_metal_v8; mirror humanoid-benchmark/kosmo-v1-source): BathroomPushDoor (Frame, Leaf, Handle, scanned leaf splats, scan-fitted PBR brushed-nickel lever and roses)",
+  "status": "built_not_fixture_or_robot_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/kosmo_home_bathroom_door_001/kosmo_home_bathroom_door_001.usda",
+    "visual_usd": "assets/articulated/project/kosmo_home_bathroom_door_001/door_visual.usdc",
+    "roughness_texture": "assets/articulated/project/kosmo_home_bathroom_door_001/textures/handle_brush_roughness_v8.png",
+    "normal_texture": "assets/articulated/project/kosmo_home_bathroom_door_001/textures/handle_brush_normal_v8.png"
+  },
+  "body_names": [
+    "frame",
+    "leaf",
+    "handle"
+  ],
+  "joint_names": [
+    "hinge",
+    "handle_joint"
+  ],
+  "joint_behaviors": [
+    {
+      "kind": "lever_latch",
+      "joint": "hinge",
+      "handle_joint": "handle_joint",
+      "closed_rad": 0.0,
+      "open_rad": -1.693,
+      "unlatch_rad": 0.3142,
+      "relatch_rad": 0.0262,
+      "hold_stiffness_nm_per_rad": 5000.0,
+      "hold_damping_nm_s_per_rad": 60.0,
+      "hold_torque_limit_nm": 150.0,
+      "reference": "Kosmo v1 cvpr_door_runtime.py: the hinge is locked within 0.04 deg of closed until the lever turns 18 deg; a door within 1.5 deg of closed with the lever released relatches. Here the locked hinge is a stiff, torque-limited hold (a latch bolt in its strike), not a joint-limit edit. Lever return spring 1.5 N m/rad preloaded 20 deg (0.52 N m at rest against the 0.1 N m lever weight, 0.99 N m at 18 deg, 1.7 N m at 45 deg): an estimate within residential lever-latch operating torques. Hold 5000 N m/rad, 60 N m s/rad (leaf inertia about the hinge 3.25 kg m2: 39 rad/s, damping ratio 0.26): a 20 N push at the free edge opens a latched door 0.14 deg (1.5 mm); 400 N m/rad gave 2.9 deg (probe v2).",
+      "lever_spring_nm_per_rad": 1.5,
+      "lever_preload_rad": 0.349,
+      "lever_damping_nm_s_per_rad": 0.02
+    }
+  ],
+  "geometry": {
+    "leaf_width_m": 0.665,
+    "leaf_height_m": 2.22,
+    "leaf_thickness_m": 0.05,
+    "leaf_mass_kg": 22.0,
+    "handle_axis_in_leaf_m": [
+      0.617,
+      0.0,
+      0.993
+    ],
+    "lever_length_m": 0.105,
+    "handle_mass_kg": 0.25
+  },
+  "limitations": [
+    "Leaf mass (22 kg), inertia and handle mass are the source's values; hinge damping (4 N m s/rad), lever return spring (1.5 N m/rad, 20 deg preload) and latch strength are estimates, not measurements.",
+    "Opens only into the bathroom (source: push door, hinge limits -97..0 deg).",
+    "The frame has no collision; the jamb and wall collide as the scene's static boxes."
+  ],
+  "description": "Kosmo home_1 bathroom push door: 0.665 m scanned leaf on a revolute hinge, lever handle on a revolute joint, handle-gated latch."
+}

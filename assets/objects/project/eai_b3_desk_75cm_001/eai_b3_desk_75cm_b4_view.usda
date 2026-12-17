@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "Desk"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "Desk" (
+    prepend references = @./eai_b3_desk_75cm_001.usda@
+)
+{
+    over "visual"
+    {
+        over "_materials"
+        {
+            over "A1____________________________photo_maple_veneer"
+            {
+                over "____________________________________"
+                {
+                    asset inputs:file = @./textures/desk_wood_b4_view.png@
+                }
+            }
+
+            over "A2______________________laminated_edge"
+            {
+                over "Principled_BSDF"
+                {
+                    color3f inputs:diffuseColor = (0.49873, 0.278308, 0.256956)
+                }
+            }
+
+            over "A3___________________"
+            {
+                over "____________________________________"
+                {
+                    asset inputs:file = @./textures/desk_wood_b4_view.png@
+                }
+            }
+        }
+    }
+}
+

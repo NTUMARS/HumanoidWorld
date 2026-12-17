@@ -1,0 +1,11 @@
+{
+  "id": "sensor:d455_rgb",
+  "type": "sensor",
+  "source": "D455 nominal RGB profile; head mount from the team CAD (2026-10-17) on the G1 rev_1_0 torso_link",
+  "files": {
+    "intrinsics_profile": "whole_body_controller/configs/cameras/d455_rgb_nominal.json",
+    "mount_implementation": "src/humanoid_newton/rendering/head_camera.py"
+  },
+  "status": "nominal_not_device_calibrated",
+  "notes": "Head-fixed mount follows torso because the G1 head joint is fixed. Colour imager pose = team CAD D455 /Root (rev_1_0 torso_link 0.0863, 0.0002, 0.4067 m; 50 deg down) plus the 11.5 mm colour offset of the official Isaac rsd455.usd. CAD placement, not a device calibration. RGB-only; not a stereo RGB pair."
+}

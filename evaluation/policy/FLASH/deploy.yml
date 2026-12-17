@@ -1,0 +1,12 @@
+# FLASH (evaluation/baselines flash). Checkpoints: evaluation/assets/checkpoints.yaml; environment `baselines`.
+policy_name: FLASH
+env: baselines
+action_space: sonic_dfx6
+config: {execution_steps: null, execution: control_rate}
+default_checkpoint: b6v6_b512_s14000
+checkpoints:
+  b6v6_b512_s14000: checkpoints/FLASH/b6v6_b512_s14000        # HF flash b6-pedal-bin/b512-v6-500/step-014000
+  b8_b512_s12000: checkpoints/FLASH/b8_b512_s12000            # HF flash b8-table-wipe/b512/step-012000
+  a7_v4_trim3f_s12000: checkpoints/FLASH/a7_v4_trim3f_s12000  # HF flash a7-cabinet-close-v4/b512-trim3f/step-012000
+  a3_v4_trim3f_s12000: checkpoints/FLASH/a3_v4_trim3f_s12000  # HF flash a3-fridge-open-v4/b512-trim3f/step-012000
+  c6_b512_s12000: checkpoints/FLASH/c6_b512_s12000            # HF flash c6-bathroom-door-fetch/b512/step-012000

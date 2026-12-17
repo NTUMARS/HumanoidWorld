@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "h2_sharpa_eai_pick_bottle",
+  "scene": "eai_room_fridge_001",
+  "layout_reference": "configs/tasks/example_pick_bottle.yaml",
+  "layout_overrides": {
+    "background_fields": {
+      "collision_field": "collision_halfspace_usd"
+    }
+  },
+  "robot_spawn": {
+    "position_xy_m": [-4.9, -2.898],
+    "yaw_deg": 189.462322
+  },
+  "walking": {
+    "duration_s": 4.0,
+    "coast_s": 0.3582830339276033,
+    "target_xy_m": [-6.269, -3.114],
+    "settle_s": 3.0
+  },
+  "manipulation": {
+    "planner": "curobo",
+    "object": "tea_bottle",
+    "hand": "right",
+    "grasp_height_m": 0.165,
+    "enclosure_offset_palm_m": [0.019154893638883605, -0.005, 0.0022151612965744943],
+    "pregrasp_back_m": 0.08,
+    "approach_tilt_deg": 15.0,
+    "direct_joints": ["waist_pitch_joint",
+                      "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint",
+                      "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint",
+                      "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint",
+                      "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"],
+    "clearance_staging": {
+      "duration_s": 1.5,
+      "adaptive_joint_steps_rad": [0.15, 0.3, 0.45],
+      "body_joint_offset_waypoints_rad": [
+        {"left_wrist_yaw_joint": -0.4, "right_wrist_yaw_joint": 0.4,
+         "left_shoulder_roll_joint": 0.2, "right_shoulder_roll_joint": -0.2}
+      ]
+    },
+    "orient_s": 2.0,
+    "preshape_s": 0.6,
+    "approach_s": 2.0,
+    "settle_s": 0.6,
+    "close_s": 1.2,
+    "lift_s": 1.5,
+    "lift_m": 0.05,
+    "open_timeout_s": 2.0,
+    "phase_timeout_s": 6.0
+  },
+  "render": {
+    "resolution": [1280, 720],
+    "fps": 15,
+    "world_camera": {
+      "eye_m": [-3.65, -4.85, 1.55],
+      "target_m": [-5.8, -3.15, 1.0],
+      "focal_mm": 22.0
+    },
+    "hand_camera": {
+      "eye_m": [-5.35, -2.4, 1.4],
+      "target_m": [-6.55, -3.058, 0.98],
+      "focal_mm": 40.0
+    }
+  },
+  "scope": "Bounded experimental H2 + Sharpa walking and manipulation attempt in independently loaded EAI; reuses the G1 bottle layout and skill sequence. Not a benchmark TaskEnv or a qualified task result.",
+  "source_skill_references": [
+    "src/humanoid_newton/expert/locomotion.py",
+    "src/humanoid_newton/expert/grasp.py",
+    "src/humanoid_newton/expert/grasp_pose.py",
+    "docs/agent_interface.md#mandatory-hand-sequence-user-instruction-2026-09-19"
+  ]
+}

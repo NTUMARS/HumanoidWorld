@@ -1,0 +1,33 @@
+{
+  "id": "object:project:chips_can_tape_rigid_001",
+  "type": "object",
+  "source": "Convex rigid derivative of the owner's registered Drive chips can object:project:chips_can_tape_001; source visual referenced unchanged",
+  "license": "Geometry derived from YCB 001_chips_can (CC BY 4.0); see the source package ATTRIBUTION.txt",
+  "license_status": "Attribution required for the YCB-derived geometry",
+  "status": "registered_convex_rigid_build_checked_task_not_qualified",
+  "derived_from": "object:project:chips_can_tape_001",
+  "files": {
+    "newton_usd": "assets/objects/project/chips_can_tape_rigid_001/chips_can_rigid.usdc",
+    "visual_usd": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/TapeWrappedCan_Hollow.usdc",
+    "builder": "assets/objects/project/chips_can_tape_rigid_001/build_usd.py",
+    "build_report": "assets/objects/project/chips_can_tape_rigid_001/build_report.json",
+    "readme": "assets/objects/project/chips_can_tape_rigid_001/README.md"
+  },
+  "units": {"length": "metre", "mass": "kilogram", "up_axis": "Z", "origin": "bottom centre; local +Z is the can axis, lid up"},
+  "geometry": {},
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.1,
+    "friction": {"static": 0.45, "dynamic": 0.45, "restitution": 0.0},
+    "collision": "One convex hull circumscribed about the source's outer visual meshes (48 sides, bevels, flat ends)",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.005,
+    "parameter_status": "Source assumptions: 100 g, centre of mass 20 mm below mid-height, source inertia and friction; not measured"
+  },
+  "runtime": {"loader": "rigid_usd", "visual_mesh_prim": "visual", "runtime_generation": false},
+  "limitations": [
+    "Outside contact only: the fixed-lid can's cavity is not modelled (nothing enters it in the tasks).",
+    "Rigid; no crushing of the paper tube.",
+    "Build checks only; isolated placement and the robot grasp are qualified by the task."
+  ]
+}

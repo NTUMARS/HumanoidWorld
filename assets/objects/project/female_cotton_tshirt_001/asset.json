@@ -1,0 +1,57 @@
+{
+  "id": "object:project:female_cotton_tshirt_001",
+  "type": "object",
+  "source": "Style3D Female_T_Shirt from newton-physics/newton-assets; project-authored compact mesh and cotton appearance",
+  "source_url": "https://github.com/newton-physics/newton-assets/tree/a0547548eaa966c2f5478bee496c3cfba1fa98fc/style3d",
+  "source_revision": "a0547548eaa966c2f5478bee496c3cfba1fa98fc",
+  "source_sha256": "301d2e85049be96b2e84a55a094a6da9d4a7c2ef31ad6fc0372bbf9d0673b82e",
+  "deformable_surface_sha256": "c22ff061b4454e094795784e1b5426d57ad29c654755c2e0dda521a876d57650",
+  "visual_usd_sha256": "02d1267fcbe6e4b18928d61185cc6060aa1e8fbb97445be9b676e6d393967d8d",
+  "license": "Style3D source: BSD-3-Clause (notice bundled); Newton example adaptation: Apache-2.0; project-authored additions have no separately specified repository license",
+  "status": "standalone_newton_style3d_gpu_drop_and_drag_checked_not_scene_integrated_or_material_calibrated",
+  "files": {
+    "visual_usd": "assets/objects/project/female_cotton_tshirt_001/Female_T_Shirt_light.usda",
+    "deformable_surface": "assets/objects/project/female_cotton_tshirt_001/Female_T_Shirt_light.clothmesh",
+    "texture": "assets/objects/project/female_cotton_tshirt_001/cotton_weave.png",
+    "newton_standalone_runner": "assets/objects/project/female_cotton_tshirt_001/run_cloth.py",
+    "source_usd": "assets/objects/project/female_cotton_tshirt_001/source/style3d/garments/Female_T_Shirt.usd",
+    "source_license": "assets/objects/project/female_cotton_tshirt_001/source/style3d/LICENSE",
+    "mesh_builder": "assets/objects/project/female_cotton_tshirt_001/build_lightweight_tshirt.py",
+    "usd_exporter": "assets/objects/project/female_cotton_tshirt_001/export_lightweight_usd.py",
+    "texture_builder": "assets/objects/project/female_cotton_tshirt_001/make_cotton_texture.py",
+    "readme": "assets/objects/project/female_cotton_tshirt_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "paper_pattern_uv": "metre",
+    "usd_st_uv": "millimetre"
+  },
+  "physics": {
+    "representation": "Newton 1.5.1 SolverStyle3D triangle cloth, no rigid body or mannequin",
+    "particle_count": 4211,
+    "triangle_count": 8000,
+    "original_particle_count": 45167,
+    "original_triangle_count": 89912,
+    "panel_area_m2": 0.6157,
+    "areal_density_kg_m2": 0.177,
+    "expected_mass_kg": 0.109,
+    "tri_aniso_ke": [90.0, 105.0, 9.0],
+    "tri_kd": 5.0,
+    "edge_aniso_ke": [8e-06, 6e-06, 3e-06],
+    "edge_kd": 0.01,
+    "ground_friction_coefficient": 0.5,
+    "simulation_substeps_per_60_hz_frame": 8,
+    "solver_iterations_per_substep": 4,
+    "calibration": "Areal density based on a published 100% cotton single-jersey sample; stiffness, damping and friction are plausible estimates, not measurements of this garment"
+  },
+  "runtime": {
+    "standalone_newton": "1.5.1",
+    "physics_binding": "Load deformable_surface through newton.solvers.style3d.add_cloth_mesh or use newton_standalone_runner; visual_usd alone has no cloth solver"
+  },
+  "limitations": [
+    "Not registered in a project scene or robot task",
+    "No physical force-displacement or friction calibration for this garment",
+    "Visual weave is a 128 px procedural texture, not fiber geometry"
+  ]
+}

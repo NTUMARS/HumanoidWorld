@@ -1,0 +1,36 @@
+{
+  "id": "object:project:workshop_hammer_rest_002",
+  "type": "object",
+  "source": "Project-authored plywood block (Poly Haven \"Plywood\" 1k PBR, CC0) under the hammer neck",
+  "license_status": "Project-authored geometry; CC0 texture",
+  "status": "built_fixed_prop",
+  "files": {
+    "newton_usd": "assets/objects/project/workshop_hammer_rest_002/hammer_rest.usda",
+    "builder": "assets/objects/project/polyhaven_cross_pein_hammer_001/build_usd.py"
+  },
+  "geometry": {
+    "size_m": [
+      0.05,
+      0.03,
+      0.033
+    ],
+    "origin": "bottom centre"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.06,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "condim": 4,
+    "priority": 1
+  }
+}

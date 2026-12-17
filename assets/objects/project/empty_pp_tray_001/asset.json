@@ -1,0 +1,39 @@
+{
+  "id": "object:project:empty_pp_tray_001",
+  "type": "object",
+  "source": "Project-authored Blender visual and compound-collision rigid PP tray",
+  "source_url": "https://www.ikea.com/gb/en/p/tillgang-tray-grey-10419950/",
+  "status": "local_two_hand_box_gpu_grip_passed_not_G1",
+  "files": {
+    "visual_usd": "assets/objects/project/empty_pp_tray_001/empty_pp_tray_001.usdc",
+    "newton_usd": "assets/objects/project/empty_pp_tray_001/empty_pp_tray_001.usdc",
+    "visual_glb": "assets/objects/project/empty_pp_tray_001/empty_pp_tray_001.glb",
+    "rigid_surface": "assets/objects/project/empty_pp_tray_001/physics/empty_pp_tray_001_rigid_surface.npz",
+    "material": "assets/objects/project/empty_pp_tray_001/physics/material.json",
+    "blender": "assets/objects/project/household_props_002/household_props_002.blend",
+    "build_script": "assets/objects/project/household_props_002/export_constructive_tray_visual.py",
+    "texture": "assets/objects/project/empty_pp_tray_001/textures/graphite_pp_base_color.png",
+    "readme": "assets/objects/project/empty_pp_tray_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "description": "Open rigid PP tray; 370 x 290 x 22 mm with walls, grip lip and underside ribs",
+  "physics": {
+    "representation": "single_rigid_body_compound_box_collision",
+    "material": "polypropylene",
+    "mass_kg": 0.3,
+    "dimensions_m": [
+      0.37,
+      0.29,
+      0.022
+    ],
+    "collision_shape_count": 13,
+    "contact_friction_coefficient": 0.8,
+    "solver": "Newton 1.5.1 SolverVBD CUDA hard rigid contacts"
+  },
+  "validation_report": "debug/reports/rigid_tray_two_hand_20261002.md",
+  "validation_result": "debug/outputs/rigid_tray_two_hand_20261002/compound_full.json",
+  "physical_limits": "The isolated GPU test uses four kinematic box fingers representing two hands. Rigid PP deformation is disabled. G1 hand behavior and real pad-to-PP friction are unmeasured; wall and rib dimensions are engineering assumptions."
+}

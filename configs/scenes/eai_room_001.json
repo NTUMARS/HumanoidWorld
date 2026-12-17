@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "eai_room_001",
+  "compiler": "gaussian_floor_v1",
+  "background_asset": "scene:project:eai_room_001",
+  "background_field": "visual_usd",
+  "collision_field": "collision_usd",
+  "light_intensity": 1000,
+  "instances": [],
+  "coordinate_policy": "Source frame; Z-up; floor slab top at floor_z; metre scale nominal",
+  "walking_probe": {
+    "runtime": "household_collection",
+    "spawn_xy_source_units": [
+      -4.2,
+      -3.043
+    ],
+    "spawn_yaw_deg": 0.0,
+    "nominal_root_height": "Source G1 MJCF qpos0[2] above registered collision floor",
+    "route_clearance_source_units": 0.45,
+    "open_hand_rad": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hand_flexor_open_error_max_rad": 0.05,
+    "minimum_thumb_index_gap_source_units": 0.035,
+    "stages": [
+      {
+        "name": "settle",
+        "seconds": 3,
+        "mode": 0,
+        "movement": [
+          0,
+          0,
+          0
+        ],
+        "facing": [
+          1.0,
+          0.0,
+          0
+        ],
+        "speed_m_s": 0
+      },
+      {
+        "name": "walk",
+        "seconds": 6.0,
+        "mode": 1,
+        "movement": [
+          1.0,
+          0.0,
+          0
+        ],
+        "facing": [
+          1.0,
+          0.0,
+          0
+        ],
+        "speed_m_s": 0.3
+      },
+      {
+        "name": "stop",
+        "seconds": 3,
+        "mode": 0,
+        "movement": [
+          0,
+          0,
+          0
+        ],
+        "facing": [
+          1.0,
+          0.0,
+          0
+        ],
+        "speed_m_s": 0
+      }
+    ],
+    "gates": {
+      "abort_tilt_rad": 0.5235987756,
+      "minimum_pelvis_height_above_floor": 0.55,
+      "minimum_walk_displacement_source_units": 1.0,
+      "maximum_stop_speed_source_units_per_s": 0.15
+    },
+    "video": {
+      "fps": 10,
+      "resolution": [
+        1280,
+        800
+      ],
+      "camera_eye_source_units": [
+        -0.3,
+        -1.543,
+        1.6
+      ],
+      "camera_target_source_units": [
+        -3.0,
+        -3.043,
+        0.7
+      ],
+      "focal_mm": 18,
+      "mode": "RealTimePathTracing",
+      "read_gpu_transforms": false,
+      "samples_per_pixel": 16,
+      "accumulation_steps": 6,
+      "until_converged": false,
+      "max_accumulation_steps": 256
+    },
+    "lane": {
+      "length_m": 2.4,
+      "occupancy_source": "capture mesh mesh_raw.ply"
+    }
+  }
+}

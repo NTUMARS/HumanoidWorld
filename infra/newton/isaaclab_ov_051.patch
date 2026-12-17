@@ -1,0 +1,77 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -9,7 +9,7 @@
+
+ [project]
+ name = "isaaclab_ov"
+-version = "2.1.0"
++version = "2.1.0+hb.ovrtx051.2"
+ description = "Extension providing Omniverse rendering and OVPhysX simulation integrations."
+ license = {text = "BSD-3-Clause"}
+ authors = [{name = "Isaac Lab Project Developers"}]
+@@ -19,7 +19,7 @@
+ # Only interpackage dependencies should go here.
+ dependencies = [
+     "isaaclab",
+-    "ovstage==0.1.1.355824",
++    "ovstage==0.2.1.385922",
+ ]
+
+ [tool.uv.sources]
+--- a/isaaclab_ov/renderers/ovrtx_renderer.py
++++ b/isaaclab_ov/renderers/ovrtx_renderer.py
+@@ -27,6 +27,7 @@
+ import sys
+ import weakref
+ from collections.abc import Iterator, Sequence
++from dataclasses import replace
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any, NoReturn, cast
+
+@@ -63,7 +64,7 @@
+     raise ModuleNotFoundError(
+         "The OVRTX renderer requires the optional 'ovrtx' runtime wheel, which is not installed. "
+         "Run your command with: uv run --extra ovrtx <command> "
+-        "(or, manually: python -m pip install 'ovrtx==0.4.1.364340')."
++        "(or, manually: python -m pip install 'ovrtx==0.5.1.385782')."
+     ) from exc
+
+ from isaaclab.cloner import ClonePlan
+@@ -808,11 +809,15 @@
+     @contextlib.contextmanager
+     def _map_render_var_to_dlpack(self, render_var: Any) -> Iterator[wp.array]:
+         gpu_side_sync = _gpu_side_render_var_sync_enabled()
+-        sync_stream = wp.get_stream(self._device).cuda_stream if gpu_side_sync else 0
+-        with render_var.map(device=Device.CUDA, sync_stream=sync_stream) as mapping:
++        stream = wp.get_stream(self._device).cuda_stream
++        mapping = render_var.map(device=Device.CUDA, sync_stream=stream if gpu_side_sync else 0)
++        try:
+             if not gpu_side_sync:
+                 mapping.wait()
+             yield wp.from_dlpack(mapping)
++        finally:
++            # The extraction kernels can still be reading the mapped frame.
++            mapping.unmap(stream=stream)
+
+     def _process_id_segmentation_render_var(
+         self,
+@@ -947,6 +952,9 @@
+         return wp.clone(tiled_data, device=output_device)
+
+     def _process_render_frame(self, render_data: OVRTXRenderData, frame, output_buffers: dict) -> None:
++        # Lab authors one RenderVar per source within a product. OVRTX 0.5
++        # returns their full USD paths, including each independent camera's scope.
++        frame = replace(frame, render_vars={output.source_name: output for output in frame.render_vars.values()})
+         render_data.renderer_info.clear()
+         if "LdrColor" in frame.render_vars:
+             buffer_key = None
+--- a/isaaclab_ov/renderers/ovrtx_mapping.py
++++ b/isaaclab_ov/renderers/ovrtx_mapping.py
+@@ -69,6 +69,6 @@
+
+     attr_mapping = binding.map(device=Device.CUDA, device_id=cuda_device_id(device))
+     try:
+-        yield wp.from_dlpack(attr_mapping.tensor, dtype=dtype)
++        yield wp.from_dlpack(attr_mapping, dtype=dtype)
+     finally:
+         attr_mapping.unmap(stream=wp.get_stream(device).cuda_stream)

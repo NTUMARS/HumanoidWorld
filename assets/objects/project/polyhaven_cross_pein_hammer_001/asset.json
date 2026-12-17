@@ -1,0 +1,73 @@
+{
+  "id": "object:project:polyhaven_cross_pein_hammer_001",
+  "type": "object",
+  "source": "Poly Haven \"Cross Pein Hammer\" by Tics (https://polyhaven.com/a/cross_pein_hammer), USD 2k, downloaded 2026-11-23 to assets/bundles/poly_haven/cross_pein_hammer (MD5 as published)",
+  "license_status": "CC0 1.0 (Poly Haven)",
+  "status": "built_rigid_convex_proxy_robot_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/polyhaven_cross_pein_hammer_001/hammer.usda",
+    "source_usd": "assets/bundles/poly_haven/cross_pein_hammer/cross_pein_hammer_2k.usdc",
+    "builder": "assets/objects/project/polyhaven_cross_pein_hammer_001/build_usd.py"
+  },
+  "units": "SI, metres, kilograms",
+  "geometry": {
+    "frame": "Source mesh frame: handle along +Z (butt at z -0.123, head from z 0.131 to 0.177), head along X, the flat striking face at x -0.0444 (normal -X), the cross pein at x +0.0547.",
+    "length_m": 0.3,
+    "head_length_m": 0.099,
+    "handle_section_m": [
+      0.0263,
+      0.0172
+    ],
+    "face": {
+      "centre_m": [
+        -0.0444,
+        -0.0023,
+        0.1645
+      ],
+      "normal_local": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.024,
+        0.022
+      ]
+    }
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.38,
+    "head_mass_kg": 0.3,
+    "handle_mass_kg": 0.08,
+    "center_of_mass_m": [
+      0.00462,
+      -0.00172,
+      0.12367
+    ],
+    "diagonal_inertia_kg_m2": [
+      0.0027927,
+      0.0030276,
+      0.0002698
+    ],
+    "collision": "five convex hulls of the scanned mesh vertices: the handle in three pieces, the head face half and pein half",
+    "friction": "handle 1.0, steel 0.5",
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "condim": 4,
+    "priority": 1
+  },
+  "limitations": [
+    "Mass and inertia are estimates for a 300 g cross pein (the scan has no mass).",
+    "Colliders are convex hulls of the visual mesh; the handle hull is the oval handle."
+  ]
+}

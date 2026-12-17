@@ -1,0 +1,239 @@
+#usda 1.0
+(
+    defaultPrim = "glass_door"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "glass_door" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def "materials"
+    {
+        def Material "proxy"
+        {
+            token outputs:surface.connect = </glass_door/materials/proxy/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.5, 0.5)
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "steel"
+        {
+            token outputs:surface.connect = </glass_door/materials/steel/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.62, 0.62, 0.6)
+                float inputs:metallic = 1
+                float inputs:roughness = 0.28
+                token outputs:surface
+            }
+        }
+
+        def Material "glass_edge"
+        {
+            token outputs:surface.connect = </glass_door/materials/glass_edge/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.55, 0.68, 0.62)
+                float inputs:opacity = 0.55
+                float inputs:roughness = 0.1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "frame" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, 0)
+        float3 physics:diagonalInertia = (0.01, 0.01, 0.01)
+        float physics:mass = 1
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "leaf" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0.52753943, 1.266)
+        float3 physics:diagonalInertia = (30.846897, 26.209667, 4.6393642)
+        float physics:mass = 50
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "glass_collision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.016, 1.0430789, 2.508)
+            double3 xformOp:translate = (0, 0.5275394321754536, 1.266)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "handle_inner" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 2.08
+            rel material:binding = </glass_door/materials/steel>
+            double radius = 0.016
+            double3 xformOp:translate = (0.065, 0.9880788643509073, 1.2999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "handle_outer" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 2.08
+            rel material:binding = </glass_door/materials/steel>
+            double radius = 0.016
+            double3 xformOp:translate = (-0.065, 0.9880788643509073, 1.2999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "handle_bolt_low" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            double height = 0.13
+            rel material:binding = </glass_door/materials/steel>
+            double radius = 0.009
+            double3 xformOp:translate = (0, 0.9880788643509073, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "handle_bolt_high" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform token axis = "X"
+            double height = 0.13
+            rel material:binding = </glass_door/materials/steel>
+            double radius = 0.009
+            double3 xformOp:translate = (0, 0.9880788643509073, 2.3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "edge_free" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </glass_door/materials/glass_edge>
+            double size = 1
+            float3 xformOp:scale = (0.012, 0.004, 2.508)
+            double3 xformOp:translate = (0, 1.0530788643509073, 1.266)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "edge_top" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </glass_door/materials/glass_edge>
+            double size = 1
+            float3 xformOp:scale = (0.012, 1.0550789, 0.004)
+            double3 xformOp:translate = (0, 0.5275394321754536, 2.5180000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "edge_bottom" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </glass_door/materials/glass_edge>
+            double size = 1
+            float3 xformOp:scale = (0.012, 1.0550789, 0.004)
+            double3 xformOp:translate = (0, 0.5275394321754536, 0.014)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "front" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </glass_door/leaf/front_material>
+            normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "vertex"
+            )
+            point3f[] points = [(0, 0, 0.012), (0, 1.0550789, 0.012), (0, 1.0550789, 2.52), (0, 0, 2.52)]
+            texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+                interpolation = "vertex"
+            )
+        }
+
+        def Material "front_material"
+        {
+            token outputs:surface.connect = </glass_door/leaf/front_material/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 0, 0)
+                color3f inputs:emissiveColor.connect = </glass_door/leaf/front_material/texture.outputs:rgb>
+                float inputs:opacity.connect = </glass_door/leaf/front_material/texture.outputs:a>
+                float inputs:opacityThreshold = 0
+                float inputs:roughness = 1
+                token outputs:surface
+            }
+
+            def Shader "st"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../bundles/user/eai_glass_doors_001/exit_door_front.png@
+                float4 inputs:scale = (1, 1, 1, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </glass_door/leaf/front_material/st.outputs:result>
+                float outputs:a
+                float3 outputs:rgb
+            }
+        }
+    }
+
+    def PhysicsRevoluteJoint "hinge" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        float drive:angular:physics:damping = 0.34906584
+        float drive:angular:physics:stiffness = 0.17453292
+        float drive:angular:physics:targetPosition = 0
+        custom float newton:limitDamping = 6.981317
+        custom float newton:limitStiffness = 349.06586
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </glass_door/frame>
+        rel physics:body1 = </glass_door/leaf>
+        point3f physics:localPos0 = (0, 0, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -95
+        float physics:upperLimit = 0
+    }
+}
+

@@ -1,0 +1,45 @@
+{
+  "id": "object:project:onigiri_nestaeric_001",
+  "type": "object",
+  "source": "One rice ball (node rice001 and its seaweed) of the Sketchfab model \"Onigiri\" by Nestaeric, from the Objaverse 1.0 copy (allenai/objaverse glbs/000-016/6b52802c8b174df2a09f1775a7c69f89.glb), kept unchanged in assets/bundles/sketchfab/onigiri_nestaeric/",
+  "source_url": "https://sketchfab.com/3d-models/onigiri-6b52802c8b174df2a09f1775a7c69f89",
+  "source_sha256": "7fd2a9996c4c8bfdab82225f7a0f9c06145822d12c15eabf8510e194b9b9d922",
+  "license": "CC BY 4.0",
+  "license_status": "CC BY 4.0 (commercial use allowed); attribution required: \"Onigiri\" by Nestaeric (https://sketchfab.com/Nestaeric), modified (one ball, rescaled, converted to USD)",
+  "status": "registered_rigid_newton_load_checked_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/onigiri_nestaeric_001/onigiri_nestaeric_001.usda",
+    "visual_usd": "assets/objects/project/onigiri_nestaeric_001/visual/onigiri_visual.usdc",
+    "builder": "assets/objects/project/onigiri_nestaeric_001/build_usd.py",
+    "build_report": "assets/objects/project/onigiri_nestaeric_001/build_report.json",
+    "readme": "assets/objects/project/onigiri_nestaeric_001/README.md",
+    "source_glb": "assets/bundles/sketchfab/onigiri_nestaeric/6b52802c8b174df2a09f1775a7c69f89.glb"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "geometry": {
+    "size_m": [0.09, 0.041, 0.0777],
+    "frame": "triangular rice ball standing on its flat bottom edge; the triangle faces +-y (thin axis along y), seaweed band on both faces",
+    "visual_triangles": 546878
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.11,
+    "mass_evidence": "Estimate for a convenience-store rice ball of this size; not measured",
+    "collision": "one convex hull mesh (187 vertices, 167 cm3) of the visual, hull vertices merged on a 6 mm grid",
+    "friction": {"static": 0.6, "dynamic": 0.5, "restitution": 0.0},
+    "friction_evidence": "Estimate; not measured"
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  },
+  "limitations": [
+    "The real rice ball of the microwave task (datasets wb_riceball_microwave_sonic_v11) is a capsule wrapped in cling film; this is a triangular onigiri with seaweed, chosen as an available photoreal stand-in.",
+    "Rigid body: the real ball deforms slightly under a grasp.",
+    "Mass and friction are estimates; the hull is larger than the rice volume (gaps between grains)."
+  ]
+}

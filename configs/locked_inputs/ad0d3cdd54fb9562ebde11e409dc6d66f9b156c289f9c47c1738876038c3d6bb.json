@@ -1,0 +1,49 @@
+{
+  "id": "object:project:eai_b3_desk_75cm_001",
+  "type": "object",
+  "source": "B3 75 cm desk USD (project asset library, interactive_assets/B3_75cm_desk_USD.zip, uploaded 2026-10-16), kept unchanged in assets/bundles/user/b3_desk_75cm_001/teammate_package_20261016; appearance matched to the scanned twin desk of eai_room_fridge_001",
+  "license_status": "CC-BY-4.0",
+  "status": "registered_rigid_newton_load_checked_scene_placement_preview_only",
+  "files": {
+    "newton_usd": "assets/objects/project/eai_b3_desk_75cm_001/eai_b3_desk_75cm_001.usda",
+    "texture": "assets/objects/project/eai_b3_desk_75cm_001/textures/desk_wood_scan_matched.png",
+    "builder": "assets/objects/project/eai_b3_desk_75cm_001/build_usd.py",
+    "build_report": "assets/objects/project/eai_b3_desk_75cm_001/build_report.json",
+    "package_usd": "assets/bundles/user/b3_desk_75cm_001/teammate_package_20261016/desk_75cm.usdc",
+    "package_readme": "assets/bundles/user/b3_desk_75cm_001/teammate_package_20261016/README.txt"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_floor_z_zero"
+  },
+  "geometry": {
+    "top_m": [1.2, 0.75, 0.025],
+    "top_surface_z_m": 0.75,
+    "frame": "package frame: the back (former modesty panel, cable grommet corner) at +y; place with yaw 180 deg to put the back against a wall at -y"
+  },
+  "appearance": {
+    "fitted": "2026-10-25 against the scanned workstation desk of eai_room_fridge_001 under the scene lights (user: both desks are the same colour)",
+    "top_texture": "package desk_wood.png in linear RGB, grain contrast 0.35 about the mean, times gain (0.6571, 0.3714, 0.1861)",
+    "top_edges": "package material A2 laminated_edge diffuse (0.71, 0.52, 0.32) -> (0.265, 0.164, 0.084)",
+    "hidden": "Cube_002 (modesty panel): the scanned twin shows the wall under its top",
+    "rendered_check": "top 232/203/145 vs scan 231/202/147; front edge 177/143/101 vs 168/142/101 (debug/outputs/eai_microwave_layout_20261025_011627/compare.png)"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 30.0,
+    "mass_evidence": "Estimate for a height-adjustable desk of this size; not measured",
+    "collision_shapes": 9,
+    "collision": "boxes: top slab, two columns, two feet, two side frames and two rails under the top (package-frame bounds in build_usd.py)",
+    "friction": {"static": 0.5, "dynamic": 0.4, "restitution": 0.0}
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  },
+  "limitations": [
+    "The package's columns and feet are proportioned from photos (package README), not measured.",
+    "The colour fit holds under the eai scene lights; another scene or lighting needs a new fit.",
+    "Loaded as a dynamic rigid body (task layouts add rigid_usd instances only); 30 kg keeps it in place under normal contact, not under a deliberate push."
+  ]
+}

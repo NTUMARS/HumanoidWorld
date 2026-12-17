@@ -1,0 +1,165 @@
+{
+  "asset_id": "object:project:gso_mug_white_001",
+  "output": {
+    "path": "assets/objects/project/gso_mug_white_001/gso_mug_white.usdc",
+    "sha256": "1c5654172b8435eaf34186a55acdcf7500d0c74b197aa2db13b4d37be8fd791c",
+    "size_bytes": 345687
+  },
+  "texture": {
+    "path": "assets/objects/project/gso_mug_white_001/textures/albedo.jpg",
+    "sha256": "39c56bee7959279723dc6767ec4ee4be9865cf5ae166eadfaf5d84549df894ed",
+    "size_bytes": 265547
+  },
+  "sources": [
+    {
+      "path": "assets/objects/project/gso_mug_white_001/source/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White.zip",
+      "sha256": "dc34f175364540e239ae74f71e5b951a48aa99ccb48aaaf8c8c11771c5c56aa1",
+      "size_bytes": 3048630
+    }
+  ],
+  "gso_model": "Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
+  "scan": {
+    "vertices": 8576,
+    "triangles": 16644,
+    "texture_px": [
+      4096,
+      4096
+    ],
+    "texture_written_px": 2048
+  },
+  "level": {
+    "foot_plane_tilt_deg": 0.5253685199239677,
+    "body_axis_tilt_deg_after_level": 1.0441737678509295,
+    "axis_offset_from_scan_origin_m": [
+      -0.0005351864659822631,
+      0.00047642697411750395
+    ]
+  },
+  "height_m": 0.11468705140049712,
+  "body_diameter_m": 0.09775710269475209,
+  "rim_diameter_m": 0.09649989219663806,
+  "base_diameter_m": 0.05840869107285208,
+  "handle_reach_from_axis_m": 0.08244484735139014,
+  "handle_direction_deg_in_frame": -179.56308835909235,
+  "radius_profile_m": {
+    "band_edges_z": [
+      0.0,
+      0.0072,
+      0.0143,
+      0.0215,
+      0.0287,
+      0.0358,
+      0.043,
+      0.0502,
+      0.0573,
+      0.0645,
+      0.0717,
+      0.0788,
+      0.086,
+      0.0932,
+      0.1004,
+      0.1075,
+      0.1147
+    ],
+    "max_radius": [
+      0.0331,
+      0.0366,
+      0.0397,
+      0.0426,
+      0.0441,
+      0.0455,
+      0.0464,
+      0.0475,
+      0.048,
+      0.0484,
+      0.0485,
+      0.0487,
+      0.0489,
+      0.0489,
+      0.0483,
+      0.0482
+    ]
+  },
+  "collision_pieces": {
+    "body": {
+      "vertices": 416,
+      "triangles": 828
+    },
+    "handle": {
+      "vertices": 64,
+      "triangles": 124
+    }
+  },
+  "hull_bounds_m": [
+    [
+      -0.08243402745816023,
+      -0.049115053755719576,
+      0.0
+    ],
+    [
+      0.049115053755719576,
+      0.049115053755719576,
+      0.11468705140049712
+    ]
+  ],
+  "visual_bounds_m": [
+    [
+      -0.0824350736846985,
+      -0.04792894971505269,
+      0.0
+    ],
+    [
+      0.04804085462001164,
+      0.04864814760510944,
+      0.11468705140049712
+    ]
+  ],
+  "mass_kg": 0.32,
+  "center_of_mass_m": [
+    -0.004076068770244705,
+    3.94291078052917e-05,
+    0.057245552453586424
+  ],
+  "principal_inertia_kg_m2": [
+    0.0006033174153714675,
+    0.0006122570071817068,
+    0.0006933985813212181
+  ],
+  "principal_axes_xyzw": [
+    -0.40946610151819374,
+    -0.5663834903521315,
+    0.5823028544864657,
+    -0.41529584541738834
+  ],
+  "inertia_tensor_kg_m2": [
+    [
+      0.0006113464737478806,
+      4.6517585372524314e-07,
+      -2.719712489738557e-06
+    ],
+    [
+      4.6517585372524314e-07,
+      0.0006933484319182638,
+      -2.0412840349218117e-06
+    ],
+    [
+      -2.719712489738557e-06,
+      -2.0412840349218117e-06,
+      0.0006042780982082476
+    ]
+  ],
+  "static_tip_angle_deg": 27.028820059337423,
+  "friction": 0.5,
+  "restitution": 0.0,
+  "contact_gap_m": 0.005,
+  "contact_margin_m": 0.0,
+  "visual_roughness": 0.3,
+  "colour_gain_rgb": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "assumptions": "Mass is an estimate for the mug type, not weighed; centre of mass and inertia assume a uniform shell over the scanned surface; friction 0.5 (glazed ceramic on wood) is an estimate",
+  "origin": "centre of the body bottom (foot plane), +Z the mug axis",
+  "runtime_generation": false
+}

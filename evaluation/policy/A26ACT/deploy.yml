@@ -1,0 +1,8 @@
+policy_name: A26ACT
+action_space: a26_g1_hybrid78_v1
+python: .venv_train/bin/python
+default_checkpoint: a26_reference50
+checkpoints:
+  a26_reference50: artifacts/a26/checkpoint
+  portable50: artifacts/a26/checkpoint
+config: {}

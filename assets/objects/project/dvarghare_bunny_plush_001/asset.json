@@ -1,0 +1,63 @@
+{
+  "id": "object:project:dvarghare_bunny_plush_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry from IKEA product specification and visual reference",
+  "source_revision": "ikea_sunlight_001_20261006_refined",
+  "status": "gpu_two_box_soft_grasp_lift_shake_passed",
+  "files": {
+    "usd": "assets/objects/project/dvarghare_bunny_plush_001/dvarghare_bunny_plush_001.usdc",
+    "newton_usd": "assets/objects/project/dvarghare_bunny_plush_001/dvarghare_bunny_plush_001.usdc",
+    "glb": "assets/objects/project/dvarghare_bunny_plush_001/dvarghare_bunny_plush_001.glb",
+    "texture": "assets/objects/project/dvarghare_bunny_plush_001/textures/base_color.png",
+    "preview": "assets/objects/project/dvarghare_bunny_plush_001/preview.png",
+    "ovrtx_preview": "assets/objects/project/dvarghare_bunny_plush_001/ovrtx_preview.png",
+    "physics": "assets/objects/project/dvarghare_bunny_plush_001/physics/material.json",
+    "mesh_stats": "assets/objects/project/dvarghare_bunny_plush_001/mesh_stats.json",
+    "builder": "assets/objects/project/ikea_sunlight_001/build_blender.py",
+    "specification": "assets/objects/project/ikea_sunlight_001/specs.json",
+    "source_records": "assets/objects/project/ikea_sunlight_001/source_records.json",
+    "readme": "assets/objects/project/ikea_sunlight_001/README.md",
+    "tetrahedral_mesh": "assets/objects/project/dvarghare_bunny_plush_001/physics/deformable_core.npz",
+    "visual_surface": "assets/objects/project/dvarghare_bunny_plush_001/physics/visual_surface.npz",
+    "head_texture": "assets/objects/project/dvarghare_bunny_plush_001/textures/head_detail.png"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "body_type": "deformable",
+    "mass_kg": 0.038,
+    "nominal_outer_size_m": [
+      0.1,
+      0.09,
+      0.21
+    ],
+    "static_friction_estimate": 0.75,
+    "dynamic_friction_estimate": 0.6,
+    "mass_evidence": "engineering proxy: IKEA packaged weight × 0.95; unpackaged product not weighed",
+    "friction_evidence": "material-pair engineering estimate, not an IKEA SKU measurement",
+    "geometry": "tetrahedral effective solid"
+  },
+  "appearance_reference_url": "https://www.ikea.com/sg/en/p/dvaerghare-soft-toy-bunny-beige-00597066/",
+  "artwork_source_url": null,
+  "ikea_article_number": "005.970.66",
+  "order_row": 23,
+  "ordered_quantity": 1,
+  "limitations": [
+    "Nominal dimensions may include documented estimated secondary extents",
+    "Mass is inferred from packaged weight; friction and inertia are engineering estimates",
+    "Triangle budget limits silhouette detail; plush moduli remain uncalibrated estimates"
+  ],
+  "local_validation_evidence": {
+    "video": "datasets/ikea_sunlight_plush_grasps_001/dvarghare_bunny_plush_001_grasp_success.mp4",
+    "summary": "datasets/ikea_sunlight_plush_grasps_001/dvarghare_bunny_plush_001_result.json",
+    "trace": "datasets/ikea_sunlight_plush_grasps_001/dvarghare_bunny_plush_001_trace.json",
+    "minimum_lift_during_shake_m": 0.10747665166854858,
+    "maximum_planar_slip_m": 0.004572968879590793,
+    "mesh_content_sha256": "6f550926543292881544997fba6b9f38fb4a43f557f73cd10309ae8991045be0",
+    "material_parameters_sha256": "fb64373e50a996893eee143f96466f6c9aa00a89dfcd498df638ff0f0d549896"
+  }
+}

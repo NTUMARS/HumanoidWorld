@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "eai_fridge_pico_collection_sole_torsion02",
+  "scene_id": "eai_room_fridge_001",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "control_clock": "simulation",
+  "policy_asset": "model:sonic:v1.1",
+  "planner_asset": "model:planner:v2",
+  "robot_spawn_translation_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "third_camera_offset_m": [
+    -0.9,
+    -0.5,
+    0.6
+  ],
+  "physics": {
+    "dt_s": 0.005,
+    "num_substeps": 2,
+    "cuda_graph": true,
+    "use_mujoco_contacts": false,
+    "nconmax": 4096,
+    "njmax": 4096,
+    "enable_multiccd": true,
+    "contact_overrides": [
+      {
+        "shape": "garbage_main_.*_collision_box",
+        "solref": [
+          0.005,
+          1.0
+        ],
+        "solmix": 1000.0,
+        "reason": "The pedal bin's shell and basket are hard plastic: at MuJoCo's default 0.02 s time constant a chip barrel dropped into the bin from the drop height (about 4 m/s at the basket floor) went 1.1-1.7 cm into the 2 cm floor box, out under the walls and onto the room floor (b6 smokes 2026-11-01 18:25-18:30). A soft contact lets a body landing at v about 0.4 v tc deep, so the time constant is the physics step's floor, 2 x 2.5 ms (2026-11-02, evaluation/runners/b6_bin_can_collision_test.py, release height: 18.7 mm at 0.01 s / 5 ms, 10.5 mm at 0.01 s / 2.5 ms, 3.3 mm at 0.005 s / 2.5 ms; a 1-2 cm contact detection gap changed nothing). solmix 1000: every contact with the bin uses the bin's value, the barrel's contacts with the hand and the cart stay as they were."
+      },
+      {
+        "shape": "waste_can_001/collision/hull",
+        "solref": [
+          0.005,
+          1.0
+        ],
+        "solmix": 1000.0,
+        "optional": true,
+        "reason": "The chip barrel is a rigid composite tube with a metal base; MuJoCo's default 0.02 s time constant let the fingers' 4 x 10 N grip press into its hull. 0.005 s, the bin's value and the physics step's floor (2 x 2.5 ms). solmix 1000: its contacts with the hand and the cart use it too (the bin's own are the same). It did not change the barrel's move away from the robot as the hand opens (b6 2026-11-02, p6l seed 66). Only b6 adds the barrel (optional)."
+      },
+      {
+        "body": "ankle_roll_link$",
+        "solref": [
+          0.005,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "solmix": 1000.0,
+        "gap": 0.01,
+        "reason": "The floor and the pedal are hard (the real floor never gives). With the project's default contact at 5 ms the G1's toe went 10-15 mm into the floor at toe-off (the ankle pitched about 7 deg within a 30 Hz frame and the front sole spheres sank instead of lifting the heel; standing 0.45 mm; demo_randomized seeds 23, 25, 40, 51, 56, 2026-11-02). Time constant 2 x 2.5 ms, impedance 0.95-0.99 over 1 mm, a 1 cm detection gap (no force before touching), solmix 1000 so every foot contact (floor, pedal plate, bin) uses these; the floor keeps the project default for the props. b6_press_probe.py walks and the task's press, 2026-11-02: deepest sole sphere 2.3-7.9 mm at 0.01 s / 5 ms (3 starts), 0.5-1.6 mm at 0.005 s / 2.5 ms with collisions every substep (6 starts, lid opened 6 of 6).",
+        "condim": 4,
+        "mu_torsional": 0.02
+      }
+    ],
+    "collision_decimation": 1,
+    "usd_convex_hull_shapes": [
+      "waste_can_001/collision/hull$"
+    ],
+    "usd_convex_hull_shapes_reason": "b6's chip barrel collides as the convex hull its USD authors (engine/scene_builder.py hull_usd_collision_meshes): imported with the scene's schema resolvers it stayed a triangle mesh, and landing upright at 3.4 m/s it went through the pedal bin's 2 cm floor box and was shot out of the bin or tipped the bin in about one drop in five (smokes p12c, p12e, p15a seeds 14, 14, 4; evaluation/runners/b6_bin_contact_probe.py --hull-barrel: every recorded and flat drop stays in the bin as the convex hull, 2026-11-03). Only b6 adds the barrel."
+  },
+  "cameras": {
+    "renderer": "newton_warp",
+    "fps": 30,
+    "samples_per_pixel": 1,
+    "left_view": "chest",
+    "enable_head_camera": true,
+    "head_profile": "d455_nominal_rgb",
+    "width": 640,
+    "height": 400
+  },
+  "objective": {
+    "kind": "manual_collection",
+    "success_evaluator": null,
+    "notes": "Manual PICO refrigerator-opening probe on eai_room_fridge_001; no task-success evaluator."
+  },
+  "robot_mjcf_field": "inspire_controller_mjcf_sole_outline",
+  "notes": "Real2Sim comparison variant (2026-11-05): the registered sole spheres with torsional friction, condim 4, mu_torsional 0.02 m (bracket around the 0.01 estimate, not measured); everything else identical. Not used by any task. eai_fridge_pico_collection with the G1 sole-outline foot collision (infra/assets/g1_sole_outline_mjcf.py), two 2.5 ms physics substeps per 5 ms tick with the collisions found again in each (collision_decimation 1: once per tick, a fast toe or barrel was found only after a full 5 ms of travel), and hard contacts for the feet and the pedal bin (contact_overrides, 2026-11-02). SONIC's control is unchanged: its PD torques and the INSPIRE hand PD are computed once per 5 ms tick and held over both substeps (env.robot.apply_controls). Earlier: a hard foot contact at 5 ms (solref 0.01 s, 1 cm gap) drifted SONIC's short forward step 13 cm sideways into the cart in one smoke (2026-11-01 02:24), and 2.5 ms substeps with a 0.005 s bin and soft feet kicked the bin 45 mm in one smoke (2026-11-01 23:35); the probes of 2026-11-02 did neither (bin 0.4-0.9 mm)."
+}

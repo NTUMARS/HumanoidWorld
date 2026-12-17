@@ -1,0 +1,65 @@
+{
+  "id": "scene:project:hws_022",
+  "type": "scene",
+  "source": "JoeyYuzy/HumanWorldScenes usd/022@4c32867d76f70fbec44fe75745e9789683a221dd",
+  "status": "a10_cross_scene_candidate",
+  "files": {
+    "visual_usd": "assets/scenes/project/hws_022/visual.usda",
+    "collision_usd": "assets/scenes/project/hws_022/collision.usda"
+  },
+  "coordinate_policy": "Source metre scale; rigidly level the selected floor onto z=0",
+  "collision_floor": {
+    "bounds_xy_m": [
+      -23.1,
+      -22.8,
+      14.7,
+      4.6
+    ],
+    "top_z_source_units": 0.0,
+    "friction": 0.7,
+    "restitution": 0.0
+  },
+  "source_revision": "4c32867d76f70fbec44fe75745e9789683a221dd",
+  "source_to_scene_world": [
+    [
+      0.9999380418720363,
+      3.608120289773338e-05,
+      -0.011131536967751609,
+      -0.01655610274647401
+    ],
+    [
+      3.608120289773338e-05,
+      0.9999789881772523,
+      0.006482430265370243,
+      0.009641416260058655
+    ],
+    [
+      0.011131536967751609,
+      -0.006482430265370243,
+      0.9999170300492887,
+      1.5124794731022682
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "floor_fit": {
+    "z_ax_by_c": [
+      -0.011132460627462027,
+      0.006482968156919188,
+      -1.5126049738623992
+    ],
+    "tilt_deg": 0.7380759413754026,
+    "residual_quantiles_m": [
+      -0.006474055793847002,
+      0.0003372527668752401,
+      0.005164297174114151
+    ]
+  },
+  "limitations": [
+    "Conservative static scan boxes; overhangs are solid; evaluation candidate."
+  ]
+}

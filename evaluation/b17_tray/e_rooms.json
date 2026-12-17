@@ -1,0 +1,234 @@
+{
+ "doc": "B17 E placements: the tray on an eai kitchen cabinet and the target an eai desk, both against a wall of a kosmo\nroom (no furniture in a walkway).\n\n    python evaluation/b17_tray/tools/e_frame_search.py OUT.json kosmo_<id>_... ...\n\nStart: the eai lower cabinet side_2 (0.99 x 0.61 m, top 0.785 m), the tray 0.22 m in from its front, long axis\nacross the robot's axis; the robot 1.5 m out on that axis facing it (B17's start). Target: the eai 75 cm desk\n(1.2 x 0.75 m, top 0.75 m), front facing the room.\nOn the scene's collision boxes (5 cm grid):\n1. start: the cabinet footprint (+3 cm) free of boxes 0.05-1.0 m; within 10 cm behind it, boxes 0.3-1.5 m along\n   >= 80 % of its width within 3-30 cm (a wall or furniture face), the frame slid until 3 cm off it; the robot's area f -0.4..1.2, l -0.5..0.5 (L3 +-0.2 m inside) >= 0.10 m from boxes\n   0.10-1.9 m; indoors (>= 14 of 16 rays meet a box within 8 m);\n2. desk: its footprint (+3 cm) free of boxes 0.05-1.0 m, its back against a face (as 1.), the 0.6 m in front of it\n   >= 0.10 m from boxes 0.10-1.9 m; 1.5-4.0 m from the robot start; a 0.6 m wide corridor from the start to 0.5 m in\n   front of the desk >= 0.10 m from boxes 0.10-1.9 m.\nA start is kept with its best desk (the desk centre closest to B17's: f -1.376, l +-1.41 in the robot frame).\nRanked by clearance; up to 6 per room >= 0.5 m apart.\nChosen 2026-12-14: the eai room (its side counter over A29's drawer cabinet, tray_carry's desk) and the four kosmo rooms with placements\n(080, 082, 086, 040; 085 / 089 / 081 / 044 fit none or one); five placements per room, 10 rows each, cycling them.\nThe start is A29's three-drawer cabinet only, a complete cabinet (its own countertop,\narticulated:project:eai_lower_cabinets_side_1_counter, 0.5 m wide, inside the searched 0.99 m cabinet frame), not the\neai double-door cabinet the search was run with.",
+ "rooms": [
+  {
+   "scene": "eai_room_fridge_001",
+   "kosmo_id": "eai",
+   "rows": 10,
+   "note": "the eai room's side counter over A29's drawer cabinet (fronts y -5.1173, x -5.5..-5.0; the run ends at x -5.0), the tray 0.22 m in from the fronts at x -5.40 (its handles 0.13 m clear of the run's end), the robot 1.5 m out facing it; tray_carry's desk",
+   "placements": [
+    {
+     "robot_xy_m": [
+      -5.4,
+      -3.8373
+     ],
+     "yaw_deg": -90.0
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_080_residence",
+   "kosmo_id": "080",
+   "rows": 10,
+   "valid_placements": 25,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -5.026,
+      -5.125
+     ],
+     "yaw_deg": 5,
+     "desk_xy_m": [
+      -4.8,
+      -3.64
+     ],
+     "desk_facing_deg": 270,
+     "margin_m": 0.2
+    },
+    {
+     "robot_xy_m": [
+      -5.9,
+      -1.64
+     ],
+     "yaw_deg": 180,
+     "desk_xy_m": [
+      -4.6,
+      -0.64
+     ],
+     "desk_facing_deg": 270,
+     "margin_m": 0.15
+    },
+    {
+     "robot_xy_m": [
+      -2.4,
+      -1.19
+     ],
+     "yaw_deg": 90,
+     "desk_xy_m": [
+      -3.6,
+      -2.14
+     ],
+     "desk_facing_deg": 90,
+     "margin_m": 0.1
+    },
+    {
+     "robot_xy_m": [
+      -3.175,
+      -1.851
+     ],
+     "yaw_deg": 355,
+     "desk_xy_m": [
+      -4.6,
+      -0.64
+     ],
+     "desk_facing_deg": 270,
+     "margin_m": 0.1
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_082_furnished_residence",
+   "kosmo_id": "082",
+   "rows": 10,
+   "valid_placements": 26,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -7.084,
+      1.173
+     ],
+     "yaw_deg": 170,
+     "desk_xy_m": [
+      -5.58,
+      1.532
+     ],
+     "desk_facing_deg": 260,
+     "margin_m": 0.5
+    },
+    {
+     "robot_xy_m": [
+      -4.836,
+      4.512
+     ],
+     "yaw_deg": 260,
+     "desk_xy_m": [
+      -6.358,
+      4.286
+     ],
+     "desk_facing_deg": 350,
+     "margin_m": 0.25
+    },
+    {
+     "robot_xy_m": [
+      -5.91,
+      4.66
+     ],
+     "yaw_deg": 350,
+     "desk_xy_m": [
+      -5.732,
+      3.137
+     ],
+     "desk_facing_deg": 80,
+     "margin_m": 0.158
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_086_furnished_residence",
+   "kosmo_id": "086",
+   "rows": 10,
+   "valid_placements": 14,
+   "placements": [
+    {
+     "robot_xy_m": [
+      5.525,
+      5.753
+     ],
+     "yaw_deg": 185,
+     "desk_xy_m": [
+      5.309,
+      4.26
+     ],
+     "desk_facing_deg": 95,
+     "margin_m": 0.2
+    },
+    {
+     "robot_xy_m": [
+      0.95,
+      1.16
+     ],
+     "yaw_deg": 180,
+     "desk_xy_m": [
+      3.6,
+      2.66
+     ],
+     "desk_facing_deg": 270,
+     "margin_m": 0.1
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_040_sofa_showroom",
+   "kosmo_id": "040",
+   "rows": 10,
+   "valid_placements": 40,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -4.905,
+      -1.113
+     ],
+     "yaw_deg": 210,
+     "desk_xy_m": [
+      -1.65,
+      -1.564
+     ],
+     "desk_facing_deg": 110,
+     "margin_m": 0.602
+    },
+    {
+     "robot_xy_m": [
+      1.964,
+      3.185
+     ],
+     "yaw_deg": 355,
+     "desk_xy_m": [
+      0.964,
+      0.552
+     ],
+     "desk_facing_deg": 80,
+     "margin_m": 0.55
+    },
+    {
+     "robot_xy_m": [
+      1.845,
+      1.931
+     ],
+     "yaw_deg": 255,
+     "desk_xy_m": [
+      3.202,
+      4.952
+     ],
+     "desk_facing_deg": 300,
+     "margin_m": 0.361
+    },
+    {
+     "robot_xy_m": [
+      -3.435,
+      -1.07
+     ],
+     "yaw_deg": 60,
+     "desk_xy_m": [
+      -5.94,
+      -2.275
+     ],
+     "desk_facing_deg": 30,
+     "margin_m": 0.25
+    },
+    {
+     "robot_xy_m": [
+      1.271,
+      2.028
+     ],
+     "yaw_deg": 255,
+     "desk_xy_m": [
+      3.202,
+      4.952
+     ],
+     "desk_facing_deg": 300,
+     "margin_m": 0.206
+    }
+   ]
+  }
+ ]
+}

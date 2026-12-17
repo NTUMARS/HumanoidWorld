@@ -1,0 +1,60 @@
+{
+  "id": "object:project:office_bar_booth_b_001",
+  "type": "object",
+  "source": "Project-built procedural meshes (2026-11-25) fitted to the office_break_bar_001 scan's collision surfaces; ambientCG Marble012 (CC0) and Poly Haven rough_linen (CC0) maps",
+  "license_status": "project build; CC0 textures",
+  "status": "registered_visual_only_replaces_blurred_splats",
+  "files": {
+    "newton_usd": "assets/objects/project/office_bar_booth_b_001/office_bar_booth_b.usdc",
+    "visual_usd": "assets/objects/project/office_bar_booth_b_001/office_bar_booth_b.usdc",
+    "builder": "assets/objects/project/office_bar_booth_b_001/build_usd.py",
+    "build_report": "assets/objects/project/office_bar_booth_b_001/build_report.json"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "runtime_generation": false
+  },
+  "geometry": {
+    "frame": "booth B table frame: origin on the floor under the table centre, +X its long axis",
+    "table_top_m": [
+      [
+        -0.66,
+        -0.35,
+        0.723
+      ],
+      [
+        0.67,
+        0.35,
+        0.751
+      ]
+    ],
+    "seats_m": {
+      "x": [
+        -0.67,
+        1.09
+      ],
+      "abs_y": [
+        0.4,
+        0.95
+      ],
+      "top_z": 0.435
+    }
+  },
+  "physics": {
+    "body_type": "visual_only",
+    "note": "no colliders: the scene's scan collision boxes are the physics (table 0.751 m, seats 0.435 m)"
+  },
+  "placement": {
+    "scene": "office_break_bar_001",
+    "position_m": [
+      1.878,
+      0.928,
+      0.0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      33.4
+    ]
+  }
+}

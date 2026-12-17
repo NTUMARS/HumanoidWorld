@@ -1,0 +1,178 @@
+# a30: walk around the shoe cabinet to the umbrella stand and put the umbrella in tip first. The stance follows the
+# stand sideways only, the walk curve is fixed; the mouth aim is 3.5 cm off the cabinet. Timing: raise -> umbrella in
+# <= 3 s, take <= 13 s.
+schema_version: 2
+id: a30
+instruction: Walk around the shoe cabinet to the umbrella stand, put the umbrella
+  into the stand tip first and let go.
+scene: hws_079
+physics_profile: a30_collection_sole_outline
+camera_look: auto_exposure
+contacts:
+  overrides: []
+layout:
+  keep_articulated: false
+  robot_start:
+    position_xy_m:
+    - 5.86
+    - -1.07
+    yaw_deg: -73.0
+  add_instances:
+  - name: umbrella_stand
+    asset_id: object:project:umbrella_stand_ceramic_001
+    loader: rigid_usd
+    position_m:
+    - 6.86
+    - -2.613
+    - 0.0
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+    collision_approximation: authored
+  - name: umbrella
+    asset_id: object:project:umbrella_scan_004_grip
+    loader: rigid_usd
+    position_m:
+    - 5.7183
+    - -1.307
+    - 0.0455
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - -48.5
+    collision_approximation: authored
+randomization:
+  # The stand front/back (x, +-10 cm; front = -x, toward the room) and to the right (-y, 0-10 cm away from the
+  # cabinet side it leans on); not to the left (the cabinet), no yaw
+  L1:
+    objects:
+      umbrella_stand: {xy_m: [0.10, [-0.10, 0.0]], yaw_deg: 0.0}
+  L3:
+    robot:
+      xy_m:
+      - 0.15
+      - 0.15
+      yaw_deg: 15.0
+success:
+  stand_xy_m:
+  - 6.86
+  - -2.613
+  stand_inner_radius_m: 0.069
+  stand_height_m: 0.5
+  umbrella_tilt_max_deg: 15.0
+  stand_tilt_max_deg: 5.0
+  radius_m: 0.08
+  yaw_tol_deg: 6.0
+expert:
+  follow_stand: true  # stand target, stance and curve control follow the randomized stand
+  follow_stance_gain: [0.0, 1.0]
+  follow_control_gain: [0.0, 0.0]
+  speed_mps: 0.4
+  via_xy_m:
+  - 6.3
+  - -2.3
+  stance:
+    xy_m:
+    - 6.52
+    - -2.585
+    yaw_deg: 14
+  raise_tip_z_m: 0.64
+  release_tip_z_m: 0.535
+  grip_wrist_link: right_wrist_yaw_link
+  grip_offset_wrist_m:
+  - 0.038
+  - -0.015
+  - 0.05
+  raise_s: 0.5
+  align_bias_max_m: 0.25
+  descend_ff: 0.0
+  descend_step_m: 0.05
+  descend_gain: 1.0
+  descend_steps_max: 1
+  mouth_max_off_m: 0.5
+  align_settle_s: 0.0
+  descend_step_s: 0.4
+  curve:
+    control_xy_m:
+    - 6.39
+    - -2.75
+    lookahead_m: 0.25
+    yaw_rate_deg_s: 60.0
+    final_heading_blend_m: 1.0
+    command_interval_s: 0.3
+    path_facing_weight: 1.0
+    timeout_s: 9.5
+    stop_prediction_s: 0.3
+  final_turn_rate_deg_s: 40
+  final_turn_tol_deg: 30
+  turn_calm_s: 0.1
+  post_walk_hold_s: 0.0
+  lift_s: 1.0
+  low_bend_goal: true
+  goal_posture_weight: 0.15
+  goal_seeds: 200
+  align_iters: 0
+  tip_mean_s: 0.06
+  align_tip_z_m: 0.6
+  descend_hold_s: 0.0
+  recentre_s: 0.5
+  insert_mouth_s: 0.35
+  mouth_mean_s: 0.1
+  insert_s: 0.8
+  insert_hold_s: 0.0
+  release_open_s: 0.3
+  release_hold_s: 0.05
+  withdraw_s: 0.4
+  lower_s: 0.7
+  end_stand_s: 0.15
+  goal_tip_tol_m: 0.1
+  entry_max_off_m: 0.5
+  descend_recentre_max: 0
+  plan_anchor_weight: 0.1
+  goal_raise_only: true
+  align_gain: 1.4
+  carry_lift_m: 0.22
+  curve_radius_m: 0.2
+  raise_bias_robot_m:
+  - -0.04
+  - -0.04
+  raise_back_m: 0.0
+  align_tol_m: 0.025
+  raise_clear_r_m: 0.25
+  raise_clear_z_m: 0.66
+  goal_axis_tol_deg: 10
+  goal_wrist_only: true
+  raise_axis_late_p: 4
+  aim_offset_m:
+  - 0.0
+  - -0.02
+  final_turn_duration_s: 1.2
+  mouth_offset_m:
+  - 0.0
+  - -0.035
+  align_move_s: 0.5
+  fix_speed_mps: 0.15
+  carry_tip_robot_m:
+  - 0.35
+  - -0.25
+  raise_aim_offset_m:
+  - 0.0
+  - -0.02
+  walk_raise: true
+  walk_raise_start_m: 0.4
+  walk_raise_s: 1.6
+  left_arm_tuck: null
+  carry_axis_fwd_deg: 25
+  premouth_z_m: 0.56
+  premouth_gain: 1.4
+  descend_to_z_m: 0.7
+  premouth_s: 0.5
+  check_mean_s: 0.06
+episode:
+  max_duration_s: 60.0
+qa:
+  movable_objects:
+  - umbrella
+  - umbrella_stand
+  min_pelvis_z_m: 0.6

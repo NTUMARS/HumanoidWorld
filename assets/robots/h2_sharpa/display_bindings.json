@@ -1,0 +1,3380 @@
+{
+  "schema_version": 1,
+  "source_usd": "cache/i4h/assets/h2_with_sharpa/H2_with_sharpa_flat.usd",
+  "source_urdf": "cache/i4h/assets/h2_with_sharpa/urdf/H2_with_sharpa_hands.urdf",
+  "source_hashes": {
+    "source_usd": "ce62cfe7ff33427ca66039eebc8683bec126e587565b0c226e31e64fb7cf6746",
+    "source_urdf": "9b00c1df01079b317bb89cccb4a6ea76cb2f31e999383c71587bf04d693acae1"
+  },
+  "mapping": "Each original visual Mesh is referenced and receives measured physical-link world pose times its explicit local registration. Geometry, normals, topology, source joint axes and physics are unchanged. USD joint metadata/default pose is not used for animation.",
+  "matrix_convention": "Column vectors: mesh_world = physical_link_world @ mesh_to_physical_link. USD transform arrays use transpose.",
+  "ankle_topology": "Both registered source URDF and USD are knee -> ankle_roll -> ankle_pitch; the terminal shoe follows same-name ankle_pitch. No G1 ordering is assumed.",
+  "evidence": "CPU original mesh/fixed-chain comparison and exact Warp CPU point-to-triangle BVH queries, 2026-10-29. Source/code hashes invalidate the mapping.",
+  "limitations": [
+    "Original body CAD differs from the URDF visual and collision surfaces; the rendered CAD is not contact-depth evidence.",
+    "Two wrist-yaw housings are display-only source geometry absent from URDF visuals.",
+    "Joint poses come from measured recorded world bodies; this mapping does not run or correct physics."
+  ],
+  "bindings": [
+    {
+      "usd_mesh": "/H2/pelvis/visuals/pelvis/mesh",
+      "physical_link": "pelvis",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "direct_local",
+        "bidirectional_surface_mean_m": 3.059192721366344e-08,
+        "bidirectional_surface_p95_m": 5.925436852294297e-08,
+        "source_to_physical_surface_max_m": 5.002173111279262e-07,
+        "physical_to_source_surface_max_m": 4.924982022203039e-07,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/pelvis.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_hip_pitch_link/visuals/left_hip_pitch_link/mesh",
+      "physical_link": "left_hip_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999999999807,
+          -1.9838000137135503e-07,
+          1.482837041391627e-06
+        ],
+        [
+          0.0,
+          1.9838000143546155e-07,
+          0.9999999999999805,
+          -0.003098361428415096
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical. Its face partitions follow their own physical links.",
+      "evidence": {
+        "registration": "source_rest_world",
+        "bidirectional_surface_mean_m": 0.006784362718462944,
+        "bidirectional_surface_p95_m": 0.04269123822450638,
+        "source_to_physical_surface_max_m": 0.050191961228847504,
+        "physical_to_source_surface_max_m": 1.6196818251046352e-05,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_pitch_link.stl",
+        "unpartitioned_faces": 3924,
+        "unpartitioned_source_to_physical_surface_max_m": 1.6202571714529768e-05
+      },
+      "face_partitions": [
+        {
+          "name": "left_hip_roll_link",
+          "physical_link": "left_hip_roll_link",
+          "faces": [
+            [
+              3924,
+              25379
+            ]
+          ],
+          "mesh_to_physical_link": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.018422
+            ],
+            [
+              0.0,
+              0.8660248907731333,
+              0.5000008885605939,
+              -0.04549295066275932
+            ],
+            [
+              0.0,
+              -0.5000008885605939,
+              0.8660248907731332,
+              0.04820088587266549
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "scope": "Source hip-pitch mesh shell that lies on the registered URDF hip-roll surface; it is displayed from the same source mesh and follows the measured hip-roll link.",
+          "evidence": {
+            "registration": "source hip-pitch registration through the authored URDF hip-roll joint origin at zero angle",
+            "partition": "Largest connected shell after exact vertex welding; every other face lies on the URDF hip-pitch surface.",
+            "faces": 21456,
+            "source_to_physical_surface_mean_m": 2.14258034247905e-05,
+            "source_to_physical_surface_max_m": 0.0007482668152078986,
+            "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_roll_link.stl"
+          }
+        }
+      ]
+    },
+    {
+      "usd_mesh": "/H2/left_hip_roll_link/visuals/left_hip_roll_link/mesh",
+      "physical_link": "left_hip_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.023352004697799682
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          1.1411435345121929e-17,
+          -3.984419379710058e-07
+        ],
+        [
+          0.0,
+          1.1411435345121929e-17,
+          1.0000000000000002,
+          -3.655333694355112e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "source_rest_world",
+        "bidirectional_surface_mean_m": 0.010377361439168453,
+        "bidirectional_surface_p95_m": 0.04956461116671562,
+        "source_to_physical_surface_max_m": 0.00015481420268770307,
+        "physical_to_source_surface_max_m": 0.0615776963531971,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_roll_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_hip_yaw_link/visuals/left_hip_yaw_link/mesh",
+      "physical_link": "left_hip_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -7.62641429901123e-05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0037672407925128937
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0021748961879097806
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 7.260355516791606e-08,
+        "bidirectional_surface_p95_m": 2.5024161232067854e-07,
+        "source_to_physical_surface_max_m": 5.688612532139814e-07,
+        "physical_to_source_surface_max_m": 5.960464477539062e-07,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_yaw_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_knee_link/visuals/left_knee_link/mesh",
+      "physical_link": "left_knee_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.607462763786316e-06
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.02300133276730776
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -1.0989606380462646e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 9.385061048305943e-07,
+        "bidirectional_surface_p95_m": 2.557900188548956e-06,
+        "source_to_physical_surface_max_m": 4.703802460426232e-06,
+        "physical_to_source_surface_max_m": 4.756308953801636e-06,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_knee_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_ankle_roll_link/visuals/left_ankle_roll_link/mesh",
+      "physical_link": "left_ankle_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.014322305419969556
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          1.1411435345121929e-17,
+          -2.490642789426678e-06
+        ],
+        [
+          0.0,
+          1.1411435345121929e-17,
+          1.0000000000000002,
+          1.3768861922835995e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "source_rest_world",
+        "bidirectional_surface_mean_m": 0.011918465606868267,
+        "bidirectional_surface_p95_m": 0.022515088319778442,
+        "source_to_physical_surface_max_m": 0.015306620858609676,
+        "physical_to_source_surface_max_m": 0.024831390008330345,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_ankle_roll_link.stl",
+        "registration_override": "The source ankle-roll pin is a different design from the URDF ankle-roll visual. The surface-best bounds-centre fit moved it 15.4 mm along the roll axis, out of the source shoe hub and 3.4 mm into the knee. The source rest assembly keeps it concentric with the shoe hub; the roll and pitch axes are unchanged."
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_ankle_pitch_link/visuals/left_ankle_pitch_link/mesh",
+      "physical_link": "left_ankle_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.00035684555768966675
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0004094934556633234
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.005536050535738468
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.001483866828493774,
+        "bidirectional_surface_p95_m": 0.009999945759773254,
+        "source_to_physical_surface_max_m": 0.01470005139708519,
+        "physical_to_source_surface_max_m": 0.027111463248729706,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_ankle_pitch_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_hip_pitch_link/visuals/right_hip_pitch_link/mesh",
+      "physical_link": "right_hip_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          -6.783518144963132e-17,
+          -1.3877787807814457e-17
+        ],
+        [
+          0.0,
+          -1.2324030218373497e-17,
+          1.0,
+          -3.6980399685938685e-18
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical. Its face partitions follow their own physical links.",
+      "evidence": {
+        "registration": "direct_local",
+        "bidirectional_surface_mean_m": 0.006742781959474087,
+        "bidirectional_surface_p95_m": 0.042696304619312286,
+        "source_to_physical_surface_max_m": 0.05020144209265709,
+        "physical_to_source_surface_max_m": 4.5990458374944865e-07,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_pitch_link.stl",
+        "unpartitioned_faces": 3967,
+        "unpartitioned_source_to_physical_surface_max_m": 4.6859179292368935e-07
+      },
+      "face_partitions": [
+        {
+          "name": "right_hip_roll_link",
+          "physical_link": "right_hip_roll_link",
+          "faces": [
+            [
+              3964,
+              3964
+            ],
+            [
+              3968,
+              25576
+            ]
+          ],
+          "mesh_to_physical_link": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.037774
+            ],
+            [
+              0.0,
+              0.8660247915829392,
+              -0.5000010603626031,
+              0.04549255411862716
+            ],
+            [
+              0.0,
+              0.5000010603626031,
+              0.866024791582939,
+              0.048204538373101125
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "scope": "Source hip-pitch mesh shell that lies on the registered URDF hip-roll surface; it is displayed from the same source mesh and follows the measured hip-roll link.",
+          "evidence": {
+            "registration": "source hip-pitch registration through the authored URDF hip-roll joint origin at zero angle",
+            "partition": "Largest connected shell after exact vertex welding; every other face lies on the URDF hip-pitch surface.",
+            "faces": 21610,
+            "source_to_physical_surface_mean_m": 1.4552530956279952e-05,
+            "source_to_physical_surface_max_m": 0.0007560153608210385,
+            "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_roll_link.stl"
+          }
+        }
+      ]
+    },
+    {
+      "usd_mesh": "/H2/right_hip_roll_link/visuals/right_hip_roll_link/mesh",
+      "physical_link": "right_hip_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.004000004697799681
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          -1.1411435345121929e-17,
+          1.0172376022077323e-07
+        ],
+        [
+          0.0,
+          -1.1411435345121929e-17,
+          1.0000000000000002,
+          -4.002063643551712e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "source_rest_world",
+        "bidirectional_surface_mean_m": 0.010391068644821644,
+        "bidirectional_surface_p95_m": 0.04962344095110893,
+        "source_to_physical_surface_max_m": 0.00016227216110564768,
+        "physical_to_source_surface_max_m": 0.06159050762653351,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_roll_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_hip_yaw_link/visuals/right_hip_yaw_link/mesh",
+      "physical_link": "right_hip_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -7.627531886100769e-05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0037672333419322968
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.002175164641644023
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 8.084516878170689e-08,
+        "bidirectional_surface_p95_m": 2.5612141030251223e-07,
+        "source_to_physical_surface_max_m": 6.258515554691257e-07,
+        "physical_to_source_surface_max_m": 6.402383974091208e-07,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_yaw_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_knee_link/visuals/right_knee_link/mesh",
+      "physical_link": "right_knee_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.648440957069397e-06
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.023001345805823803
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -1.0989606380462646e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 9.375786476084613e-07,
+        "bidirectional_surface_p95_m": 2.5507083591946866e-06,
+        "source_to_physical_surface_max_m": 4.729894044430694e-06,
+        "physical_to_source_surface_max_m": 4.719989647128386e-06,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_knee_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_ankle_roll_link/visuals/right_ankle_roll_link/mesh",
+      "physical_link": "right_ankle_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.014338005419969557
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          -1.1411435345121929e-17,
+          2.1939246116764455e-06
+        ],
+        [
+          0.0,
+          -1.1411435345121929e-17,
+          1.0000000000000002,
+          1.0301562430869993e-06
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "source_rest_world",
+        "bidirectional_surface_mean_m": 0.011929022148251534,
+        "bidirectional_surface_p95_m": 0.022530261427164078,
+        "source_to_physical_surface_max_m": 0.015313824638724327,
+        "physical_to_source_surface_max_m": 0.024837197735905647,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_ankle_roll_link.stl",
+        "registration_override": "The source ankle-roll pin is a different design from the URDF ankle-roll visual. The surface-best bounds-centre fit moved it 15.4 mm along the roll axis, out of the source shoe hub and 3.4 mm into the knee. The source rest assembly keeps it concentric with the shoe hub; the roll and pitch axes are unchanged."
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_ankle_pitch_link/visuals/right_ankle_pitch_link/mesh",
+      "physical_link": "right_ankle_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.00035684555768966675
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -9.05084889382124e-05
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.005536053329706192
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.0014810049906373024,
+        "bidirectional_surface_p95_m": 0.009999725967645645,
+        "source_to_physical_surface_max_m": 0.01470005139708519,
+        "physical_to_source_surface_max_m": 0.027111459523439407,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_ankle_pitch_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/waist_yaw_link/visuals/waist_yaw_link/mesh",
+      "physical_link": "waist_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "direct_local",
+        "bidirectional_surface_mean_m": 1.2098597679255363e-08,
+        "bidirectional_surface_p95_m": 4.446455648121628e-08,
+        "source_to_physical_surface_max_m": 4.94654166516284e-08,
+        "physical_to_source_surface_max_m": 6.124817986119524e-08,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/waist_yaw_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/waist_roll_link/visuals/waist_roll_link/mesh",
+      "physical_link": "waist_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0015099039301276207
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 1.6065411223564752e-09,
+        "bidirectional_surface_p95_m": 4.342716852789863e-09,
+        "source_to_physical_surface_max_m": 4.7829558091905255e-09,
+        "physical_to_source_surface_max_m": 5.371608491344659e-09,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/waist_roll_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/torso_link/visuals/torso_link/mesh",
+      "physical_link": "torso_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.0001375339925289154
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0012244060635566711
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -2.787867560982704e-05
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.0007664204458706081,
+        "bidirectional_surface_p95_m": 0.008596561849117279,
+        "source_to_physical_surface_max_m": 0.025053029879927635,
+        "physical_to_source_surface_max_m": 0.02698923833668232,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/torso_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/head_pitch_link/visuals/head_pitch_link/mesh",
+      "physical_link": "head_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.999973252415397e-08
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.039608999558925634
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -1.0002014160237493e-05
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "source_rest_world",
+        "bidirectional_surface_mean_m": 0.002700901124626398,
+        "bidirectional_surface_p95_m": 0.010237873531877995,
+        "source_to_physical_surface_max_m": 0.0223068930208683,
+        "physical_to_source_surface_max_m": 0.006590992212295532,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/head_pitch_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/head_yaw_link/visuals/head_yaw_link/mesh",
+      "physical_link": "head_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "direct_local",
+        "bidirectional_surface_mean_m": 0.008010623045265675,
+        "bidirectional_surface_p95_m": 0.03851267695426941,
+        "source_to_physical_surface_max_m": 0.04874705150723457,
+        "physical_to_source_surface_max_m": 0.013626541942358017,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/head_yaw_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_shoulder_pitch_link/visuals/left_shoulder_pitch_link/mesh",
+      "physical_link": "left_shoulder_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0008054748177528381
+        ],
+        [
+          0.0,
+          1.0,
+          7.494813004091556e-18,
+          -2.1750334440184815e-06
+        ],
+        [
+          0.0,
+          3.701592910745786e-17,
+          1.0000000000000002,
+          0.0015858802944421768
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 5.677793888025917e-05,
+        "bidirectional_surface_p95_m": 1.4617020497098565e-05,
+        "source_to_physical_surface_max_m": 0.010000966489315033,
+        "physical_to_source_surface_max_m": 0.0031004101037979126,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_pitch_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_shoulder_roll_link/visuals/left_shoulder_roll_link/mesh",
+      "physical_link": "left_shoulder_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.00036602839827537537
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.000997699797153473
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.009267032146453857
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.001194181852042675,
+        "bidirectional_surface_p95_m": 0.004459928255528212,
+        "source_to_physical_surface_max_m": 0.005950273480266333,
+        "physical_to_source_surface_max_m": 0.005872654262930155,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_roll_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_shoulder_yaw_link/visuals/left_shoulder_yaw_link/mesh",
+      "physical_link": "left_shoulder_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.6057626605033875e-05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0011927783489227295
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0020914434862788767
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.0009400512790307403,
+        "bidirectional_surface_p95_m": 0.0032327293884009123,
+        "source_to_physical_surface_max_m": 0.003657734487205744,
+        "physical_to_source_surface_max_m": 0.0038680231664329767,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_yaw_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_elbow_link/visuals/left_elbow_link/mesh",
+      "physical_link": "left_elbow_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "direct_local",
+        "bidirectional_surface_mean_m": 3.508469959001559e-08,
+        "bidirectional_surface_p95_m": 9.2451067246202e-08,
+        "source_to_physical_surface_max_m": 4.772417128151574e-07,
+        "physical_to_source_surface_max_m": 5.215439955463808e-07,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_elbow_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_wrist_roll_link/visuals/left_wrist_roll_link/mesh",
+      "physical_link": "left_wrist_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "direct_local",
+        "bidirectional_surface_mean_m": 0.0005497607053257525,
+        "bidirectional_surface_p95_m": 0.0011343145743012428,
+        "source_to_physical_surface_max_m": 0.012308824807405472,
+        "physical_to_source_surface_max_m": 0.01723031885921955,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_wrist_roll_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_wrist_pitch_link/visuals/left_wrist_pitch_link/mesh",
+      "physical_link": "left_wrist_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.03836016962304711
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.033619143068790436
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0012004924938082695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.0038085277192294598,
+        "bidirectional_surface_p95_m": 0.009306017309427261,
+        "source_to_physical_surface_max_m": 0.009352462366223335,
+        "physical_to_source_surface_max_m": 0.009317254647612572,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_wrist_pitch_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_wrist_yaw_link/visuals/left_wrist_yaw_link/mesh",
+      "physical_link": "left_wrist_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Original source wrist housing has no separate URDF visual; follows its same-name physical wrist body as display-only geometry.",
+      "evidence": {
+        "extra_source_display_geometry": true
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_hand_C_MC/visuals/left_hand_C_MC_visual/mesh",
+      "physical_link": "left_hand_C_MC",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 5.637851296924623e-17,
+        "urdf_visual_link": "left_hand_C_MC",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_hand_C_MC_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_index_MCP_VL/visuals/left_MCP_VL_visual/mesh",
+      "physical_link": "left_index_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 7.012254639925226e-17,
+        "urdf_visual_link": "left_index_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_index_PP/visuals/left_PP_visual/mesh",
+      "physical_link": "left_index_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.941061974265257e-17,
+        "urdf_visual_link": "left_index_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_index_MP/visuals/left_MP_visual/mesh",
+      "physical_link": "left_index_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.954127635902561e-17,
+        "urdf_visual_link": "left_index_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_index_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "left_index_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.1487550522620214e-16,
+        "urdf_visual_link": "left_index_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_index_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "left_index_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.608224830031759e-15,
+          -1.0,
+          3.608224830031759e-15,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.608224830031759e-15,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -3.608224830031759e-15,
+          -5.551115123125783e-17,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.5594691688123343e-09,
+        "urdf_visual_link": "left_index_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_middle_MCP_VL/visuals/left_MCP_VL_visual/mesh",
+      "physical_link": "left_middle_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.4532695421340094e-18,
+        "urdf_visual_link": "left_middle_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_middle_PP/visuals/left_PP_visual/mesh",
+      "physical_link": "left_middle_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.941061974265257e-17,
+        "urdf_visual_link": "left_middle_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_middle_MP/visuals/left_MP_visual/mesh",
+      "physical_link": "left_middle_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 5.556702730992345e-17,
+        "urdf_visual_link": "left_middle_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_middle_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "left_middle_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.286428213156072e-17,
+        "urdf_visual_link": "left_middle_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_middle_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "left_middle_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.608224830031759e-15,
+          -1.0,
+          3.608224830031759e-15,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.608224830031759e-15,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -3.608224830031759e-15,
+          -5.551115123125783e-17,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.5594691660541942e-09,
+        "urdf_visual_link": "left_middle_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_pinky_MC/visuals/left_pinky_MC_visual/mesh",
+      "physical_link": "left_pinky_MC",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.775599913210254e-17,
+        "urdf_visual_link": "left_pinky_MC",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_pinky_MC_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_pinky_MCP_VL/visuals/left_MCP_VL_visual/mesh",
+      "physical_link": "left_pinky_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 3.3881317890172014e-21,
+        "urdf_visual_link": "left_pinky_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_pinky_PP/visuals/left_PP_visual/mesh",
+      "physical_link": "left_pinky_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.206335386933315e-17,
+        "urdf_visual_link": "left_pinky_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_pinky_MP/visuals/left_MP_visual/mesh",
+      "physical_link": "left_pinky_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.24500451636929e-17,
+        "urdf_visual_link": "left_pinky_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_pinky_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "left_pinky_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.2118296030536058e-16,
+        "urdf_visual_link": "left_pinky_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_pinky_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "left_pinky_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.608224830031759e-15,
+          -1.0,
+          3.608224830031759e-15,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.608224830031759e-15,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -3.608224830031759e-15,
+          -5.551115123125783e-17,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.5594691298843676e-09,
+        "urdf_visual_link": "left_pinky_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_ring_MCP_VL/visuals/left_MCP_VL_visual/mesh",
+      "physical_link": "left_ring_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.4532695421340094e-18,
+        "urdf_visual_link": "left_ring_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_ring_PP/visuals/left_PP_visual/mesh",
+      "physical_link": "left_ring_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 7.539564050211252e-17,
+        "urdf_visual_link": "left_ring_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_ring_MP/visuals/left_MP_visual/mesh",
+      "physical_link": "left_ring_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.954127635902561e-17,
+        "urdf_visual_link": "left_ring_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_ring_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "left_ring_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 4.109684030751589e-17,
+        "urdf_visual_link": "left_ring_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_ring_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "left_ring_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.6732051033327995e-06,
+          -0.9999999999865075,
+          3.6732051032495328e-06,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.6732051033327995e-06,
+          -0.9999999999932536,
+          0.0
+        ],
+        [
+          0.9999999999932536,
+          -3.6732051032495328e-06,
+          1.349240164039145e-11,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.3138809879749998e-09,
+        "urdf_visual_link": "left_ring_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_thumb_CMC_VL/visuals/left_thumb_CMC_VL/mesh",
+      "physical_link": "left_thumb_CMC_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 3.92524794595741e-17,
+        "urdf_visual_link": "left_thumb_CMC_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_CMC_VL.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_thumb_MC/visuals/left_thumb_MC_visual/mesh",
+      "physical_link": "left_thumb_MC",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 4.3885418880363716e-17,
+        "urdf_visual_link": "left_thumb_MC",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MC_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_thumb_MCP_VL/visuals/left_thumb_MCP_VL_visual/mesh",
+      "physical_link": "left_thumb_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.406974377631771e-17,
+        "urdf_visual_link": "left_thumb_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_thumb_PP/visuals/left_thumb_PP_visual/mesh",
+      "physical_link": "left_thumb_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.838969924337862e-17,
+        "urdf_visual_link": "left_thumb_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_thumb_DP/visuals/DP_Visual_HB1_TH/mesh",
+      "physical_link": "left_thumb_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.975083160751406e-17,
+        "urdf_visual_link": "left_thumb_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_Visual_HB1_TH.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/left_thumb_DP/visuals/elastomer_HB1_TH/mesh",
+      "physical_link": "left_thumb_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.608224830031759e-15,
+          -1.0,
+          3.608224830031759e-15,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.608224830031759e-15,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -3.608224830031759e-15,
+          -5.551115123125783e-17,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.752037254802543e-09,
+        "urdf_visual_link": "left_thumb_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_TH.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_shoulder_pitch_link/visuals/right_shoulder_pitch_link/mesh",
+      "physical_link": "right_shoulder_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0008053984493017197
+        ],
+        [
+          0.0,
+          1.0,
+          -7.494813004091556e-18,
+          -4.129030451075918e-09
+        ],
+        [
+          0.0,
+          -3.701592910745786e-17,
+          1.0000000000000002,
+          0.0015780441462993622
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 5.0768830988090485e-05,
+        "bidirectional_surface_p95_m": 7.769708787463969e-08,
+        "source_to_physical_surface_max_m": 0.01000001560896635,
+        "physical_to_source_surface_max_m": 0.0030947383493185043,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_pitch_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_shoulder_roll_link/visuals/right_shoulder_roll_link/mesh",
+      "physical_link": "right_shoulder_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.001056985929608345
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.00102333165705204
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.009270237758755684
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.0007538947975263,
+        "bidirectional_surface_p95_m": 0.0020775804296135902,
+        "source_to_physical_surface_max_m": 0.0037178308703005314,
+        "physical_to_source_surface_max_m": 0.0031760609708726406,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_roll_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_shoulder_yaw_link/visuals/right_shoulder_yaw_link/mesh",
+      "physical_link": "right_shoulder_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          4.5027583837509155e-05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0012099836021661758
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0020945385040249676
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 0.0009409158956259489,
+        "bidirectional_surface_p95_m": 0.0032362176571041346,
+        "source_to_physical_surface_max_m": 0.003654106752946973,
+        "physical_to_source_surface_max_m": 0.00387022877112031,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_yaw_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_elbow_link/visuals/right_elbow_link/mesh",
+      "physical_link": "right_elbow_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          7.611885666847229e-05
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0003000684082508087
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -1.0909512639045715e-05
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "bounds_center_translation",
+        "bidirectional_surface_mean_m": 2.296980528626591e-05,
+        "bidirectional_surface_p95_m": 2.6221081839139515e-07,
+        "source_to_physical_surface_max_m": 0.0030371248722076416,
+        "physical_to_source_surface_max_m": 0.0030371323227882385,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_elbow_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_wrist_roll_link/visuals/right_wrist_roll_link/mesh",
+      "physical_link": "right_wrist_roll_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "direct_local",
+        "bidirectional_surface_mean_m": 0.00039721239591017365,
+        "bidirectional_surface_p95_m": 0.0005010009044781327,
+        "source_to_physical_surface_max_m": 0.0122926514595747,
+        "physical_to_source_surface_max_m": 0.016749883070588112,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_wrist_roll_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_wrist_pitch_link/visuals/right_wrist_pitch_link/mesh",
+      "physical_link": "right_wrist_pitch_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.03886063338916779
+        ],
+        [
+          0.0,
+          1.0000000000000002,
+          -7.496738781452103e-18,
+          -0.029740903683560638
+        ],
+        [
+          0.0,
+          -7.496738781452103e-18,
+          1.0000000000000002,
+          -0.0006979996057257243
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Registered source CAD bound to measured physical link; source body CAD and URDF visual surfaces are not identical.",
+      "evidence": {
+        "registration": "source_rest_world",
+        "bidirectional_surface_mean_m": 0.003546342719346285,
+        "bidirectional_surface_p95_m": 0.009304167702794075,
+        "source_to_physical_surface_max_m": 0.009315244853496552,
+        "physical_to_source_surface_max_m": 0.009304238483309746,
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_wrist_pitch_link.stl"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_wrist_yaw_link/visuals/right_wrist_yaw_link/mesh",
+      "physical_link": "right_wrist_yaw_link",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Original source wrist housing has no separate URDF visual; follows its same-name physical wrist body as display-only geometry.",
+      "evidence": {
+        "extra_source_display_geometry": true
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_hand_C_MC/visuals/right_hand_C_MC_visual/mesh",
+      "physical_link": "right_hand_C_MC",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.555326985295257e-17,
+        "urdf_visual_link": "right_hand_C_MC",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_hand_C_MC_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_index_MCP_VL/visuals/right_MCP_VL_visual/mesh",
+      "physical_link": "right_index_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.941061969544858e-17,
+        "urdf_visual_link": "right_index_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_index_PP/visuals/right_PP_visual/mesh",
+      "physical_link": "right_index_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.94902991402634e-17,
+        "urdf_visual_link": "right_index_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_index_MP/visuals/right_MP_visual/mesh",
+      "physical_link": "right_index_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.969368322280859e-17,
+        "urdf_visual_link": "right_index_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_index_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "right_index_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 3.9908066678832e-17,
+        "urdf_visual_link": "right_index_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_index_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "right_index_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.6732051033327995e-06,
+          -0.9999999999865075,
+          3.6732051032495328e-06,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.6732051033327995e-06,
+          -0.9999999999932536,
+          0.0
+        ],
+        [
+          0.9999999999932536,
+          -3.6732051032495328e-06,
+          1.349240164039145e-11,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.3138809912717455e-09,
+        "urdf_visual_link": "right_index_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_middle_MCP_VL/visuals/right_MCP_VL_visual/mesh",
+      "physical_link": "right_middle_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.361966793964977e-17,
+        "urdf_visual_link": "right_middle_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_middle_PP/visuals/right_PP_visual/mesh",
+      "physical_link": "right_middle_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.871344576781776e-17,
+        "urdf_visual_link": "right_middle_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_middle_MP/visuals/right_MP_visual/mesh",
+      "physical_link": "right_middle_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.247413421278635e-17,
+        "urdf_visual_link": "right_middle_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_middle_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "right_middle_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.521023194112543e-17,
+        "urdf_visual_link": "right_middle_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_middle_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "right_middle_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.608224830031759e-15,
+          -1.0,
+          3.608224830031759e-15,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.608224830031759e-15,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          -3.608224830031759e-15,
+          -5.551115123125783e-17,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.559469158986468e-09,
+        "urdf_visual_link": "right_middle_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_pinky_MC/visuals/right_pinky_MC_visual/mesh",
+      "physical_link": "right_pinky_MC",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.3877787807814457e-17,
+        "urdf_visual_link": "right_pinky_MC",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_pinky_MC_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_pinky_MCP_VL/visuals/right_MCP_VL_visual/mesh",
+      "physical_link": "right_pinky_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 5.725244525241636e-17,
+        "urdf_visual_link": "right_pinky_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_pinky_PP/visuals/right_PP_visual/mesh",
+      "physical_link": "right_pinky_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 5.377642775613163e-17,
+        "urdf_visual_link": "right_pinky_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_pinky_MP/visuals/right_MP_visual/mesh",
+      "physical_link": "right_pinky_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.7757170893538666e-17,
+        "urdf_visual_link": "right_pinky_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_pinky_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "right_pinky_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.206335392366343e-17,
+        "urdf_visual_link": "right_pinky_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_pinky_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "right_pinky_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.6732051033327995e-06,
+          -0.9999999999865075,
+          3.6732051032495328e-06,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.6732051033327995e-06,
+          -0.9999999999932536,
+          0.0
+        ],
+        [
+          0.9999999999932536,
+          -3.6732051032495328e-06,
+          1.349240164039145e-11,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.3138810118576363e-09,
+        "urdf_visual_link": "right_pinky_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_ring_MCP_VL/visuals/right_MCP_VL_visual/mesh",
+      "physical_link": "right_ring_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 1.7347234771182002e-18,
+        "urdf_visual_link": "right_ring_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_ring_PP/visuals/right_PP_visual/mesh",
+      "physical_link": "right_ring_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.871344576781776e-17,
+        "urdf_visual_link": "right_ring_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_ring_MP/visuals/right_MP_visual/mesh",
+      "physical_link": "right_ring_MP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.247413421278635e-17,
+        "urdf_visual_link": "right_ring_MP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_ring_DP/visuals/DP_visual_HB1_4F/mesh",
+      "physical_link": "right_ring_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.9693683309645416e-17,
+        "urdf_visual_link": "right_ring_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_visual_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_ring_DP/visuals/elastomer_HB1_4F/mesh",
+      "physical_link": "right_ring_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.6732051033327995e-06,
+          -0.9999999999865075,
+          3.6732051032495328e-06,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.6732051033327995e-06,
+          -0.9999999999932536,
+          0.0
+        ],
+        [
+          0.9999999999932536,
+          -3.6732051032495328e-06,
+          1.349240164039145e-11,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.31388096940677e-09,
+        "urdf_visual_link": "right_ring_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_4F.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_thumb_CMC_VL/visuals/right_thumb_CMC_VL_visual/mesh",
+      "physical_link": "right_thumb_CMC_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 3.926222662939993e-17,
+        "urdf_visual_link": "right_thumb_CMC_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_CMC_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_thumb_MC/visuals/right_thumb_MC_visual/mesh",
+      "physical_link": "right_thumb_MC",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 5.3029790168915196e-17,
+        "urdf_visual_link": "right_thumb_MC",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MC_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_thumb_MCP_VL/visuals/right_thumb_MCP_VL_visual/mesh",
+      "physical_link": "right_thumb_MCP_VL",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.739796977483508e-17,
+        "urdf_visual_link": "right_thumb_MCP_VL",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MCP_VL_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_thumb_PP/visuals/right_thumb_PP_visual/mesh",
+      "physical_link": "right_thumb_PP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 6.519076051242895e-17,
+        "urdf_visual_link": "right_thumb_PP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_PP_visual.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_thumb_DP/visuals/DP_Visual_HB1_TH/mesh",
+      "physical_link": "right_thumb_DP",
+      "mesh_to_physical_link": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 3.12370669354625e-17,
+        "urdf_visual_link": "right_thumb_DP",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_Visual_HB1_TH.STL"
+      }
+    },
+    {
+      "usd_mesh": "/H2/right_thumb_DP/visuals/elastomer_HB1_TH/mesh",
+      "physical_link": "right_thumb_DP",
+      "mesh_to_physical_link": [
+        [
+          -3.6732051033327995e-06,
+          -0.9999999999865075,
+          3.6732051032495328e-06,
+          0.0
+        ],
+        [
+          -5.551115123125783e-17,
+          -3.6732051033327995e-06,
+          -0.9999999999932536,
+          0.0
+        ],
+        [
+          0.9999999999932536,
+          -3.6732051032495328e-06,
+          1.349240164039145e-11,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "scope": "Exact original Sharpa visual STL coordinates and URDF fixed-chain transform; USD joint metadata is ignored.",
+      "evidence": {
+        "vertex_distance_max_m": 2.5791251973707945e-09,
+        "urdf_visual_link": "right_thumb_elastomer",
+        "urdf_visual_mesh": "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_TH.STL"
+      }
+    }
+  ],
+  "surface_registration_method": "Body registration chooses the smaller mean bidirectional vertex-to-original-triangle surface distance among identity, exact rest-frame alignment and source/physical mesh-bounds centre translation. No vertices or physics are changed. Hand registrations instead use exact STL coordinates and authored URDF fixed chains. Exception: ankle-roll pins use the exact source rest assembly (per-binding registration_override).",
+  "face_partition_method": "A source mesh that contains another URDF link's surface is split by face index, not geometry: the source mesh and one extra reference to it show complementary UsdGeomMesh holeIndices, so every source face is shown once and follows the physical link whose URDF surface it lies on. Points, topology, normals, UVs and materials stay in the referenced source/finish layers."
+}

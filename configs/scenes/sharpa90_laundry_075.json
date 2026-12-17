@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "sharpa90_laundry_075",
+  "compiler": "gaussian_floor_v1",
+  "background_asset": "scene:project:sharpa90_laundry_075",
+  "background_field": "visual_usd",
+  "collision_field": "collision_usd",
+  "light_intensity": 1000,
+  "asset_lights_enabled": false,
+  "coordinate_policy": "Delivered Sharpa-90 scene 075 frame; Z-up; floor slab top at z = 0; metres",
+  "robot_initial_pose": {
+    "position": [
+      -5.181,
+      0.291,
+      0.793
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      260.9
+    ],
+    "ground_height_m": 0
+  },
+  "instances": [],
+  "fixed_objects": [
+    {
+      "name": "washer",
+      "asset_id": "articulated:project:sharpa90_laundry_washer_001",
+      "loader": "articulated_usd",
+      "position_m": [
+        -6.022,
+        -1.3218,
+        0.2
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        -9.1
+      ]
+    }
+  ],
+  "laundry_authoring": {
+    "wall_deg": -9.1,
+    "origin_xy_m": [
+      -5.3,
+      -0.45
+    ],
+    "note": "The wall frame of evaluation/runners/task_data/a4/tools/scene/build_scene.py: u along the washer wall, v into the room from origin_xy_m; the default robot pose stands 0.75 m into the room from the origin, facing the washers"
+  }
+}

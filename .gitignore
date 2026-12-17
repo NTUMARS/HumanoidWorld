@@ -1,0 +1,143 @@
+real_task/
+real_measure/
+.venv/
+/.venv_sim
+/whole_body_controller/.venv_newton312
+/whole_body_controller/.venv_pico310/
+# Created by install.sh (whole_body_controller/install_scripts/install_newton_sim.sh); never tracked.
+/whole_body_controller/.venv_newton312/
+/.venv_curobo/
+# Canonical HF delivery destinations; ordinary sources and relative links already tracked remain in Git.
+/whole_body_controller/runtime/
+/whole_body_controller/gear_sonic/data/robot_model/model_data/g1/
+/whole_body_controller/gear_sonic_deploy/policy/
+/whole_body_controller/gear_sonic_deploy/planner/
+/whole_body_controller/gear_sonic_deploy/target/release/
+/whole_body_controller/gear_sonic_deploy/thirdparty/unitree_sdk2/thirdparty/lib/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+build/
+dist/
+.coverage
+htmlcov/
+.firecrawl/
+.superpowers/
+.DS_Store
+MUJOCO_LOG.TXT
+
+.env
+.env.*
+!.env.example
+infra/env/local
+infra/env/m1-simulator.local
+infra/env/newton.local
+infra/env/project.env
+
+results/
+# Benchmark v2 collection output: data/<task>/<config>/ (bash scripts/hb.sh collect).
+/data/
+data/
+datasets/
+cache/
+experiments/
+.cache/
+.worktrees/
+
+upstream/
+
+# Generated experiments and retired package runtime checkouts, not source assets.
+# Rollout evidence debug/tasks/<task>/<rollout_id>/ stays local; the task's README.md, rollouts.md and reports are tracked.
+# Run-time logs stay local too (2026-11-06): production shard / screen / render logs under tools/logs/, and the
+# timestamped per-run launchers and logs at a task's top level (policy rollouts, render queues).
+/assets/test_platforms/*/videos/
+*.blend1
+# User-requested publication exclusions; existing local copies are retained.
+/GARBAGE_TASK/
+/g1_kitchen/
+# Legacy root regressions (tests/newton/, tests/fixtures/, tests/test_*.py) stay local-only; the CPU tests of the
+# v2 framework and of collection are published.
+/tests/*
+!/tests/framework/
+!/tests/collect/
+# Local AURA model checkpoints, Hugging Face cache and runtime (about 45 GB), not source.
+/model/
+# Policy checkpoints placed beside an evaluation adapter (evaluation/README.md).
+/evaluation/policy/*/checkpoints/
+# Asset binaries are distributed through the HF asset dataset (assets/distribution.json, install.sh), not git or Git
+# LFS (the GitHub LFS budget is exhausted). Files already tracked stay tracked until they move.
+/assets/**/*.onnx
+/assets/**/*.pt
+/assets/**/*.pth
+/assets/**/*.usd
+/assets/**/*.usdc
+/assets/**/*.usdz
+/assets/**/*.glb
+/assets/**/*.stl
+/assets/**/*.STL
+/assets/**/*.obj
+/assets/**/*.png
+/assets/**/*.PNG
+/assets/**/*.jpg
+/assets/**/*.jpeg
+/assets/**/*.exr
+/assets/**/*.hdr
+/assets/**/*.npy
+/assets/**/*.npz
+/assets/**/*.clothmesh
+/assets/**/*.blend
+/assets/**/*.zip
+# A task's top-level review videos and CaP launcher logs / done markers stay local too (2026-11-24): recordings and
+# rollout evidence are not in Git (CONTRIBUTING.md).
+# Queue state of the a17 v2 evaluation working copy (queue files, locks, STOP markers, worker log); resume.sh rebuilds it.
+# Delivery archives kept on Hugging Face / an old branch, not in git (examples/trolley_push/DATA.md)
+/examples/trolley_push/approved_seed20000.tar.gz
+/assets/objects/project/1106_trolley.zip
+/assets/articulated/project/scan_platform_trolley_1106/trolley_cutout.ply
+/examples/eai_door_pull/*.tar.gz
+/examples/eai_door_pull/previews/
+
+# Evaluation assets fetched from humanoid-benchmark/kosmo_assets outside its assets/ tree (evaluation/hb_eval/assets.py)
+/assets/external/
+
+# Evaluation repository: rollout evidence written by `hb check/smoke` next to the task data
+/evaluation/runners/task_data/*/*/
+!/evaluation/runners/task_data/*/tools/
+/.venvs/
+/checkpoints/
+# Training runs (evaluation/train.py, training/train.py).
+/runs/
+
+# A12 runtime and generated room geometry
+/whole_body_controller/gear_sonic_deploy/target/a12/
+/assets/scenes/project/kosmo_??_*/gs/
+/assets/scenes/project/kosmo_??_*/collision.usdc
+/assets/scenes/project/kosmo_??_*/scene.usda
+/assets/objects/eval/parcel_a12_*/
+/assets/objects/project/small_box_scan_001_kraft/
+/assets/objects/project/small_box_scan_001_scale_080/
+# Generated evaluation payloads and local integration evidence are restored from HF.
+/evaluation/a26/switchonly_wall_support_v3/*.npz
+/artifacts/evaluation_models/
+# Frozen A2/A26 USD payloads and machine-specific dataset links come from the pinned HF releases.
+/assets/bundles/user/a2_e10/
+/assets/bundles/user/a26_kosmo/
+/assets/bundles/user/a26_kosmo_switchonly_v3/
+/assets/bundles/user/a26_room008/
+/assets/bundles/user/a26_room008_switchfix_v2/
+/assets/objects/project/a26_*/*.usda
+/assets/scenes/project/a26_*/*.usda
+/assets/objects/project/a26_wall_switch_reference_v3/references/
+/assets/objects/project/ceramic_tumbler_001/ceramic_tumbler_001.usda
+/debug/reports/a2_a26_repro_20261212/
+
+# Hugging Face downloads kept in the checkout (evaluation/hb_eval/hub.py; installed from HumanoidWorld_assets)
+/assets/hf/
+/whole_body_controller/gear_sonic_deploy/.engine-startup.lock
+
+# Local Omniverse export metadata and collision builder output
+/assets/scenes/project/kosmo_a10_*/collision_generation.log

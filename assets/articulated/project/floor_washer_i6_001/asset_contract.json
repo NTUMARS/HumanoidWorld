@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "asset_id": "articulated:project:floor_washer_i6_001",
+  "contract_revision": 2,
+  "source_manifest_sha256": "4a0b4137660026e211867fa16ddeebce257d2ccd628b05dc5887cb2f8a9c1617",
+  "representations": {
+    "native": {
+      "kind": "articulated_mjcf",
+      "physics": {
+        "asset_id": "articulated:project:floor_washer_i6_001",
+        "field": "physics_mjcf"
+      },
+      "visual": {
+        "asset_id": "articulated:project:floor_washer_i6_001",
+        "field": "visual_usd"
+      },
+      "body_names": [
+        "floorhead",
+        "left_wheel",
+        "right_wheel",
+        "steering_yoke",
+        "main_body",
+        "brush_roller"
+      ],
+      "joint_names": [
+        "left_wheel_spin",
+        "right_wheel_spin",
+        "steering_yaw",
+        "handle_pitch",
+        "brush_spin"
+      ],
+      "free_joints": [
+        "root_free"
+      ],
+      "equality_names": []
+    }
+  },
+  "coordinate_evidence": {
+    "units_m": 1.0,
+    "up_axis": "Z",
+    "forward_axis": "+Y",
+    "annotation_convention": "body_local_metres_xyzw",
+    "evidence": {
+      "source": "Project-authored Blender geometry and physics/floor_washer_i6_001.xml",
+      "scope": "Design coordinates for an initial interactive prototype; dimensions are approximate and require physical measurements before calibration."
+    }
+  },
+  "capabilities": {
+    "dependency_closure": {
+      "status": "unverified",
+      "representation": "native",
+      "evidence": null
+    },
+    "visual_loading": {
+      "status": "unverified",
+      "representation": "native",
+      "evidence": null
+    },
+    "physics_loading": {
+      "status": "unverified",
+      "representation": "native",
+      "evidence": null
+    },
+    "contact_behavior": {
+      "status": "unverified",
+      "representation": "native",
+      "evidence": null
+    },
+    "grasp": {
+      "status": "unverified",
+      "representation": "native",
+      "embodiment": "inspire",
+      "evidence": null
+    },
+    "placement": {
+      "status": "unverified",
+      "representation": "native",
+      "embodiment": "inspire",
+      "evidence": null
+    },
+    "articulation": {
+      "status": "unverified",
+      "representation": "native",
+      "evidence": null
+    }
+  },
+  "validation_records": [
+    {
+      "date": "2026-09-29",
+      "check": "MJCF compile after passive wheel articulation",
+      "tool_version": "MuJoCo 3.11.0",
+      "context": "Compiled the six-link asset; the home scene supplies the floor and is not embedded in the asset XML.",
+      "report": "7 bodies including world, 6 joints including the free root, 18 geoms, 4.5 kg total. This is a compile check, not a rolling-distance or grasp validation."
+    },
+    {
+      "date": "2026-09-29",
+      "check": "Newton home_001 robot contact probe",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "Loaded G1 with SONIC and the washer with passive wheel hinges into an unmodified home_001 scene definition; hand commands used joint-space IK and native Inspire contacts.",
+      "report": "Scene integration and physics stepping passed. Measured hand-to-washer contacts occurred and steering_yaw moved, but the hand did not produce verified reverse travel; push/pull and steering task remain unqualified. No video retained."
+    },
+    {
+      "date": "2026-09-29",
+      "check": "Recorded home_001 G1 washer push-pull-steering trial",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "Added the washer to home_001 without editing the registered home scene; SONIC controlled G1 and the Inspire hand contacted the widened handle using the project trial trajectory. The test-only cutaway changed wall visibility only. MJCF visual meshes were assigned render group 1 so the recorded view shows the washer.",
+      "report": "This recorded run passed configured contact, push-pull displacement, and bidirectional steering thresholds. It logged 2369 hand-object contact samples; washer root x was 7.206 m in push and 7.059 m in pull, with steering_yaw at -0.159 rad and -0.621 rad during the two turn phases. The inspected 16.4 s video visibly shows the washer and G1. This successful simulated interaction does not independently verify opposing-finger enclosure or repeatability."
+    },
+    {
+      "date": "2026-09-29",
+      "check": "Robot interaction trial after D-loop redesign",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "Replaced the wide horizontal crossbar with a narrow D-loop based on the i6 product image and revised the hand reference pose. Trial used live scene contacts; unsuccessful clips were deleted.",
+      "report": "Grasp contact was observed in several trials; stable reverse travel and bidirectional steering did not pass together. No success video retained. The earlier crossbar trial record does not qualify this revised grip geometry."
+    },
+    {
+      "date": "2026-09-30",
+      "check": "Superseded upright-handle robot trial (rejected)",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "The trial MJCF fixed handle_pitch to ±0.001 rad using a 4000 N·m/rad spring and 100 N·m·s/rad damping. A test-only per-step projection held floorhead Z, roll, and pitch while retaining X/Y translation and yaw. G1 contacted the handle through native Inspire collision; scene walls were visually cut away only.",
+      "report": "Rejected for the 45–60 degree operating-angle requirement: handle_pitch stayed near 0 rad, which corresponds to a near-vertical handle. Its video was deleted and must not be treated as evidence for the current operating pose."
+    },
+    {
+      "date": "2026-09-30",
+      "check": "G1 D-loop interaction with 45–60 degree handle limit",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "Temporary MJCF constrains handle_pitch to 0.524–0.785 rad and returns it to 0.655 rad (about 52.5 degrees above the floor). A test-only per-step projection held floorhead Z, roll, and pitch while leaving X/Y and yaw free. Scene walls were visually cut away only.",
+      "report": "The loaded handle angle was measured at 52.43–52.48 degrees. Native G1/Inspire contacts and push/pull translation passed in one run (close x=6.986 m, push x=7.033 m, pull x=6.898 m). Left input changed base yaw by +0.122 rad, but the following right input reversed by only -0.002 rad and hand contact was lost; bidirectional steering therefore failed. No video was retained. This is not a complete successful operation."
+    },
+    {
+      "date": "2026-09-30",
+      "check": "Direct G1 wrist-yaw steering probe at 45–60 degree handle angle",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "Used a fixed right-arm grasp posture and direct right_wrist_yaw_joint targets (+0.40 rad then -0.40 rad) after push/pull. The temporary test kept floorhead Z, roll and pitch constrained while X/Y and yaw remained free. Failed clips were deleted.",
+      "report": "The run passed grasp, push/pull, handle-angle and upright checks. Handle angle stayed 52.44–52.48 degrees. Hand-contact samples were 200 during left input and 95 during right input; steering_yaw crossed from +0.208 rad to -0.004 rad. However, base yaw moved from -1.592 rad to -1.544 rad during left and to -1.392 rad during right, so the base did not reverse direction; contact was lost in the final hold. Overall steering failed and no video was retained."
+    },
+    {
+      "date": "2026-09-30",
+      "check": "G1 online grasp-follow IK with direct wrist-yaw steering",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "After push/pull, the hand target followed the live handle pose while right_wrist_yaw supplied ±0.40 rad steering input. Handle pitch remained in the requested range; the test-only upright projection remained enabled.",
+      "report": "Grasp and push/pull passed, and handle angle remained 52.43–52.48 degrees. Hand contacts fell to 3 samples during left steering and 0 during right steering; steering_yaw and base yaw therefore did not show validated bidirectional control. No video was retained."
+    },
+    {
+      "date": "2026-09-30",
+      "check": "G1 forward-backward push-pull with steering input hidden",
+      "tool_version": "Newton 1.5.1, MuJoCo 3.11.0",
+      "context": "G1 and the washer interacted through native collision contacts in home_001. The trajectory includes grasp, forward push, backward pull, and hold only; no steering command was sent. A temporary test MJCF limited handle pitch to 0.524–0.785 rad (spring reference 0.655 rad), and per-step projection held floorhead height, roll and pitch while leaving X/Y and yaw free. The test view hid television, television cabinet, and coffee table visuals to show the appliance; their collision proxies remained present.",
+      "report": "Passed grasp, push-pull displacement, handle-angle, and upright checks. Washer root X was 6.944 m at close, 7.004 m after push (+0.060 m), and 6.868 m after pull (-0.136 m from push). Recorded 1143 hand-object contact samples; handle angle stayed about 52.43–52.48 degrees. The inspected 14 s H.264 clip visibly includes G1 and the washer during both directions. This validates one constrained simulated trial only, not free tipping dynamics, steering, or repeatability."
+    }
+  ],
+  "notes": [
+    "The current visual grip is a narrow D-loop for one-hand operation. The earlier 184 mm horizontal crossbar trial is superseded by this redesign.",
+    "Steering is represented as a yaw hinge at the head neck. The handle pitch is limited to 45–60 degrees above the floor with a 52.5-degree spring reference; passive roller spin and two support-wheel hinges remain.",
+    "Visual meshes are detailed Blender exports. MJCF collision uses primitive proxies so thin decorative surfaces do not snag the robot hand."
+  ],
+  "annotations_file": "assets/articulated/project/floor_washer_i6_001/annotations.json"
+}

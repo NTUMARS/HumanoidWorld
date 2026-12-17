@@ -1,0 +1,112 @@
+{
+  "id": "articulated:project:eai_ikea_tillreda_microwave_001",
+  "type": "articulated",
+  "source": "The team's IKEA TILLREDA microwave USD (revision glass_transmission_optics_fixed_20261023), kept unchanged in assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023 (13 files match its manifest.json SHA-256)",
+  "status": "registered_articulated_newton_load_and_cavity_drop_checked_robot_use_not_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/eai_ikea_tillreda_microwave_001/eai_ikea_tillreda_microwave_001.usda",
+    "builder": "assets/articulated/project/eai_ikea_tillreda_microwave_001/build_usd.py",
+    "build_report": "assets/articulated/project/eai_ikea_tillreda_microwave_001/build_report.json",
+    "readme": "assets/articulated/project/eai_ikea_tillreda_microwave_001/README.md",
+    "wear_mask_source": "assets/articulated/project/eai_ikea_tillreda_microwave_001/textures/source/SurfaceImperfections015_1K-JPG_Opacity.jpg",
+    "package_visual_usd": "assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023/asset/microwave_runtime_closed.usdc",
+    "package_manifest": "assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023/manifest.json",
+    "package_readme": "assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_x_package_y_floor_z_zero"
+  },
+  "geometry": {
+    "outer_size_m": [
+      0.44,
+      0.324,
+      0.255
+    ],
+    "frame": "package frame: door on -y with the front plane at y = -0.154, hinge on the left seen from the front (x = -0.210), controls on the right (+x)",
+    "cavity_m": {
+      "x": [
+        -0.215,
+        0.0914
+      ],
+      "y": [
+        -0.139,
+        0.1689
+      ],
+      "z": [
+        0.04,
+        0.245
+      ],
+      "volume_l": 19.4
+    },
+    "turntable_top_z_m": 0.054
+  },
+  "interaction": {
+    "root_mode": "fixed",
+    "bodies": [
+      "cabinet",
+      "door"
+    ],
+    "door_joint": "door_hinge",
+    "door_range_deg": [
+      -105,
+      0
+    ],
+    "door_sign": "0 closed, -105 open (the package's hinge sign; its -90 deg is an inspection pose, 105 deg fits real episode 78)",
+    "hinge_damping_Nms_per_rad": 0.035,
+    "latch": "cam_latch joint behaviour (engine/joint_behaviors.py, declared below): the last 14 mm of travel at the 0.33 m latch radius resist closing with up to 12.7 N (static), then pull the door in; a door seated after the crest stays latched (hold 400 N m/rad, at most 20 N m). Closing it takes a slow push of about 13 N at the latch radius (a push applied at once at first contact overshoots and latches from about 8 N) or a swing reaching about 1 m/s there; a weaker close leaves the door ajar at about 2.4 deg. The package's release button and hinge Coulomb friction are not modelled."
+  },
+  "appearance": {
+    "whites": "White steel and ABS meshes rebound to worn copies: base colours lowered from the package photo fit (steel 0.78/0.775/0.75, ABS 0.82/0.81/0.785) to 0.668/0.636/0.578 and 0.703/0.665/0.604 to match the scanned whites of eai_room_fridge_001 under the scene lights; a CC0 smudge mask (ambientCG SurfaceImperfections015) darkens them by up to 22/26/34 % and raises roughness 0.35 -> 0.70; clearcoat 0.05",
+    "requested": "User, 2026-10-25: the package white looked spotless and too white"
+  },
+  "physics": {
+    "masses_kg": {
+      "cabinet": 10.0,
+      "door": 1.0
+    },
+    "mass_evidence": "Cabinet estimate; door mass, centre of mass and inertia from the package (not measured)",
+    "collision": "cabinet: boxes for the floor, ceiling, left and back walls and the control section, a cylinder for the turntable; door: one slab; all purpose guide",
+    "friction": {
+      "static": 0.5,
+      "dynamic": 0.4,
+      "restitution": 0.0
+    }
+  },
+  "validation": {
+    "newton_load": "Newton 1.5.1 add_usd as scene_objects loads fixed props: 2 bodies (cabinet, door), door_hinge 1 DOF, limits -105..0 deg, damping 0.035 N m s/rad, 7 shapes",
+    "latch_probe": "evaluation/runners/eai_microwave_latch_probe.py, SolverMuJoCo 5 ms, door alone: a constant push switched on at first cam contact and held 1.5 s latches at >= 8 N at 0.33 m (4-6 N stay ajar at -2.43 deg; the door overshoots, the static resistance peaks at 12.7 N); a free swing from 60 deg latches at >= 1.0 m/s edge speed (0.4-0.8 m/s ajar); the latched door opens 2.03 deg under 10 N m; 1.25 ms steps give the same outcomes",
+    "cavity_drop": "SolverMuJoCo 2 ms, door at -90 deg: object:project:onigiri_nestaeric_001 dropped from 7.5 cm rests on the turntable (bottom z 0.052 vs collider top 0.054) within 0.5 s, 3 mm drift over 2 s, door unmoved"
+  },
+  "runtime": {
+    "loader": "articulated_usd"
+  },
+  "limitations": [
+    "The open stop (105 deg) comes from replays of real episode 78, not a measurement; the latch force is the package's unmeasured reference model.",
+    "Hinge depth and masses are not measured (package asset_info.json: hinge_axis_calibrated false).",
+    "Colliders are boxes inside the visible shell; the front frame around the opening and the door hooks have no collider.",
+    "No release button: once latched the door opens only past the 20 N m hold limit (about 60 N at the latch radius)."
+  ],
+  "joint_behaviors": [
+    {
+      "kind": "cam_latch",
+      "joint": "door_hinge",
+      "closed_rad": 0.0,
+      "open_rad": -1.8326,
+      "latch_radius_m": 0.32985,
+      "contact_gap_m": 0.014,
+      "cam_max_deflection_m": 0.003,
+      "hooks": 2,
+      "spring_preload_n": 4.0,
+      "spring_stiffness_n_per_m": 3000.0,
+      "cam_damping_ns_per_m": 8.0,
+      "rebound_damping_nm_s_per_rad": 6.0,
+      "hold_stiffness_nm_per_rad": 400.0,
+      "hold_damping_nm_s_per_rad": 2.0,
+      "hold_torque_limit_nm": 20.0,
+      "reference": "Geometry, springs and cam damping from the package motion/parameters.json (two-hook cam/spring reference model after US4288118A and US4858969A; not measured). The rebound damping (the hooks' returned energy, so an unlatched door stays ajar), the hold (latched door) and its 20 N m limit (about 60 N at the latch radius) are project choices: no release button is modelled."
+    }
+  ]
+}

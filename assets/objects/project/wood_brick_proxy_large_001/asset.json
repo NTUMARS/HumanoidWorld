@@ -1,0 +1,33 @@
+{
+  "id": "object:project:wood_brick_proxy_large_001",
+  "type": "object",
+  "source": "Project-authored enlarged variant of wood_brick_proxy_001; owner requested a larger B8 grasp object on 2026-10-31",
+  "derived_from": "object:project:wood_brick_proxy_001",
+  "status": "registered_box_proxy_shared_loader_cpu_checked_grasp_wiping_unverified",
+  "files": {
+    "usd": "assets/objects/project/wood_brick_proxy_large_001/wood_brick_proxy_large_001.usda",
+    "newton_usd": "assets/objects/project/wood_brick_proxy_large_001/wood_brick_proxy_large_001.usda"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.10285714285714286,
+    "nominal_outer_size_m": [0.075, 0.05, 0.045],
+    "collision": "One box, identical to the visible shape; uniform-density inertia",
+    "parameter_status": "Preserves the nominal density of the 50 x 35 x 30 mm, 32 g proxy; not measured material properties; shared scene loader contact defaults"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Temporary B8 sponge substitute: rigid, sharp-edged, flat blue box; no wood texture, foam deformation, absorption, or stain-removal behaviour.",
+    "The smaller proxy and all earlier recordings remain unchanged.",
+    "Robot grasp, table contact, wiping coverage, and full task success are not validated."
+  ]
+}

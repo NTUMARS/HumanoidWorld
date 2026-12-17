@@ -1,0 +1,38 @@
+# Pinned kitless Isaac Lab / Newton / OVRTX runtime for the project scene entry.
+# Install torch==2.11.0 from the official cu128 index before this file.
+# The installer supplies the pinned Isaac Lab checkout and the locally built OVRTX adapter wheel.
+newton==1.5.1
+warp-lang==1.16.0
+mujoco==3.11.0
+mujoco-warp==3.11.0
+newton-usd-schemas==0.4.1
+usd-exchange==2.3.0
+ovrtx==0.5.1.385782
+ovstage==0.2.1.385922
+isaaclab-ov==2.1.0+hb.ovrtx051.2
+numpy==2.5.3
+gymnasium==1.3.0
+omegaconf==2.3.0
+prettytable==3.18.0
+psutil==7.2.2
+trimesh==5.1.0
+pyglet==2.1.16
+scipy==1.18.1
+packaging==26.0
+rich==15.0.0
+pytest==9.1.1
+lazy_loader==0.5
+PyYAML==6.0.3
+pillow==12.3.0
+opencv-python==4.11.0.86
+cyclonedds==0.10.2
+pyzmq==27.2.0
+msgpack-numpy==0.4.8
+av==17.0.0
+huggingface-hub==1.31.0
+# Matches the existing project uv.lock data extra; keeps native export independent of sibling checkouts.
+pandas==3.0.6
+pyarrow==25.0.1
+python-dateutil==2.9.0.post0
+six==1.17.0
+tzdata==2026.4

@@ -1,0 +1,45 @@
+{
+  "density": 750.0,
+  "mass_kg": 0.19379128203489415,
+  "young_modulus_pa": 120000.0,
+  "poisson_ratio": 0.4,
+  "damping_pa_s": 120.0,
+  "contact_damping": 60.0,
+  "friction": 0.5,
+  "friction_velocity_epsilon_m_s": 1e-05,
+  "particle_radius_m": 0.0005,
+  "frame_dt": 0.005,
+  "substeps": 2,
+  "iterations": 12,
+  "volume_m3": 0.00025838837604652554,
+  "dimensions_m_L_W_T": [
+    0.1031,
+    0.0604,
+    0.0571
+  ],
+  "physical_model": "Equivalent viscoelastic unified wrapped rice solid; tetrahedral convex-envelope approximation of final Blender geometry",
+  "visual_model": "Final Blender unified UV mesh and saved PBR textures; one outer optical appearance, no separate rice grains or film sheets",
+  "parameter_status": "Assumed adjustable parameters, not measured material rheology or mass.",
+  "mesh": {
+    "vertices": 1215,
+    "tetrahedra": 5376,
+    "surface_triangles": 1152,
+    "watertight": true,
+    "min_rest_tet_volume_m3": 1.476853547952488e-08,
+    "min_shape_eta": 0.4846078976663642,
+    "p01_shape_eta": 0.5694664904440225,
+    "mean_shape_eta": 0.7733892085663813,
+    "mean_rest_tet_volume_m3": 4.80633140188686e-08,
+    "min_to_mean_volume_ratio": 0.3072725171162163,
+    "inverted_tet_count": 0,
+    "mapping": "Straight Cartesian cube rays projected to convex hull; octant-outward conforming six-tet diagonals"
+  },
+  "resize": {
+    "method": "Affine resize of both visible mesh and tetrahedral cage",
+    "scale_xyz": [
+      0.8628571428571428,
+      0.8157142857142856,
+      0.8591666666666666
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+# A3, open the refrigerator's upper door: the task's settings on top of the shared initial scene
+# (configs/tasks/eai_kitchen_initial_scene.yaml; how the two combine: evaluation/task_suites/task_config.py).
+#   python -m evaluation.task_suites.prepare --task A3 ...   downloads what is listed here and compiles the 350 cases
+#   python -m evaluation.task_suites.run_suite --task A3 ... runs them through the common queue
+# To evaluate another layout, copy this file, edit `layout` and pass --task-config <copy> to both commands.
+schema_version: 2
+id: a3
+instruction: Walk to the refrigerator, pull its upper door open with your right hand, release the handle and pull your
+  hand back.
+initial_scene: configs/tasks/eai_kitchen_initial_scene.yaml
+scene_id: b4_fridge_open
+episode: {budget_s: 30}
+
+# The task's recorded start (physics settings, SONIC neutral reference, the refrigerator handle's flow): the same
+# published archive as the shared scene, episode 0 of the training dataset; each case replaces its seed and offsets.
+initial_state:
+  dataset: humanoid-benchmark/a3-fridge-open-expert-v4
+  revision: fe89f5b3f2bfbdd59a6101181b87c63eb597506d
+  path: sim/start/episode_000000/initial_scene.tar.gz
+  sha256: 43e5465cba433cface47268e418ff196bc3acdeccd2aaa90bf2a6d30901168b2
+
+layout:
+  # Nominal robot base pose (x, y, z m; roll, pitch, yaw deg); the ordinary cases draw x, y +-0.1 m and yaw +-20 deg
+  # around it (a3/a3_cases.py), the B cases further.
+  robot_start: {position_m: [-5.12, -2.75, 0.793], rotation_deg: [0.0, 0.0, 178.8]}
+  # Overrides of the shared scene's fixtures, by name (none: A3 uses the kitchen as recorded; the task object is
+  # `refrigerator`). Example: move the refrigerator 5 cm along y:
+  #   - {name: refrigerator, position_m: [-6.4566, -2.3905, 0.0]}
+  fixed_objects: []
+
+downloads:
+  # Files the evaluation needs beyond install.sh: missing assets come from this pinned asset dataset and are checked
+  # against evaluation/task_suites/training_asset_hashes.json (files already present, e.g. tracked in git, are kept).
+  assets: {dataset: humanoid-benchmark/humanoid-benchmark-assets, revision: 533b2b73817e63ef14c04ec7089912d6bcb3ae5a,
+           include: ['assets/bundles/user/eai_room_fridge_001/**',            # the kitchen scan
+                     'assets/bundles/user/eai_room_001/**',                     # its floor
+                     'assets/bundles/user/eai_pedal_bin_001/**',                # the kitchen's pedal bin
+                     'assets/bundles/user/eai_panasonic_refrigerator_001/**',   # the refrigerator package
+                     'assets/articulated/project/eai_panasonic_refrigerator_001/**',
+                     'assets/articulated/project/eai_panasonic_refrigerator_righthand3_*/**']}
+  # The benchmark checkpoints (HF repository, revision and path of each model)
+  checkpoints: evaluation/task_suites/checkpoints_20261128.json

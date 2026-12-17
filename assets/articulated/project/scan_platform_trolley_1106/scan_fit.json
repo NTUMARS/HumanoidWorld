@@ -1,0 +1,249 @@
+{
+  "source_zip": "assets/objects/project/1106_trolley.zip",
+  "source_sha256": "d7a770e26f9ef63aab014e2eb7258bb8656c9b98d97aa3c48a84b31795795035",
+  "source_ply": "output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+  "capture_to_asset_rotation": [
+    [
+      -0.43556124382123335,
+      -0.9001157586215299,
+      0.008833117348238434
+    ],
+    [
+      0.9001567868014383,
+      -0.4355169145128664,
+      0.006540363025297033
+    ],
+    [
+      -0.0020401118131405695,
+      0.010799919183971128,
+      0.9999395980205054
+    ]
+  ],
+  "origin_capture_m": [
+    -0.0718909197125064,
+    -0.6099851628011747,
+    -1.1070273919252027
+  ],
+  "scale": 1.0,
+  "deck_size_m": [
+    0.6009040010977613,
+    0.40271526192970164,
+    0.026
+  ],
+  "deck_center_z_m": 0.139,
+  "handle_center_m": [
+    -0.30943,
+    0.0007,
+    0.78753
+  ],
+  "handle_radius_m": 0.01,
+  "handle_grasp_y_m": [
+    -0.09,
+    0.09
+  ],
+  "handle_paths_m": [
+    [
+      [
+        -0.2553,
+        -0.1683,
+        0.17
+      ],
+      [
+        -0.2553,
+        -0.1683,
+        0.59
+      ],
+      [
+        -0.2715,
+        -0.1683,
+        0.66
+      ],
+      [
+        -0.2905,
+        -0.1683,
+        0.72
+      ],
+      [
+        -0.304,
+        -0.1553,
+        0.755
+      ],
+      [
+        -0.30943,
+        -0.14129999999999998,
+        0.778
+      ],
+      [
+        -0.30943,
+        -0.1303,
+        0.78753
+      ]
+    ],
+    [
+      [
+        -0.2553,
+        0.16970000000000002,
+        0.17
+      ],
+      [
+        -0.2553,
+        0.16970000000000002,
+        0.59
+      ],
+      [
+        -0.2715,
+        0.16970000000000002,
+        0.66
+      ],
+      [
+        -0.2905,
+        0.16970000000000002,
+        0.72
+      ],
+      [
+        -0.304,
+        0.1567,
+        0.755
+      ],
+      [
+        -0.30943,
+        0.1427,
+        0.778
+      ],
+      [
+        -0.30943,
+        0.1317,
+        0.78753
+      ]
+    ]
+  ],
+  "panel_center_m": [
+    -0.2553,
+    0.0007,
+    0.449
+  ],
+  "panel_size_m": [
+    0.012,
+    0.3,
+    0.112
+  ],
+  "wheel_centers_m": [
+    [
+      -0.25,
+      -0.13,
+      0.04
+    ],
+    [
+      -0.25,
+      0.13,
+      0.04
+    ],
+    [
+      0.235,
+      -0.18,
+      0.04
+    ],
+    [
+      0.235,
+      0.18,
+      0.04
+    ]
+  ],
+  "wheel_radius_m": 0.04,
+  "wheel_width_m": 0.028,
+  "caster_anchor_z_m": 0.105,
+  "caster_trail_m": 0.012,
+  "physics": {
+    "mass_kg": 6.0,
+    "tyre_static_friction": 0.7,
+    "tyre_dynamic_friction": 0.7,
+    "wheel_roll_friction_nm": 0.012,
+    "wheel_roll_damping_nms": 0.0004,
+    "caster_swivel_friction_nm": 0.004,
+    "caster_swivel_damping_nms": 0.001,
+    "frame_mass_kg": 4.4,
+    "fork_mass_kg": 0.1,
+    "wheel_mass_kg": 0.3
+  },
+  "crop": {
+    "min_opacity": 0.02,
+    "max_scale_m": 0.04,
+    "tube_surface_padding_m": 0.006
+  },
+  "measurement_notes": [
+    "Scale is exactly 1; alignment is a proper rigid transform.",
+    "Deck robust colour-component bounds: approximately 600.9 x 402.7 mm.",
+    "Top tube robust cross-section fit: radius 9.4 mm, median surface residual 1.7 mm; collider rounded to 10 mm.",
+    "Handle centre and backwards lean fitted from the scan; upper corner centreline interpolates measured cross-sections.",
+    "Wheel underside is sparse: 40 mm radius, 28 mm width and passive caster trail are retained estimates; no visual rescaling.",
+    "Mass and friction remain prior estimates, not a calibration of the captured object.",
+    "Rear wheel centres estimated at Y +/-0.13 m, front at +/-0.18 m; underside returns are sparse and require review.",
+    "Steel contact time constant 1 ms and impedance 0.99 are numerical conditioning parameters, not measured material compliance; dimensions, mass and friction are unchanged."
+  ],
+  "grip_half_length_m": 0.131,
+  "bottom_cross": {
+    "endpoints_m": [
+      [
+        -0.2553,
+        -0.1683,
+        0.187
+      ],
+      [
+        -0.2553,
+        0.1697,
+        0.187
+      ]
+    ],
+    "radius_m": 0.005
+  },
+  "hinge_brackets": [
+    {
+      "center_m": [
+        -0.2553,
+        -0.1683,
+        0.17
+      ],
+      "size_m": [
+        0.04,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "center_m": [
+        -0.2553,
+        0.1697,
+        0.17
+      ],
+      "size_m": [
+        0.04,
+        0.035,
+        0.06
+      ]
+    }
+  ],
+  "fork_size_m": [
+    0.035,
+    0.042,
+    0.035
+  ],
+  "fork_center_local_m": [
+    0,
+    0,
+    -0.015
+  ],
+  "numerical_contact": {
+    "steel_solref": [
+      0.001,
+      1.0
+    ],
+    "steel_solmix": 1000.0,
+    "steel_solimp": [
+      0.99,
+      0.99,
+      0.001,
+      0.5,
+      2.0
+    ]
+  }
+}

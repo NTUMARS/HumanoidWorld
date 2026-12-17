@@ -1,0 +1,179 @@
+{
+  "asset_id": "object:project:tufted_cushion_scan_001",
+  "owner_test": "2026-11-02: the cushion lying on a table, pushed slowly over its edge; side-view photos real_task/b4_cushion/Test_Halfway.HEIC (half of the body over the edge) and Test_Two_Third.HEIC (two thirds over, the third on the table held by a hand)",
+  "photo_reading": {
+    "method": "the overhang's side seam (its mid-plane) read on a pixel grid of the photos at one third of 5132 px width; the angle of its straight part below the table plane, the photo's roll taken from the table's front edge",
+    "half": {
+      "seam_points_px": [
+        [
+          800,
+          495
+        ],
+        [
+          600,
+          570
+        ],
+        [
+          400,
+          650
+        ],
+        [
+          200,
+          745
+        ]
+      ],
+      "table_edge_roll_deg": 0.6,
+      "overhang_angle_deg": 22.6,
+      "on_table_half_tilt_deg": 2.9,
+      "note": "the overhang is straight; the bend lies within about 4 cm of the table edge; the on-table half is lifted at its far end"
+    },
+    "two_thirds": {
+      "seam_points_px": [
+        [
+          600,
+          548
+        ],
+        [
+          500,
+          618
+        ],
+        [
+          400,
+          690
+        ],
+        [
+          300,
+          770
+        ],
+        [
+          230,
+          850
+        ]
+      ],
+      "table_edge_roll_deg": 4.3,
+      "overhang_angle_deg": 34.0,
+      "note": "image angle 36.5-40.7 deg, steepening towards the tip, less the photo's 4.3 deg roll; the bend spreads over 6-8 cm past the edge"
+    }
+  },
+  "derived": {
+    "cushion": {
+      "mass_kg": 0.239,
+      "length_m": 0.363,
+      "width_m": 0.374,
+      "thickness_m": [
+        0.054,
+        0.065
+      ]
+    },
+    "rotational_stiffness_about_the_edge_n_m_per_rad": {
+      "formula": "M / theta, M = m_overhang * g * (L / 2) * cos(theta)",
+      "half": {
+        "overhang_m": 0.182,
+        "overhang_kg": 0.12,
+        "moment_n_m": 0.097,
+        "value": 0.25
+      },
+      "two_thirds": {
+        "overhang_m": 0.242,
+        "overhang_kg": 0.159,
+        "moment_n_m": 0.157,
+        "value": 0.26
+      },
+      "per_metre_of_width": 0.68
+    },
+    "uniform_beam_equivalent": {
+      "formula": "tip slope theta = w L^3 / (6 EI), w = m g / length = 6.46 N/m",
+      "ei_n_m2": {
+        "half": 0.016,
+        "two_thirds": 0.026
+      },
+      "bending_modulus_pa": {
+        "range": [
+          2000,
+          5000
+        ],
+        "formula": "EI / (b h^3 / 12), b 0.374 m, h 0.054-0.065 m"
+      },
+      "compression_modulus_pa_cup_test": 440,
+      "bending_over_compression": "5-10 times"
+    }
+  },
+  "simulation_2026_11_02": {
+    "script": "evaluation/runners/tufted_cushion_table_bend_test.py (asset 440 Pa fill, 183 N/m cover; overhang angle as read from the photos)",
+    "overhang_angle_deg": {
+      "vbd_5_iterations": {
+        "half": "about 80, still swinging at 0.7 m/s after 4 s",
+        "two_thirds": "about 66 (curled past vertical), still swinging at 1.2 m/s"
+      },
+      "vbd_10_iterations": {
+        "half": 71.6,
+        "two_thirds": "about 67 (curled past vertical)"
+      },
+      "vbd_20_iterations": {
+        "half": 76.8,
+        "two_thirds": 74.0
+      },
+      "vbd_60_iterations": {
+        "half": "slid off the table",
+        "two_thirds": 56.7
+      }
+    },
+    "conclusion": "the asset is about 2.5 times too soft in bending even fully converged (rotational stiffness 0.10 against 0.26 N m/rad at two thirds) and hangs nearly straight down at the task's iteration counts: an isotropic fill with an unstressed cover cannot be both as soft in compression (cup test) and as stiff in bending as the real cushion, whose cover is taut and whose 3x3 tufting ties the faces together",
+    "superseded_by": "fit_cover_bending_2026_11_02"
+  },
+  "fit_cover_bending_2026_11_02": {
+    "model": "asset physics cover.bending_n_m: dihedral (discrete-shell) bending across the cover's surface edges, an effective term for the stuffed, tufted cover; damping bending_damping 0.003",
+    "test": "two thirds over the edge, held (--overhang 0.667 --hold), 4 s, overhang angle below the table (deg); owner 34",
+    "angle_deg_by_bending_and_iterations": {
+      "0.15": {
+        "10": 72.9,
+        "20": 65.7,
+        "30": 59.6,
+        "60": 34.3
+      },
+      "0.2": {
+        "40": 49.5,
+        "50": 35.3
+      },
+      "0.3": {
+        "10": 61.9,
+        "20": 63.6,
+        "30": 51.5,
+        "40": 34.8,
+        "50": 22.5,
+        "60": 18.8
+      },
+      "0.5": {
+        "10": 58.8,
+        "60": 18.7
+      },
+      "2": {
+        "10": 80.5,
+        "60": 19.9
+      },
+      "5": {
+        "10": 84.9
+      }
+    },
+    "chosen": {
+      "bending_n_m": 0.3,
+      "vbd_iterations": 40,
+      "angle_deg": 34.8,
+      "cup_test_cm": 4.1,
+      "single_pinch_hang_12s": {
+        "elongation": 0.0,
+        "edge_stretch_p95": 1.11,
+        "edge_stretch_max": 1.79
+      }
+    },
+    "alternative": {
+      "bending_n_m": 0.15,
+      "vbd_iterations": 60,
+      "angle_deg": 34.3,
+      "cup_test_cm": 4.21,
+      "single_pinch_hang_elongation": -0.003
+    },
+    "half_over_the_edge": "converged (60 iterations) the cushion tips off the table at any bending: a balance on the edge's line; not used for the fit",
+    "note": "with too few iterations VBD's steady state sags towards gravity and a stiffer term makes it worse: the fit holds only at its iteration count"
+  }
+}

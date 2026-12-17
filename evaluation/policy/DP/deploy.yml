@@ -1,0 +1,8 @@
+# DP (evaluation/baselines dp). No released checkpoint: train one with
+#   .venvs/baselines/bin/python evaluation/train.py --task <task> --policy dp --name <name>
+# and evaluate it as --policy DP/<name> (resolved from checkpoints/DP/<name>/; no entry needed below).
+policy_name: DP
+env: baselines
+action_space: sonic_dfx6
+config: {execution_steps: null}
+checkpoints: {}

@@ -1,0 +1,17 @@
+# Copy this folder to evaluation/policy/<YourPolicy>/ and edit. The folder name is the policy name (the model family).
+policy_name: _template
+# The interpreter: `env: <name>` of evaluation/policy/envs.yaml (.venvs/<name>/bin/python in this checkout), or
+# `python: <path relative to the checkout>`. It runs evaluation/serve_policy.py with -I -B (no PYTHONPATH, no user
+# site, offline Hugging Face): add your code's paths inside model.py, or install your code into this environment.
+env: baselines
+# sonic_dfx6:  SONIC token 64 + left DFX6 + right DFX6 targets (76 columns, 1 = open)
+# sonic_hand7: SONIC token 64 + left 7D virtual hand + right 7D virtual hand (78 columns)
+action_space: sonic_dfx6
+# Checkpoints by name; select one with --policy <YourPolicy>/<name>. A value is a path relative to the checkout, or a
+# mapping with `path` and per-checkpoint keys merged into cfg. A folder checkpoints/<YourPolicy>/<name>/ needs no
+# entry: --policy <YourPolicy>/<name> finds it.
+checkpoints:
+  b7_dfx6_e10: checkpoints/_template/b7_dfx6_e10
+default_checkpoint: b7_dfx6_e10
+# Free-form settings, passed to Model(cfg) as cfg["config"].
+config: {}

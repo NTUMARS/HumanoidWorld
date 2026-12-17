@@ -1,0 +1,44 @@
+{
+  "gr00t": {
+    "repository": "https://github.com/NVIDIA/Isaac-GR00T",
+    "commit": "7aa0bca50f1097f8b17f5c274c98264b72a1419f",
+    "folder": "Isaac-GR00T",
+    "license": "Apache-2.0 (code); the model weights have their own licence",
+    "python": "3.12",
+    "weights": [
+      {"repo": "nvidia/GR00T-N1.7-3B", "revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495", "folder": "GR00T-N1.7-3B"},
+      {"repo": "nvidia/Cosmos-Reason2-2B", "revision": "9ce19a195e423419c349abfc86fd07178b230561", "hub_cache": true,
+       "note": "gated: accept its terms on Hugging Face and log in first"}
+    ]
+  },
+  "psi_zero": {
+    "repository": "https://github.com/physical-superintelligence-lab/Psi0",
+    "commit": "cda3fdfafe47cb6fa75400d013de1bd36e3cea05",
+    "folder": "Psi0",
+    "license": "Apache-2.0",
+    "python": "3.11",
+    "weights": [
+      {"repo": "USC-PSI-Lab/psi-model", "revision": "74d7abaa61b51dfe4e95f539a83738c276ce27b2", "folder": "psi-model",
+       "files": ["psi0/postpre.sonic1.1.unifolm.2609181726.40k/*"]},
+      {"repo": "openai/clip-vit-large-patch14", "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+       "folder": "clip-vit-large-patch14",
+       "files": ["config.json", "model.safetensors", "tokenizer*.json", "vocab.json", "merges.txt",
+                 "special_tokens_map.json", "preprocessor_config.json"]}
+    ]
+  },
+  "fastwam": {
+    "repository": "https://github.com/yuantianyuan01/FastWAM",
+    "commit": "7faa71108368fbb3b6885649f112af607427a2d4",
+    "folder": "FastWAM",
+    "license": "MIT",
+    "python": "3.11",
+    "weights": [
+      {"repo": "Wan-AI/Wan2.2-TI2V-5B", "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+       "folder": "Wan-AI/Wan2.2-TI2V-5B",
+       "files": ["*.json", "diffusion_pytorch_model*.safetensors", "Wan2.2_VAE.pth", "models_t5_umt5-xxl-enc-bf16.pth",
+                 "google/*"]},
+      {"repo": "Wan-AI/Wan2.1-T2V-1.3B", "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+       "folder": "Wan-AI/Wan2.1-T2V-1.3B", "files": ["google/*"]}
+    ]
+  }
+}

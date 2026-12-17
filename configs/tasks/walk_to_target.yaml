@@ -1,0 +1,44 @@
+# Example v2 task: walk to a marked spot in front of the fridge and stop. It exercises the whole pipeline (task
+# layout, L3 randomization, expert, reward, collection, export) with SONIC walking only, both hands open.
+# Field reference: configs/tasks/_template.yaml. Check without a GPU: bash scripts/hb.sh check walk_to_target
+schema_version: 2
+id: walk_to_target
+instruction: Walk to the marked spot in front of the fridge and stop.
+scene: eai_room_fridge_001
+
+# Scene metres as on the eai room map (docs/scenes.md#eai-room-map, docs/figures/eai_room_map.png). Yaw 180 deg
+# faces -x, towards the fridge (its centre at x -6.46, y -2.44).
+#
+# Target (-5.4, -2.85), yaw 180: the scene's own robot start (the red triangle on the room map), where the freezer
+# prototype (evaluation/runners/eai_fridge_open.py) and eai_fridge_pico_collection stand in front of the fridge.
+# Start (-2.9, -2.85), yaw 180: 2.5 m east on the same line, so the expert walks straight ahead with full strides.
+# The line is open floor: the scene collision has no obstacle box within y -3.25..-2.45 for x -5.65..-2.9. The
+# nearest are the scanned block about 1 m high at x -5.0..-4.5 (north face y -3.39, 0.54 m beside the line) and
+# the partition wall end with the pedal bin (y -2.14 and north, 0.7 m beside the target); the sofa ends at y -1.72.
+# Nearest validated eai starts: b9 (-2.25, -3.058), b3 (-3.189, -1.999).
+layout:
+  keep_articulated: true  # the scene's pedal bin, fixed base, so the room looks like the real lab
+  robot_start: {position_xy_m: [-2.9, -2.85], yaw_deg: 180.0}
+
+randomization:
+  # L3 robot start: half-ranges around layout.robot_start (limits 0.15 m, 20 deg in runtime/task_randomization.py).
+  # Applied at the soft reset; every start stays on the open floor above (x -3.0..-2.8, y -2.95..-2.75).
+  L3:
+    robot: {xy_m: [0.1, 0.1], yaw_deg: 10.0}
+
+success:
+  # run_reward() (tasks/walk_to_target.py): the pelvis within radius_m of expert.target_xy_m and the heading
+  # within yaw_tol_deg of expert.target_yaw_deg.
+  radius_m: 0.2
+  yaw_tol_deg: 15.0
+
+expert:
+  target_xy_m: [-5.4, -2.85]
+  target_yaw_deg: 180.0
+  speed_mps: 0.4  # SONIC planner speed (minimum 0.2 m/s)
+
+episode:
+  max_duration_s: 30.0  # 2.5 m at 0.4 m/s is about 6 s of walking plus the start, stop and settle
+
+# No qa block: nothing may move (no movable_objects) and the robot stands throughout, so the collect profile's
+# gates apply unchanged (min_pelvis_z_m 0.6, prop tolerance 0.005 m).

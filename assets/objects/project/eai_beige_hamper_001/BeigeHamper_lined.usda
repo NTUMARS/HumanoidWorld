@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    defaultPrim = "Hamper"
+    doc = """Rigid beige hamper with the package's opaque interior layers (display only).
+
+The package's rigid USD carries only the scan splats, whose capture alpha is view coverage, not cloth
+transmission: they cover the wall incompletely, so whatever is inside the bag shows through it. The
+package builds two display layers for this in its deformable USD (build_deformable_usd.py), both without
+collision and authored in the hamper frame at rest: ClothOpacityLining (splats 6 mm inside the wall,
+scan colours, alpha 0.995) and ClothOpaqueBacking (closed double-sided mesh 8 mm inside). This adapter
+references the rigid USD unchanged (body, mass, colliders) and adds both layers; the bag does not deform
+here, so their rest geometry is exact. Scenes use it as the instance's adapter_usd; asset.json keeps
+newton_usd on the package file, beside which eai_cloth_runtime.py reads collision_fit.json.
+
+Since 2026-10-31 the sublayer BeigeHamper_rigid_walls.usda (evaluation/runners/eai_hamper_rigid_walls.py) replaces the
+package's rigid wall panels and base with panels on the scan's outer surface; body, mass and wire frames stay."""
+    metersPerUnit = 1
+    subLayers = [
+        @./BeigeHamper_rigid_walls.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Hamper" (
+    prepend references = @../../../bundles/user/beige_hamper_001/BeigeHamper_Newton/BeigeHamper.usd@</Hamper>
+)
+{
+    def "ClothOpacityLining" (
+        prepend references = @../../../bundles/user/beige_hamper_001/BeigeHamper_Newton/BeigeHamper_Deformable.usd@</Hamper/ClothOpacityLining>
+    )
+    {
+    }
+
+    def "ClothOpaqueBacking" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+        prepend references = @../../../bundles/user/beige_hamper_001/BeigeHamper_Newton/BeigeHamper_Deformable.usd@</Hamper/ClothOpaqueBacking>
+    )
+    {
+        rel material:binding = </Hamper/DisplayMaterials/OpaqueClothBacking>
+    }
+
+    def Scope "DisplayMaterials"
+    {
+        def "OpaqueClothBacking" (
+            prepend references = @../../../bundles/user/beige_hamper_001/BeigeHamper_Newton/BeigeHamper_Deformable.usd@</Hamper/Materials/OpaqueClothBacking>
+        )
+        {
+        }
+    }
+}

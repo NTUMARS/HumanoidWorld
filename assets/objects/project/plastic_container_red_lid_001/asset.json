@@ -1,0 +1,15 @@
+{
+  "id": "object:project:plastic_container_red_lid_001",
+  "type": "object",
+  "source": "Poly Haven Plastic Container by PierreB3D; Newton rigid-body adaptation supplied in Newton_Plastic_Boxes",
+  "source_url": "https://polyhaven.com/a/plastic_container",
+  "source_sha256": "36cf68776d8138d7ed0a2730a0ae77dbc7a2811482eaf9fb9f0c15a90e41d52e",
+  "license": "CC0",
+  "status": "home_scene_registered_cpu_newton_import_checked_robot_unvalidated",
+  "files": {
+    "newton_usd": "assets/objects/project/plastic_container_red_lid_001/plastic_container_newton.usdc"
+  },
+  "units": {"length": "metre", "up_axis": "Z", "origin": "center_xy_lowest_z_zero"},
+  "physics": {"mass_kg": 10.004, "lid": "fixed to body", "material_parameters": "estimated; not measured"},
+  "limitations": ["Independent lid opening and latch operation are not modeled", "Home robot contact and grasp behavior are unvalidated"]
+}

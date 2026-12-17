@@ -1,0 +1,73 @@
+{
+  "id": "articulated:project:photo_platform_trolley_001",
+  "type": "articulated",
+  "source": "Supplied product photograph; dimension annotations 595 x 400 x 785 mm",
+  "source_sha256": "b9e5eec6a8deb292c7dd89dea37133960e04cf3165679de0148ea48e71a1cc45",
+  "status": "procedural_reconstruction_pending_physical_and_visual_validation",
+  "files": {
+    "newton_usd": "assets/articulated/project/photo_platform_trolley_001/trolley.usda",
+    "usd": "assets/articulated/project/photo_platform_trolley_001/trolley.usda",
+    "source_photo": "assets/articulated/project/photo_platform_trolley_001/reference.jpg",
+    "builder": "infra/assets/prepare_photo_trolley.py"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "deck_center_xy_floor"
+  },
+  "geometry": {
+    "size_m": [
+      0.595,
+      0.4,
+      0.785
+    ],
+    "handle_center_m": [
+      -0.251,
+      0,
+      0.771
+    ],
+    "handle_radius_m": 0.014,
+    "handle_grasp_y_m": [
+      -0.05,
+      0.05
+    ],
+    "wheel_radius_m": 0.04
+  },
+  "physics": {
+    "mass_kg": 6.0,
+    "tyre_static_friction": 0.7,
+    "tyre_dynamic_friction": 0.7,
+    "wheel_roll_friction_nm": 0.012,
+    "wheel_roll_damping_nms": 0.0004,
+    "caster_swivel_friction_nm": 0.004,
+    "caster_swivel_damping_nms": 0.001,
+    "wheel_collision": "analytic_cylinder",
+    "handle_collision": "analytic_cylinders",
+    "handle_display_sections": 128
+  },
+  "numerical_contact": {
+    "steel_solref": [
+      3.90625e-05,
+      1.0
+    ],
+    "steel_solmix": 1000.0,
+    "steel_solimp": [
+      0.9999,
+      0.9999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "rationale": "Rigid-point convergence for inferred steel; time constant twice the 19.53125 us selected substep, maximum constant impedance, no artificial margin.",
+    "material_reference": "https://otke-cdn.outokumpu.com/-/media/files/products/forta/outokumpu-forta-range-datasheet.pdf",
+    "limits": "Not identification of the actual trolley alloy or INSPIRE rubber-pad compliance."
+  },
+  "limitations": [
+    "Single-photo reconstruction; underside and caster arrangement inferred.",
+    "All masses and friction are estimates, not calibrated measurements.",
+    "6 kg empty mass: frame 4.4 kg, four forks 0.1 kg and four wheels 0.3 kg.",
+    "Rolling coefficient about 0.020: 4 x 0.012 N m / (0.04 m x 6 kg x 9.81).",
+    "Folding handle is locked upright; folding is outside task scope."
+  ]
+}

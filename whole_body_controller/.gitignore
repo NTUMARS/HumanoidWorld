@@ -1,0 +1,15 @@
+# The benchmark ignores data/build directories globally; this delivered component
+# contains required robot assets and prebuilt runtime files under those names.
+!data/
+!build/
+!dist/
+!*.egg-info/
+/outputs/
+*.log
+*.trt
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/runtime/tk_legacy/
+/runtime/ffmpeg/.lock
+imgui.ini

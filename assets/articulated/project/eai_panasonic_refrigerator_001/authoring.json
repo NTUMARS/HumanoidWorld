@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "package_dir": "assets/bundles/user/eai_panasonic_refrigerator_001/teammate_package_20261016",
+  "closed_usd": "fridge.usdc",
+  "frame": {
+    "package_front_y_m": -0.312,
+    "rotation_deg_z": 90.0,
+    "note": "Package frame: x across the width, doors on -y (door front at y = -0.312), hinges at x = +0.2485, floor z = 0. Rotating +90 deg about z and shifting by the front maps it to the project fridge frame: +x out of the door fronts (front plane x = 0), +y towards the hinges, z up."
+  },
+  "doors": [
+    {
+      "name": "upper_door",
+      "joint": "upper_hinge",
+      "package_key": "upper",
+      "mass_kg_estimate": 4.0
+    },
+    {
+      "name": "lower_door",
+      "joint": "lower_hinge",
+      "package_key": "lower",
+      "mass_kg_estimate": 7.0
+    }
+  ],
+  "door_max_angle_deg": 100,
+  "hinge_damping": 0.08,
+  "cabinet_mass_kg_estimate": 35,
+  "freezer_shelf": {
+    "raise_m": 0.06,
+    "package_band_z_m": [
+      1.165,
+      1.2
+    ],
+    "items_on_shelf_base_z_m": [
+      1.185,
+      1.2
+    ],
+    "note": "User measurement of the real freezer (2026-10-17): 24 cm from the freezer floor to the shelf. The package has 18.0 cm (floor 1.002 m, shelf underside 1.1825 m at the centre), so the shelf group (plate, front trim, side rails and strips, ribs) and the box standing on it rise 6 cm. The real inner width (41 cm) already matches: the package liner measures 42.1 cm at the front and 39.9 cm at the back."
+  },
+  "collision": {
+    "min_part_thickness_m": 0.003,
+    "shell_spans_m": [
+      0.4,
+      0.3
+    ],
+    "wall_inner_half_width_m": 0.204,
+    "door_back_x_m": -0.08,
+    "note": "Hollow cabinet walls behind the measured liner surfaces; every other cabinet or door part with all spans at least 3 mm becomes its bounding box. Parts spanning more than 0.4 m across and 0.3 m in height are shells, liners or frame rings and are replaced by the walls. Door and cabinet colliders are not tested against each other (jointed pair). The door shell box loses a 2 cm x 3 cm strip at its hinge-side front corner (a rounded edge on the real door): with the sharp box corner the doors met the scan wall 3.7 cm beside the cabinet at 67 deg.",
+    "door_shell_hinge_relief_m": [
+      0.02,
+      0.03
+    ]
+  },
+  "door_handles": [
+    {
+      "name": "clip_handle_lower",
+      "door": "lower_door",
+      "usd": "assets/articulated/project/eai_panasonic_refrigerator_001/handle/handle_righthand_2_shorter.usda",
+      "source": "Project CAD handle_righthand_2_shorter.STEP (the narrower variant, identical to handle_righthand_2_1.STEP; copy in handle/), converted by evaluation/runners/fridge_handle_from_step.py, black 0.035. Same 40 x 40 mm, 230 mm grip bar and clip as handle_righthand_2; the D-loop is 31 mm narrower, so the bar stands 3.1 cm nearer the door edge (bar centre 6.5 cm in from it) and 0.5 cm nearer the door face",
+      "mounting": "Same clip as the earlier handle: plate flat on the door's -y side face, fin over the front corner; a D-loop brings a 40 x 40 mm, 230 mm grip bar in front of the door face (bar centre about 10 cm in front and 9 cm in from the edge, 8 cm finger gap to the door); top 0.8 cm below the lower door's top edge, as the earlier handle (user photos 2026-10-17: the two handles meet at the door seam, gap about 1.5 cm)",
+      "fridge_local_translation_m": [
+        -0.046,
+        -0.254,
+        0.707
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "name": "clip_handle_upper",
+      "door": "upper_door",
+      "usd": "assets/articulated/project/eai_panasonic_refrigerator_001/handle/handle_righthand_2_shorter.usda",
+      "source": "Project CAD handle_righthand_2_shorter.STEP (the narrower variant, identical to handle_righthand_2_1.STEP; copy in handle/), converted by evaluation/runners/fridge_handle_from_step.py, black 0.035. Same 40 x 40 mm, 230 mm grip bar and clip as handle_righthand_2; the D-loop is 31 mm narrower, so the bar stands 3.1 cm nearer the door edge (bar centre 6.5 cm in from it) and 0.5 cm nearer the door face",
+      "mounting": "As the lower handle; bottom flush with the upper door's bottom edge (user photos 2026-10-17)",
+      "fridge_local_translation_m": [
+        -0.046,
+        -0.254,
+        0.952
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "removed_package_parts": [
+    {
+      "path": "/root/___________________B3______________________/____________________________",
+      "what": "can standing on the freezer shelf"
+    },
+    {
+      "path": "/root/___________________B3______________________/________________________________002",
+      "what": "flat tin on the freezer floor"
+    },
+    {
+      "path": "/root/___________________B3______________________/_____________________________________________001/_________________________________________/____________2________________",
+      "what": "large can in the upper (freezer) door bin"
+    }
+  ],
+  "removed_package_parts_note": "User request 2026-10-17: the freezer holds only the task's drink. Listed package prims are inactive in the wrapper and get no collider; delete an entry and rebuild to bring a part back."
+}

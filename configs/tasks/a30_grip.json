@@ -1,0 +1,56 @@
+{
+ "T_wrist_umbrella": [
+  [
+   0.993616,
+   0.112816,
+   0.0,
+   0.109539
+  ],
+  [
+   -0.112816,
+   0.993616,
+   0.0,
+   0.049517
+  ],
+  [
+   0.0,
+   -0.0,
+   1.0,
+   -0.76
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "right_arm_start": {
+  "right_shoulder_pitch_joint": -0.0479,
+  "right_shoulder_roll_joint": -0.0864,
+  "right_shoulder_yaw_joint": 0.0393,
+  "right_elbow_joint": 0.3014,
+  "right_wrist_roll_joint": 0.088,
+  "right_wrist_pitch_joint": -0.2519,
+  "right_wrist_yaw_joint": -0.0252
+ },
+ "package_right_arm": {
+  "right_shoulder_pitch_joint": -0.1,
+  "right_shoulder_roll_joint": -0.18,
+  "right_shoulder_yaw_joint": 0.1,
+  "right_elbow_joint": 0.3,
+  "right_wrist_roll_joint": 0.0,
+  "right_wrist_pitch_joint": 0.05,
+  "right_wrist_yaw_joint": 0.0
+ },
+ "tip_err_m": 0.023381170910545535,
+ "axis_err_deg": 0.38033028741788266,
+ "rest_weight": 0.1,
+ "shaft_centre_wrist_m": [
+  0.105,
+  0.045,
+  0.0
+ ],
+ "grip_height_on_umbrella_m": 0.76,
+ "note": "grip v2 (2026-12-02): umbrella along the finger row; start arm re-solved for an upright umbrella"
+}

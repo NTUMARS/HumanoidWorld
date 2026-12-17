@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "robot_asset": "robot:h2_sharpa",
+  "body_reference": "configs/examples/trace_h2_sonic.json",
+  "hand_reference": "configs/examples/h2_sharpa_tablecloth.json",
+  "body_passive_profile": "native_logical_hinge_fields",
+  "physics_frequency_hz": 500,
+  "physics_device": "cpu",
+  "realtime_max_lag_ms": 20,
+  "constraint_buffer_rows": 8192,
+  "contact_buffer_points": 4096,
+  "physics_backend": "Newton 1.5.1 SolverMuJoCo; CPU tested, MJWarp diagnostic available",
+  "scope": "Experimental free-base combined source robot; native SONIC body LowCmd plus independent Sharpa open-hand targets. Not a benchmark backend or a qualified locomotion result."
+}

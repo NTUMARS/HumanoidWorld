@@ -1,0 +1,17 @@
+{
+ "schema_version": 1,
+ "name": "a1_light_04",
+ "category": "A1",
+ "note": "Lights re-gained and re-coloured, dome changed (this render stage has a dome light only); the unlit scan follows through a mild display gain (a1_appearance.json).",
+ "appearance": {
+  "config": "a1_appearance.json",
+  "preset": "a1_light_04"
+ },
+ "display": {
+  "lights": {
+   "intensity_scale": 0.45,
+   "temperature_k": 2700,
+   "dome_intensity_scale": 0.15
+  }
+ }
+}

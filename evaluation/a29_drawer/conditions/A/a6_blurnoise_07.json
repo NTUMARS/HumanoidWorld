@@ -1,0 +1,21 @@
+{
+ "schema_version": 1,
+ "name": "a6_blurnoise_07",
+ "category": "A6",
+ "note": "Gaussian blur sigma 2.5 px then Gaussian noise sigma 18/255 on the policy frames.",
+ "image": {
+  "midtone_lift": {
+   "gain": 0.68,
+   "toe": 0.12
+  },
+  "blur_sigma_px": 2.5,
+  "noise_sigma": 18.0,
+  "noise_seed": 7
+ },
+ "display": {
+  "overlay_layers": [
+   "assets/bundles/user/eai_room_fridge_001/a29_black_marble_look_v1.usdc",
+   "assets/bundles/user/eai_room_fridge_001/a29_marble_countertops_overlay_v1.usdc"
+  ]
+ }
+}

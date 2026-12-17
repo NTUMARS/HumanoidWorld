@@ -1,0 +1,94 @@
+{
+  "id": "object:project:ceramic_studio_glaze_bottle_001",
+  "type": "object",
+  "source": "Procedural 350 mL wide-mouth HDPE studio glaze bottle (project-authored, build_usd.py variant 001)",
+  "status": "registered_rigid_convex_proxy_screw_coupling_task_owned_robot_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_studio_glaze_bottle_001/glaze_bottle.usda",
+    "builder": "assets/objects/project/ceramic_studio_glaze_bottle_001/build_usd.py",
+    "build_report": "assets/objects/project/ceramic_studio_glaze_bottle_001/build_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre; local +Z is the bottle axis"
+  },
+  "geometry": {
+    "body_radius_m": 0.033,
+    "body_straight_z_m": [
+      0.004,
+      0.1
+    ],
+    "shoulder_z_m": [
+      0.1,
+      0.114
+    ],
+    "neck_radius_m": 0.022,
+    "support_ring_radius_m": 0.0235,
+    "support_ring_z_m": [
+      0.1145,
+      0.117
+    ],
+    "finish_radius_m": 0.0215,
+    "mouth_height_m": 0.134,
+    "collider_top_m": 0.1175,
+    "label_z_m": [
+      0.03,
+      0.078
+    ],
+    "volume_ml": 342.1,
+    "height_without_cap_m": 0.134,
+    "height_with_cap_m": 0.1385
+  },
+  "appearance": {
+    "body": "deep teal satin HDPE (opaque)",
+    "label": "cream band open 40 deg at -X (shows the bottle's turn)"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.2,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.045
+    ],
+    "collision": "one convex hull (24-sided body prism, shoulder, support ring) ending 1 mm below the seated cap",
+    "friction": 1.0,
+    "torsional_friction_m": 0.01,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1,
+    "parameter_status": "Engineering choices: partly filled bottle mass; contact as the bulb glass (2026-11-03)"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "collision_approximation": "authored",
+    "placement": "add_instances",
+    "runtime_generation": false
+  },
+  "pairs_with": "object:project:ceramic_studio_glaze_bottle_cap_001",
+  "thread": {
+    "turns_to_seat": 1.0,
+    "lead_m": 0.0035,
+    "seat_height_m": 0.1185,
+    "mouth_height_m": 0.122,
+    "note": "cap origin heights above the bottle origin; the unscrewed cap rests at mouth_height_m"
+  },
+  "limitations": [
+    "Procedural asset authored for the H2 + Sharpa bottle-cap task (2026-11-04); not a scanned product.",
+    "The thread is the task-owned virtual screw coupling (part = cap, receptacle = bottle), not geometry.",
+    "The finish under the cap has no collider (it never touches anything while capped)."
+  ],
+  "variants_note": "build_usd.py also builds the 500 mL variant 002 (ceramic_studio_glaze_bottle_002, 40 mm taller upper body); the bottle-cap task uses 002 from 2026-11-05 night, the runs up to capdex_realtime_20261105_12 used this bottle"
+}

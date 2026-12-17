@@ -1,0 +1,22 @@
+# Collection profile (RoboTwin task_config/demo_clean.yml), read by humanoid_newton.collect.loop.
+#   bash scripts/hb.sh collect <task> demo_clean      -> data/<task>/demo_clean/
+# Every key below is passed to the TaskEnv as part of its `run` dict (load_task(task_id, run=...)).
+schema_version: 1
+name: demo_clean
+episode_num: 20            # accepted episodes to collect (hb collect --episodes overrides)
+seed_start: 0              # first seed of a fresh run; a resumed run continues after its last attempted seed
+max_attempts: 100          # attempts per invocation before the run stops incomplete (null: no cap)
+randomization:
+  levels: []               # none: every episode starts from the task's registered layout
+physics:                   # spec "Speed defaults"
+  cuda_graph: true         # outer CUDA graph for rigid scenes (off only where a solver replays its own graphs)
+render: false              # headless physics; images are rendered offline for accepted episodes (hb render)
+qa:
+  prop_tolerance_m: 0.005  # props must not move (0 cm), checked as < 0.5 cm against the first frame
+  min_pelvis_z_m: 0.6      # robot standing on every frame (same threshold as RewardManager.standing)
+render_views:              # offline render of accepted episodes: LeRobot video keys at the real camera format
+  views: [ego_view, chest]
+  size: [640, 480]
+  fps: 30
+export:
+  schema: lerobot_g1_inspire_v21.json   # configs/collect/; real G1 + INSPIRE LeRobot v2.1 schema

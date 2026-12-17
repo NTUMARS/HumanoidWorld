@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "trolley_scan_contact",
+  "scene_id": "eai_room_fridge_001",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "control_clock": "simulation",
+  "policy_asset": "model:sonic:v1.1",
+  "planner_asset": "model:planner:v2",
+  "robot_spawn_translation_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "third_camera_offset_m": [
+    -0.9,
+    -0.5,
+    0.6
+  ],
+  "physics": {
+    "dt_s": 0.005,
+    "num_substeps": 64,
+    "cuda_graph": true,
+    "use_mujoco_contacts": false,
+    "nconmax": 4096,
+    "njmax": 4096,
+    "enable_multiccd": true,
+    "collision_decimation": 2,
+    "robot_collision_profile": "inspire_official_full_hulls",
+    "contact_overrides": [
+      {
+        "body": "(?:left|right)_hand_|/objects/trolley/",
+        "gap": 0.0005,
+        "reason": "Detection-only candidates with zero surface margin; collision refresh every 156.25 us. Positive separations create no applied-force rows."
+      }
+    ],
+    "contact_impulse_sensor": {
+      "target_body_regex": "/objects/trolley/",
+      "groups": {
+        "left_thumb": "/g1/left_hand_thumb",
+        "left_index": "/g1/left_hand_index",
+        "left_middle": "/g1/left_hand_middle",
+        "left_ring": "/g1/left_hand_ring",
+        "left_pinky": "/g1/left_hand_pinky",
+        "left_palm": "/g1/left_hand_(?!thumb|index|middle|ring|pinky)",
+        "right_thumb": "/g1/right_hand_thumb",
+        "right_index": "/g1/right_hand_index",
+        "right_middle": "/g1/right_hand_middle",
+        "right_ring": "/g1/right_hand_ring",
+        "right_pinky": "/g1/right_hand_pinky",
+        "right_palm": "/g1/right_hand_(?!thumb|index|middle|ring|pinky)",
+        "nonhand_robot": "/g1/(?!left_hand_|right_hand_)"
+      }
+    }
+  },
+  "cameras": {
+    "renderer": "newton_warp",
+    "fps": 30,
+    "samples_per_pixel": 1,
+    "left_view": "chest",
+    "enable_head_camera": true,
+    "head_profile": "d455_nominal_rgb",
+    "width": 640,
+    "height": 400
+  },
+  "objective": {
+    "kind": "manual_collection",
+    "success_evaluator": null,
+    "notes": "64 x 78.125 us substeps per unchanged 5 ms SONIC tick; collision refresh every 156.25 us. Scanned steel contact uses 1 ms time constant and 0.99 impedance for two-hand constraint conditioning. Canonical motors, masses and friction; current-period impulse sensing."
+  }
+}

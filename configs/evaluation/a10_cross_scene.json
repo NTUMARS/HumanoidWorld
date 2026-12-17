@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "category": "e_cross_scene",
+  "base_task": "trolley_push",
+  "models": [
+    "FastWAM_A10V3_TextAligned/selected",
+    "Psi0_A10/selected"
+  ],
+  "seeds": [
+    2026111501
+  ],
+  "episode_budget_s": 60,
+  "appearance": "normal",
+  "scenes": {
+    "hws_004": {
+      "source_scene_id": "004",
+      "robot_start": {
+        "position_xy_m": [
+          7.34997781309154,
+          -1.5820721418294499
+        ],
+        "yaw_deg": 119.99914395961945
+      },
+      "placement": "Rigidly transform the original task-owned trolley/box layout with the robot; preserve relative distances and local yaw.",
+      "verification": {
+        "lane_length_m": 5,
+        "lane_width_m": 3,
+        "obstacle_clearance_sampled_m": 2.2825424421026654
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_004.json"
+    },
+    "hws_019": {
+      "source_scene_id": "019",
+      "robot_start": {
+        "position_xy_m": [
+          -5.635631985904841,
+          7.9179013105636065
+        ],
+        "yaw_deg": 49.998934771371545
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 2.6172504656604803,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            0.008558102350045747,
+            0.0014779267468424623,
+            -1.3520216994602219
+          ],
+          "tilt_deg": 0.4975886628670233,
+          "residual_quantiles_m": [
+            -0.00825346426703711,
+            -0.00011020803629180342,
+            0.005945270282703921
+          ]
+        },
+        "collision_boxes": 1750
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_019.json"
+    },
+    "hws_022": {
+      "source_scene_id": "022",
+      "robot_start": {
+        "position_xy_m": [
+          -7.949927831606396,
+          -7.850042027132481
+        ],
+        "yaw_deg": 90.00206742873891
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 4.9,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            -0.011132460627462027,
+            0.006482968156919188,
+            -1.5126049738623992
+          ],
+          "tilt_deg": 0.7380759413754026,
+          "residual_quantiles_m": [
+            -0.006474055793847002,
+            0.0003372527668752401,
+            0.005164297174114151
+          ]
+        },
+        "collision_boxes": 2444
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_022.json"
+    },
+    "hws_028": {
+      "source_scene_id": "028",
+      "robot_start": {
+        "position_xy_m": [
+          -2.3500405579692867,
+          -2.049952644271481
+        ],
+        "yaw_deg": -0.0013566141788642417
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 2.0615528128088303,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            -0.00636859020251168,
+            0.007436004167574385,
+            -1.2199944367684927
+          ],
+          "tilt_deg": 0.5609340925154677,
+          "residual_quantiles_m": [
+            -0.00579346498850696,
+            -0.00023520648405517264,
+            0.006722074873918846
+          ]
+        },
+        "collision_boxes": 5903
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_028.json"
+    },
+    "hws_042": {
+      "source_scene_id": "042",
+      "robot_start": {
+        "position_xy_m": [
+          -4.5820651916592885,
+          -1.6501288154870406
+        ],
+        "yaw_deg": 30.002989734684782
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 3.4481879299133333,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            -0.0016407057983133593,
+            -0.01469319994696532,
+            -1.2395694252176364
+          ],
+          "tilt_deg": 0.8470289032233321,
+          "residual_quantiles_m": [
+            -0.012850619274706104,
+            -0.00018614501722424848,
+            0.008972272806486397
+          ]
+        },
+        "collision_boxes": 2581
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_042.json"
+    },
+    "hws_062": {
+      "source_scene_id": "062",
+      "robot_start": {
+        "position_xy_m": [
+          -3.5179594327292176,
+          5.364310373065972
+        ],
+        "yaw_deg": 139.99659955444747
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 2.137755832643195,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            0.00799546544874603,
+            0.01893131733135065,
+            -1.3420027042185811
+          ],
+          "tilt_deg": 1.1772900791839718,
+          "residual_quantiles_m": [
+            -0.010148275169497883,
+            -0.0005528113229371634,
+            0.018986499955370547
+          ]
+        },
+        "collision_boxes": 5772
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_062.json"
+    },
+    "hws_053": {
+      "source_scene_id": "053",
+      "robot_start": {
+        "position_xy_m": [
+          1.8499749918268633,
+          -22.55000585744557
+        ],
+        "yaw_deg": 89.99928357071119
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 2.0223748416156684,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            0.010333178949550426,
+            0.002420250091627086,
+            -1.642597654782174
+          ],
+          "tilt_deg": 0.6080476399426646,
+          "residual_quantiles_m": [
+            -0.0035622449781092104,
+            0.0002411410514038259,
+            0.0025248011180879575
+          ]
+        },
+        "collision_boxes": 2961
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_053.json"
+    },
+    "hws_074": {
+      "source_scene_id": "074",
+      "robot_start": {
+        "position_xy_m": [
+          3.834054744085277,
+          0.5706186094540245
+        ],
+        "yaw_deg": 110.0004269298329
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 1.4866068747318506,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            0.012555566295798404,
+            0.0033444254663108734,
+            -1.1705622810704484
+          ],
+          "tilt_deg": 0.7444228484510707,
+          "residual_quantiles_m": [
+            -0.0029839976397620926,
+            7.640013878162932e-05,
+            0.003177418650207799
+          ]
+        },
+        "collision_boxes": 1154
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_074.json"
+    },
+    "hws_027": {
+      "source_scene_id": "027",
+      "robot_start": {
+        "position_xy_m": [
+          -6.33735364888067,
+          -4.423279712815759
+        ],
+        "yaw_deg": 99.99903776483502
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 4.4,
+        "lane_width_m": 2.0,
+        "obstacle_clearance_sampled_m": 1.2000000000000002,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            0.0033442858432162874,
+            -0.026280006704276725,
+            -1.2841455994201736
+          ],
+          "tilt_deg": 1.517521533616078,
+          "residual_quantiles_m": [
+            -0.04142764788270119,
+            -0.0005786846616768759,
+            0.009590026801762436
+          ]
+        },
+        "collision_boxes": 4877
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_027.json"
+    },
+    "hws_002": {
+      "source_scene_id": "002",
+      "robot_start": {
+        "position_xy_m": [
+          -9.099919762692135,
+          -6.758729765818271
+        ],
+        "yaw_deg": 49.99926412674861
+      },
+      "placement": "Rigid transform of the original task-relative trolley and box geometry",
+      "verification": {
+        "lane_length_m": 5.0,
+        "lane_width_m": 2.4,
+        "obstacle_clearance_sampled_m": 2.102379604162864,
+        "generated_lane_intersections": [],
+        "floor_fit": {
+          "z_ax_by_c": [
+            -0.007662411266548028,
+            -0.004244026087848738,
+            -1.4760681894046987
+          ],
+          "tilt_deg": 0.5018547096094198,
+          "residual_quantiles_m": [
+            -0.02309275488098257,
+            0.0005391997024675188,
+            0.01144290272993795
+          ]
+        },
+        "collision_boxes": 2020
+      },
+      "task_config": "configs/evaluation/a10_cross_scene/tasks/hws_002.json"
+    }
+  },
+  "selected_scene_ids": [
+    "002",
+    "004",
+    "019",
+    "022",
+    "027",
+    "028",
+    "042",
+    "053",
+    "062",
+    "074"
+  ],
+  "selection_complete": true,
+  "n_environments": 10,
+  "selection_note": "002/053/074 replace 009/020/040 after previews and geometry checks. 027 uses a compact 4.4x2m clear corridor; task-relative robot/cart/box geometry is unchanged.",
+  "source_dataset": "JoeyYuzy/HumanWorldScenes",
+  "source_revision": "4c32867d76f70fbec44fe75745e9789683a221dd",
+  "source_cache": "cache/human_world_scenes_a10",
+  "levels": [
+    "L1",
+    "L3"
+  ],
+  "scoring": "Original strict policy_result.json.success; infrastructure errors excluded; n=1 per scene and model."
+}

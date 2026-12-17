@@ -1,0 +1,66 @@
+{
+  "id": "object:project:big_box_scan_20261106",
+  "type": "object",
+  "source": "User-provided 2026-11-06 scan scan; immutable original archive and extracted source recorded in provenance.json",
+  "status": "registered_scan_rigid_probe_passed_robot_interaction_unqualified",
+  "files": {
+    "newton_usd": "assets/objects/project/big_box_scan_20261106/big_box_scan_20261106.usdc",
+    "visual_usd": "assets/objects/project/big_box_scan_20261106/big_box_scan_20261106.usdc",
+    "source_scan": "assets/bundles/user/big_box_scan_20261106/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+    "source_provenance": "assets/bundles/user/big_box_scan_20261106/provenance.json",
+    "builder": "infra/assets/build_scan_assets.py",
+    "build_config": "assets/objects/project/big_box_scan_20261106/build_config.json",
+    "build_report": "assets/objects/project/big_box_scan_20261106/build_report.json",
+    "readme": "assets/objects/project/big_box_scan_20261106/README.md",
+    "preview_front": "assets/objects/project/big_box_scan_20261106/preview_front.png",
+    "preview_back": "assets/objects/project/big_box_scan_20261106/preview_back.png",
+    "validation": "assets/objects/project/big_box_scan_20261106/validation.json",
+    "preview_plus_x": "assets/objects/project/big_box_scan_20261106/face_previews/plus_x.png",
+    "preview_minus_x": "assets/objects/project/big_box_scan_20261106/face_previews/minus_x.png",
+    "preview_plus_y": "assets/objects/project/big_box_scan_20261106/face_previews/plus_y.png",
+    "preview_minus_y": "assets/objects/project/big_box_scan_20261106/face_previews/minus_y.png",
+    "preview_top": "assets/objects/project/big_box_scan_20261106/face_previews/top.png",
+    "preview_bottom": "assets/objects/project/big_box_scan_20261106/face_previews/bottom.png",
+    "preview_six_view_review": "assets/objects/project/big_box_scan_20261106/face_previews/six_view_review.png"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "floor under footprint centre; +X long side, trolley handle at -X"
+  },
+  "geometry": {
+    "size_m": [
+      0.4309264476329595,
+      0.32615688581445346,
+      0.48561590866804505
+    ],
+    "collision": "One closed cuboid; thin six-panel shell inertia",
+    "scale_status": "scan-derived, not ruler-calibrated"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 1.0,
+    "mass_evidence": "Engineering placeholder; not weighed. Box contents unknown; trolley assumed unloaded. Replace mass_kg after measurement.",
+    "friction": {
+      "static": 0.6,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "friction_evidence": "Uncalibrated engineering estimates for cardboard / coated platform contact; material-pair coefficients require real calibration."
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Dimensions use the unchanged scan metric scale and a fitted floor; no real ruler calibration.",
+    "Mass, centre of mass and inertia are engineering estimates, not measurements.",
+    "Friction coefficients are engineering estimates, not measured material-pair data.",
+    "Only the isolated source object is exported; missing/occluded geometry is represented by analytic collision primitives.",
+    "Task delivery pinned in assets/box_to_trolley_distribution.json; original archives remain on the source workstation.",
+    "The carton is rigid and closed; corrugated-paper deformation and flaps are not simulated. The 1 kg mass is a placeholder, not an inferred load.",
+    "Visual completion (2026-11-08): weak +X and -Y panels copy the observed -X and +Y panels; the unobserved bottom copies the observed top. Panels are rigidly rotated, Gaussian depth ordering is preserved, and the bottom frontmost centre is translated 1 mm inside the original collider. Synthesized appearance, not newly captured evidence; physics and source scan are unchanged.",
+    "Surface cleanup (2026-11-25): splats centred more than 2 mm outside the cuboid and black splats more than 1 cm behind its surface are dropped; each side face's paper colour is scaled to 0.85 x the top's (fading to no change for the dark print). Visual-only appearance edit; physics and the source scan are unchanged."
+  ]
+}

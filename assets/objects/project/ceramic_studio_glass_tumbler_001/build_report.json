@@ -1,0 +1,83 @@
+{
+  "builder": "assets/objects/project/ceramic_studio_pitcher_001/build_usd.py",
+  "tumbler": {
+    "output": {
+      "path": "assets/objects/project/ceramic_studio_glass_tumbler_001/glass_tumbler.usda",
+      "sha256": "f90c244d487bdd9b44f160b630c53e555d335c526a4f68bcef4ae154186f3f58",
+      "size_bytes": 896608
+    },
+    "colliders": [
+      {
+        "path": "/GlassTumbler/collision/body",
+        "vertices": 48,
+        "triangles": 92,
+        "bounds_m": [
+          [
+            -0.03429,
+            -0.03429,
+            0.0
+          ],
+          [
+            0.03429,
+            0.03429,
+            0.095
+          ]
+        ]
+      }
+    ],
+    "mass_kg": 0.22,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "diagonal_inertia_kg_m2": [
+      0.00022904,
+      0.00022904,
+      0.00012716
+    ],
+    "frame": "origin at the bottom centre, +Z up the axis"
+  },
+  "geometry": {
+    "outer_radius_m": 0.034,
+    "inner_radius_m": 0.0315,
+    "floor_height_m": 0.006,
+    "rim_height_m": 0.095,
+    "capacity_ml": 277.4
+  },
+  "contact": {
+    "friction": 1.0,
+    "torsional_friction_m": 0.01,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1
+  },
+  "appearance": {
+    "glass_look": {
+      "asset": "material:user:glass_water",
+      "usd": "assets/materials/glass_water/glass_cup/Asset.usdc",
+      "prim": "/Asset/Looks/Glass"
+    },
+    "visual_body_mm": {
+      "floor_fillet": 0.8,
+      "foot_radius": 2.5,
+      "recess_height": 1.6,
+      "foot_lift": 0.3
+    },
+    "primvars": [
+      "enableFastRefractionShadow",
+      "doNotCastShadows"
+    ],
+    "render": "needs splat_render.apply_transmission_budget when holding a refractive liquid"
+  }
+}

@@ -1,0 +1,11 @@
+#usda 1.0
+(
+    defaultPrim = "Chair"
+    metersPerUnit = 1
+    subLayers = [
+        @chair_collisions.usdc@,
+        @chair_mobile.usdc@
+    ]
+    upAxis = "Z"
+)
+

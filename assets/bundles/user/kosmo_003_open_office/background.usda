@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "kosmo_003_open_office"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Splats: humanoid-benchmark/kosmo_assets environments/12_003_open_plan_office/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+)
+
+def Xform "kosmo_003_open_office"
+{
+    matrix4d xformOp:transform = ((0.999887120, 0.000022978, -0.015024887, 0.000000000), (-0.015024887, 0.003058523, -0.999882442, 0.000000000), (0.000022978, 0.999995322, 0.003058523, 0.000000000), (0.000000000, 0.000000000, 1.020424739, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Gaussians" (
+        prepend references = @../../../external/kosmo_assets/environments/12_003_open_plan_office/gaussian.usdz@</World/Gaussians>
+    )
+    {
+    }
+}

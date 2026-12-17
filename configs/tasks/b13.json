@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "kind": "household_task",
+  "id": "b13",
+  "difficulty": "B",
+  "name": "microwave_rice_ball",
+  "display_name": "Put the rice ball into the microwave",
+  "instruction": "Pick up the rice ball from the desk, put it into the open microwave and close the door.",
+  "execution_contract": "household_manipulation_v1",
+  "readiness": "definition_only",
+  "executable": false,
+  "scene_bindings": {},
+  "team_list": {
+    "source": "Owner request 2026-10-24 (not in the Notion table); real teleop data wb_riceball_microwave_sonic_v11 (106 episodes, \"put the rice ball into the microwave and close the door\")",
+    "scene": "eai_room_fridge_001",
+    "generalization": null,
+    "notes": "The desk is between the bed and the small cabinet; the rice ball is on the desk's right, the microwave on its left with the door already open; on the real robot the left hand picks the rice ball, puts it into the microwave and closes the door"
+  },
+  "required_roles": {
+    "rice_ball": "object:project:rice_roll_drive_rigid_001, the original Drive cling-film-wrapped rice roll appearance with a simplified flat-base rigid collider, lying horizontally on the desk right end.",
+    "microwave": "articulated:project:eai_ikea_tillreda_microwave_001 on the desk's left end, door_hinge at -105 deg (open, at its stop) at the start; the cavity is the destination.",
+    "desk": "object:project:eai_b3_desk_75cm_001 between the bed and the drawer cabinet; support at the start."
+  },
+  "scene_requirements": [],
+  "parameters": {},
+  "initial_conditions": [
+    "The rice ball lies horizontally on the desk's right end in the original wrapped-capsule shape; the microwave door is open at its stop (-105 deg) and the cavity is empty."
+  ],
+  "stages": [
+    {
+      "id": "pick_rice_ball",
+      "action": "pick",
+      "roles": [
+        "rice_ball",
+        "desk"
+      ],
+      "instruction": "Pick the rice ball up from the desk with the left hand.",
+      "completion_conditions": [
+        "Rice ball held clear of the desk."
+      ]
+    },
+    {
+      "id": "carry_rice_ball",
+      "action": "carry",
+      "roles": [
+        "rice_ball"
+      ],
+      "instruction": "Carry it to the front of the microwave.",
+      "completion_conditions": [
+        "Rice ball held in front of the open microwave."
+      ]
+    },
+    {
+      "id": "place_rice_ball",
+      "action": "place_and_release",
+      "roles": [
+        "rice_ball",
+        "microwave"
+      ],
+      "instruction": "Put it on the turntable inside the microwave and let go.",
+      "completion_conditions": [
+        "Rice ball rests inside the cavity on the turntable."
+      ]
+    },
+    {
+      "id": "close_door",
+      "action": "close",
+      "roles": [
+        "microwave"
+      ],
+      "instruction": "Close the microwave door.",
+      "completion_conditions": [
+        "door_hinge within a few degrees of 0 (closed)."
+      ]
+    }
+  ],
+  "final_conditions": [
+    "Rice ball inside the closed microwave; robot remains standing; desk and microwave unmoved."
+  ],
+  "evaluation": {
+    "kind": "household_stages",
+    "success_evaluator": "household_v1",
+    "automatic_evaluation_status": "requires_scene_evidence"
+  },
+  "pending": [
+    "The selected Drive rice roll now uses a flat-base rigid collider with its original visual mesh and textures. Nominal mass and contact friction are inherited unmeasured assumptions; robot grasp/insertion remain unqualified.",
+    "The microwave latch is the package's unmeasured cam/spring reference model (cam_latch joint behaviour: about 13 N at the door edge to latch a slow close); no release button.",
+    "Microwave placed from the owner's top-view photo (2026-10-22: about 8 cm in from the desk's left edge, front 5 cm behind the desk's front edge). Robot start and rice ball fitted to physics replays of real episode 78 without the microwave (eai_real_replay.py --task b13 --without microwave): the trajectory is taken as recorded and placed so the replayed release falls in the cavity and the grasp on the rice ball; the real walk itself is not recorded (observation.root_position is constant).",
+    "Numeric checker for the place (cavity occupancy) and the door close is not registered.",
+    "Qualify controller motions, contacts and whole-body balance with recorded trajectories."
+  ],
+  "scene_layouts": {
+    "eai_room_fridge_001": {
+      "keep_articulated": true,
+      "add_instances": [
+        {
+          "name": "rice_ball",
+          "asset_id": "object:project:rice_roll_drive_rigid_001",
+          "position_m": [
+            -2.3535499972123053,
+            -5.115008437782526,
+            0.7790322535783052
+          ],
+          "rotation_deg": [
+            -90.0,
+            0.0,
+            -90.0
+          ],
+          "loader": "rigid_usd",
+          "collision_approximation": "authored"
+        }
+      ],
+      "add_fixed_objects": [
+        {
+          "name": "b3_desk",
+          "asset_id": "object:project:eai_b3_desk_75cm_001",
+          "loader": "rigid_usd",
+          "position_m": [
+            -1.9,
+            -5.275,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            180.0
+          ]
+        },
+        {
+          "name": "microwave",
+          "asset_id": "articulated:project:eai_ikea_tillreda_microwave_001",
+          "loader": "articulated_usd",
+          "position_m": [
+            -1.6,
+            -5.104,
+            0.75
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            180.0
+          ],
+          "initial_joint_deg": {
+            "door_hinge": -105.0
+          }
+        }
+      ],
+      "robot_start": {
+        "position_xy_m": [
+          -2.674,
+          -4.481
+        ],
+        "yaw_deg": -90.0
+      }
+    }
+  }
+}

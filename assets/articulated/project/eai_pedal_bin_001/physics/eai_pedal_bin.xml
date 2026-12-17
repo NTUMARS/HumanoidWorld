@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EAI lab pedal bin (EKO), from the STEP-based source package
+     assets/bundles/user/eai_pedal_bin_001/teammate_package_20261018 (kinematics.json, interaction_parameters.json).
+     Project frame = package rotated 180 deg about z: pedal toward +y, origin at the bin bottom, z up.
+     Body, joint and shape names follow articulated:junpeng:garbage_bin so the MJCF instance loader and the b3
+     bindings resolve the same labels. Colliders are boxes measured from the package meshes; a hulled body mesh
+     would fill the opening. -->
+<mujoco model="eai_pedal_bin">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <body name="garbage_main">
+      <!-- Body mass (2026-10-24, estimate, not weighed): an EKO 30 L rectangular steel step bin of this size (334 x 280 x
+           617 mm) weighs about 4.5-6 kg empty with its inner bucket; 5.0 kg here without the pedal (0.12 kg) and the lid
+           (0.5 kg). Centre of mass 0.28 m up (steel shell, plastic base and bucket low, lid separate), slightly towards
+           the rear hinge housing. Inertia: a 0.33 x 0.28 x 0.62 m box of that mass, times 1.3 for a thin shell. It
+           matters only where the scene loads the bin floating (task layout articulated_floating, b3); the default
+           instance stays fixed to the world. -->
+      <inertial pos="0 -0.005 0.28" mass="5.0" diaginertia="0.25 0.265 0.1"/>
+      <!-- Inner basket: x +-0.145, y +-0.095, floor z 0.02, rim z 0.61. Shell: x +-0.165, y -0.115..0.117 (steel),
+           plastic base, rim and rear hinge housing to y -0.145..0.135, height 0.617. -->
+      <!-- The basket floor over the shell's whole footprint up to the front base (2026-11-01; x +-0.143, y +-0.093
+           before): the walls start 2 cm up, and a dropped can's base edge slid into the slot under the back wall. One
+           box, not overlapping the front base: a separate base box over this one gave a falling can two floor contacts
+           and it was thrown out of the bin (b6 smokes 2026-11-01 23:28, 2026-11-02 00:47). -->
+      <geom name="garbage_main_bottom_collision_box" type="box" pos="0 -0.026 0.01" size="0.165 0.119 0.01"
+            contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+      <geom name="garbage_main_back_collision_box" type="box" pos="0 -0.12 0.3075" size="0.165 0.025 0.2875"
+            contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+      <geom name="garbage_main_front_collision_box" type="box" pos="0 0.1145 0.3075" size="0.165 0.0195 0.2875"
+            contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+      <geom name="garbage_main_left_collision_box" type="box" pos="0.156 0 0.3075" size="0.011 0.095 0.2875"
+            contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+      <geom name="garbage_main_right_collision_box" type="box" pos="-0.156 0 0.3075" size="0.011 0.095 0.2875"
+            contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+      <!-- Foot blockers (2026-10-20). The G1 foot collides only through four 5 mm sole spheres. A walked-in press slid
+           its toe under the front wall box (it starts 2 cm up; the package body is solid there down to its 5 mm base
+           plate, recessed only behind the pedal) into the base, caught it there and fell on the step back
+           (eai_b3_chain_20261020_160800_full_v2_r2); another slid under the plate. Front base: the wall footprint
+           down to the floor. Pedal base: under the plate up to 1.8 cm, which a real toe several cm thick cannot pass;
+           at the 20 deg stop the plate top stays 4 mm clear of it. The pedal and the lid do not collide with
+           garbage_main (contact excludes), so neither box changes the mechanism. -->
+      <geom name="garbage_main_front_base_collision_box" type="box" pos="0 0.1135 0.01" size="0.165 0.0205 0.01"
+            contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+      <geom name="garbage_main_pedal_base_collision_box" type="box" pos="0 0.1495 0.009" size="0.07 0.0155 0.009"
+            contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+      <!-- Pedal: pivot (0, 0.100, 0.035), positive = foot depression, 0-20 deg. Plate x +-0.07, y 0.115-0.165,
+           z 0.025-0.045 at rest; at 20 deg its front lower edge is 3.4 mm above the floor. Mass 0.12 kg (package
+           estimate), inertia from kinematics.json. Return: 0.2 N m/rad spring with 0.08 N m preload (springref
+           -0.4 rad) and the opening damping 0.25 N m s/rad, in pedal coordinates as in bin_dynamics.py. -->
+      <body name="pedal" pos="0 0.1 0.035">
+        <inertial pos="0 0.0395 -0.0001" mass="0.12" diaginertia="0.0000296 0.000196 0.000218"/>
+        <joint name="pedal_hinge" type="hinge" axis="-1 0 0" limited="true" range="0 0.34906585"
+               solreflimit="0.001 1" stiffness="0.2" springref="-0.4" damping="0.25" frictionloss="0.002"/>
+        <geom name="pedal_collision_box" type="box" pos="0 0.04 0" size="0.07 0.025 0.01"
+              contype="2" conaffinity="1" friction="0.9 0.01 0.001" rgba="0 0 0 0"/>
+      </body>
+
+      <!-- Lid: pivot (0, -0.137, 0.603) at the back, positive = opening, 0-85 deg; plate x +-0.165,
+           y -0.145..0.115, z 0.595-0.617. Mass 0.5 kg (package estimate). Gravity closes it. -->
+      <body name="cover" pos="0 -0.137 0.603">
+        <inertial pos="0 0.1254 0.0099" mass="0.5" diaginertia="0.003167 0.004909 0.008042"/>
+        <joint name="cover_hinge" type="hinge" axis="1 0 0" limited="true" range="0 1.48352986"
+               solreflimit="0.001 1" damping="0.005" frictionloss="0.002"/>
+        <!-- From 8 cm in front of the hinge (2026-11-01): the plate box from 0.8 cm behind it swung its rear upper edge
+             1.5 cm behind the hinge when open, 0.76 cm past the shell's back, which the real lid does not (the real
+             bin stands against the wall and opens fully, user 2026-10-24); the scene wall was moved 1.1 cm off the
+             bin for it, a foot pushed the bin back into that gap and the open lid jammed on the wall (b6 smokes
+             2026-11-01 16:35, 18:29, 18:49). Now 1.1 mm inside the back at 85 deg. The inertial is explicit. -->
+        <geom name="cover_collision_box" type="box" pos="0 0.166 0.003" size="0.165 0.086 0.011"
+              contype="2" conaffinity="1" rgba="0 0 0 0"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <!-- lid_open = 4.25 x pedal_down (package kinematics.json). -->
+    <joint name="pedal_cover_link" joint1="cover_hinge" joint2="pedal_hinge" polycoef="0 4.25 0 0 0" solref="0.004 1"/>
+  </equality>
+  <contact>
+    <exclude body1="garbage_main" body2="pedal"/>
+    <exclude body1="garbage_main" body2="cover"/>
+    <exclude body1="pedal" body2="cover"/>
+  </contact>
+</mujoco>

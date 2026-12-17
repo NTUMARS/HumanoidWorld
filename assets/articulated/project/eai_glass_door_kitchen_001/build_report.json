@@ -1,0 +1,73 @@
+{
+  "source_sha256_before": "3237181f85d331b55ad53293e10edb115106c7845ff78d9394697c4d14516dd1",
+  "source_sha256_after": "3237181f85d331b55ad53293e10edb115106c7845ff78d9394697c4d14516dd1",
+  "source_splats": 1776021,
+  "doors": {
+    "kitchen_door": {
+      "jamb_splats_kept_in_room": 789,
+      "slab_splats_already_hidden_in_source": 0,
+      "width_m": 1.075009418563391,
+      "leaf_height_m": 2.128,
+      "limits_deg": [
+        0.0,
+        95.0
+      ],
+      "open_sign": 1.0,
+      "yaw_deg": 0.2398413970558624,
+      "handle_local_y_m": -0.975009418563391,
+      "mass_kg_estimate": 50.0,
+      "stop_stiffness_nm_per_rad": 20000.0,
+      "front_splats": 10143,
+      "hidden_handle_splats": 8227,
+      "front_texture": {
+        "texture": "assets/bundles/user/eai_glass_doors_001/kitchen_door_front.png",
+        "pixels": [
+          538,
+          1064
+        ],
+        "texel_m": 0.002,
+        "splats": 10143,
+        "alpha_median": 0.0005159557992893138,
+        "alpha_p10_p90": [
+          0.0,
+          0.7654355781591244
+        ]
+      }
+    }
+  },
+  "room_collision_boxes_removed": {
+    "kitchen_door": 26,
+    "exit_door": 33
+  },
+  "swing_area_obstacles_kept": {},
+  "attribute_checks": {
+    "exit_door": {
+      "positions": true,
+      "orientations": true,
+      "scales": true,
+      "opacities": true,
+      "radiance:sphericalHarmonicsCoefficients": true
+    },
+    "kitchen_door": {
+      "positions": true,
+      "orientations": true,
+      "scales": true,
+      "opacities": true,
+      "radiance:sphericalHarmonicsCoefficients": true
+    },
+    "residual": {
+      "selected_opacity_zero": true,
+      "other_opacity_exact": true
+    }
+  },
+  "partition_policy": "Exact leaf subsets; residual opacity zeroed at leaf and hidden slab indices",
+  "limits": [
+    "Exact Gaussian partition of the eai capture; the original scan stays untouched",
+    "Cabinet, upper door and lower door are independent; the unseen interior is authored geometry",
+    "Native hinge fixture and shelf probes do not establish robot opening or grasp success",
+    "Hinge side, inertia, shelf heights and interior are approximate (dimensions from the scan)",
+    "Room furniture outside the fridge and upper cabinets keeps the scan's static boxes; it is not interactive",
+    "Three upper cabinet pairs have six native hinges; fixture validation does not establish G1 or PICO opening success",
+    "Two frameless glass doors open into the room: baked scan fronts on hinged leaves, authored steel handles, floor spring and door stop (estimates); fixture-validated, not robot-opened"
+  ]
+}

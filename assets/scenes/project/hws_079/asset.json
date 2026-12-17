@@ -1,0 +1,58 @@
+{
+  "id": "scene:project:hws_079",
+  "type": "scene",
+  "source": "scenes25 raw/079 (KS-IN-RS-S-R2-F1_01), A30 package 2026-12-02",
+  "status": "a30_task_scene",
+  "files": {
+    "visual_usd": "assets/scenes/project/hws_079/visual.usda",
+    "collision_usd": "assets/scenes/project/hws_079/collision.usda"
+  },
+  "coordinate_policy": "079 USD world translated by +1.4585 m in z (stand pad top = 0)",
+  "collision_floor": {
+    "bounds_xy_m": [
+      4.4,
+      -4.0,
+      8.3,
+      0.4
+    ],
+    "top_z_source_units": 0.0,
+    "friction": 0.7,
+    "restitution": 0.0
+  },
+  "source_to_scene_world": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1.4585
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "limitations": [
+    "Floor-standing scan boxes (3 cm cells, top rounded up to 5 cm) in the entrance window only."
+  ],
+  "distribution_inputs": [
+    "assets/objects/project/umbrella_scan_004/textures/Scan.jpg",
+    "assets/objects/project/umbrella_scan_004_grip/textures/Scan.jpg",
+    "assets/objects/project/umbrella_stand_ceramic_001/textures/stand_alb.png",
+    "assets/objects/project/umbrella_stand_ceramic_001/textures/stand_nor.png",
+    "assets/objects/project/umbrella_stand_ceramic_001/textures/stand_orm.png"
+  ]
+}

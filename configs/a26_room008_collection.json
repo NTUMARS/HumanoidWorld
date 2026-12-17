@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "a26_room008_collection",
+  "scene_id": "a26_room008",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "control_clock": "simulation",
+  "policy_asset": "model:sonic:v1.1",
+  "planner_asset": "model:planner:v2",
+  "robot_spawn_translation_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "third_camera_offset_m": [
+    -0.9,
+    -0.5,
+    0.6
+  ],
+  "physics": {
+    "dt_s": 0.005,
+    "num_substeps": 40,
+    "cuda_graph": true,
+    "use_mujoco_contacts": false,
+    "nconmax": 4096,
+    "njmax": 4096,
+    "enable_multiccd": true,
+    "contact_impulse_sensor": {
+      "target_body_regex": "/objects/wall_switch/rocker",
+      "groups": {
+        "right_index": "/g1/right_hand_index",
+        "other_robot": "/g1/(?!right_hand_index)"
+      }
+    },
+    "collision_decimation": 1
+  },
+  "cameras": {
+    "renderer": "newton_warp",
+    "fps": 30,
+    "samples_per_pixel": 1,
+    "left_view": "chest",
+    "enable_head_camera": true,
+    "head_profile": "d455_nominal_rgb",
+    "width": 640,
+    "height": 400
+  },
+  "objective": {
+    "kind": "manual_collection",
+    "success_evaluator": null,
+    "notes": "A26 room008 physical wall-rocker press, contact-driven passive bistable joint; task verdict in a26_turn_on_light."
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "builder": "assets/objects/project/ceramic_studio_glaze_bottle_001/build_usd.py",
+  "bottle": {
+    "output": {
+      "path": "assets/objects/project/ceramic_studio_glaze_bottle_003/glaze_bottle.usda",
+      "sha256": "169b94a689e83e8adfbced871d3c5f49a8de3fdccf2968be18c0fa55d801b70a",
+      "size_bytes": 599892
+    },
+    "colliders": [
+      {
+        "path": "/GlazeBottle/collision/lower",
+        "vertices": 96,
+        "triangles": 188,
+        "bounds_m": [
+          [
+            -0.03328,
+            -0.03328,
+            0.0
+          ],
+          [
+            0.03328,
+            0.03328,
+            0.02
+          ]
+        ]
+      },
+      {
+        "path": "/GlazeBottle/collision/waist",
+        "vertices": 48,
+        "triangles": 92,
+        "bounds_m": [
+          [
+            -0.03076,
+            -0.03076,
+            0.02
+          ],
+          [
+            0.03076,
+            0.03076,
+            0.088
+          ]
+        ]
+      },
+      {
+        "path": "/GlazeBottle/collision/upper",
+        "vertices": 144,
+        "triangles": 284,
+        "bounds_m": [
+          [
+            -0.03328,
+            -0.03328,
+            0.088
+          ],
+          [
+            0.03328,
+            0.03328,
+            0.1575
+          ]
+        ]
+      }
+    ],
+    "mass_kg": 0.2,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.045
+    ],
+    "diagonal_inertia_kg_m2": [
+      0.00042945,
+      0.00042945,
+      0.0001089
+    ],
+    "frame": "origin at the bottom centre, +Z up the bottle axis",
+    "label_texture": {
+      "path": "assets/objects/project/ceramic_studio_glaze_bottle_003/label.png",
+      "sha256": "c0b4aeb08d58234d300bac15658f7210f8cfda0a69e4c3e178c6b139673e3af1",
+      "size_bytes": 390609,
+      "resolution_px": [
+        2400,
+        437
+      ],
+      "fonts": [
+        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSerif-Italic.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
+      ]
+    }
+  },
+  "cap": {
+    "output": {
+      "path": "assets/objects/project/ceramic_studio_glaze_bottle_cap_002/glaze_bottle_cap.usda",
+      "sha256": "8d57f95fe62aa79573cf594e00fdef7525da911e85e6bcda611a0003d6ef21cf",
+      "size_bytes": 327652
+    },
+    "colliders": [
+      {
+        "path": "/GlazeBottleCap/collision/cap",
+        "vertices": 48,
+        "triangles": 92,
+        "bounds_m": [
+          [
+            -0.03026,
+            -0.03026,
+            0.0005
+          ],
+          [
+            0.03026,
+            0.03026,
+            0.02
+          ]
+        ]
+      }
+    ],
+    "mass_kg": 0.015,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.012
+    ],
+    "diagonal_inertia_kg_m2": [
+      8.75e-06,
+      8.75e-06,
+      1.35e-05
+    ],
+    "frame": "origin at the skirt bottom centre, +Z up the cap axis"
+  },
+  "geometry": {
+    "variant": "003",
+    "nominal_ml": 500,
+    "bottle": {
+      "body_radius_m": 0.033,
+      "body_straight_z_m": [
+        0.004,
+        0.14
+      ],
+      "grip_waist_radius_m": 0.0305,
+      "grip_waist_z_m": [
+        0.02,
+        0.088
+      ],
+      "bulges_z_m": [
+        [
+          0.004,
+          0.014
+        ],
+        [
+          0.094,
+          0.14
+        ]
+      ],
+      "shoulder_z_m": [
+        0.14,
+        0.154
+      ],
+      "neck_radius_m": 0.028,
+      "support_ring_radius_m": 0.0295,
+      "support_ring_z_m": [
+        0.1545,
+        0.157
+      ],
+      "finish_radius_m": 0.0275,
+      "mouth_height_m": 0.174,
+      "collider_top_m": 0.1575,
+      "label_z_m": [
+        0.1,
+        0.134
+      ],
+      "visual_shell": {
+        "wall_m": 0.0014,
+        "bottom_wall_m": 0.0022,
+        "finish_bore_radius_m": 0.0253,
+        "thread": {
+          "starts": 2,
+          "span_deg": 200.0,
+          "lead_m": 0.0035,
+          "crest_radius_m": 0.028399999999999998
+        }
+      },
+      "volume_ml": 479.0
+    },
+    "cap": {
+      "radius_m": 0.03,
+      "height_m": 0.02,
+      "ribs": 60,
+      "visual_shell": {
+        "wall_m": 0.0012,
+        "top_plate_m": 0.0025,
+        "liner_m": 0.002,
+        "inner_radius_m": 0.0288,
+        "thread_crest_radius_m": 0.027800000000000002
+      },
+      "seated_origin_height_m": 0.1585,
+      "top_height_seated_m": 0.1785
+    },
+    "thread": {
+      "turns_to_seat": 0.15,
+      "lead_m": 0.0035,
+      "seat_height_m": 0.1585,
+      "mouth_height_m": 0.159025,
+      "note": "cap origin heights above the bottle origin; the unscrewed cap rests at mouth_height_m"
+    }
+  },
+  "contact": {
+    "friction": 1.0,
+    "torsional_friction_m": 0.01,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1
+  },
+  "colours": {
+    "look": "sage",
+    "body": [
+      0.159,
+      0.2122,
+      0.1248
+    ],
+    "label": [
+      0.8388,
+      0.7758,
+      0.6445
+    ],
+    "cap": [
+      0.0232,
+      0.0232,
+      0.0212
+    ],
+    "tick": [
+      0.6867,
+      0.6445,
+      0.552
+    ],
+    "roughness": {
+      "body": 0.45,
+      "label": 0.8,
+      "cap": 0.6
+    },
+    "label_print": {
+      "paper": "#ece4d2",
+      "ink": "#2f3a2c",
+      "accent": "#a65a3a",
+      "brand": "CERAMIC STUDIO SUPPLY",
+      "name": "Celadon",
+      "sub": "STONEWARE GLAZE  \u00b7  CONE 6",
+      "volume": "500 mL  \u00b7  17 fl oz"
+    }
+  }
+}

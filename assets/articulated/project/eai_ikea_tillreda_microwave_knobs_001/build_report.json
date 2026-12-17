@@ -1,0 +1,460 @@
+{
+ "base_usd": "assets/articulated/project/eai_ikea_tillreda_microwave_001/eai_ikea_tillreda_microwave_001.usda",
+ "visual_layer": "assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023/asset/microwave_runtime_closed.usdc",
+ "groove": {
+  "width_m": 0.0008,
+  "depth_m": 0.001,
+  "inner_radius_fraction": 0.25,
+  "shade": [
+   0.36,
+   0.355,
+   0.345
+  ]
+ },
+ "power_marks": [
+  {
+   "label": "Min",
+   "clockwise_deg": [
+    270.0,
+    270.13
+   ]
+  },
+  {
+   "label": "230 W",
+   "clockwise_deg": [
+    315.0
+   ]
+  },
+  {
+   "label": "Med",
+   "clockwise_deg": [
+    0.0,
+    0.01
+   ]
+  },
+  {
+   "label": "540 W",
+   "clockwise_deg": [
+    45.0
+   ]
+  },
+  {
+   "label": "Max",
+   "clockwise_deg": [
+    90.0,
+    89.96
+   ]
+  }
+ ],
+ "power_pitch_deg": 45.0,
+ "timer_marks": [
+  {
+   "minutes": 0,
+   "clockwise_deg": 360.0
+  },
+  {
+   "minutes": 1,
+   "clockwise_deg": 18.01
+  },
+  {
+   "minutes": 2,
+   "clockwise_deg": 35.9
+  },
+  {
+   "minutes": 3,
+   "clockwise_deg": 53.94
+  },
+  {
+   "minutes": 4,
+   "clockwise_deg": 71.92
+  },
+  {
+   "minutes": 5,
+   "clockwise_deg": 89.95
+  },
+  {
+   "minutes": 10,
+   "clockwise_deg": 179.91
+  },
+  {
+   "minutes": 15,
+   "clockwise_deg": 215.99
+  },
+  {
+   "minutes": 20,
+   "clockwise_deg": 252.07
+  },
+  {
+   "minutes": 30,
+   "clockwise_deg": 288.08
+  }
+ ],
+ "timer_scale_deg": [
+  0.0,
+  18.01,
+  35.9,
+  53.94,
+  71.92,
+  89.95,
+  179.91,
+  215.99,
+  252.07,
+  288.08
+ ],
+ "knobs": {
+  "power": {
+   "origin_m": [
+    0.17502,
+    -0.1542,
+    0.20493
+   ],
+   "mesh": {
+    "points": 16522,
+    "triangles": 32422,
+    "groove_inner_radius_m": 0.0044375,
+    "groove_floor_y_m": -0.01446,
+    "face_y_m": -0.01546,
+    "columns": 280,
+    "rings": 59,
+    "enclosed_volume_m3": 1.558308093035554e-05,
+    "groove_triangles": 366
+   },
+   "collider": {
+    "radius_m": 0.01775,
+    "y_m": [
+     -0.01546,
+     -0.0007999999999999952
+    ]
+   },
+   "mass_kg": 0.008,
+   "inertia_axis_kg_m2": 1.26025e-06,
+   "limits_deg": [
+    0.0,
+    180.0
+   ],
+   "pointer_deg": 180.0,
+   "armature": 0.0002,
+   "friction_nm": 0.006,
+   "damping_nm_s_per_rad": 0.01,
+   "detent_torque_nm": 0.07,
+   "package_prim": "Power_knob___35_5mm_circular_ABS",
+   "profile_m": [
+    [
+     0.0,
+     -0.01546
+    ],
+    [
+     0.01675,
+     -0.01546
+    ],
+    [
+     0.01685,
+     -0.01545
+    ],
+    [
+     0.01695,
+     -0.01544
+    ],
+    [
+     0.01704,
+     -0.01541
+    ],
+    [
+     0.01713,
+     -0.01538
+    ],
+    [
+     0.01722,
+     -0.01534
+    ],
+    [
+     0.01731,
+     -0.01529
+    ],
+    [
+     0.01738,
+     -0.01523
+    ],
+    [
+     0.01741,
+     -0.01521
+    ],
+    [
+     0.01746,
+     -0.01516
+    ],
+    [
+     0.01748,
+     -0.01514
+    ],
+    [
+     0.01752,
+     -0.01509
+    ],
+    [
+     0.01754,
+     -0.01507
+    ],
+    [
+     0.01758,
+     -0.01501
+    ],
+    [
+     0.01761,
+     -0.01496
+    ],
+    [
+     0.01763,
+     -0.01493
+    ],
+    [
+     0.01764,
+     -0.01492
+    ],
+    [
+     0.01765,
+     -0.01488
+    ],
+    [
+     0.01767,
+     -0.01486
+    ],
+    [
+     0.01767,
+     -0.01484
+    ],
+    [
+     0.01771,
+     -0.01475
+    ],
+    [
+     0.01773,
+     -0.01465
+    ],
+    [
+     0.01775,
+     -0.01456
+    ],
+    [
+     0.01775,
+     -0.01446
+    ],
+    [
+     0.01775,
+     -0.00046
+    ],
+    [
+     0.01755,
+     4e-05
+    ],
+    [
+     0.0172,
+     0.00034
+    ],
+    [
+     0.0,
+     0.00034
+    ]
+   ]
+  },
+  "timer": {
+   "origin_m": [
+    0.17502,
+    -0.1542,
+    0.12991
+   ],
+   "mesh": {
+    "points": 16522,
+    "triangles": 32422,
+    "groove_inner_radius_m": 0.00445,
+    "groove_floor_y_m": -0.01446,
+    "face_y_m": -0.01546,
+    "columns": 280,
+    "rings": 59,
+    "enclosed_volume_m3": 1.5671141101185646e-05,
+    "groove_triangles": 366
+   },
+   "collider": {
+    "radius_m": 0.0178,
+    "y_m": [
+     -0.01546,
+     -0.0007999999999999952
+    ]
+   },
+   "mass_kg": 0.008,
+   "inertia_axis_kg_m2": 1.2673599999999999e-06,
+   "limits_deg": [
+    0.0,
+    288.08
+   ],
+   "pointer_deg": 90.0,
+   "armature": 0.0002,
+   "friction_nm": 0.005,
+   "damping_nm_s_per_rad": 0.01,
+   "spring_torque_nm": 0.03,
+   "escapement_stiffness_nm_per_rad": 4.0,
+   "slip_torque_nm": 0.1,
+   "package_prim": "Timer_knob___35_6mm_circular_ABS",
+   "profile_m": [
+    [
+     0.0,
+     -0.01546
+    ],
+    [
+     0.0168,
+     -0.01546
+    ],
+    [
+     0.0169,
+     -0.01545
+    ],
+    [
+     0.017,
+     -0.01544
+    ],
+    [
+     0.01709,
+     -0.01541
+    ],
+    [
+     0.01718,
+     -0.01538
+    ],
+    [
+     0.01727,
+     -0.01534
+    ],
+    [
+     0.01736,
+     -0.01529
+    ],
+    [
+     0.01743,
+     -0.01523
+    ],
+    [
+     0.01746,
+     -0.01521
+    ],
+    [
+     0.01751,
+     -0.01516
+    ],
+    [
+     0.01753,
+     -0.01514
+    ],
+    [
+     0.01757,
+     -0.01509
+    ],
+    [
+     0.01759,
+     -0.01507
+    ],
+    [
+     0.01763,
+     -0.01501
+    ],
+    [
+     0.01766,
+     -0.01496
+    ],
+    [
+     0.01768,
+     -0.01493
+    ],
+    [
+     0.01769,
+     -0.01492
+    ],
+    [
+     0.0177,
+     -0.01488
+    ],
+    [
+     0.01772,
+     -0.01486
+    ],
+    [
+     0.01772,
+     -0.01484
+    ],
+    [
+     0.01776,
+     -0.01475
+    ],
+    [
+     0.01778,
+     -0.01465
+    ],
+    [
+     0.0178,
+     -0.01456
+    ],
+    [
+     0.0178,
+     -0.01446
+    ],
+    [
+     0.0178,
+     -0.00046
+    ],
+    [
+     0.0176,
+     4e-05
+    ],
+    [
+     0.01725,
+     0.00034
+    ],
+    [
+     0.0,
+     0.00034
+    ]
+   ]
+  }
+ },
+ "door_glass": {
+  "shader": "door/visual/_materials/Door_smoked_outer_glazing/OmniGlass",
+  "inputs:glass_ior": 1.2,
+  "inputs:frosting_roughness": 0.12
+ },
+ "lamp": {
+  "material": "/microwave/cabinet/lamp_glow",
+  "liner": "/microwave/cabinet/lamp_liner",
+  "inset_m": 0.003,
+  "cavity_m": {
+   "x": [
+    -0.2125,
+    0.0914
+   ],
+   "y": [
+    -0.139,
+    0.148
+   ],
+   "z": [
+    0.04,
+    0.245
+   ]
+  },
+  "off_colour": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "on_emission": [
+   1.0,
+   0.55,
+   0.18
+  ],
+  "on_intensity": 1000.0,
+  "on_when": {
+   "joint": "power_knob_joint",
+   "body": "power_knob",
+   "above_deg": 85.0,
+   "door_joint": "door_hinge",
+   "door_closed_above_deg": -2.0
+  }
+ }
+}

@@ -1,0 +1,52 @@
+# Example task and skill test (not a benchmark task): pick the square tea bottle up from the counter beside the
+# fridge with the right hand and lift it about 5 cm. It exercises expert.grasp (the INSPIRE grasp sequence with
+# cuRobo reaches) from a stance in front of the counter, without walking.
+# Field reference: configs/tasks/_template.yaml. Check without a GPU: bash scripts/hb.sh check example_pick_bottle
+schema_version: 2
+id: example_pick_bottle
+instruction: Pick up the tea bottle on the counter beside the fridge with the right hand.
+scene: eai_room_fridge_001
+
+# Scene metres as on the eai room map (docs/figures/eai_room_map.png). The counter beside the fridge is one collision
+# slab, top 0.841 m, front edge x -6.51. The bottle stands where the freezer prototype sets the drink down (fridge
+# frame (-0.136, -0.62); evaluation/runners/eai_fridge_open.py PLACE_LOCAL), 9.5 cm in from the edge; the robot stands at
+# that prototype's place stance: the bottle 0.45 m ahead and 0.10 m to the right of the pelvis, facing -x (yaw 180).
+# Bottle yaw 20 deg turns one face of its square body square to the approach the grasp ranks first there (approach
+# heading -160 deg), so the window's round-object model fits its face width.
+layout:
+  keep_articulated: true  # the scene's pedal bin, as in the real lab
+  robot_start: {position_xy_m: [-6.156, -3.158], yaw_deg: 180.0}
+  add_instances:
+    - name: tea_bottle
+      asset_id: object:project:square_tea_bottle_500ml_001  # the freezer drink bottle: 64 mm square body, 0.523 kg
+      loader: rigid_usd
+      position_m: [-6.606, -3.058, 0.843]
+      rotation_deg: [0.0, 0.0, 20.0]
+
+randomization:
+  L1:
+    objects:
+      tea_bottle: {xy_m: [0.02, 0.02], yaw_deg: 5.0}
+  L3:
+    robot: {xy_m: [0.03, 0.03], yaw_deg: 3.0}
+
+success:
+  # run_reward(): the bottle held by opposed thumb and finger contacts, raised at least lift_min_m above its start,
+  # the fridge and the counter's cabinets unmoved, the robot standing.
+  lift_min_m: 0.03
+
+expert:
+  hand: right
+  object: tea_bottle
+  # No object radius here: expert.grasp measures it from the bottle's collision (a 64 x 64 x 135 mm box body and a
+  # capsule neck), the box footprint's half width, 32 mm, which selects the web window.
+  # Grasp point on the axis above the bottle's base: the thumb-index web 11 cm up the 12.8 cm body, the finger span
+  # centred near the 8.8 cm centre of mass (the prototype's gripping below it turned the bottle in the hand).
+  grasp_height_m: 0.11
+  lift_m: 0.05
+
+episode:
+  max_duration_s: 40.0
+
+qa:
+  movable_objects: [tea_bottle]

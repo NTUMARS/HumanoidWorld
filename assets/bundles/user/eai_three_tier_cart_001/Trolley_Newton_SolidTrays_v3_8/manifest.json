@@ -1,0 +1,1271 @@
+{
+  "asset_version": "3.8.0",
+  "asset": "Three-tier metal trolley",
+  "units": "m, kg, s; Z up",
+  "source_scene_gaussians": 503882,
+  "selected_gaussians": 67393,
+  "dimensions_m": [
+    0.5984965562820435,
+    0.37703901529312134,
+    0.8726488947868347
+  ],
+  "frame_dimensions_m": [
+    0.54,
+    0.33,
+    0.88
+  ],
+  "contact_time_constant_s": 0.004,
+  "source_rotation": [
+    [
+      0.9983041447386067,
+      0.05790498316068013,
+      0.005987280090350988
+    ],
+    [
+      -0.0578309620410312,
+      0.9982557698705157,
+      -0.011874247329115085
+    ],
+    [
+      -0.00666441498766177,
+      0.01150786015667282,
+      0.9999115734541163
+    ]
+  ],
+  "source_offset": [
+    0.061321168059090624,
+    0.6531952461303734,
+    1.1380263266353061
+  ],
+  "source_sha256": "028364133519cb79d8aa12ba09419bc7f35d06e38c392cc045832aef99f3eb48",
+  "selected_records_sha256": "a2c57ed4a725bef79e77aa767f3f71f957d1ae76650416b003fab89e719360a7",
+  "source_records_unmodified": true,
+  "segmentation": "Oriented trolley envelope and four caster regions; wheel-floor boundary excluded below 12 mm. No opacity/color/scale filtering of retained source records.",
+  "segmentation_limitations": "Conservative geometric segmentation; small attached scan artifacts and uncertain wheel-floor boundary retained.",
+  "scale_verified_by_measurement": false,
+  "body_names": [
+    "Frame",
+    "Caster_1",
+    "Wheel_1",
+    "Caster_2",
+    "Wheel_2",
+    "Caster_3",
+    "Wheel_3",
+    "Caster_4",
+    "Wheel_4"
+  ],
+  "scan_points_per_body": {
+    "Frame": 66319,
+    "Caster_1": 74,
+    "Wheel_1": 145,
+    "Caster_2": 83,
+    "Wheel_2": 234,
+    "Caster_3": 102,
+    "Wheel_3": 163,
+    "Caster_4": 142,
+    "Wheel_4": 131
+  },
+  "total_mass_kg": 5.229503345806665,
+  "frame_mass_kg": 4.909503345806665,
+  "frame_com_m": [
+    0.002406086353600061,
+    -0.0009524198934537389,
+    0.42965670931476946
+  ],
+  "frame_inertia_kg_m2": [
+    [
+      0.4381945070559108,
+      -0.0014032605588203584,
+      -0.0010798289157693793
+    ],
+    [
+      -0.0014032605588203584,
+      0.5648845402491958,
+      0.0006249326665098997
+    ],
+    [
+      -0.0010798289157693793,
+      0.0006249326665098997,
+      0.26503499037398665
+    ]
+  ],
+  "shelf_floor_heights_m": [
+    0.096,
+    0.482,
+    0.7709637271500156
+  ],
+  "caster_pivots_m": [
+    [
+      -0.24290825241758815,
+      -0.16025085333302866,
+      0.075
+    ],
+    [
+      -0.25286090867234123,
+      0.13748341261333105,
+      0.075
+    ],
+    [
+      0.2733573543023128,
+      -0.14515189228812883,
+      0.075
+    ],
+    [
+      0.2649112830850391,
+      0.15406791151208488,
+      0.075
+    ]
+  ],
+  "wheel_centers_m": [
+    [
+      -0.24284748334291897,
+      -0.1774976586079444,
+      0.029
+    ],
+    [
+      -0.2577060060171455,
+      0.12172297543416485,
+      0.029
+    ],
+    [
+      0.27244894333864317,
+      -0.14904737550861444,
+      0.029
+    ],
+    [
+      0.253311812305772,
+      0.15068678610263553,
+      0.029
+    ]
+  ],
+  "wheel_radius_m": 0.029,
+  "wheel_width_m": 0.017,
+  "caster_yaw_rad": [
+    0.003523482883873524,
+    -0.2982515324481493,
+    -0.22910165252925643,
+    -1.287165385217754
+  ],
+  "physics_calibrated": false,
+  "physics_note": "Tray thickness, mass, inertia distribution, wheel dimensions and friction are adjustable engineering approximations. No real-world measurements.",
+  "recommended_dt_s": 0.0016666666666666668,
+  "appearance": "Original scanned finish on opaque reconstructed frame and tray surfaces, clean cargo occlusion, restored top grid and articulated black swivel casters.",
+  "default_top_appearance": "restored_grid",
+  "top_grid": {
+    "families": [
+      {
+        "direction_degrees": 31.345499894517847,
+        "period_perpendicular_m": 0.006387690855394283,
+        "phase_m": -0.0029799315039340606,
+        "coherence": 0.9117453472916882,
+        "evidence_count": 202,
+        "near_lattice_fraction": 0.9702970297029703,
+        "median_center_residual_mm": 0.23511687481196727,
+        "candidate_peaks": [
+          [
+            0.8999420996098727,
+            31.29999999999994,
+            0.00638
+          ],
+          [
+            0.7913887302186436,
+            32.949999999999925,
+            0.0067
+          ],
+          [
+            0.6395875008100322,
+            29.19999999999996,
+            0.005980000000000001
+          ],
+          [
+            0.5398023882533723,
+            34.74999999999991,
+            0.00702
+          ],
+          [
+            0.38396499419322366,
+            36.84999999999989,
+            0.00734
+          ]
+        ]
+      },
+      {
+        "direction_degrees": 151.95469288249166,
+        "period_perpendicular_m": 0.006409141953171637,
+        "phase_m": -0.00022747866526462538,
+        "coherence": 0.9370704478261885,
+        "evidence_count": 171,
+        "near_lattice_fraction": 0.9824561403508771,
+        "median_center_residual_mm": 0.23417035639060596,
+        "candidate_peaks": [
+          [
+            0.9331879054900737,
+            152.05000000000027,
+            0.0064
+          ],
+          [
+            0.5875159972970391,
+            149.80000000000018,
+            0.00676
+          ],
+          [
+            0.43155775060754514,
+            155.6500000000004,
+            0.00562
+          ],
+          [
+            0.3606118349946721,
+            148.60000000000014,
+            0.00708
+          ],
+          [
+            0.3438275764778877,
+            147.4000000000001,
+            0.0074
+          ]
+        ]
+      }
+    ],
+    "plane_z_eq_ax_by_c": [
+      0.008196848376405533,
+      -0.004185242220374308,
+      0.7704137271500155
+    ],
+    "wire_radius_m": 0.00055,
+    "wire_radius_status": "Visual engineering estimate; Gaussian width is not a measured wire gauge.",
+    "inferred_center": true,
+    "fit_note": "Only surviving diagonal Gaussian traces are evidence. The missing middle is a regular-lattice reconstruction, not recovered original measurements.",
+    "wire_count": 159,
+    "total_wire_length_m": 46.84965846168262,
+    "estimated_grid_mass_kg": 0.3495033458066636,
+    "frame_angle_degrees": 1.6500963885047497,
+    "bounds_in_grid_frame_m": [
+      [
+        -0.242,
+        0.251
+      ],
+      [
+        -0.156,
+        0.148
+      ]
+    ],
+    "minimum_perpendicular_opening_m": 0.005287690855394283,
+    "hidden_artifact_gaussians": 7085,
+    "collision": "One analytic capsule per wire; no top solid plate and no whole-grid convex hull.",
+    "scan_outside_repair_unchanged": true,
+    "original_appearance_variant": "original_scan",
+    "wire_shape": "Welded circular-section approximation to the scanned diamond metal mesh; exact cross-section is not measured."
+  },
+  "edge_cleanup": {
+    "removed_visible_edge_gaussians": 1255,
+    "outside_rim_envelope": 514,
+    "isolated_low_opacity": 924,
+    "broad_low_opacity": 81,
+    "total_hidden_scan_records": 7085,
+    "scope": "Top mesh rim, adjacent handles and corner joins only; reversible display mask.",
+    "original_records_unchanged": true,
+    "grid_mesh_and_collision_unchanged": true,
+    "height_relative_to_grid_m": [
+      -0.012,
+      0.125
+    ],
+    "boxes_in_fitted_frame_m": [
+      [
+        [
+          -0.262,
+          -0.166,
+          -0.004
+        ],
+        [
+          0.273,
+          -0.152,
+          0.0385
+        ]
+      ],
+      [
+        [
+          -0.262,
+          0.144,
+          -0.004
+        ],
+        [
+          0.273,
+          0.16,
+          0.0395
+        ]
+      ],
+      [
+        [
+          -0.262,
+          -0.166,
+          -0.004
+        ],
+        [
+          -0.238,
+          0.16,
+          0.0395
+        ]
+      ],
+      [
+        [
+          0.247,
+          -0.166,
+          -0.004
+        ],
+        [
+          0.273,
+          0.16,
+          0.0395
+        ]
+      ],
+      [
+        [
+          -0.262,
+          -0.166,
+          0.08
+        ],
+        [
+          -0.238,
+          0.16,
+          0.103
+        ]
+      ],
+      [
+        [
+          0.247,
+          -0.166,
+          0.08
+        ],
+        [
+          0.273,
+          0.16,
+          0.103
+        ]
+      ],
+      [
+        [
+          -0.263,
+          -0.167,
+          -0.012
+        ],
+        [
+          -0.237,
+          -0.148,
+          0.105
+        ]
+      ],
+      [
+        [
+          -0.263,
+          0.141,
+          -0.012
+        ],
+        [
+          -0.237,
+          0.162,
+          0.105
+        ]
+      ],
+      [
+        [
+          0.246,
+          -0.167,
+          -0.012
+        ],
+        [
+          0.274,
+          -0.148,
+          0.105
+        ]
+      ],
+      [
+        [
+          0.246,
+          0.141,
+          -0.012
+        ],
+        [
+          0.274,
+          0.162,
+          0.105
+        ]
+      ]
+    ],
+    "support_distance_m": 0.006,
+    "neighbourhood_radius_m": 0.004,
+    "protected_continuous_edge_scan": true
+  },
+  "lower_edge_cleanup": {
+    "removed": 2715,
+    "layers": [
+      {
+        "layer": "bottom",
+        "removed": 1463,
+        "outside_envelope": 345,
+        "isolated": 1298,
+        "broad": 528,
+        "z_range_m": [
+          0.07,
+          0.218
+        ]
+      },
+      {
+        "layer": "middle",
+        "removed": 1252,
+        "outside_envelope": 404,
+        "isolated": 1088,
+        "broad": 283,
+        "z_range_m": [
+          0.448,
+          0.548
+        ]
+      }
+    ],
+    "columns_protected": true,
+    "central_tray_surfaces_unchanged": true,
+    "source_records_preserved": true
+  },
+  "caster_reconstruction": {
+    "caster_count": 4,
+    "swivel": "Four independent passive unlimited Z-axis revolute joints",
+    "rolling": "Each wheel rolls independently around its X-axis axle",
+    "radius_m": 0.029,
+    "width_m": 0.017,
+    "mesh_triangles": 11992,
+    "body_local_glb_files": [
+      "caster_visuals/Frame.glb",
+      "caster_visuals/Caster_1.glb",
+      "caster_visuals/Wheel_1.glb",
+      "caster_visuals/Caster_2.glb",
+      "caster_visuals/Wheel_2.glb",
+      "caster_visuals/Caster_3.glb",
+      "caster_visuals/Wheel_3.glb",
+      "caster_visuals/Caster_4.glb",
+      "caster_visuals/Wheel_4.glb"
+    ],
+    "source_wheel_scan_points_hidden": 1074,
+    "design": "Reconstructed swivel bearing, offset twin fork, axle, rubber tyre and hub. Dimensions follow existing estimated pivots and wheel centres. Decorative details are inferred.",
+    "physics": "Existing passive joints, tyre contact geometry, mass and inertia retained; cosmetic fork plates use existing simplified compound collision."
+  },
+  "caster_black_finish": {
+    "scope": "Four caster forks, swivel housings, mounting plates, stems, axles and bracket bolts.",
+    "finish": "Dark satin black coating chosen to match the scanned trolley frame.",
+    "material_parameters_linear": {
+      "CasterSteel": [
+        [
+          0.0023,
+          0.0028,
+          0.0022,
+          1.0
+        ],
+        0.35,
+        0.7
+      ],
+      "CasterFastener": [
+        [
+          0.0023,
+          0.0028,
+          0.0022,
+          1.0
+        ],
+        0.4,
+        0.55
+      ]
+    },
+    "rebound_meshes": 36,
+    "geometry_and_physics_unchanged": true,
+    "wheel_tyres_and_hubs_unchanged": true
+  },
+  "top_frame_color_repair": {
+    "corrected_top_frame_gaussians": 19349,
+    "scope": "Top perimeter rails, side handles and upper corner joins, feathered between z=0.755 and 0.771 m.",
+    "method": "Unified dark neutral-green scan color with restrained face-orientation shading; source colors retained separately.",
+    "geometry_opacity_and_collision_unchanged": true,
+    "lower_trays_unchanged": true,
+    "original_source_ply_unchanged": true,
+    "original_colors_available": true
+  },
+  "lower_finish_repair": {
+    "asset_version": "3.3.0",
+    "lower_color_gaussians": 25838,
+    "bottom_floaters_hidden": 916,
+    "bottom_gaussian_footprints_contracted": 1026,
+    "source_ply_unchanged": true,
+    "top_color_and_grid_unchanged": true,
+    "columns_protected_from_cleanup": true,
+    "physics_unchanged": true,
+    "original_colors_covariances_and_masks_preserved": true
+  },
+  "bottom_surface_gap_repair": {
+    "scope": "Five thin black visual panels replace patchy bottom tray faces, retaining scanned rim and corners. Baked face tones match the Gaussian frame.",
+    "faces": [
+      "floor",
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "mesh_triangles": 60,
+    "replaced_scan_gaussians": 3550,
+    "physics_unchanged": true,
+    "dimensions_inferred_from_scan": true,
+    "original_scan_variant_hides_repair": true
+  },
+  "middle_refinement": {
+    "revision": "3.4.0",
+    "middle_floaters_hidden": 1147,
+    "middle_gaussian_footprints_contracted": 1080,
+    "scope": "Middle tray perimeter and underside, including previously missed floaters in empty space below the tray.",
+    "protected_uprights": true,
+    "gaussian_centers_and_colors_unchanged": true,
+    "other_shelves_and_casters_unchanged": true,
+    "collision_and_joints_unchanged": true,
+    "source_ply_preserved": true,
+    "scan_aligned_envelope_m": [
+      [
+        -0.2505,
+        -0.1665,
+        0.469
+      ],
+      [
+        0.2725,
+        0.1595,
+        0.521
+      ]
+    ]
+  },
+  "grid_joint_repair": {
+    "revision": "3.5.0",
+    "replaced_rim_scan_gaussians": 10831,
+    "post_join_gaussian_footprints_contracted": 1121,
+    "grid_seat_triangles": 64,
+    "watertight_continuous_mitred_ring": true,
+    "bevel_m": 0.0007,
+    "outer_bounds_uv": [
+      -0.262,
+      0.273,
+      -0.166,
+      0.16
+    ],
+    "inner_bounds_uv": [
+      -0.2375,
+      0.2465,
+      -0.1515,
+      0.1435
+    ],
+    "relative_grid_heights_m": [
+      -0.004,
+      0.039
+    ],
+    "wire_endpoints_seated": 318,
+    "grid_geometry_unchanged": true,
+    "source_ply_and_original_variant_preserved": true,
+    "collision_and_joints_unchanged": true,
+    "design": "Visual perimeter rebuilt from the scan envelope; mitred corners and small chamfer are inferred repair details."
+  },
+  "side_frame_repair": {
+    "revision": "3.6.0",
+    "continuous_side_frames": 2,
+    "uprights": 4,
+    "handles": 2,
+    "side_frame_triangles": 248,
+    "replaced_scan_gaussians": 24739,
+    "watertight_connected_mesh_per_side": true,
+    "frame_body_attachment": "/Trolley/Frame",
+    "frames": [
+      {
+        "x": -0.2495,
+        "front": -0.153,
+        "back": 0.146,
+        "half_x": 0.01,
+        "half_y": 0.009,
+        "foot_z": 0.0775,
+        "grip_front_z": 0.8610757201054348,
+        "grip_back_z": 0.8597542776069751,
+        "side": "Left",
+        "triangles": 124
+      },
+      {
+        "x": 0.2635,
+        "front": -0.153,
+        "back": 0.146,
+        "half_x": 0.01,
+        "half_y": 0.009,
+        "foot_z": 0.0775,
+        "grip_front_z": 0.8652171345303878,
+        "grip_back_z": 0.8638956920319282,
+        "side": "Right",
+        "triangles": 124
+      }
+    ],
+    "joint_checks": [
+      {
+        "side": "Left",
+        "y": -0.153,
+        "mount_overlap_uv_m": [
+          0.01992204807887061,
+          0.021310296654808998
+        ],
+        "bottom_floor_overlap_uv_m": [
+          0.0015000000000000013,
+          0.013000000000000012
+        ],
+        "middle_scan_nearest_m": 0.0010352710536327223,
+        "top_ring_overlap": true
+      },
+      {
+        "side": "Left",
+        "y": 0.146,
+        "mount_overlap_uv_m": [
+          0.021297130221902057,
+          0.02020769112854865
+        ],
+        "bottom_floor_overlap_uv_m": [
+          0.0015000000000000013,
+          0.016000000000000014
+        ],
+        "middle_scan_nearest_m": 0.001013461581998035,
+        "top_ring_overlap": true
+      },
+      {
+        "side": "Right",
+        "y": -0.153,
+        "mount_overlap_uv_m": [
+          0.016435742353078465,
+          0.021463198982290356
+        ],
+        "bottom_floor_overlap_uv_m": [
+          0.01050000000000001,
+          0.013000000000000012
+        ],
+        "middle_scan_nearest_m": 0.0010711778207203124,
+        "top_ring_overlap": true
+      },
+      {
+        "side": "Right",
+        "y": 0.146,
+        "mount_overlap_uv_m": [
+          0.016262087205402655,
+          0.02112426574918195
+        ],
+        "bottom_floor_overlap_uv_m": [
+          0.01050000000000001,
+          0.016000000000000014
+        ],
+        "middle_scan_nearest_m": 0.0014192470782009112,
+        "top_ring_overlap": true
+      }
+    ],
+    "source_ply_and_original_scan_preserved": true,
+    "collision_joints_and_mass_unchanged": true,
+    "design": "Continuous chamfered U-shaped side frames inferred from the scan, extending from caster mounting plates through all three shelves to both handles."
+  },
+  "scan_finish_restoration": {
+    "revision": "3.6.1",
+    "white_outlier_splats": 3196,
+    "white_outliers_visible": 1096,
+    "source_samples_for_texture": 25137,
+    "source_colors_unchanged_outside_outliers": true,
+    "method": "Restore original Gaussian RGB; locally correct only high-luminance outliers, and project reliable original scan radiance onto repaired surfaces. No uniform repaint or synthetic scratches.",
+    "baked_scan_highlights_preserved": true,
+    "measured_dynamic_roughness_available": false,
+    "meshes": [
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Left/Bevel",
+        "texture": "textures/SideFrames_Left_Bevel.png",
+        "size": [
+          1024,
+          879
+        ],
+        "triangles": 80
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Left/Bottom",
+        "texture": "textures/SideFrames_Left_Bottom.png",
+        "size": [
+          1024,
+          40
+        ],
+        "triangles": 6
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Left/WallY",
+        "texture": "textures/SideFrames_Left_WallY.png",
+        "size": [
+          1024,
+          879
+        ],
+        "triangles": 8
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Left/Top",
+        "texture": "textures/SideFrames_Left_Top.png",
+        "size": [
+          1024,
+          40
+        ],
+        "triangles": 2
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Left/WallX",
+        "texture": "textures/SideFrames_Left_WallX.png",
+        "size": [
+          1024,
+          1780
+        ],
+        "triangles": 28
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Right/Bevel",
+        "texture": "textures/SideFrames_Right_Bevel.png",
+        "size": [
+          1024,
+          884
+        ],
+        "triangles": 80
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Right/Bottom",
+        "texture": "textures/SideFrames_Right_Bottom.png",
+        "size": [
+          1024,
+          40
+        ],
+        "triangles": 6
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Right/WallY",
+        "texture": "textures/SideFrames_Right_WallY.png",
+        "size": [
+          1024,
+          884
+        ],
+        "triangles": 8
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Right/Top",
+        "texture": "textures/SideFrames_Right_Top.png",
+        "size": [
+          1024,
+          40
+        ],
+        "triangles": 2
+      },
+      {
+        "mesh": "/Trolley/Frame/SideFrames/Right/WallX",
+        "texture": "textures/SideFrames_Right_WallX.png",
+        "size": [
+          1024,
+          1790
+        ],
+        "triangles": 28
+      },
+      {
+        "mesh": "/Trolley/Frame/GridSeat/Bevel",
+        "texture": "textures/GridSeat_Bevel.png",
+        "size": [
+          1024,
+          598
+        ],
+        "triangles": 32
+      },
+      {
+        "mesh": "/Trolley/Frame/GridSeat/WallY",
+        "texture": "textures/GridSeat_WallY.png",
+        "size": [
+          1024,
+          240
+        ],
+        "triangles": 8
+      },
+      {
+        "mesh": "/Trolley/Frame/GridSeat/WallX",
+        "texture": "textures/GridSeat_WallX.png",
+        "size": [
+          1024,
+          114
+        ],
+        "triangles": 8
+      },
+      {
+        "mesh": "/Trolley/Frame/GridSeat/Top",
+        "texture": "textures/GridSeat_Top.png",
+        "size": [
+          1024,
+          751
+        ],
+        "triangles": 8
+      },
+      {
+        "mesh": "/Trolley/Frame/GridSeat/Bottom",
+        "texture": "textures/GridSeat_Bottom.png",
+        "size": [
+          1024,
+          766
+        ],
+        "triangles": 8
+      },
+      {
+        "mesh": "/Trolley/Frame/BottomRepair/Floor",
+        "texture": "textures/BottomRepair_Floor.png",
+        "size": [
+          1024,
+          597
+        ],
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/BottomRepair/Front",
+        "texture": "textures/BottomRepair_Front.png",
+        "size": [
+          1024,
+          692
+        ],
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/BottomRepair/Back",
+        "texture": "textures/BottomRepair_Back.png",
+        "size": [
+          1024,
+          692
+        ],
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/BottomRepair/Left",
+        "texture": "textures/BottomRepair_Left.png",
+        "size": [
+          1024,
+          148
+        ],
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/BottomRepair/Right",
+        "texture": "textures/BottomRepair_Right.png",
+        "size": [
+          1024,
+          148
+        ],
+        "triangles": 12
+      }
+    ],
+    "geometry_and_cleanup_masks_unchanged": true,
+    "original_source_ply_unchanged": true
+  },
+  "collision_alignment": {
+    "revision": "3.7.0",
+    "aligned_compound_pieces": 20,
+    "pieces": [
+      {
+        "name": "Shelf1",
+        "bounds_fitted_frame": [
+          [
+            -0.241,
+            -0.157,
+            0.0948
+          ],
+          [
+            0.264,
+            0.153,
+            0.096
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim1Y0",
+        "bounds_fitted_frame": [
+          [
+            -0.241,
+            -0.1574,
+            0.086
+          ],
+          [
+            0.264,
+            -0.1562,
+            0.193
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim1Y2",
+        "bounds_fitted_frame": [
+          [
+            -0.241,
+            0.1522,
+            0.086
+          ],
+          [
+            0.264,
+            0.1534,
+            0.193
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim1X0",
+        "bounds_fitted_frame": [
+          [
+            -0.2411,
+            -0.157,
+            0.086
+          ],
+          [
+            -0.2399,
+            0.153,
+            0.193
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim1X2",
+        "bounds_fitted_frame": [
+          [
+            0.2629,
+            -0.157,
+            0.086
+          ],
+          [
+            0.2641,
+            0.153,
+            0.193
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Shelf2",
+        "bounds_fitted_frame": [
+          [
+            -0.2505,
+            -0.1665,
+            0.478
+          ],
+          [
+            0.2725,
+            0.1595,
+            0.482
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim2Y0",
+        "bounds_fitted_frame": [
+          [
+            -0.2505,
+            -0.1665,
+            0.479
+          ],
+          [
+            0.2725,
+            -0.159,
+            0.521
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim2Y2",
+        "bounds_fitted_frame": [
+          [
+            -0.2505,
+            0.152,
+            0.479
+          ],
+          [
+            0.2725,
+            0.1595,
+            0.521
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim2X0",
+        "bounds_fitted_frame": [
+          [
+            -0.2505,
+            -0.1665,
+            0.479
+          ],
+          [
+            -0.244,
+            0.1595,
+            0.521
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim2X2",
+        "bounds_fitted_frame": [
+          [
+            0.265,
+            -0.1665,
+            0.479
+          ],
+          [
+            0.2725,
+            0.1595,
+            0.521
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Rim3Y0",
+        "bounds_fitted_frame": [
+          [
+            -0.262,
+            -0.166,
+            -0.004
+          ],
+          [
+            0.273,
+            -0.1515,
+            0.039
+          ]
+        ],
+        "plane_offset": [
+          0.008196848376405533,
+          -0.004185242220374308,
+          0.7704137271500155
+        ]
+      },
+      {
+        "name": "Rim3Y2",
+        "bounds_fitted_frame": [
+          [
+            -0.262,
+            0.1435,
+            -0.004
+          ],
+          [
+            0.273,
+            0.16,
+            0.039
+          ]
+        ],
+        "plane_offset": [
+          0.008196848376405533,
+          -0.004185242220374308,
+          0.7704137271500155
+        ]
+      },
+      {
+        "name": "Rim3X0",
+        "bounds_fitted_frame": [
+          [
+            -0.262,
+            -0.1515,
+            -0.004
+          ],
+          [
+            -0.2375,
+            0.1435,
+            0.039
+          ]
+        ],
+        "plane_offset": [
+          0.008196848376405533,
+          -0.004185242220374308,
+          0.7704137271500155
+        ]
+      },
+      {
+        "name": "Rim3X2",
+        "bounds_fitted_frame": [
+          [
+            0.2465,
+            -0.1515,
+            -0.004
+          ],
+          [
+            0.273,
+            0.1435,
+            0.039
+          ]
+        ],
+        "plane_offset": [
+          0.008196848376405533,
+          -0.004185242220374308,
+          0.7704137271500155
+        ]
+      },
+      {
+        "name": "Column0",
+        "bounds_fitted_frame": [
+          [
+            -0.2595,
+            -0.162,
+            0.0775
+          ],
+          [
+            -0.2395,
+            -0.144,
+            0.8700757201054348
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Column1",
+        "bounds_fitted_frame": [
+          [
+            -0.2595,
+            0.13699999999999998,
+            0.0775
+          ],
+          [
+            -0.2395,
+            0.155,
+            0.8687542776069751
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Handle0",
+        "bounds_fitted_frame": [
+          [
+            -0.2595,
+            -0.162,
+            0.083
+          ],
+          [
+            -0.2395,
+            0.155,
+            0.10099999999999999
+          ]
+        ],
+        "plane_offset": [
+          0.008196848376405533,
+          -0.004185242220374308,
+          0.7704137271500155
+        ]
+      },
+      {
+        "name": "Column2",
+        "bounds_fitted_frame": [
+          [
+            0.2535,
+            -0.162,
+            0.0775
+          ],
+          [
+            0.2735,
+            -0.144,
+            0.8742171345303879
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Column3",
+        "bounds_fitted_frame": [
+          [
+            0.2535,
+            0.13699999999999998,
+            0.0775
+          ],
+          [
+            0.2735,
+            0.155,
+            0.8728956920319282
+          ]
+        ],
+        "plane_offset": null
+      },
+      {
+        "name": "Handle2",
+        "bounds_fitted_frame": [
+          [
+            0.2535,
+            -0.162,
+            0.083
+          ],
+          [
+            0.2735,
+            0.155,
+            0.10099999999999999
+          ]
+        ],
+        "plane_offset": [
+          0.008196848376405533,
+          -0.004185242220374308,
+          0.7704137271500155
+        ]
+      }
+    ],
+    "top_grid_wire_colliders_unchanged": 159,
+    "open_grid_and_basket_interiors_preserved": true,
+    "visual_geometry_textures_mass_and_joints_unchanged": true,
+    "middle_wall_fit": "Simplified envelope of retained middle-tray scan; not measured dimensions."
+  },
+  "cargo_validation": {
+    "report": "validation/cargo_summary.json",
+    "objects": 9,
+    "cargo_mass_kg": 1.0394129753112793,
+    "tests": [
+      "drop",
+      "12 side-wall probes",
+      "forward and lateral pushing",
+      "grid small/large bead passage"
+    ],
+    "physics_regression": "validation/summary.json",
+    "estimated_parameters_not_payload_rating": true
+  },
+  "opaque_tray_repair": {
+    "revision": "3.8.0",
+    "removed_overlay_scan_splats": 15336,
+    "middle_replaced_splats": 12510,
+    "bottom_rim_replaced_splats": 2826,
+    "middle_opaque_closed_parts": 5,
+    "middle_triangles": 60,
+    "middle_surface_exactly_matches_existing_colliders": true,
+    "bottom_geometry_and_scan_textures_retained": true,
+    "alpha_mode": "OPAQUE",
+    "remaining_visible_frame_splats": 0,
+    "original_scan_and_original_variant_preserved": true,
+    "physics_mass_joints_and_cargo_test_geometry_unchanged": true,
+    "meshes": [
+      {
+        "mesh": "/Trolley/Frame/MiddleRepair/Floor",
+        "collision_reference": "/Trolley/Frame/Collision/Shelf2",
+        "texture": "textures/MiddleRepair_Floor.png",
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/MiddleRepair/Front",
+        "collision_reference": "/Trolley/Frame/Collision/Rim2Y0",
+        "texture": "textures/MiddleRepair_Front.png",
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/MiddleRepair/Back",
+        "collision_reference": "/Trolley/Frame/Collision/Rim2Y2",
+        "texture": "textures/MiddleRepair_Back.png",
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/MiddleRepair/Left",
+        "collision_reference": "/Trolley/Frame/Collision/Rim2X0",
+        "texture": "textures/MiddleRepair_Left.png",
+        "triangles": 12
+      },
+      {
+        "mesh": "/Trolley/Frame/MiddleRepair/Right",
+        "collision_reference": "/Trolley/Frame/Collision/Rim2X2",
+        "texture": "textures/MiddleRepair_Right.png",
+        "triangles": 12
+      }
+    ],
+    "method": "Project original composite scan radiance onto opaque closed tray surfaces; mask original tray splats so their depth footprints cannot blend over cargo. No artificial repaint."
+  }
+}

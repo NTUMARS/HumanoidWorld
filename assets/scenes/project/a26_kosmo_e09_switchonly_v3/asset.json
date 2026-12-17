@@ -1,0 +1,18 @@
+{
+  "id": "scene:project:a26_kosmo_e09_switchonly_v3",
+  "type": "scene",
+  "status": "read_only_source_reference",
+  "files": {
+    "visual_usd": "assets/scenes/project/a26_kosmo_e09_switchonly_v3/visual.usda",
+    "collision_usd": "assets/scenes/project/a26_kosmo_e09_switchonly_v3/collision.usda"
+  },
+  "source": {
+    "repo_id": "humanoid-benchmark/kosmo_assets",
+    "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+    "file": "environments/10_080_residential_interior/scene.usdc"
+  },
+  "limitations": [
+    "Source has floor and furniture collision but no wall collision. E uses a separate measured source-wall geometry check."
+  ],
+  "source_geometry_modified": false
+}

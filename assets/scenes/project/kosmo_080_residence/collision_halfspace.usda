@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "kosmo_080_residence"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Optional solid-ground collision representation. References collision.usda (scan obstacles and physics material); replaces only the finite floor cube by a Z-up halfspace at the same top surface. No obstacle, friction, contact softness or visual changes."
+)
+
+def Xform "kosmo_080_residence" (
+    prepend references = @collision.usda@</kosmo_080_residence>
+)
+{
+    def Plane "floor_collision"
+    {
+        uniform token axis = "Z"
+        double width = 9.700
+        double length = 7.900
+        double3 xformOp:translate = (-3.050, -3.090, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

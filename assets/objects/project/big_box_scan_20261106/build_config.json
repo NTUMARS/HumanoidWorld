@@ -1,0 +1,87 @@
+{
+  "name": "big_box_scan_20261106",
+  "kind": "box",
+  "asset_id": "object:project:big_box_scan_20261106",
+  "source_scan": "assets/bundles/user/big_box_scan_20261106/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+  "source_sha256": "b493091fabbd4a4fca00721433693544bab671432a1e104aef3c35a2b3066957",
+  "source_provenance": "assets/bundles/user/big_box_scan_20261106/provenance.json",
+  "scan_frame": {
+    "floor_origin_scan_m": [
+      0.076,
+      -0.604,
+      -1.0831688469044547
+    ],
+    "level_quat_xyzw": [
+      0.0027185093788820273,
+      0.003979894733165485,
+      0.0,
+      0.9999883850048809
+    ],
+    "yaw_rad": 1.4224433403753787,
+    "center_level_rotated_xy_m": [
+      0.0159433952518631,
+      0.007085670396570848
+    ]
+  },
+  "visual": {
+    "min_opacity": 0.05,
+    "max_splat_scale_m": 0.025,
+    "remove_floor_splats": true,
+    "floor_reject_height_m": 0.03,
+    "complete_faces": [
+      {
+        "source": "minus_x",
+        "target": "plus_x"
+      },
+      {
+        "source": "plus_y",
+        "target": "minus_y"
+      },
+      {
+        "source": "top",
+        "target": "bottom"
+      }
+    ],
+    "surface_cleanup": {
+      "outside_margin_m": 0.002,
+      "dark_behind_m": 0.01,
+      "dark_luminance": 0.12,
+      "paper_luminance": 0.3,
+      "side_ratio": 0.85,
+      "print_ramp": [
+        0.15,
+        0.35
+      ]
+    }
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 1.0,
+    "mass_evidence": "Engineering placeholder; not weighed. Box contents unknown; trolley assumed unloaded. Replace mass_kg after measurement.",
+    "friction": {
+      "static": 0.6,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "friction_evidence": "Uncalibrated engineering estimates for cardboard / coated platform contact; material-pair coefficients require real calibration."
+  },
+  "assumptions": [
+    "Dimensions use the unchanged scan metric scale and a fitted floor; no real ruler calibration.",
+    "Mass, centre of mass and inertia are engineering estimates, not measurements.",
+    "Friction coefficients are engineering estimates, not measured material-pair data.",
+    "Only the isolated source object is exported; missing/occluded geometry is represented by analytic collision primitives.",
+    "Task delivery pinned in assets/box_to_trolley_distribution.json; original archives remain on the source workstation.",
+    "The carton is rigid and closed; corrugated-paper deformation and flaps are not simulated. The 1 kg mass is a placeholder, not an inferred load.",
+    "Visual completion (2026-11-08): weak +X and -Y panels copy the observed -X and +Y panels; the unobserved bottom copies the observed top. Panels are rigidly rotated, Gaussian depth ordering is preserved, and the bottom frontmost centre is translated 1 mm inside the original collider. Synthesized appearance, not newly captured evidence; physics and source scan are unchanged.",
+    "Surface cleanup (2026-11-25): splats centred more than 2 mm outside the cuboid and black splats more than 1 cm behind its surface are dropped; each side face's paper colour is scaled to 0.85 x the top's (fading to no change for the dark print). Visual-only appearance edit; physics and the source scan are unchanged."
+  ],
+  "geometry": {
+    "size_m": [
+      0.4309264476329595,
+      0.32615688581445346,
+      0.48561590866804505
+    ],
+    "collision": "One closed cuboid; thin six-panel shell inertia",
+    "scale_status": "scan-derived, not ruler-calibrated"
+  }
+}

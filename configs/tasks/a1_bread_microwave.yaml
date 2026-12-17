@@ -1,0 +1,158 @@
+# A1 bread into the microwave: the bread lies on the
+# pick-up desk, the microwave door is already open. The robot walks to the desk, picks the bread with its left hand,
+# carries it to the open microwave, passes it through the opening and puts it down inside, lets go and withdraws.
+# Success: the bread inside the cavity on the turntable, released and at rest; desk and microwave unmoved; standing.
+#
+# Layout: the b1 desk and IKEA TILLREDA microwave as registered for the rice-ball task (door open at
+# its -105 deg stop); the bread at the desk's right end where b1's rice roll lies. Facing the wall (-y)
+# the microwave door hinges on the robot's left (+x) and swings open towards it, so the robot stands left of the door
+# and the cavity is ahead-left: the left hand picks and places, as in b1's real and simulated demonstrations.
+# Field reference: configs/tasks/_template.yaml. Check without a GPU: bash scripts/hb.sh check a1_bread_microwave
+schema_version: 2
+id: a1_bread_microwave
+instruction: Pick up the bread from the desk and put it into the open microwave.
+scene: eai_room_fridge_001
+physics_profile: eai_fridge_pico_collection_sole_outline  # b6's profile: hard floor, G1 sole-outline foot collision
+
+layout:
+  keep_articulated: true  # the scene's EKO pedal bin, far from the desk (x -5.16)
+  # 0.67 m from the desk's front edge facing it: the walk to the pick stance is one straight walk forward
+  robot_start: {position_xy_m: [-2.47, -3.95], yaw_deg: -90.0}
+  add_instances:
+    - name: bread
+      asset_id: object:project:butter_roll_okajima_001  # 13.0 x 6.6 x 4.1 cm butter roll, 45 g (estimate)
+      loader: rigid_usd
+      # desk top z 0.75, front edge y -4.90; 10 cm in from the edge, 20 cm from the desk's right (-x) end;
+      # long axis along x (parallel to the desk edge): the hand closes across its 6.6 cm width
+      position_m: [-2.30, -5.00, 0.752]
+      rotation_deg: [0.0, 0.0, 0.0]
+      collision_approximation: authored  # the asset's convex hull, not a triangle mesh
+  add_fixed_objects:
+    - name: b3_desk  # the b1 desk (75 cm, 1.2 x 0.75 m top) between the drawer cabinet and the bed, back to the wall
+      asset_id: object:project:eai_b3_desk_75cm_001
+      loader: rigid_usd
+      position_m: [-1.9, -5.275, 0.0]
+      rotation_deg: [0.0, 0.0, 180.0]
+    - name: microwave  # door to the room, hinge at x -1.39 on the bed side; cavity x -1.691..-1.385, y -5.273..-4.965
+      asset_id: articulated:project:eai_ikea_tillreda_microwave_001
+      loader: articulated_usd
+      position_m: [-1.6, -5.104, 0.75]
+      rotation_deg: [0.0, 0.0, 180.0]
+      initial_joint_deg: {door_hinge: -105.0}
+
+randomization:
+  L1:
+    objects:
+      bread: {xy_m: [0.05, 0.05], yaw_deg: 20.0}
+  L3:
+    robot: {xy_m: [0.15, 0.15], yaw_deg: 20.0}
+
+success:
+  radius_m: 0.06  # walk_to's position tolerance (expert.walk_to uses the task tolerances)
+  yaw_tol_deg: 5.0
+  # run_reward(): the bread's centre inside the cavity box shrunk by this margin, resting (base within
+  # rest_above_m of the turntable top, still over the last 0.5 s), no hand touching it; the desk and the microwave
+  # cabinet unmoved, the door within door_tol_deg of its start; standing
+  cavity_margin_m: 0.02
+  rest_above_m: 0.02
+  rest_move_m: 0.003  # the bread moved at most this over the last 0.5 s
+  door_tol_deg: 5.0
+
+expert:
+  hand: left
+  object: bread
+  speed_mps: 0.3
+  object_radius_m: 0.033  # half the roll's 6.6 cm width: the thumb-index window closes across it
+  grasp_axis: longest  # the hand wraps round the roll's long axis (horizontal), from above
+  pick: {forward_m: 0.35, lateral_m: 0.14, yaw_deg: -90.0, radius_m: 0.06, coast_s: 0.5, coast_m: 0.05,
+         slow_from_m: 0.35, slow_speed_mps: 0.25, still_max_s: 1.0,
+         ready_back_m: 0.03, ready_up_m: 0.0, walk_up_m: 0.05, raise_from_m: 0.5, raise_s: 0.8,
+         aim_settle_s: 0.2, aim_still: {corrections: 1, ramp_s: 1.0, min_wait_s: 0.4, max_wait_s: 1.0}}
+  grasp: {still: {speed_mps: 0.015, window_s: 0.1, min_wait_s: 0.4, max_wait_s: 1.0, corrections: 1, gain: 0.7,
+                  ramp_s: 1.0},
+          slide_still: false,
+          axis_up_m: 0.020, along_right_m: 0.01, approach_speed_mps: 0.06, approach_pause_m: 0.0, pause_settle_s: 0.6,
+          approach_min_s: 0.8, push_stop_m: 0.008, transit_line_mps: 0.15, transit_min_s: 1.0,
+          transit_settle_s: 1.0, correct_gain: 0.5, correct_every: 10, close_s: 0.8, slide_settle_s: 0.3,
+          slide_from_plan: true, rebias_slide: true, slide_path_gain: 0.0, reaim_steps: 0, deep_m: 0.0,
+          lift_m: 0.06, lift_speed_mps: 0.12, lift_settle_s: 0.0, hold_s: 0.0,
+          close_cmd: [0.60, 0.60, 0.60, 0.60, 0.40, 0.02], close_ramp_s: 0.65, aim_offset_m: [0.006, -0.010],
+          retry: {across_m: 0.0, pushed_m: 0.006, offset_m: [-0.006, 0.010]}}
+  carry: {forward_m: 0.30, lateral_m: 0.16, centre_z_m: 0.93, speed_mps: 0.15, walk_offset: {shoulder_pitch: -0.3}}
+  carry_near: {forward_m: 0.18, centre_z_m: 0.90, plane_y_m: -4.86, min_x_m: -1.85, lead_s: 0.4, ramp_s: 0.5,
+               within_m: 0.25}
+  arm_natural:
+    carry: {wrist_weight: 3.0, wrist_cap_rad: 0.5, elbow_back_weight: 200.0}
+    entry: {wrist_weight: 3.0, wrist_cap_rad: 0.5, elbow_back_weight: 150.0, hand_max_z_m: 0.91,
+            hand_max_z_weight: 3000.0}
+    ready: {wrist_weight: 3.0, wrist_cap_rad: 0.5, elbow_back_weight: 100.0}
+  # in front of the microwave: the cavity ahead-left of the pelvis; the left elbow clear of the open door's edge
+  # (hinge x -1.39, the free edge at about (-1.31, -4.64))
+  # step_back: before turning away from the desk (the pick stance is 22 cm from its edge)
+  step_back: {distance_m: 0.35, speed_mps: 0.4, radius_m: 0.05}
+  free_arm_carry:
+    seconds: 1.0
+    late: []
+    late_start: 0.4
+    right: {shoulder_pitch: 0.106, shoulder_roll: -0.213, shoulder_yaw: 0.278, elbow: 1.09, wrist_roll: -0.251,
+            wrist_pitch: 0.105, wrist_yaw: -0.028}
+    left: {shoulder_pitch: 0.371, shoulder_roll: 0.151, shoulder_yaw: -0.075, elbow: -0.282, wrist_roll: -0.446,
+           wrist_pitch: 0.018, wrist_yaw: 0.204}
+  start_arms:
+    settle_s: 2.0
+    lower_s: 1.0
+    left: {shoulder_pitch: 0.371, shoulder_roll: 0.151, shoulder_yaw: -0.075, elbow: -0.282, wrist_roll: -0.446,
+           wrist_pitch: 0.018, wrist_yaw: 0.204}
+    right: {shoulder_pitch: 0.345, shoulder_roll: -0.108, shoulder_yaw: 0.071, elbow: -0.166, wrist_roll: 0.54,
+            wrist_pitch: -0.12, wrist_yaw: 0.083}
+  place_stance: {xy_m: [-1.74, -4.60], via: [[-2.00, -4.45]],
+                 yaw_deg: -90.0, radius_m: 0.12, yaw_tol_deg: 8.0, face_goal_within_m: 0.15,
+                 face_goal_turn_m: 0.45, slowdown_per_s: 0.0, max_walks: 1, turn_rate_deg_s: 40.0, turn_stand_s: 0.3,
+                 turn_step_s: 0.5, turn_calm_s: 0.3, turn_max_lead_deg: 12.0, turn_max_s: 4.0, facing_rate_deg_s: 90.0,
+                 correct: {xy_m: [-1.76, -4.58], window: {x_m: [-1.795, -1.71], y_m: [-4.68, -4.55]}, steps: 1,
+                           speed_mps: 0.25, radius_m: 0.03, coast_s: 0.5, settle_s: 0.3,
+                           skip_calm_m: 0.0, coast_after_s: 0.6, inset_m: 0.035,
+                           aim_y_m: -4.64, turn_step: true, turn_back_m: 0.06, turn_one_step: true, turn_hold_s: 0.6,
+                           turn_window: {x_m: [-1.85, -1.71], y_m: [-4.66, -4.52]}}}
+  place:
+    lateral_m: 0.14  # the bread's centre this far to the hand's side of the pelvis ...
+    centre_x_range_m: [-1.57, -1.48]
+    entry_y_m: -4.90  # the bread's centre this far out (5 cm before the front plane y -4.95) before it goes in
+    depths_y_m: [-5.05, -5.03]
+    above_turntable_m: 0.012
+    release_above_m: 0.005
+    turntable_top_z_m: 0.804
+    entry_speed_mps: 0.2
+    insert_speed_mps: 0.12
+    lower_speed_mps: 0.05
+    relax_s: 0.12  # the fingers set to their measured opening (no squeeze) before they open
+    open_s: 0.6
+    open_ramp_s: 0.5
+    lower_correct: {steps: 0, tolerance_m: 0.006, gain: 1.0, max_m: 0.03, settle_s: 0.2, hand_max_z_m: 0.945}
+    withdraw_up_m: 0.012
+    withdraw_inward_m: 0.02
+    withdraw_drop_m: 0.05
+    withdraw_y_m: -4.72
+    withdraw_speed_mps: 0.2
+    withdraw_settle_s: 0.4
+    # the open hand's way back: the hand base tuck_forward_m ahead, tuck_lateral_m to the side of the pelvis at
+    # tuck_z_m, then a joint path down to SONIC's standing arm
+    tuck_forward_m: 0.12
+    tuck_lateral_m: 0.24
+    tuck_z_m: 0.88
+    arm_down_speed_mps: 0.3
+  end_arms:
+    late: [elbow]
+    late_start: 0.5
+    left: {shoulder_pitch: 0.321, shoulder_roll: 0.122, shoulder_yaw: -0.064, elbow: -0.336, wrist_roll: -0.396,
+           wrist_pitch: -0.019, wrist_yaw: 0.238}
+    right: {shoulder_pitch: 0.106, shoulder_roll: -0.213, shoulder_yaw: 0.278, elbow: 1.09, wrist_roll: -0.251,
+            wrist_pitch: 0.105, wrist_yaw: -0.028}
+  end_step_back: {distance_m: 0.35, speed_mps: 0.4, radius_m: 0.05, arm_s: 1.2, arm_from_m: 0.2}
+  end_stand_s: 1.5
+
+episode:
+  max_duration_s: 60.0
+
+qa:
+  movable_objects: [bread]

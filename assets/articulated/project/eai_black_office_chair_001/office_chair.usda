@@ -1,0 +1,854 @@
+#usda 1.0
+(
+    defaultPrim = "Chair"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Chair" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+    prepend references = @../../../bundles/user/eai_black_office_chair_001/chair/chair.usda@</World/ChairReview>
+)
+{
+    custom bool newton:selfCollisionEnabled = 0
+
+    over "Base" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, 0, 0.14)
+        float3 physics:diagonalInertia = (0.1, 0.1, 0.18)
+        float physics:mass = 3
+        quatf physics:principalAxes = (1, 0, 0, 0)
+
+        over "SeatPivot" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.0070639313, 0.0226485, 0.214)
+            float3 physics:diagonalInertia = (0.27, 0.38, 0.45)
+            float physics:mass = 8
+            quatf physics:principalAxes = (0.70710677, 0, 0.70710677, 0)
+
+            over "PhysicsCollisions"
+            {
+                over "SeatCushion" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_01" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_02_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_02_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_03_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_03_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_04_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_04_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_05_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_05_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_06" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_07" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_08" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_09" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_10" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_11" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackFrame_12" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackTextile_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackTextile_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackTextile_3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackTextile_4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "ArmPad_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "ArmSupport_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "ArmPad_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "ArmSupport_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "BackCentralSupport" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "LumbarCrossSupport" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "LumbarCushion" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "RearAdjustment" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "UnderSeatKnob" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+
+                over "UnderSeatMechanism" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+            }
+        }
+
+        over "Caster_1" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.009139203, -0.019222705, -0.021170814)
+            float3 physics:diagonalInertia = (0.00004, 0.00004, 0.00004)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+
+            over "Wheel_1_Minus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000080953905, 0.0000080953905, 0.00001383651)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (-0.49016306, -0.49016306, 0.50964713, 0.50964713)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "Wheel_1_Plus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.0000080953905, 0.0000080953905, 0.00001383651)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (-0.49016306, -0.49016306, 0.50964713, 0.50964713)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+            }
+        }
+
+        over "Caster_2" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.0015293482, -0.023814207, -0.017395679)
+            float3 physics:diagonalInertia = (0.00004, 0.00004, 0.00004)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+
+            over "Wheel_2_Minus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000007319028, 0.000007319028, 0.000012747223)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (-0.09213909, 0.701078, -0.09213909, -0.701078)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "Wheel_2_Plus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000007319028, 0.000007319028, 0.000012747223)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (-0.09213909, 0.701078, -0.09213909, -0.701078)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+            }
+        }
+
+        over "Caster_3" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.021542372, -0.017091656, -0.022213923)
+            float3 physics:diagonalInertia = (0.00004, 0.00004, 0.00004)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+
+            over "Wheel_3_Minus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00000761531, 0.00000761531, 0.000013219212)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (0.19381541, 0.6800262, 0.19381541, -0.6800262)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "Wheel_3_Plus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00000761531, 0.00000761531, 0.000013219212)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (0.19381541, 0.6800262, 0.19381541, -0.6800262)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+            }
+        }
+
+        over "Caster_4" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0.018738167, 0.0061006104, -0.01857845)
+            float3 physics:diagonalInertia = (0.00004, 0.00004, 0.00004)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+
+            over "Wheel_4_Minus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000007531673, 0.000007531673, 0.000013265375)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (0.62511444, 0.62511444, -0.33050254, -0.33050254)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "Wheel_4_Plus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000007531673, 0.000007531673, 0.000013265375)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (0.62511444, 0.62511444, -0.33050254, -0.33050254)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+            }
+        }
+
+        over "Caster_5" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.022853348, -0.0054478813, -0.018427927)
+            float3 physics:diagonalInertia = (0.00004, 0.00004, 0.00004)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+
+            over "Wheel_5_Minus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000007728503, 0.000007728503, 0.00001383651)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (0.5925876, 0.5925876, -0.38579786, -0.38579786)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "Wheel_5_Plus" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000007728503, 0.000007728503, 0.00001383651)
+                float physics:mass = 0.04
+                quatf physics:principalAxes = (0.5925876, 0.5925876, -0.38579786, -0.38579786)
+
+                over "PhysicsCollisions"
+                {
+                    over "TireCylinder" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </Chair/PhysicsMaterials/Wheel>
+                    }
+                }
+            }
+
+            over "PhysicsCollisions"
+            {
+                over "CasterFork_5" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+                }
+            }
+        }
+
+        over "PhysicsCollisions"
+        {
+            over "BaseSpoke_1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+            }
+
+            over "BaseSpoke_2" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+            }
+
+            over "BaseSpoke_3" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+            }
+
+            over "BaseSpoke_4" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+            }
+
+            over "BaseSpoke_5" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+            }
+
+            over "GasLiftColumn" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </Chair/PhysicsMaterials/Body>
+            }
+        }
+    }
+
+    def "Joints"
+    {
+        def PhysicsRevoluteJoint "SeatPivot"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.43633232
+            custom float newton:friction = 18
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base>
+            rel physics:body1 = </Chair/Base/SeatPivot>
+            point3f physics:localPos0 = (0.0070639313, -0.0076484997, 0.316)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_1"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.0006283185
+            custom float newton:friction = 0.003
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base>
+            rel physics:body1 = </Chair/Base/Caster_1>
+            point3f physics:localPos0 = (0.24311577, 0.2314444, 0.0801298)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_1_Wheel_Minus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_1>
+            rel physics:body1 = </Chair/Base/Caster_1/Wheel_1_Minus>
+            point3f physics:localPos0 = (0.0039558187, -0.019733284, -0.040897746)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.027549397, -0.7065699, 0)
+            quatf physics:localRot1 = (0.70710677, -0.027549397, -0.7065699, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_1_Wheel_Plus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_1>
+            rel physics:body1 = </Chair/Base/Caster_1/Wheel_1_Plus>
+            point3f physics:localPos0 = (-0.022234224, -0.018712124, -0.040897746)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.027549397, -0.7065699, 0)
+            quatf physics:localRot1 = (0.70710677, -0.027549397, -0.7065699, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_2"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.0006283185
+            custom float newton:friction = 0.003
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base>
+            rel physics:body1 = </Chair/Base/Caster_2>
+            point3f physics:localPos0 = (-0.15570323, 0.2871398, 0.07661881)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_2_Wheel_Minus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_2>
+            rel physics:body1 = </Chair/Base/Caster_2/Wheel_2_Minus>
+            point3f physics:localPos0 = (0.009816328, -0.02684883, -0.03633019)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.18270703, -0.68309456, 0)
+            quatf physics:localRot1 = (0.70710677, -0.18270703, -0.68309456, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_2_Wheel_Plus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_2>
+            rel physics:body1 = </Chair/Base/Caster_2/Wheel_2_Plus>
+            point3f physics:localPos0 = (-0.012875024, -0.020779584, -0.03633019)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.18270703, -0.68309456, 0)
+            quatf physics:localRot1 = (0.70710677, -0.18270703, -0.68309456, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_3"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.0006283185
+            custom float newton:friction = 0.003
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base>
+            rel physics:body1 = </Chair/Base/Caster_3>
+            point3f physics:localPos0 = (-0.3267831, -0.07062129, 0.08132127)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_3_Wheel_Minus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_3>
+            rel physics:body1 = </Chair/Base/Caster_3/Wheel_3_Minus>
+            point3f physics:localPos0 = (0.03183545, -0.010705609, -0.04149579)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.37278542, -0.60085857, 0)
+            quatf physics:localRot1 = (0.70710677, 0.37278542, -0.60085857, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_3_Wheel_Plus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_3>
+            rel physics:body1 = </Chair/Base/Caster_3/Wheel_3_Plus>
+            point3f physics:localPos0 = (0.011249292, -0.023477701, -0.04149579)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.37278542, -0.60085857, 0)
+            quatf physics:localRot1 = (0.70710677, 0.37278542, -0.60085857, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_4"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.0006283185
+            custom float newton:friction = 0.003
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base>
+            rel physics:body1 = </Chair/Base/Caster_4>
+            point3f physics:localPos0 = (-0.03561534, -0.35205597, 0.07767458)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_4_Wheel_Minus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_4>
+            rel physics:body1 = </Chair/Base/Caster_4/Wheel_4_Minus>
+            point3f physics:localPos0 = (0.028202575, 0.012549179, -0.037893955)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.39815223, -0.58435845, 0)
+            quatf physics:localRot1 = (0.70710677, 0.39815223, -0.58435845, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_4_Wheel_Plus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_4>
+            rel physics:body1 = </Chair/Base/Caster_4/Wheel_4_Plus>
+            point3f physics:localPos0 = (0.009273757, -0.000347958, -0.037893955)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.39815223, -0.58435845, 0)
+            quatf physics:localRot1 = (0.70710677, 0.39815223, -0.58435845, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_5"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.0006283185
+            custom float newton:friction = 0.003
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base>
+            rel physics:body1 = </Chair/Base/Caster_5>
+            point3f physics:localPos0 = (0.32391968, -0.16267228, 0.077386916)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_5_Wheel_Minus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_5>
+            rel physics:body1 = </Chair/Base/Caster_5/Wheel_5_Minus>
+            point3f physics:localPos0 = (-0.012910653, -0.001048408, -0.03815486)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.28612372, -0.6466322, 0)
+            quatf physics:localRot1 = (0.70710677, 0.28612372, -0.6466322, 0)
+        }
+
+        def PhysicsRevoluteJoint "Caster_5_Wheel_Plus"
+        {
+            custom float newton:armature = 0.000001
+            custom float newton:damping = 0.000034906585
+            custom float newton:friction = 0.0002
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </Chair/Base/Caster_5>
+            rel physics:body1 = </Chair/Base/Caster_5/Wheel_5_Plus>
+            point3f physics:localPos0 = (-0.032796044, -0.009847355, -0.03815486)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.28612372, -0.6466322, 0)
+            quatf physics:localRot1 = (0.70710677, 0.28612372, -0.6466322, 0)
+        }
+    }
+
+    def "PhysicsMaterials"
+    {
+        def Material "Body" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:contactDamping = 60
+            custom float newton:contactStiffness = 1500
+            custom float newton:rollingFriction = 0
+            custom float newton:torsionalFriction = 0.0012
+            float physics:dynamicFriction = 0.75
+            float physics:staticFriction = 0.75
+        }
+
+        def Material "Wheel" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:contactDamping = 60
+            custom float newton:contactStiffness = 1500
+            custom float newton:rollingFriction = 0.0015
+            custom float newton:torsionalFriction = 0.0012
+            float physics:dynamicFriction = 0.75
+            float physics:staticFriction = 0.75
+        }
+    }
+}
+

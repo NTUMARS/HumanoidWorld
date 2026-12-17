@@ -1,0 +1,33 @@
+{
+  "id": "object:project:umbrella_stand_ceramic_001_tall120",
+  "type": "object",
+  "source": "Scaled copy (body x1 y1 z1.2 about the bottom centre) of object:project:umbrella_stand_ceramic_001 for the a30 generalization suite (debug/tasks/a30/tools/generalization/make_scaled_stands.py)",
+  "status": "evaluation_only_scaled_copy",
+  "files": {
+    "newton_usd": "assets/objects/project/umbrella_stand_ceramic_001_tall120/umbrella_stand_ceramic.usda",
+    "visual_usd": "assets/objects/project/umbrella_stand_ceramic_001_tall120/umbrella_stand_ceramic.usda",
+    "source_asset": "assets/objects/project/umbrella_stand_ceramic_001/asset.json",
+    "builder": "debug/tasks/a30/tools/generalization/make_scaled_stands.py"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.005,
+    "mass_kg": 7.3417,
+    "parameter_status": "mass x1.2000 of umbrella_stand_ceramic_001 (same material, scaled volume)"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "runtime_generation": false
+  },
+  "geometry": {
+    "bore_radius_m": 0.069,
+    "rim_m": 0.6
+  }
+}

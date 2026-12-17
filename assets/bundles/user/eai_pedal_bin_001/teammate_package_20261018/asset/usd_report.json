@@ -1,0 +1,17 @@
+{
+  "default_prim": "/PedalBin",
+  "lights_in_asset": 0,
+  "angular_limits_deg": {
+    "pedal": [
+      0,
+      20
+    ],
+    "lid": [
+      0,
+      85
+    ]
+  },
+  "ratio": 4.25,
+  "collision": "Static CAD body triangle mesh; moving-part convex hull approximation. Visual CAD surfaces are unchanged.",
+  "runtime": "Newton controller is required for exact coupling and adjustable reference soft-close dynamics."
+}

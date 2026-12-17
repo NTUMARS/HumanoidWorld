@@ -1,0 +1,290 @@
+#usda 1.0
+(
+    defaultPrim = "lower_cabinets_side_2"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "lower_cabinets_side_2"
+{
+    def "materials"
+    {
+        def Material "laminate"
+        {
+            token outputs:surface.connect = </lower_cabinets_side_2/materials/laminate/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.25642368, 0.24303329, 0.20937425)
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "counter_underside"
+        {
+            token outputs:surface.connect = </lower_cabinets_side_2/materials/counter_underside/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.04, 0.04, 0.04)
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "left_door_front"
+        {
+            token outputs:surface.connect = </lower_cabinets_side_2/materials/left_door_front/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </lower_cabinets_side_2/materials/left_door_front/texture.outputs:rgb>
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+
+            def Shader "st"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @lower_cabinets_side_2_left_door_front.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </lower_cabinets_side_2/materials/left_door_front/st.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "right_door_front"
+        {
+            token outputs:surface.connect = </lower_cabinets_side_2/materials/right_door_front/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </lower_cabinets_side_2/materials/right_door_front/texture.outputs:rgb>
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+
+            def Shader "st"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @lower_cabinets_side_2_right_door_front.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </lower_cabinets_side_2/materials/right_door_front/st.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+    }
+
+    def Xform "cabinet" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.305, 0, 0.3925)
+        float3 physics:diagonalInertia = (3, 3, 3)
+        float physics:mass = 20
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "back" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/laminate>
+            double size = 1
+            float3 xformOp:scale = (0.018, 0.99, 0.75)
+            double3 xformOp:translate = (-0.601, 0, 0.375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "left_side" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/laminate>
+            double size = 1
+            float3 xformOp:scale = (0.5945, 0.018, 0.75)
+            double3 xformOp:translate = (-0.31275, -0.4860000000000001, 0.375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "right_side" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/laminate>
+            double size = 1
+            float3 xformOp:scale = (0.5945, 0.018, 0.75)
+            double3 xformOp:translate = (-0.31275, 0.4860000000000001, 0.375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "bottom" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/laminate>
+            double size = 1
+            float3 xformOp:scale = (0.5945, 0.99, 0.018)
+            double3 xformOp:translate = (-0.31275, 0, 0.009)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "shelf" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/laminate>
+            double size = 1
+            float3 xformOp:scale = (0.5945, 0.954, 0.018)
+            double3 xformOp:translate = (-0.31275, 0, 0.365)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "top" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/counter_underside>
+            double size = 1
+            float3 xformOp:scale = (0.5945, 0.99, 0.018)
+            double3 xformOp:translate = (-0.31275, 0, 0.741)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsFixedJoint "root_joint" (
+        prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+    )
+    {
+        rel physics:body1 = </lower_cabinets_side_2/cabinet>
+        point3f physics:localPos0 = (0, 0, 0)
+    }
+
+    def Xform "left_door" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.01, 0.24850072, 0)
+        float3 physics:diagonalInertia = (0.13169657, 0.09058217, 0.041222405)
+        float physics:mass = 2
+        double3 xformOp:translate = (0.0073, -0.49350141424474764, 0.37)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "board" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/laminate>
+            double size = 1
+            float3 xformOp:scale = (0.018, 0.49700144, 0.737)
+            double3 xformOp:translate = (-0.009999999999999998, 0.24850071426502401, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "captured_front" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </lower_cabinets_side_2/materials/left_door_front>
+            normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "vertex"
+            )
+            point3f[] points = [(0, 0, -0.3685), (0, 0.49700144, -0.3685), (0, 0.49700144, 0.3685), (0, 0, 0.3685)]
+            texCoord2f[] primvars:st = [(0.0029999914, 0.002027027), (0.997, 0.002027027), (0.997, 0.99797297), (0.0029999914, 0.99797297)] (
+                interpolation = "vertex"
+            )
+        }
+    }
+
+    def PhysicsRevoluteJoint "left_door_hinge" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        float drive:angular:physics:damping = 0.08
+        float drive:angular:physics:stiffness = 0
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </lower_cabinets_side_2/cabinet>
+        rel physics:body1 = </lower_cabinets_side_2/left_door>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0.0073, -0.49350142, 0.37)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -90
+        float physics:upperLimit = 0
+    }
+
+    def Xform "right_door" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.01, -0.2435007, 0)
+        float3 physics:diagonalInertia = (0.13005656, 0.09058217, 0.039582394)
+        float physics:mass = 2
+        double3 xformOp:translate = (0.0065, 0.49350141424474764, 0.37)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "board" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </lower_cabinets_side_2/materials/laminate>
+            double size = 1
+            float3 xformOp:scale = (0.018, 0.4870014, 0.737)
+            double3 xformOp:translate = (-0.009999999999999998, -0.24350069997972362, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "captured_front" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </lower_cabinets_side_2/materials/right_door_front>
+            normal3f[] normals = [(1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0)] (
+                interpolation = "vertex"
+            )
+            point3f[] points = [(0, -0.4870014, -0.3685), (0, 0, -0.3685), (0, 0, 0.3685), (0, -0.4870014, 0.3685)]
+            texCoord2f[] primvars:st = [(0.0030612159, 0.002027027), (0.99693877, 0.002027027), (0.99693877, 0.99797297), (0.0030612159, 0.99797297)] (
+                interpolation = "vertex"
+            )
+        }
+    }
+
+    def PhysicsRevoluteJoint "right_door_hinge" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        float drive:angular:physics:damping = 0.08
+        float drive:angular:physics:stiffness = 0
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </lower_cabinets_side_2/cabinet>
+        rel physics:body1 = </lower_cabinets_side_2/right_door>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0.0065, 0.49350142, 0.37)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = 0
+        float physics:upperLimit = 90
+    }
+}
+

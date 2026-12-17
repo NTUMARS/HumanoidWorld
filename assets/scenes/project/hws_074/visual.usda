@@ -1,0 +1,23 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Scene"
+{
+    matrix4d xformOp:transform = ( (0.9999211888564674, -0.00002099291973373883, -0.012554506568004598, 0), (-0.00002099291973373883, 0.9999944081171874, -0.0033441431866798746, 0), (0.012554506568004598, 0.0033441431866798746, 0.999915596973655, 0), (0.014396118793793544, 0.003834693328497174, 1.170463482071397, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Scan" (
+        prepend references = @../../../../cache/human_world_scenes_a10/usd/074/scene.usd@</World/Scan>
+    )
+    {
+        over "Collisions" (
+            active = false
+        )
+        {
+        }
+    }
+}

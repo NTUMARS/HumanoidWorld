@@ -1,0 +1,1284 @@
+{
+ "summary": {
+  "tried": 55,
+  "feasible": 50,
+  "feasible_fraction": 0.909,
+  "first_draw_accepted": 46,
+  "first_draw_fraction": 0.836,
+  "min_object_distance_m": 1.0,
+  "reasons": {
+   "box placement: No non-overlapping alignment box placement for seed 2026111705: {'garbage_bin': 153, 'scan:/eai_room_001/obstacles/obstacle_1026': 56, 'scan:/eai_room_001/obstacles/obstacle_1027': 63, 'scan:/eai_room_001/obstacles/obstacle_1028': 79, 'scan:/eai_room_001/obstacles/obstacle_1029': 85, ": 1,
+   "box placement: No non-overlapping alignment box placement for seed 2026111714: {'scan:/eai_room_001/obstacles/obstacle_0960': 101, 'scan:/eai_room_001/obstacles/obstacle_0961': 129, 'scan:/eai_room_001/obstacles/obstacle_0962': 121, 'scan:/eai_room_001/obstacles/obstacle_0963': 122, 'scan:/eai_room_": 1,
+   "box placement: No non-overlapping alignment box placement for seed 2026111719: {'scan:/eai_room_001/obstacles/obstacle_0987': 63, 'scan:/eai_room_001/obstacles/obstacle_0988': 93, 'scan:/eai_room_001/obstacles/obstacle_1011': 88, 'scan:/eai_room_001/obstacles/obstacle_1031': 111, 'correction:east_wa": 1,
+   "box placement: No non-overlapping alignment box placement for seed 2026111749: {'garbage_bin': 153, 'correction:east_wall_behind_pedal_bin': 178, 'scan:/eai_room_001/obstacles/obstacle_0958': 16, 'scan:/eai_room_001/obstacles/obstacle_0959': 21, 'scan:/eai_room_001/obstacles/obstacle_0960': 28, 'sca": 1,
+   "box placement: No non-overlapping alignment box placement for seed 2026111750: {'scan:/eai_room_001/obstacles/obstacle_0988': 132, 'correction:east_wall_behind_pedal_bin': 172, 'garbage_bin': 171, 'scan:/eai_room_001/obstacles/obstacle_0958': 37, 'scan:/eai_room_001/obstacles/obstacle_0959': 43, 'sc": 1
+  }
+ },
+ "selected": [
+  2026111701,
+  2026111702,
+  2026111703,
+  2026111704,
+  2026111706,
+  2026111707,
+  2026111708,
+  2026111709,
+  2026111710,
+  2026111711,
+  2026111712,
+  2026111713,
+  2026111715,
+  2026111716,
+  2026111717,
+  2026111718,
+  2026111720,
+  2026111721,
+  2026111722,
+  2026111723,
+  2026111724,
+  2026111725,
+  2026111726,
+  2026111727,
+  2026111728,
+  2026111729,
+  2026111730,
+  2026111731,
+  2026111732,
+  2026111733,
+  2026111734,
+  2026111735,
+  2026111736,
+  2026111737,
+  2026111738,
+  2026111739,
+  2026111740,
+  2026111741,
+  2026111742,
+  2026111743,
+  2026111744,
+  2026111745,
+  2026111746,
+  2026111747,
+  2026111748,
+  2026111751,
+  2026111752,
+  2026111753,
+  2026111754,
+  2026111755
+ ],
+ "records": [
+  {
+   "seed": 2026111701,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.006,
+    -3.182
+   ],
+   "robot_yaw_deg": 162.02,
+   "trolley_xy": [
+    -3.782,
+    -2.604
+   ],
+   "robot_trolley_distance_m": 1.868,
+   "box_xy": [
+    -4.778,
+    -1.705
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111702,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.161,
+    -2.968
+   ],
+   "robot_yaw_deg": 153.88,
+   "trolley_xy": [
+    -3.333,
+    -2.378
+   ],
+   "robot_trolley_distance_m": 1.311,
+   "box_xy": [
+    -4.728,
+    -1.557
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111703,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.293,
+    -3.076
+   ],
+   "robot_yaw_deg": 165.97,
+   "trolley_xy": [
+    -3.412,
+    -2.757
+   ],
+   "robot_trolley_distance_m": 1.164,
+   "box_xy": [
+    -4.514,
+    -2.097
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111704,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.391,
+    -2.813
+   ],
+   "robot_yaw_deg": -166.38,
+   "trolley_xy": [
+    -3.909,
+    -3.173
+   ],
+   "robot_trolley_distance_m": 1.561,
+   "box_xy": [
+    -5.67,
+    -2.361
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111705,
+   "attempts": {
+    "attempts": 3,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 2
+    }
+   },
+   "feasible": false,
+   "reason": "box placement: No non-overlapping alignment box placement for seed 2026111705: {'garbage_bin': 153, 'scan:/eai_room_001/obstacles/obstacle_1026': 56, 'scan:/eai_room_001/obstacles/obstacle_1027': 63, 'scan:/eai_room_001/obstacles/obstacle_1028': 79, 'scan:/eai_room_001/obstacles/obstacle_1029': 85, "
+  },
+  {
+   "seed": 2026111706,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.127,
+    -2.444
+   ],
+   "robot_yaw_deg": -152.51,
+   "trolley_xy": [
+    -3.649,
+    -3.28
+   ],
+   "robot_trolley_distance_m": 1.736,
+   "box_xy": [
+    -5.457,
+    -2.43
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111707,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.204,
+    -2.469
+   ],
+   "robot_yaw_deg": -164.36,
+   "trolley_xy": [
+    -3.37,
+    -2.741
+   ],
+   "robot_trolley_distance_m": 1.197,
+   "box_xy": [
+    -4.621,
+    -1.837
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111708,
+   "attempts": {
+    "attempts": 2,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 1
+    }
+   },
+   "robot_xy": [
+    -2.487,
+    -2.766
+   ],
+   "robot_yaw_deg": -164.66,
+   "trolley_xy": [
+    -3.754,
+    -3.162
+   ],
+   "robot_trolley_distance_m": 1.328,
+   "box_xy": [
+    -4.915,
+    -2.488
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111709,
+   "attempts": {
+    "attempts": 2,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 1
+    }
+   },
+   "robot_xy": [
+    -2.059,
+    -2.829
+   ],
+   "robot_yaw_deg": -164.4,
+   "trolley_xy": [
+    -3.866,
+    -3.329
+   ],
+   "robot_trolley_distance_m": 1.874,
+   "box_xy": [
+    -5.194,
+    -2.543
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111710,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.264,
+    -3.04
+   ],
+   "robot_yaw_deg": -167.6,
+   "trolley_xy": [
+    -3.451,
+    -3.307
+   ],
+   "robot_trolley_distance_m": 1.217,
+   "box_xy": [
+    -5.148,
+    -2.477
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111711,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.016,
+    -2.815
+   ],
+   "robot_yaw_deg": -176.26,
+   "trolley_xy": [
+    -3.273,
+    -2.943
+   ],
+   "robot_trolley_distance_m": 1.263,
+   "box_xy": [
+    -4.378,
+    -2.17
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111712,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.108,
+    -2.408
+   ],
+   "robot_yaw_deg": -139.64,
+   "trolley_xy": [
+    -3.029,
+    -3.22
+   ],
+   "robot_trolley_distance_m": 1.228,
+   "box_xy": [
+    -4.453,
+    -2.472
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111713,
+   "attempts": {
+    "attempts": 2,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 1
+    }
+   },
+   "robot_xy": [
+    -2.449,
+    -2.663
+   ],
+   "robot_yaw_deg": -170.92,
+   "trolley_xy": [
+    -3.904,
+    -2.954
+   ],
+   "robot_trolley_distance_m": 1.485,
+   "box_xy": [
+    -5.017,
+    -2.323
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111714,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "feasible": false,
+   "reason": "box placement: No non-overlapping alignment box placement for seed 2026111714: {'scan:/eai_room_001/obstacles/obstacle_0960': 101, 'scan:/eai_room_001/obstacles/obstacle_0961': 129, 'scan:/eai_room_001/obstacles/obstacle_0962': 121, 'scan:/eai_room_001/obstacles/obstacle_0963': 122, 'scan:/eai_room_"
+  },
+  {
+   "seed": 2026111715,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.045,
+    -2.568
+   ],
+   "robot_yaw_deg": -154.12,
+   "trolley_xy": [
+    -3.28,
+    -3.241
+   ],
+   "robot_trolley_distance_m": 1.407,
+   "box_xy": [
+    -5.257,
+    -2.443
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111716,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.18,
+    -3.258
+   ],
+   "robot_yaw_deg": 155.99,
+   "trolley_xy": [
+    -3.771,
+    -2.629
+   ],
+   "robot_trolley_distance_m": 1.71,
+   "box_xy": [
+    -4.779,
+    -1.928
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111717,
+   "attempts": {
+    "attempts": 2,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 1
+    }
+   },
+   "robot_xy": [
+    -2.351,
+    -2.913
+   ],
+   "robot_yaw_deg": 152.65,
+   "trolley_xy": [
+    -3.53,
+    -2.378
+   ],
+   "robot_trolley_distance_m": 1.295,
+   "box_xy": [
+    -4.714,
+    -1.611
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111718,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.275,
+    -3.035
+   ],
+   "robot_yaw_deg": -176.61,
+   "trolley_xy": [
+    -3.767,
+    -3.093
+   ],
+   "robot_trolley_distance_m": 1.493,
+   "box_xy": [
+    -4.938,
+    -2.318
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111719,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "feasible": false,
+   "reason": "box placement: No non-overlapping alignment box placement for seed 2026111719: {'scan:/eai_room_001/obstacles/obstacle_0987': 63, 'scan:/eai_room_001/obstacles/obstacle_0988': 93, 'scan:/eai_room_001/obstacles/obstacle_1011': 88, 'scan:/eai_room_001/obstacles/obstacle_1031': 111, 'correction:east_wa"
+  },
+  {
+   "seed": 2026111720,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.001,
+    -3.179
+   ],
+   "robot_yaw_deg": 159.07,
+   "trolley_xy": [
+    -3.599,
+    -2.598
+   ],
+   "robot_trolley_distance_m": 1.701,
+   "box_xy": [
+    -4.761,
+    -1.775
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111721,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.349,
+    -3.001
+   ],
+   "robot_yaw_deg": 161.41,
+   "trolley_xy": [
+    -3.974,
+    -2.442
+   ],
+   "robot_trolley_distance_m": 1.719,
+   "box_xy": [
+    -4.993,
+    -1.597
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111722,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.037,
+    -2.394
+   ],
+   "robot_yaw_deg": -151.7,
+   "trolley_xy": [
+    -3.324,
+    -3.038
+   ],
+   "robot_trolley_distance_m": 1.439,
+   "box_xy": [
+    -4.607,
+    -2.237
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111723,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.184,
+    -2.702
+   ],
+   "robot_yaw_deg": -161.33,
+   "trolley_xy": [
+    -3.589,
+    -3.124
+   ],
+   "robot_trolley_distance_m": 1.467,
+   "box_xy": [
+    -4.598,
+    -2.326
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111724,
+   "attempts": {
+    "attempts": 2,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 1
+    }
+   },
+   "robot_xy": [
+    -2.153,
+    -2.644
+   ],
+   "robot_yaw_deg": -154.19,
+   "trolley_xy": [
+    -3.301,
+    -3.142
+   ],
+   "robot_trolley_distance_m": 1.251,
+   "box_xy": [
+    -5.227,
+    -2.36
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111725,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.056,
+    -2.639
+   ],
+   "robot_yaw_deg": -168.08,
+   "trolley_xy": [
+    -3.446,
+    -3.006
+   ],
+   "robot_trolley_distance_m": 1.438,
+   "box_xy": [
+    -4.766,
+    -2.243
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111726,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.172,
+    -3.095
+   ],
+   "robot_yaw_deg": 155.24,
+   "trolley_xy": [
+    -3.618,
+    -2.466
+   ],
+   "robot_trolley_distance_m": 1.578,
+   "box_xy": [
+    -4.625,
+    -1.767
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111727,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.012,
+    -3.237
+   ],
+   "robot_yaw_deg": 167.38,
+   "trolley_xy": [
+    -3.551,
+    -2.892
+   ],
+   "robot_trolley_distance_m": 1.577,
+   "box_xy": [
+    -4.578,
+    -2.007
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111728,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.131,
+    -3.291
+   ],
+   "robot_yaw_deg": -180.0,
+   "trolley_xy": [
+    -3.34,
+    -3.304
+   ],
+   "robot_trolley_distance_m": 1.209,
+   "box_xy": [
+    -5.334,
+    -2.556
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111729,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.241,
+    -2.456
+   ],
+   "robot_yaw_deg": 177.55,
+   "trolley_xy": [
+    -3.5,
+    -2.376
+   ],
+   "robot_trolley_distance_m": 1.261,
+   "box_xy": [
+    -4.61,
+    -1.639
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111730,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.153,
+    -2.671
+   ],
+   "robot_yaw_deg": -174.7,
+   "trolley_xy": [
+    -3.424,
+    -2.811
+   ],
+   "robot_trolley_distance_m": 1.278,
+   "box_xy": [
+    -4.754,
+    -1.931
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111731,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.123,
+    -3.238
+   ],
+   "robot_yaw_deg": 152.43,
+   "trolley_xy": [
+    -3.774,
+    -2.386
+   ],
+   "robot_trolley_distance_m": 1.858,
+   "box_xy": [
+    -4.776,
+    -1.496
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111732,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.374,
+    -3.02
+   ],
+   "robot_yaw_deg": -177.39,
+   "trolley_xy": [
+    -3.694,
+    -3.138
+   ],
+   "robot_trolley_distance_m": 1.326,
+   "box_xy": [
+    -5.581,
+    -2.406
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111733,
+   "attempts": {
+    "attempts": 2,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 1
+    }
+   },
+   "robot_xy": [
+    -2.329,
+    -2.514
+   ],
+   "robot_yaw_deg": -154.93,
+   "trolley_xy": [
+    -3.564,
+    -3.138
+   ],
+   "robot_trolley_distance_m": 1.383,
+   "box_xy": [
+    -4.747,
+    -2.359
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111734,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.006,
+    -2.918
+   ],
+   "robot_yaw_deg": -171.65,
+   "trolley_xy": [
+    -3.731,
+    -3.236
+   ],
+   "robot_trolley_distance_m": 1.754,
+   "box_xy": [
+    -4.868,
+    -2.509
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111735,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.028,
+    -2.638
+   ],
+   "robot_yaw_deg": 173.58,
+   "trolley_xy": [
+    -3.585,
+    -2.479
+   ],
+   "robot_trolley_distance_m": 1.565,
+   "box_xy": [
+    -4.771,
+    -1.823
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111736,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.013,
+    -2.815
+   ],
+   "robot_yaw_deg": 182.63,
+   "trolley_xy": [
+    -3.611,
+    -2.812
+   ],
+   "robot_trolley_distance_m": 1.599,
+   "box_xy": [
+    -4.696,
+    -1.951
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111737,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.033,
+    -2.435
+   ],
+   "robot_yaw_deg": -160.6,
+   "trolley_xy": [
+    -3.856,
+    -3.06
+   ],
+   "robot_trolley_distance_m": 1.927,
+   "box_xy": [
+    -5.389,
+    -2.351
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111738,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.051,
+    -2.457
+   ],
+   "robot_yaw_deg": -162.84,
+   "trolley_xy": [
+    -3.65,
+    -3.011
+   ],
+   "robot_trolley_distance_m": 1.692,
+   "box_xy": [
+    -5.045,
+    -2.404
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111739,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.04,
+    -2.958
+   ],
+   "robot_yaw_deg": -179.73,
+   "trolley_xy": [
+    -3.926,
+    -3.016
+   ],
+   "robot_trolley_distance_m": 1.887,
+   "box_xy": [
+    -5.492,
+    -2.365
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111740,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.144,
+    -2.495
+   ],
+   "robot_yaw_deg": -166.01,
+   "trolley_xy": [
+    -3.502,
+    -2.827
+   ],
+   "robot_trolley_distance_m": 1.398,
+   "box_xy": [
+    -4.599,
+    -1.992
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111741,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.165,
+    -3.044
+   ],
+   "robot_yaw_deg": -174.12,
+   "trolley_xy": [
+    -3.388,
+    -3.123
+   ],
+   "robot_trolley_distance_m": 1.225,
+   "box_xy": [
+    -5.17,
+    -2.392
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111742,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.076,
+    -3.177
+   ],
+   "robot_yaw_deg": -175.38,
+   "trolley_xy": [
+    -3.598,
+    -3.268
+   ],
+   "robot_trolley_distance_m": 1.525,
+   "box_xy": [
+    -5.428,
+    -2.42
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111743,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.057,
+    -3.294
+   ],
+   "robot_yaw_deg": 135.51,
+   "trolley_xy": [
+    -3.04,
+    -2.36
+   ],
+   "robot_trolley_distance_m": 1.356,
+   "box_xy": [
+    -4.801,
+    -1.567
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111744,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.146,
+    -2.436
+   ],
+   "robot_yaw_deg": -146.88,
+   "trolley_xy": [
+    -3.436,
+    -3.299
+   ],
+   "robot_trolley_distance_m": 1.552,
+   "box_xy": [
+    -4.933,
+    -2.467
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111745,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.076,
+    -2.542
+   ],
+   "robot_yaw_deg": -153.97,
+   "trolley_xy": [
+    -3.404,
+    -3.122
+   ],
+   "robot_trolley_distance_m": 1.449,
+   "box_xy": [
+    -5.217,
+    -2.44
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111746,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.022,
+    -3.042
+   ],
+   "robot_yaw_deg": 162.04,
+   "trolley_xy": [
+    -3.104,
+    -2.748
+   ],
+   "robot_trolley_distance_m": 1.121,
+   "box_xy": [
+    -4.252,
+    -2.082
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111747,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.371,
+    -2.74
+   ],
+   "robot_yaw_deg": -175.95,
+   "trolley_xy": [
+    -3.424,
+    -2.799
+   ],
+   "robot_trolley_distance_m": 1.055,
+   "box_xy": [
+    -4.533,
+    -1.956
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111748,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.122,
+    -2.469
+   ],
+   "robot_yaw_deg": -167.98,
+   "trolley_xy": [
+    -3.175,
+    -2.741
+   ],
+   "robot_trolley_distance_m": 1.087,
+   "box_xy": [
+    -4.649,
+    -2.055
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111749,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "feasible": false,
+   "reason": "box placement: No non-overlapping alignment box placement for seed 2026111749: {'garbage_bin': 153, 'correction:east_wall_behind_pedal_bin': 178, 'scan:/eai_room_001/obstacles/obstacle_0958': 16, 'scan:/eai_room_001/obstacles/obstacle_0959': 21, 'scan:/eai_room_001/obstacles/obstacle_0960': 28, 'sca"
+  },
+  {
+   "seed": 2026111750,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "feasible": false,
+   "reason": "box placement: No non-overlapping alignment box placement for seed 2026111750: {'scan:/eai_room_001/obstacles/obstacle_0988': 132, 'correction:east_wall_behind_pedal_bin': 172, 'garbage_bin': 171, 'scan:/eai_room_001/obstacles/obstacle_0958': 37, 'scan:/eai_room_001/obstacles/obstacle_0959': 43, 'sc"
+  },
+  {
+   "seed": 2026111751,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.267,
+    -2.788
+   ],
+   "robot_yaw_deg": -174.1,
+   "trolley_xy": [
+    -3.981,
+    -2.953
+   ],
+   "robot_trolley_distance_m": 1.721,
+   "box_xy": [
+    -5.8,
+    -2.32
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111752,
+   "attempts": {
+    "attempts": 2,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 1
+    }
+   },
+   "robot_xy": [
+    -2.295,
+    -3.138
+   ],
+   "robot_yaw_deg": 175.55,
+   "trolley_xy": [
+    -3.814,
+    -3.065
+   ],
+   "robot_trolley_distance_m": 1.521,
+   "box_xy": [
+    -5.374,
+    -2.384
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111753,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.291,
+    -3.235
+   ],
+   "robot_yaw_deg": 148.87,
+   "trolley_xy": [
+    -3.71,
+    -2.38
+   ],
+   "robot_trolley_distance_m": 1.656,
+   "box_xy": [
+    -4.755,
+    -1.543
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111754,
+   "attempts": {
+    "attempts": 3,
+    "rejections": {
+     "robot start closer than min_object_distance_m to trolley": 2
+    }
+   },
+   "robot_xy": [
+    -2.341,
+    -2.506
+   ],
+   "robot_yaw_deg": -146.17,
+   "trolley_xy": [
+    -3.633,
+    -3.309
+   ],
+   "robot_trolley_distance_m": 1.521,
+   "box_xy": [
+    -4.667,
+    -2.533
+   ],
+   "overlaps": {},
+   "feasible": true
+  },
+  {
+   "seed": 2026111755,
+   "attempts": {
+    "attempts": 1,
+    "rejections": {}
+   },
+   "robot_xy": [
+    -2.274,
+    -3.216
+   ],
+   "robot_yaw_deg": 146.81,
+   "trolley_xy": [
+    -3.68,
+    -2.383
+   ],
+   "robot_trolley_distance_m": 1.634,
+   "box_xy": [
+    -4.842,
+    -1.562
+   ],
+   "overlaps": {},
+   "feasible": true
+  }
+ ]
+}

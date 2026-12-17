@@ -1,0 +1,94 @@
+{
+  "id": "scene:project:kosmo_a10_002",
+  "type": "scene",
+  "source": "humanoid-benchmark/kosmo_assets environments/11_002_industrial_equipment_room@dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "status": "a10_cross_scene_kosmo",
+  "files": {
+    "visual_usd": "assets/scenes/project/kosmo_a10_002/visual.usda",
+    "collision_usd": "assets/scenes/project/kosmo_a10_002/collision.usda"
+  },
+  "coordinate_policy": "Kosmo Z-up capture frame, floor under the lane levelled onto z=0 (capture_to_scene)",
+  "collision_floor": {
+    "bounds_xy_m": [
+      -17.29,
+      -10.68,
+      2.31,
+      6.32
+    ],
+    "top_z_source_units": 0.0,
+    "friction": 0.7,
+    "restitution": 0.0
+  },
+  "source_revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "capture_to_z_up": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.220446049250313e-16,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      2.220446049250313e-16,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "floor_z_capture": -1.457546664369894,
+  "capture_to_scene": [
+    [
+      0.9999564026781859,
+      -1.8251452749124946e-05,
+      0.009337687603820905,
+      0.0
+    ],
+    [
+      -1.8251452749124946e-05,
+      0.9999923592662671,
+      0.003909101683200861,
+      0.0
+    ],
+    [
+      -0.009337687603820905,
+      -0.003909101683200861,
+      0.9999487619444528,
+      0.0
+    ],
+    [
+      -0.013839780377463029,
+      -0.005793844371763335,
+      1.5283170966191428,
+      1.0
+    ]
+  ],
+  "floor_fit": {
+    "z_ax_by_c": [
+      -0.0093381660732938,
+      -0.003909301988233671,
+      -1.5283954086279972
+    ],
+    "tilt_deg": 0.5800104318808498,
+    "lane_floor_splats": 33878,
+    "residual_quantiles_m": [
+      -0.0020764276795029015,
+      -0.00030142142716527154,
+      0.008781156714787486
+    ]
+  },
+  "splat_chunks": 37,
+  "limitations": [
+    "Static boxes from splat centres; overhangs are solid; evaluation only."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "articulated:project:workshop_nail_board_002",
+  "type": "articulated",
+  "source": "Project-authored plywood block (Poly Haven \"Plywood\" 1k PBR, CC0) with a steel round wire nail (head 9 mm, shank 3.3 mm, 65 mm long)",
+  "license_status": "Project-authored geometry; CC0 texture",
+  "status": "built_not_fixture_or_robot_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/workshop_nail_board_002/nail_board.usda",
+    "builder": "assets/objects/project/polyhaven_cross_pein_hammer_001/build_usd.py"
+  },
+  "body_names": [
+    "board",
+    "nail"
+  ],
+  "joint_names": [
+    "nail_slide"
+  ],
+  "geometry": {
+    "board_size_m": [
+      0.14,
+      0.1,
+      0.045
+    ],
+    "board_top_m": 0.045,
+    "nail_head_radius_m": 0.0045,
+    "nail_head_height_m": 0.0025,
+    "nail_length_m": 0.065,
+    "nail_shank_radius_m": 0.00165,
+    "nail_frame": "origin at the head top centre",
+    "start_head_above_board_m": 0.035,
+    "travel_m": 0.031,
+    "end_head_above_board_m": 0.004
+  },
+  "joint": {
+    "name": "nail_slide",
+    "type": "prismatic",
+    "axis": "board +Z",
+    "range_m": [
+      -0.031,
+      0.0
+    ],
+    "drive": {
+      "stiffness_n_m": 20000.0,
+      "damping_n_s_m": 5.0,
+      "armature_kg": 0.1,
+      "target_m": 0.0
+    },
+    "ratchet": {
+      "slip_force_n": 10.0,
+      "direction": -1.0,
+      "applied_by": "experiment config ratchet_joints (engine.ratchet_joint)"
+    },
+    "model": "Stick-slip as workshop_nail_board_001 (see it)."
+  },
+  "physics": {
+    "board_mass_kg": 0.35,
+    "nail_mass_kg": 0.05,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "condim": 4,
+    "priority": 1
+  },
+  "limitations": [
+    "The nail is 50 g (real: about 5 g) for stable 2 ms contact steps; only its head collides."
+  ]
+}

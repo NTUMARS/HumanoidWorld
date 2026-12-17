@@ -1,0 +1,38 @@
+{
+  "id": "articulated:junpeng:garbage_bin",
+  "type": "articulated",
+  "source": "g1_kitchen pedal bin; visual and four STL meshes share the original imported kitchen bin geometry",
+  "source_url": "local:g1_kitchen/assets/bundles/g1_kitchen_001/scene_template.xml",
+  "license_status": "CC-BY-4.0",
+  "status": "mechanism_validated",
+  "revision": "b4_bottom_support_2026_10_02",
+  "sha256": {
+    "physics_mjcf": "8e5e7155ace471640176126633149d5afaf8f4281f8b6fabbc913c37c8319340",
+    "visual_usd": "f704d4a74693bc02a858303058ac5a8d2c1033e369a6b85f383038e1c64d59da"
+  },
+  "files": {
+    "physics_mjcf": "assets/articulated/junpeng/garbage_bin/physics/garbage_bin.xml",
+    "visual_usd": "assets/articulated/junpeng/garbage_bin/visual/garbage_bin.usda",
+    "mechanism_check": "assets/articulated/junpeng/garbage_bin/check_mechanism.py",
+    "readme": "assets/articulated/junpeng/garbage_bin/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "interaction": {
+    "root_mode": "fixed",
+    "pedal_joint": "pedal_hinge",
+    "cover_joint": "cover_hinge",
+    "pedal_range_deg": [0, 30],
+    "cover_range_deg": [0, 100],
+    "linkage_ratio": 3.3333333333333335,
+    "release": "Passive lid spring and hinge damping close the lid after pedal force is removed"
+  },
+  "validation": {
+    "mujoco_press_release": "passed_with_downward_pedal_force",
+    "newton_import": "passed_fixed_base_two_hinges",
+    "bottom_support": "mujoco_sphere_inside_positive_outside_negative; soft_paper_landing_pending",
+    "robot_foot_contact": "home_001_debug_fixed_start_5_of_5_final_standing_2026_10_01; arrival_tolerance_not_validated"
+  }
+}

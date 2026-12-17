@@ -1,0 +1,121 @@
+#usda 1.0
+(
+    defaultPrim = "HammerRest"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "HammerRest" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    point3f physics:centerOfMass = (0, 0, 0.0165)
+    float3 physics:diagonalInertia = (0.0001, 0.0001, 0.0001)
+    float physics:mass = 0.06
+
+    def "materials"
+    {
+        def Material "plywood"
+        {
+            token outputs:surface.connect = </HammerRest/materials/plywood/surface.outputs:surface>
+
+            def Shader "surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </HammerRest/materials/plywood/diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </HammerRest/materials/plywood/normal.outputs:rgb>
+                float inputs:roughness.connect = </HammerRest/materials/plywood/roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "st"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./../../../bundles/poly_haven/plywood/plywood_diff_1k.jpg@
+                float2 inputs:st.connect = </HammerRest/materials/plywood/st.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./../../../bundles/poly_haven/plywood/plywood_rough_1k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </HammerRest/materials/plywood/st.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @./../../../bundles/poly_haven/plywood/plywood_nor_gl_1k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </HammerRest/materials/plywood/st.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+    }
+
+    def "physics_materials"
+    {
+        def Material "plywood" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom float newton:torsionalFriction = 0.01
+            float physics:dynamicFriction = 0.8
+            float physics:restitution = 0
+            float physics:staticFriction = 0.8
+        }
+    }
+
+    def "visual"
+    {
+        def Mesh "block" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.025, -0.015, 0), (0.025, 0.015, 0.033)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+            rel material:binding = </HammerRest/materials/plywood>
+            point3f[] points = [(-0.025, -0.015, 0.033), (0.025, -0.015, 0.033), (0.025, 0.015, 0.033), (-0.025, 0.015, 0.033), (-0.025, 0.015, 0), (0.025, 0.015, 0), (0.025, -0.015, 0), (-0.025, -0.015, 0), (-0.025, -0.015, 0), (0.025, -0.015, 0), (0.025, -0.015, 0.033), (-0.025, -0.015, 0.033), (0.025, 0.015, 0), (-0.025, 0.015, 0), (-0.025, 0.015, 0.033), (0.025, 0.015, 0.033), (-0.025, 0.015, 0), (-0.025, -0.015, 0), (-0.025, -0.015, 0.033), (-0.025, 0.015, 0.033), (0.025, -0.015, 0), (0.025, 0.015, 0), (0.025, 0.015, 0.033), (0.025, -0.015, 0.033)]
+            texCoord2f[] primvars:st = [(0, 0), (0.2, 0), (0.2, 0.12), (0, 0.12), (0, 0), (0.2, 0), (0.2, 0.12), (0, 0.12), (0, 0), (0.2, 0), (0.2, 0.132), (0, 0.132), (0, 0), (0.2, 0), (0.2, 0.132), (0, 0.132), (0, 0), (0.12, 0), (0.12, 0.132), (0, 0.132), (0, 0), (0.12, 0), (0.12, 0.132), (0, 0.132)] (
+                interpolation = "faceVarying"
+            )
+            uniform token subdivisionScheme = "none"
+        }
+    }
+
+    def "collision"
+    {
+        def Cube "block" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </HammerRest/physics_materials/plywood> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            uniform token purpose = "guide"
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.03, 0.033)
+            double3 xformOp:translate = (0, 0, 0.0165)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

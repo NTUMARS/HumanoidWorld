@@ -1,0 +1,60 @@
+# H2 + Sharpa bottle-cap demonstrations with small placement randomization (100 demos, success first, then render and
+# tactile; small ranges; 300 attempts at most; table contact recorded, not a gate).
+# Read by evaluation/runners/h2_sharpa_collect.py only. The expert is the CaP scripted plan of task package
+# unscrew_bottle_cap (skill set 0.9, baseline realtime 16 = discussion demo 04), run through
+# CaP-Dex-System-h2-sharpa/scripts/run_scripted_rollout.py with CAPDEX_H2_LAYOUT; the session recording is taken
+# from the episode's evidence.zip (h2_session/).
+schema_version: 1
+name: h2_unscrew_bottle_cap_r1
+kind: h2_sharpa_bottle_cap_collection
+task: h2_unscrew_bottle_cap
+robot: h2_sharpa
+episode_num: 100
+seed_start: 0
+max_attempts: 300
+randomization:
+  levels: []
+experiment_config: configs/examples/h2_sonic_sharpa_ceramic_studio_bottle_cap.json
+driver: CaP-Dex-System-h2-sharpa/scripts/run_scripted_rollout.py
+capdex_task_spec: configs/tasks/unscrew_bottle_cap.yaml
+instruction: >-
+  Facing the worktable, grasp the glaze bottle with the left hand in a fist and lift it, then unscrew the cap with the
+  right hand's five fingers and lift it off.
+layout:
+  # Offsets from the registered placement (bottle and cap at (-0.33, 0.42), spawn (-0.55, 0.89) facing south: the
+  # bottle 0.47 m ahead and 0.22 m left of the pelvis). The right claw is near its reach limit on the cap (handoff
+  # section 21), so round 1 moves the bottle by at most 1.5 cm and the robot by 1 cm along the table edge.
+  bottle:
+    dx_m: [-0.015, 0.015]
+    dy_m: [-0.015, 0.015]
+  robot:
+    dx_m: [-0.01, 0.01]
+    dyaw_deg: [-2.0, 2.0]
+    bottle_forward_m: [0.44, 0.50]
+    bottle_left_m: [0.19, 0.25]
+  max_draws: 200
+render:
+  fps: 30
+  resolution: [640, 480]
+  cameras: [head, chest, wrist, third_person]
+  start_s: null
+  failed: true                  # also render failed attempts (after the accepted ones) for review
+qa:
+  prop_tolerance_m: 0.005
+  movable_objects: [bottle, cap]
+  min_pelvis_z_m: 0.6
+  max_lag_ms: 20.0
+  defect_contact_force_n: 2.0
+realtime:
+  # Batches can run at the same time. Each
+  # realtime session gets its own GPU, its own physical cores (worker and TRACE runtime pinned; the SMT siblings
+  # +32 stay free) and its own loopback DDS domain; renders run on GPU 2 off those cores.
+  gpu: 0
+  sim_cpu: 16
+  runtime_cpu: 17
+  dds_domain: 228
+  render_gpu: 2
+  render_cpus: "0-7,32-39"     # 8 physical cores: wider render masks pushed other jobs onto the SMT
+                               # siblings of the realtime cores and the sessions overran
+  attempt_timeout_s: 600
+  prune_rejected: false         # failed attempts are kept whole under failed/

@@ -1,0 +1,49 @@
+#usda 1.0
+(
+    defaultPrim = "Parcel"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Parcel" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    point3f physics:centerOfMass = (0, 0, 0.22)
+    float physics:mass = 0.6
+
+    def Xform "Visual"
+    {
+        matrix4d xformOp:transform = ( (0.8268229681349435, 0, 0, 0), (0, 0.7753885139458198, 0, 0), (0, 0, 1.2873041837527432, 0), (-0.0008319007401382852, 0.025472677548748712, 0.008696941029166728, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def "Source" (
+            prepend references = @../sculpture_parcel_001/source/cardboard_box_01_2k.usdc@
+        )
+        {
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        custom rel material:binding:physics = </Parcel/ContactMaterial>
+        uniform token purpose = "guide"
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (0.32, 0.4, 0.44)
+        double3 xformOp:translate = (0, 0, 0.22)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Material "ContactMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 1.2
+        float physics:restitution = 0
+        float physics:staticFriction = 1.2
+    }
+}
+

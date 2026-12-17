@@ -1,0 +1,17 @@
+# A5 carton onto the trolley. Base room factory_equipment_room_001 = kosmo 11_002 (same capture as task-scenes 002, splats identical).
+id: a5
+robot: g1
+task_config: configs/tasks/box_to_trolley_v2_factory.yaml
+scene: factory_equipment_room_001
+assets: [runtime_g1, task:box_to_trolley_v2, rooms:a5_base, rooms:a5_e, objects:hanging_clothes]
+runner: {kind: task_dr, suite: a5_box_trolley}
+budget_s: 75
+reference_policy: ACT/a5v2t_b512_s8000
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data for training (evaluation/train.py --task a5); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/a5-box-to-trolley
+  revision: 06550fc2
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act, steps: 8000, batch_size: 512, seed: 0}
+  note: "the baseline trained on a three-factor stall-trimmed copy (trim3f)"

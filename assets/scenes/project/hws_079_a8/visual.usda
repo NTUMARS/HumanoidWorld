@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @splat_cleanup.usdc@,
+        @table_patch.usda@
+    ]
+)
+def Xform "Scene" (
+    doc = "Room 079 with the A8 dining table patch and splat mask. The leveled room and task collision stay in the original A8 frame."
+)
+{
+    matrix4d xformOp:transform = ((0.999633113, -0.000138693, 0.027085411, 0.000000000), (-0.000138693, 0.999947570, 0.010239020, 0.000000000), (-0.027085411, -0.010239020, 0.999580684, 0.000000000), (-0.039186542, -0.014813576, 1.446170046, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+    def Xform "Align" (
+        doc = "HF task-scenes scenes_clean/079 onto the raw 079 frame of this scene (its collision): ICP of the dining room splats, yaw -2.232 deg, tilt 0.872 deg, shift [-6.685, 0.953, 0.18] m, nn median 1.2 cm (A8 2026-12-09)"
+    )
+    {
+        matrix4d xformOp:transform = ((0.999131221, -0.038943015, -0.014840654, 0.000000000), (0.038996576, 0.999233773, 0.003336862, 0.000000000), (0.014699336, -0.003912697, 0.999884303, 0.000000000), (-6.663271502, 0.947641691, 0.180056184, 1.000000000))
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    def Xform "Scan" (
+        doc = "Convert negative Y up to Z up. The released splat_cleanup.usdc already registers all 44 scan chunks. Keep Scan free of any additional translation."
+        prepend references = @../../../external/kosmo_assets/environments/03_079_residential_interior/gaussian.usdz@</World/Gaussians>
+    )
+    {
+        matrix4d xformOp:transform = ((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+}

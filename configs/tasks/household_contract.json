@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "household_manipulation_v1",
+  "readiness": "definition_only",
+  "observation_privilege": "privileged",
+  "empty_hand_walking": "Both empty hands remain open; a holding hand retains its object.",
+  "grasp_sequence": [
+    {
+      "phase": "dock",
+      "requirement": "Reach a screened manipulation stance and stop; verify measured base pose, heading and settled motion."
+    },
+    {
+      "phase": "open_hand",
+      "requirement": "Open each grasping hand at a clear staging pose; verify actual finger and thumb state and usable aperture."
+    },
+    {
+      "phase": "orient_hand",
+      "requirement": "Orient each grasping hand before approach; verify measured orientation and finger and thumb clearance using the corresponding hand geometry."
+    },
+    {
+      "phase": "approach_object",
+      "requirement": "Approach with the hand open and oriented using current privileged object and hand geometry; confirm the object lies within the intended thumb-finger enclosure at the planned depth."
+    },
+    {
+      "phase": "settle_hand",
+      "requirement": "Stop approach motion and verify stable hand and object poses and confirmed enclosure before closing."
+    },
+    {
+      "phase": "close_hand",
+      "requirement": "Close only after confirmed enclosure; verify opposing contacts and the intended grasp distribution. Wrist-position error or first contact cannot substitute for enclosure."
+    },
+    {
+      "phase": "lift_check",
+      "requirement": "Lift slightly and hold; verify source-support separation, retained grasp and bounded relative translation and rotation before transport."
+    }
+  ],
+  "abort_conditions": [
+    "Actual opening, orientation, enclosure or closure-contact verification fails.",
+    "Unintended contact displaces the object or violates clearance.",
+    "Grasp retention, support or whole-body balance is lost."
+  ],
+  "final_state_review": "Recheck all required placements, releases, fixture states and robot balance from the current measured state after the last stage.",
+  "evidence_requirements": [
+    "Record current object, wrist, finger, support and contact geometry with explicit coordinate frames.",
+    "Record ordered skill phases and measured gates with synchronized video.",
+    "Retain failed and incomplete episodes; configuration validation is not physical task success."
+  ],
+  "automatic_evaluation_status": "requires_scene_evidence",
+  "checker_defaults": {
+    "revision": "household_v1",
+    "calibration_status": "provisional_requires_positive_and_negative_trajectories",
+    "max_sample_gap_s": 0.05,
+    "dwell_s": {
+      "pick": 0.3,
+      "carry": 0.3,
+      "open": 0.3,
+      "close": 0.3,
+      "press_pedal": 0.3,
+      "release_pedal": 0.3,
+      "place": 1.0,
+      "insert": 0.5
+    },
+    "final_dwell_s": 1.0,
+    "lift_clearance_m": 0.03,
+    "linear_speed_m_s": 0.03,
+    "angular_speed_rad_s": 0.15,
+    "base_speed_m_s": 0.1,
+    "relative_translation_m": 0.02,
+    "relative_rotation_rad": 0.15,
+    "minimum_contact_force_n": 1e-06,
+    "robot_min_height_m": 0.3,
+    "robot_max_tilt_rad": 0.7
+  }
+}

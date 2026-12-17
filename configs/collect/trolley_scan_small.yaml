@@ -1,0 +1,21 @@
+# Candidates require trolley-specific state screening and visual review before qualification.
+schema_version: 1
+name: trolley_scan_small
+episode_num: 150
+seed_start: 10000
+max_attempts: null
+randomization:
+  levels: [L1, L3]
+physics:
+  cuda_graph: true
+render: false
+qa:
+  # The trolley task additionally enforces exactly zero unrelated-prop displacement/rotation.
+  prop_tolerance_m: 0.005
+  min_pelvis_z_m: 0.6
+render_views:
+  views: [ego_view, chest]
+  size: [640, 480]
+  fps: 30
+export:
+  schema: lerobot_g1_inspire_v21.json

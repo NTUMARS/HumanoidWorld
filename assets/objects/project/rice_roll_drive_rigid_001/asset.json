@@ -1,0 +1,58 @@
+{
+  "id": "object:project:rice_roll_drive_rigid_001",
+  "type": "object",
+  "source": "Flat-base rigid derivative of the owner's registered original Drive wrapped rice roll object:project:rice_roll_drive_001; original visual mesh and textures referenced unchanged",
+  "source_sha256": "8274a8c0acaf97704d418df2806838c277b4ab89e30c55a41bdef32aeed84c3d",
+  "license": "CC-BY-4.0; TextureCan Others0016 coat-normal details: CC0",
+  "license_status": "CC-BY-4.0",
+  "status": "registered_flat_base_rigid_cpu_and_newton_gpu_support_push_checked_robot_grasp_not_validated",
+  "derived_from": "object:project:rice_roll_drive_001",
+  "files": {
+    "newton_usd": "assets/objects/project/rice_roll_drive_rigid_001/rice_roll_rigid.usdc",
+    "visual_usd": "assets/objects/project/rice_roll_drive_001/visual/rice_roll_visual.usdc",
+    "source_visual_arrays": "assets/bundles/user/rice_roll_001/teammate_package_20261029/asset/newton/visual.npz",
+    "source_physics_parameters": "assets/bundles/user/rice_roll_001/teammate_package_20261029/asset/newton/physics.json",
+    "source_archive": "assets/bundles/user/rice_roll_001/rice_roll_original.zip",
+    "source_provenance": "assets/bundles/user/rice_roll_001/provenance.json",
+    "builder": "assets/objects/project/rice_roll_drive_rigid_001/build_usd.py",
+    "build_report": "assets/objects/project/rice_roll_drive_rigid_001/build_report.json",
+    "readme": "assets/objects/project/rice_roll_drive_rigid_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "Original source frame: bottom center; local Z is long axis"
+  },
+  "geometry": {
+    "size_xyz_m": [0.0604, 0.0571, 0.1031],
+    "collision_vertex_count": 96,
+    "collision_triangle_count": 188,
+    "support_plane_count": 50,
+    "visual_vertex_count": 7351,
+    "visual_triangle_count": 14080,
+    "flat_support_patch_size_m": [0.026411088183522245, 0.06854830402880904],
+    "flat_support_patch_local_normal": [0.0, 1.0, 0.0],
+    "sampled_collision_expansion_max_m": 0.003696945299555767
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.19379128203489415,
+    "friction": {"static": 0.5, "dynamic": 0.5, "restitution": 0.0},
+    "collision": "One closed convex 50-plane bevelled envelope with broad flat support faces; no particles or tetrahedra",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.0,
+    "parameter_status": "Source nominal mass and friction are unmeasured assumptions; uniform-density solid hull inertia"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "visual_mesh_prim": "visual/mesh",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "The original visual mesh, UVs, normals and textures are referenced unchanged; the contact proxy is a simplified rigid approximation.",
+    "Sampled collision corners and triangle centres extend up to 3.70 mm beyond the original visual convex hull; this is not a global surface-error bound.",
+    "Rigid shape does not model rice or film compression; source nominal mass and friction are not real-food measurements.",
+    "Isolated CPU placement/drop/push and one Newton GPU push check passed; full-scene robot grasp, transport and microwave insertion are not qualified."
+  ]
+}

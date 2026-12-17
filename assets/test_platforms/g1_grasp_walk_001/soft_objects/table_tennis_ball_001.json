@@ -1,0 +1,24 @@
+{
+  "id": "soft_object:project:table_tennis_ball_001",
+  "visual_asset_id": "object:project:table_tennis_ball_001",
+  "mesh": "table_tennis_ball_1000mesh.obj",
+  "simulation_mesh": "table_tennis_ball_1000mesh.npz",
+  "surface_vertex_count": 1000,
+  "surface_triangle_count": 1996,
+  "tetrahedron_count": 1996,
+  "simulation_particle_count": 1001,
+  "diameter_m": 0.040,
+  "mass_kg": 0.0027,
+  "model": "homogeneous isotropic hyperelastic volume proxy with equivalent ping-pong-ball mass",
+  "calibration_status": "initial engineering estimate; grasp and deformation trials required",
+  "limitations": [
+    "A real ping-pong ball is a thin-walled hollow PET shell; this volume proxy does not reproduce shell buckling, seam anisotropy, or internal air.",
+    "Effective density differs substantially from solid PET. Trial stiffness values are numerical starting points, not measured material properties.",
+    "The close-up video renders the simulated ball as a deforming ellipsoid derived from its surface extents; deformation metrics use the actual soft-body particle mesh."
+  ],
+  "trial_materials": [
+    {"k_mu_pa": 20000, "k_lambda_pa": 200000, "k_damp": 40},
+    {"k_mu_pa": 100000, "k_lambda_pa": 1000000, "k_damp": 100},
+    {"k_mu_pa": 500000, "k_lambda_pa": 5000000, "k_damp": 200}
+  ]
+}

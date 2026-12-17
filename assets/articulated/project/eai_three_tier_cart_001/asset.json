@@ -1,0 +1,103 @@
+{
+  "id": "articulated:project:eai_three_tier_cart_001",
+  "type": "articulated",
+  "source": "Scanned black three-tier trolley from the EAI lab, Newton package v3.8 (three_tier_trolley_v3.8.zip), kept unchanged in assets/bundles/user/eai_three_tier_cart_001 (122 files match the package's SHA256.json)",
+  "license_status": "CC-BY-4.0",
+  "status": "registered_5ms_prop_probe_passed_robot_interaction_not_validated",
+  "sha256": {
+    "package_zip": "1d2f74f4a123ef609c7d6708c91579139b5bf706f407928d95ca220c3285ef54",
+    "newton_usd": "2809ec815908114ac2c2cc5a07b7520e8968b0e756d01dbfe1f19d7c49257cbe",
+    "package_usd": "8c2e25b6dd3d6cb488f5bdfcbe1e99b53c1f386347ee160ed38f1a786799434f",
+    "package_usdc": "adb79f93988f7e76103bb91f07221572c3673a626e8015e7b005c0a595ab8ad2",
+    "package_manifest": "247ce0e2447a5c89df5b9d2d1369acd3b7cf916bfb69d4c55714a57d21f238e5"
+  },
+  "files": {
+    "newton_usd": "assets/articulated/project/eai_three_tier_cart_001/eai_three_tier_cart_001.usda",
+    "package_usd": "assets/bundles/user/eai_three_tier_cart_001/Trolley_Newton_SolidTrays_v3_8/Trolley.usda",
+    "package_manifest": "assets/bundles/user/eai_three_tier_cart_001/Trolley_Newton_SolidTrays_v3_8/manifest.json",
+    "source_readme": "assets/bundles/user/eai_three_tier_cart_001/Trolley_Newton_SolidTrays_v3_8/USAGE.txt"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "floor under the frame centre; +x along the long side"
+  },
+  "body_names": [
+    "Frame",
+    "Caster_1",
+    "Wheel_1",
+    "Caster_2",
+    "Wheel_2",
+    "Caster_3",
+    "Wheel_3",
+    "Caster_4",
+    "Wheel_4"
+  ],
+  "joint_names": [
+    "Swivel_1",
+    "Roll_1",
+    "Swivel_2",
+    "Roll_2",
+    "Swivel_3",
+    "Roll_3",
+    "Swivel_4",
+    "Roll_4"
+  ],
+  "physics": {
+    "root_mode": "floating",
+    "mass_kg": 5.23,
+    "mass_evidence": "Package estimate 5.23 kg; the owner (2026-11-05) judges it about right for the real cart (not weighed)",
+    "joints": "Four passive unlimited caster swivels (z) and four wheel rolls (x). The project layer (newton_usd) sets the resistance the owner described on 2026-11-05 (about 10 N to push the real cart, some damping): roll friction 0.0725 N m per wheel (10 N x 0.029 m / 4) and damping 2e-3 N m s/rad, swivel friction 0.02 N m and damping 2e-3 N m s/rad; until then roll 0.03 N m (rolling resistance coefficient 0.08 at 12.9 N per wheel) and damping 8.4e-4, swivel 0.01; package values 1.5e-4 and 4e-4 N m, damping about 0",
+    "collision": "Frame: 20 convex-hull pieces (three tier floors, rims, columns, handles) and 159 capsule wires of radius 0.55 mm as the top tier (no plate); casters: two boxes each; wheels: convex-hull tyres, radius 0.029 m",
+    "package_validation": "Newton 1.6.0 at 1/600 s (grid probes 1/2400 s), contact time constant 4 ms; not this project's Newton 1.5.1 at 5 ms"
+  },
+  "geometry": {
+    "frame_m": [
+      0.54,
+      0.33,
+      0.88
+    ],
+    "top_rim_bounds_m": {
+      "x": [
+        -0.262,
+        0.273
+      ],
+      "y": [
+        -0.166,
+        0.16
+      ]
+    },
+    "collider_bounds_m": {
+      "x": [
+        -0.2751,
+        0.2899
+      ],
+      "y": [
+        -0.2065,
+        0.1681
+      ],
+      "z": [
+        0.0,
+        0.8743
+      ]
+    },
+    "tier_floor_heights_m": [
+      0.096,
+      0.482,
+      0.771
+    ],
+    "top_rim_top_m": 0.812,
+    "bottom_rim_underside_m": 0.086
+  },
+  "limitations": [
+    "Physical parameters are the package's estimates; scale was not measured.",
+    "The caster resistance is an estimate for small hard casters on low-pile carpet (rolling resistance coefficient 0.08), not a measurement of the lab cart; joint friction does not grow with the load on the cart.",
+    "A push of 5 N or more moves the cart by millimetres to centimetres; the owner's rule is that props move 0 cm in a clean trial."
+  ],
+  "validation": {
+    "probe": "evaluation/runners/eai_cart_probe.py in eai_room_fridge_001 with the b3 layout, Newton 1.5.1, 5 ms, Newton contacts",
+    "rest": "eai_cart_probe_20261023_134907_damped_v5: 6 s at rest, frame moved 0.1 mm, sank 0.2 mm; the waste bottle stood on the top-tier wires (base 0.771 m, tilt 0.56 deg = the grid plane, slid 0.7 mm)",
+    "pushes": "Horizontal force 0.3 s at 0.8 m on the frame, along x / along y: 2 N 0.4 / 0.6 mm; 5 N 1.0 / 3.5 mm; 10 N 6 mm / 4.7 cm; 20 N rolled 11 cm / tipped the cart over (20 N x 0.8 m exceeds the 51 N x 0.15 m restoring moment). Package resistance (eai_cart_probe_20261023_113641_push_v4): 2 N 0.4 / 6 mm, 10 N 4 / 18 cm, 20 N 35 / 87 cm"
+  }
+}

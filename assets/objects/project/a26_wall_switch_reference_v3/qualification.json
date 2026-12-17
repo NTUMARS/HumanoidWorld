@@ -1,0 +1,116 @@
+{
+  "status": "single_switch_simulation_validated",
+  "single_button": true,
+  "one_rotational_dof": true,
+  "manufacturer_reference": "Schneider Electric Vivace KB31_1_WE",
+  "reference_type": "Project reconstruction from actual product photo and datasheet; not original manufacturer CAD",
+  "geometry_check": {
+    "status": "passed",
+    "single_button": true,
+    "one_rotational_dof": true,
+    "visible_meshes": {
+      "/Switch/base/surround_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/rear_housing_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/mounting_grid_left_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/mounting_grid_right_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/mounting_grid_top_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/mounting_grid_bottom_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/recess_back_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/mount_ear_0_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/base/mount_ear_2_visual": {
+        "watertight": true,
+        "positive_volume": true
+      },
+      "/Switch/rocker/paddle_visual": {
+        "watertight": true,
+        "positive_volume": true
+      }
+    },
+    "sweep_samples": 301,
+    "collision_clearance_lower_bound_m": 0.001211216565184109,
+    "worst_pair": {
+      "q_rad": -0.05538511492995339,
+      "a": "/Switch/rocker/paddle_collision",
+      "b": "/Switch/base/frame_top_collision",
+      "separation_m": 0.001211216565184109
+    },
+    "overall_bounds_m": [
+      [
+        -0.03500000014901161,
+        -0.04349999874830246,
+        -0.04349999874830246
+      ],
+      [
+        0.007900186707917789,
+        0.04349999874830246,
+        0.04349999874830246
+      ]
+    ],
+    "overall_extents_m": [
+      0.0429001868569294,
+      0.08699999749660492,
+      0.08699999749660492
+    ],
+    "plate_width_height_m": [
+      0.08699999749660492,
+      0.08699999749660492
+    ],
+    "front_projection_m": 0.007900186707917789,
+    "embedding_depth_m": 0.03500000014901161,
+    "published_reference_m": {
+      "plate_width_height": 0.087,
+      "front_projection": 0.008,
+      "embedding": 0.035
+    },
+    "standalone_visual_collision_frames_preserved": true,
+    "mechanics_measured": false,
+    "not_original_scan_asset": true
+  },
+  "native_success": true,
+  "native_run": "native020",
+  "native_seed": 0,
+  "native_source_frames": 369,
+  "native_source_fps": 30,
+  "native_end_state": {
+    "switch_angle_rad": -0.06980779021978378,
+    "light_on": true,
+    "index_contact_observed": true,
+    "bad_contacts": 0
+  },
+  "no_unintended_native_contacts": true,
+  "all_frame_collision_checks_passed": true,
+  "raw_whole_robot_near_still_max_s": 0.26666666666666666,
+  "raw_pause_threshold_s": 0.5,
+  "body_hand_gains_cameras_unchanged": true,
+  "visual_fix": "Removed coplanar mounting-grid/backplate surfaces; final display revision frozen in native020 inputs",
+  "video_check": "video_verification.json",
+  "preview": "single_switch_preview.mp4",
+  "mechanical_parameters_measured": false,
+  "scan_asset_acceptance_not_applicable": true,
+  "owner_approved": false,
+  "training_dataset_release": false
+}

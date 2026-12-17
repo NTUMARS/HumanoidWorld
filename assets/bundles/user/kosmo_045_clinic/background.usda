@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "kosmo_045_clinic"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Splats: humanoid-benchmark/kosmo_assets environments/22_045_medical_clinic_and_waiting_area/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+)
+
+def Xform "kosmo_045_clinic"
+{
+    matrix4d xformOp:transform = ((0.999898038, -0.000004031, 0.014279858, 0.000000000), (0.014279858, 0.000564541, -0.999897878, 0.000000000), (-0.000004031, 0.999999841, 0.000564541, 0.000000000), (0.000000000, 0.000000000, 1.274269816, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Gaussians" (
+        prepend references = @../../../external/kosmo_assets/environments/22_045_medical_clinic_and_waiting_area/gaussian.usdz@</World/Gaussians>
+    )
+    {
+    }
+}

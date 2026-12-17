@@ -1,0 +1,14 @@
+<mujoco model="wood_brick_001">
+  <compiler angle="radian" autolimits="true" />
+  <asset>
+    <mesh name="visual_mesh" file="../wood_brick_001.obj" />
+  </asset>
+  <worldbody>
+    <body name="wood_brick_001" pos="0 0 0">
+      <freejoint />
+      <inertial pos="0 0 0.015" mass="0.032" diaginertia="5.66666667e-06 9.06666667e-06 9.93333333e-06" />
+      <geom name="visual" type="mesh" mesh="visual_mesh" contype="0" conaffinity="0" density="0" rgba="0.22 0.52 0.73 1" />
+      <geom name="collision" type="box" size="0.025 0.0175 0.015" pos="0 0 0.015" density="0" friction="0.8 0.04 0.01" />
+    </body>
+  </worldbody>
+</mujoco>

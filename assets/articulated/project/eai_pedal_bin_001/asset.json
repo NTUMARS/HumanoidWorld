@@ -1,0 +1,45 @@
+{
+  "id": "articulated:project:eai_pedal_bin_001",
+  "type": "articulated",
+  "source": "EAI lab pedal bin (EKO), modelled from its STEP; project asset library package trash_bin.zip (2026-10-18), kept unchanged in assets/bundles/user/eai_pedal_bin_001/teammate_package_20261018 (14 files match its manifest.json SHA-256)",
+  "license_status": "CC-BY-4.0",
+  "status": "mechanism_checked_mujoco",
+  "sha256": {
+    "physics_mjcf": "4d77655a279a5e15f1a9f2b655e3ea41a1267ae4578249e46fb8b645b945915d",
+    "visual_usd": "6a597b4c2291d112dcaa002356640e5ff00550130b52a5bb0985e145bb1a0d2c",
+    "package_zip": "8315a18cd6d28177b480640fcf766f33d64b676903f37065f585f7fc7fa3c783"
+  },
+  "files": {
+    "physics_mjcf": "assets/articulated/project/eai_pedal_bin_001/physics/eai_pedal_bin.xml",
+    "visual_usd": "assets/articulated/project/eai_pedal_bin_001/visual/eai_pedal_bin.usda",
+    "build_visual": "assets/articulated/project/eai_pedal_bin_001/build_visual.py",
+    "readme": "assets/articulated/project/eai_pedal_bin_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "interaction": {
+    "root_mode": "fixed by default; floating (free root, 5.0 kg body estimate) where the task layout sets articulated_floating (b3, 2026-10-24)",
+    "pedal_joint": "pedal_hinge",
+    "cover_joint": "cover_hinge",
+    "pedal_range_deg": [0, 20],
+    "cover_range_deg": [0, 85],
+    "linkage_ratio": 4.25,
+    "pedal_plate_top_m": 0.045,
+    "release": "Lid weight through the linkage, 0.2 N m/rad pedal spring with 0.08 N m preload; opening damping 0.25 N m s/rad. The package's 3 s soft close (closing-only damping in bin_dynamics.py) is the joint behaviour below (2026-11-02): released from 85 deg, the lid shuts in 2.9 s (0.63 s without it; debug/newton/b6_lid_close_test.py)"
+  },
+  "validation": {
+    "mujoco_press_release": "MuJoCo 2 ms: 55 N down at the plate front (5.5 cm lever) takes the pedal to 20.0 deg and the lid to 85.0 deg; below 49 N it does not move (lid weight x 4.25 plus preload); released, closed after 0.75 s"
+  },
+  "joint_behaviors": [
+    {
+      "kind": "soft_close",
+      "joint": "cover_hinge",
+      "closed_rad": 0.0,
+      "open_rad": 1.48352986,
+      "close_damping_nm_s_per_rad": 0.46,
+      "reference": "source package interaction_parameters.json soft_close_seconds 3.0 (not calibrated); damping fitted in b6_lid_close_test.py: 0.45 -> 2.94 s, 0.5 -> 3.23 s"
+    }
+  ]
+}

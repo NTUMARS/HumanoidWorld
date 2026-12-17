@@ -1,0 +1,26 @@
+{
+  "scene": "hws_004",
+  "task_config_valid": true,
+  "asset_paths_valid": true,
+  "lane_size_m": [
+    5,
+    3
+  ],
+  "obstacles_intersecting_lane": [],
+  "floor_fit": {
+    "z_ax_by_c": [
+      0.008165834482546175,
+      0.007852017958270018,
+      -1.3798254163624806
+    ],
+    "tilt_deg": 0.6490477940303253,
+    "residual_quantiles_m": [
+      -0.011727855708196597,
+      0.0003896256848501256,
+      0.011255787098670648
+    ]
+  },
+  "source_revision": "4c32867d76f70fbec44fe75745e9789683a221dd",
+  "collision_boxes": 1048,
+  "collision_approximation": "existing gs_scan_collision, 0.1m XY grid, 0.05m height merge tolerance"
+}

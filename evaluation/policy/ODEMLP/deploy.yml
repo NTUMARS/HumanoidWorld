@@ -1,0 +1,18 @@
+# Published G1 runs of humanoid-benchmark/ode. Keep the instruction check enabled.
+policy_name: ODEMLP
+env: baselines
+action_space: sonic_dfx6
+config: {execution_steps: null}
+default_checkpoint: a10v3_b512_s5000
+checkpoints:
+  a3_v4_trim3f_s5000: checkpoints/ODEMLP/a3_v4_trim3f_s5000
+  a7_v4_trim3f_s5000: checkpoints/ODEMLP/a7_v4_trim3f_s5000
+  a9_b512_s5000: checkpoints/ODEMLP/a9_b512_s5000
+  a10v3_b512_s5000: checkpoints/ODEMLP/a10v3_b512_s5000
+  a20_basketv2_s5000: checkpoints/ODEMLP/a20_basketv2_s5000
+  a29_b512_s5000: checkpoints/ODEMLP/a29_b512_s5000
+  b1v2_trim3f_s5000: checkpoints/ODEMLP/b1v2_trim3f_s5000
+  b5_b512_s5000: checkpoints/ODEMLP/b5_b512_s5000  # Full chair push
+  b6v6p_s5000: checkpoints/ODEMLP/b6v6p_s5000  # Official checkpoint from the 8,000 step run
+  b7green_v3cmd_s7000: checkpoints/ODEMLP/b7green_v3cmd_s7000
+  b8_b512_s5000: checkpoints/ODEMLP/b8_b512_s5000

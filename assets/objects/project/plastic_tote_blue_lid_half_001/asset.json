@@ -1,0 +1,28 @@
+{
+  "id": "object:project:plastic_tote_blue_lid_half_001",
+  "type": "object",
+  "source": "Half-scale derivative of object:project:plastic_tote_blue_lid_001 (Industrial Storage Unit 3D Models ALC6441 by Daniel Rosehill)",
+  "source_url": "https://github.com/danielrosehill/storage-box-3d-models/tree/main/models/ALC6441",
+  "derived_from": "assets/objects/project/plastic_tote_blue_lid_001/alc6441_newton.usda",
+  "derived_from_sha256": "edf7dc096bb7c862789b01a7e88d8b9bc526db521807c16fcc816ae4ed002a38",
+  "derivation": "build_half_scale.py: lengths x0.5 about the bottom centre, mass x0.5, diagonal inertia x0.125, static/dynamic friction 1.5, UsdPreviewSurface colours bound",
+  "license": "CC BY 4.0, Daniel Rosehill",
+  "status": "a1_task_asset_cpu_newton_import_checked_robot_unvalidated",
+  "files": {
+    "newton_usd": "assets/objects/project/plastic_tote_blue_lid_half_001/alc6441_half_newton.usda",
+    "license": "assets/objects/project/plastic_tote_blue_lid_half_001/LICENSE_ALC6441.txt",
+    "build_script": "assets/objects/project/plastic_tote_blue_lid_half_001/build_half_scale.py"
+  },
+  "units": {"length": "metre", "up_axis": "Z", "origin": "center_xy_lowest_z_zero"},
+  "dimensions_m": [0.3165, 0.204, 0.2075],
+  "physics": {
+    "mass_kg": 2.123,
+    "lid": "fixed to body",
+    "colliders": "eleven convex parts scaled with the visual mesh",
+    "static_friction": 1.5,
+    "dynamic_friction": 1.5,
+    "friction_note": "Operator-requested grasp aid (2026-10-05), not physical; MuJoCo takes the larger friction of a pair, so hand, table, cart and floor contacts all use 1.5",
+    "material_parameters": "estimated; not measured; the 1.5 mm wall and halved mass are not a physical polymer design"
+  },
+  "limitations": ["Independent lid opening is not modeled", "Home robot contact and grasp behavior are unvalidated"]
+}

@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "factory_equipment_room_001"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0. The splats are kosmo_assets 11_002_industrial_equipment_room, the same capture as task-scenes 002 (all 5,484,223 positions, colours and colour-space tags identical, 2026-12-13)"
+)
+
+def Xform "factory_equipment_room_001"
+{
+    matrix4d xformOp:transform = ((0.999970658, -0.000014831, 0.007660538, 0.000000000), (0.007660538, 0.003871862, -0.999963162, 0.000000000), (-0.000014831, 0.999992504, 0.003871862, 0.000000000), (0.000000000, 0.000000000, 1.479006642, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Gaussians" (
+        prepend references = @../../../external/kosmo_assets/environments/11_002_industrial_equipment_room/gaussian.usdz@</World/Gaussians>
+    )
+    {
+    }
+}

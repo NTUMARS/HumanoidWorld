@@ -1,0 +1,13 @@
+# A8DatasetReplay (model.py): the a8 interface check, the expert rows of the a8 dataset served through the evaluation
+# interface (not a learned policy). The checkpoint is the dataset: an a8 LeRobot v2.1 root (the stall-trimmed
+# release the policies train on; the untrimmed export is not published).
+policy_name: A8DatasetReplay
+env: baselines  # evaluation/policy/envs.yaml (numpy, pyarrow); HB_ENV_BASELINES overrides
+action_space: sonic_dfx6
+checkpoints:
+  # HF humanoid-benchmark/a8-microwave-knob, downloaded to cache/datasets/hf_a8/ (docs/a8_evaluation.md#reproduce)
+  a8_120_trim: cache/datasets/hf_a8/a8-microwave-knob-trim-expert-v1
+default_checkpoint: a8_120_trim
+config:
+  lead: 1
+  chunk: 16

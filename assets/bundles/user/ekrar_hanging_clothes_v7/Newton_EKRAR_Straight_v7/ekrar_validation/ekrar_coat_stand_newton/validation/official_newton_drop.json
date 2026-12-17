@@ -1,0 +1,50 @@
+{
+  "engine": "Newton 1.5.1 SolverMuJoCo/newton CPU",
+  "timestep_s": 0.0010416666666666667,
+  "steps": 960,
+  "first_floor_contact_step": 67,
+  "floor_contact_steps": 893,
+  "max_visual_floor_overlap_m": 0.000706537626683712,
+  "final_bottom_clearance_m": -3.8332355868095754e-07,
+  "bottom_samples_m": {
+    "0": 0.02500000037252903,
+    "160": -3.942093018149379e-07,
+    "320": -3.832493329006517e-07,
+    "480": -3.832649362232705e-07,
+    "640": -3.8328064232553655e-07,
+    "800": -3.833080570622238e-07,
+    "960": -3.8332355868095754e-07
+  },
+  "final_pose": [
+    3.740096587989683e-08,
+    1.8345426511245932e-08,
+    -3.8330529150698567e-07,
+    1.4057011631096739e-11,
+    2.6236981337524057e-11,
+    -5.280235804150379e-09,
+    1.0
+  ],
+  "foot_bottoms": {},
+  "floor_contact_colliders": [
+    [
+      "/EKRAR/Colliders/FootSole_1",
+      2679
+    ],
+    [
+      "/EKRAR/Colliders/FootSole_2",
+      2679
+    ],
+    [
+      "/EKRAR/Colliders/FootSole_3",
+      2679
+    ],
+    [
+      "/EKRAR/Colliders/Band_00_Leg_2",
+      893
+    ],
+    [
+      "/EKRAR/Colliders/Band_00_Leg_3",
+      893
+    ]
+  ]
+}

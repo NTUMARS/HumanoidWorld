@@ -1,0 +1,17 @@
+# A29 top drawer close (task id a20_drawer_close), old EAI room with the marble countertop and the black-marble look
+id: a29
+robot: g1
+task_config: configs/tasks/a20_drawer_close.yaml
+scene: eai_room_fridge_001
+assets: [runtime_g1, scene:eai_room_fridge_001, task:a20_drawer_close, look:a29, rooms:a29_e]
+runner: {kind: task_dr, suite: a29_drawer}
+budget_s: 30
+reference_policy: ACT/a29v2t_b512_s8000
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}  # E: evaluation/a29_drawer/e_rooms.json
+train:  # the expert data for training (evaluation/train.py --task a29); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/a29-drawer-close
+  revision: 63a64749
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act, steps: 8000, batch_size: 512, seed: 0}
+  note: "the baseline trained on a three-factor stall-trimmed copy (trim3f)"

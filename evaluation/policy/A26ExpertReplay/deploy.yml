@@ -1,0 +1,7 @@
+policy_name: A26ExpertReplay
+action_space: a26_g1_hybrid78_v1
+python: .venv_train/bin/python
+default_checkpoint: source
+checkpoints:
+  source: artifacts/a26/expert_actions.npy
+config: {}

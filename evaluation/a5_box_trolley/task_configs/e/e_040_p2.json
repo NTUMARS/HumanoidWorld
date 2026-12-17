@@ -1,0 +1,424 @@
+{
+ "schema_version": 2,
+ "id": "box_to_trolley_v2_factory",
+ "instruction": "Clamp the floor carton between both open palms, lift it, and put it on the low platform trolley's deck.",
+ "scene": "kosmo_040_sofa_showroom",
+ "layout": {
+  "keep_articulated": true,
+  "robot_start": {
+   "position_xy_m": [
+    2.54,
+    3.3
+   ],
+   "yaw_deg": 240.0
+  },
+  "add_instances": [
+   {
+    "name": "big_box",
+    "asset_id": "object:project:big_box_scan_20261106",
+    "loader": "rigid_usd",
+    "position_m": [
+     2.1983,
+     2.2502,
+     0.1515
+    ],
+    "rotation_deg": [
+     90.0,
+     0.0,
+     240.0
+    ]
+   },
+   {
+    "name": "trolley",
+    "asset_id": "object:project:trolley_scan_20261106",
+    "loader": "rigid_usd",
+    "position_m": [
+     1.5064,
+     1.8298,
+     0.0
+    ],
+    "rotation_deg": [
+     0.0,
+     0.0,
+     330.0
+    ]
+   }
+  ]
+ },
+ "randomization": {
+  "L1": {
+   "objects": {
+    "big_box": {
+     "xy_m": [
+      0.1,
+      0.1
+     ],
+     "yaw_deg": 10.0
+    },
+    "trolley": {
+     "xy_m": [
+      0.1,
+      0.1
+     ],
+     "yaw_deg": 10.0
+    }
+   }
+  },
+  "L3": {
+   "robot": {
+    "xy_m": [
+     0.1,
+     0.1
+    ],
+    "yaw_deg": 10.0
+   }
+  }
+ },
+ "expert": {
+  "box": "big_box",
+  "trolley": "trolley",
+  "carton": {
+   "centre_in_body_m": [
+    0.0,
+    0.0,
+    0.229
+   ],
+   "width_axis_in_body": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "depth_axis_in_body": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up_axis_in_body": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "width_m": 0.458,
+   "depth_m": 0.403,
+   "height_m": 0.303
+  },
+  "approach": {
+   "yaw_deg": 240.0,
+   "arms_held": true,
+   "pelvis_to_box_m": 0.35,
+   "coast_m": 0.12,
+   "max_walks": 1,
+   "speed_mps": 0.3,
+   "radius_m": 0.04,
+   "yaw_tol_deg": 4.0,
+   "timeout_s": 12.0,
+   "slow_from_m": 0.3,
+   "slow_speed_mps": 0.2,
+   "stall_s": 2.5,
+   "attempts": 3
+  },
+  "start_arm": {
+   "shoulder_pitch": -0.3,
+   "shoulder_roll": 0.15,
+   "shoulder_yaw": -0.1,
+   "elbow": 0.3
+  },
+  "ready": {
+   "forward_m": 0.3,
+   "halfwidth_m": 0.29,
+   "height_m": 0.8,
+   "move_s": 1.0
+  },
+  "com_forward_m": 0.03,
+  "wrist_roll_limit_rad": 1.4,
+  "wrist_pitch_limit_rad": 0.15,
+  "wrist_yaw_limit_rad": 0.15,
+  "pelvis_weight": 25.0,
+  "joint_max": {
+   "waist_pitch_joint": 0.3
+  },
+  "knee_clearance_m": 0.06,
+  "grip": {
+   "z_offset_m": 0.1,
+   "hand_command": [
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.0
+   ],
+   "count_wrist": true,
+   "palm_axis_only": false,
+   "left_palm_roll_deg": 6.0,
+   "right_palm_roll_deg": 4.0,
+   "back_m": 0.04,
+   "fingers_pitch_deg": -45.0,
+   "open_gap_m": 0.05,
+   "approach_mps": 0.14,
+   "touch_N": 0.5,
+   "force_gain_mps_per_N": 0.02,
+   "max_squeeze_m": 0.4,
+   "clamp_max_tilt_deg": 8.0,
+   "clamp_max_rise_m": 0.04,
+   "clamp_timeout_s": 5.0,
+   "height_gain_per_s": 0.0,
+   "max_height_correction_m": 0.08,
+   "clamp_force_N": 12.0,
+   "carry_force_gain_mps_per_N": 0.03,
+   "carry_max_extra_m": 0.12,
+   "carry_height_gain_per_s": 0.0,
+   "carry_max_lift_m": 0.15,
+   "carry_raise_m": 0.0,
+   "side_gain_per_s": 1.5,
+   "max_side_shift_m": 0.12,
+   "symmetric_squeeze": true,
+   "carry_force_N": 24.0,
+   "orientation_gain_per_s": 0.0,
+   "max_orientation_rad": 0.6,
+   "level_gain_per_s": 0.0,
+   "max_level_rad": 0.6,
+   "lift_force_N": 8.0,
+   "clamp_hold_s": 0.1
+  },
+  "expected_aim_error_left_m": [
+   -0.01,
+   0.07,
+   0.025
+  ],
+  "expected_aim_error_right_m": [
+   0.07,
+   -0.01,
+   0.035
+  ],
+  "descent": [
+   {
+    "s": 2.8,
+    "phase": "lower",
+    "pelvis_z": 0.63,
+    "torso_pitch": 1.4,
+    "hand_out_m": 0.1,
+    "hand_up_m": 0.1,
+    "natural": true,
+    "wrist_limits_rad": [
+     0.6,
+     0.45,
+     0.4
+    ]
+   },
+   {
+    "s": 1.2,
+    "phase": "lower",
+    "pelvis_z": 0.63,
+    "torso_pitch": 1.4,
+    "hand_out_m": 0.08,
+    "hand_up_m": 0.0,
+    "steady": true,
+    "wrist_limits_rad": [
+     0.6,
+     0.45,
+     0.4
+    ]
+   }
+  ],
+  "descent_settle_s": 0.2,
+  "aim": {
+   "s": 0.5,
+   "pelvis_z": 0.63,
+   "torso_pitch": 1.4,
+   "steady": true,
+   "wrist_limits_rad": [
+    0.6,
+    0.45,
+    0.4
+   ],
+   "max_moves": 1,
+   "gain": 0.6,
+   "tolerance_m": 0.07,
+   "forward_tolerance_m": 0.07,
+   "lateral_tolerance_m": 0.045,
+   "outward_tolerance_m": 0.12,
+   "max_bias_m": 0.15,
+   "settle_s": 0.15
+  },
+  "clamp": {
+   "s": 1.5,
+   "pelvis_z": 0.63,
+   "torso_pitch": 1.4,
+   "steady": true
+  },
+  "lift": [
+   {
+    "s": 0.6,
+    "phase": "lift_up",
+    "rise_m": 0.04,
+    "hold_body": true
+   },
+   {
+    "s": 1.2,
+    "phase": "hug_up",
+    "rise_m": 0.25,
+    "hold_body": true
+   },
+   {
+    "s": 3.5,
+    "phase": "lift_rise",
+    "pelvis_z": 0.72,
+    "torso_pitch": 0.95,
+    "box_forward_m": 0.3,
+    "box_z_m": 0.42,
+    "steady": true
+   },
+   {
+    "s": 2.2,
+    "phase": "lift_rise",
+    "pelvis_z": 0.76,
+    "torso_pitch": 0.45,
+    "box_forward_m": 0.3,
+    "box_z_m": 0.55,
+    "steady": true
+   },
+   {
+    "s": 1.0,
+    "phase": "lift_stand",
+    "pelvis_z": 0.77,
+    "torso_pitch": 0.12,
+    "box_forward_m": 0.3,
+    "box_z_m": 0.58,
+    "steady": true
+   },
+   {
+    "s": 1.3,
+    "phase": "lift_carry",
+    "pelvis_z": 0.78,
+    "torso_pitch": 0.08,
+    "box_forward_m": 0.38,
+    "box_z_m": 0.6,
+    "steady": true
+   },
+   {
+    "s": 0.8,
+    "phase": "lift_level",
+    "pelvis_z": 0.79,
+    "torso_pitch": 0.02,
+    "box_forward_m": 0.4,
+    "box_z_m": 0.6,
+    "steady": true
+   }
+  ],
+  "lift_knee_clearance_m": -0.15,
+  "hold_s": 0.2,
+  "deck_top_m": 0.1648,
+  "deck_size_m": [
+   0.594,
+   0.399
+  ],
+  "place": {
+   "depth_past_edge_m": 0.21,
+   "deck_offset_m": [
+    0.18,
+    0.0,
+    0.0
+   ],
+   "com_margin_m": 0.06,
+   "ankle_to_box_m": 0.46,
+   "pelvis_ahead_of_ankles_m": 0.025,
+   "turn_to_deck": false,
+   "turn_timeout_s": 8.0,
+   "turn_rate_deg_s": 20.0,
+   "walk_if_over_m": 0.05,
+   "coast_m": 0.08,
+   "step_timeout_s": 12.0,
+   "walk_resend_s": 0.3,
+   "speed_mps": 0.3,
+   "slowdown_per_s": 2.5,
+   "walk_grip_force_N": 30.0,
+   "walk_grip_s": 0.4,
+   "long_offset_limit_m": 0.02,
+   "walk_arm_every_s": 0.8,
+   "walk_straight": true,
+   "walk_square": false,
+   "walk_max": 2,
+   "walk_retries": 0,
+   "walk_retry_over_m": 0.05,
+   "walk_extra_m": -0.02,
+   "radius_m": 0.05,
+   "yaw_tol_deg": 5.0,
+   "settle_s": 0.4,
+   "keys": [
+    {
+     "s": 1.7,
+     "phase": "place_over",
+     "pelvis_z": 0.74,
+     "torso_pitch": 0.5,
+     "above_m": 0.08,
+     "steady": true
+    },
+    {
+     "s": 1.6,
+     "phase": "place_down",
+     "pelvis_z": 0.72,
+     "torso_pitch": 0.9,
+     "above_m": -0.1,
+     "steady": true
+    }
+   ],
+   "support_settle_s": 0.3,
+   "deck_relax_N": 10.0,
+   "open_s": 0.8,
+   "clear_N": 1.0,
+   "open_pelvis_z": 0.75,
+   "open_torso_pitch": 0.7,
+   "open_up_m": 0.0,
+   "release_gap_m": 0.02,
+   "right_back_m": 0.05,
+   "right_up_m": 0.06,
+   "release_wrist_limits_rad": [
+    0.6,
+    0.45,
+    0.4
+   ],
+   "left_out_m": 0.04,
+   "right_in_m": 0.0,
+   "clear_wait_s": 1.0,
+   "open_steps_m": [
+    0.1
+   ],
+   "withdraw_joint_min": {
+    "waist_pitch_joint": -0.05
+   },
+   "withdraw_keys": [
+    {
+     "s": 1.5,
+     "phase": "withdraw",
+     "pelvis_z": 0.76,
+     "torso_pitch": 0.45,
+     "hand_forward_m": 0.28,
+     "halfwidth_m": 0.27,
+     "hand_z_m": 0.62
+    },
+    {
+     "s": 1.2,
+     "phase": "withdraw",
+     "pelvis_z": 0.79,
+     "torso_pitch": 0.04,
+     "hand_forward_m": 0.3,
+     "halfwidth_m": 0.29,
+     "hand_z_m": 0.8
+    }
+   ],
+   "stand_grace_s": 2.5,
+   "stand_with_start_arms": true,
+   "final_s": 2.5
+  },
+  "stop_after": null
+ },
+ "episode": {
+  "max_duration_s": 75.0
+ },
+ "qa": {
+  "movable_objects": [
+   "big_box"
+  ]
+ }
+}

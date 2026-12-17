@@ -1,0 +1,116 @@
+# Explicit PSI0/<checkpoint> only. The instruction must match the cached CLIP embedding.
+policy_name: PSI0
+env: psi0
+action_space: sonic_dfx6
+config:
+  psi0_src: upstream/Psi0-cda3fdf/src
+  vlm_dir: checkpoints/PSI0/psi0/postpre.sonic1.1.unifolm.2609181726.40k
+checkpoints:
+  a3_v4_cmd_s11000:
+    path: checkpoints/PSI0/a3_v4_cmd_s11000
+    task_id: a3
+    task_dir: a3-fridge-open-v4
+    global_step: 11000
+    instruction: Walk to the refrigerator, pull its upper door open with your right hand, release the handle and pull
+      your hand back.
+  a4_v1_cmd_s15000:
+    path: checkpoints/PSI0/a4_v1_cmd_s15000
+    task_id: a4
+    task_dir: a4-garment-off-rack-expert-v1
+    global_step: 15000
+    instruction: Walk to the drying rack by the window and take the hanging garment down.
+  a7_v4_cmd_s9000:
+    path: checkpoints/PSI0/a7_v4_cmd_s9000
+    task_id: a7
+    task_dir: a7-cabinet-close-v4
+    global_step: 9000
+    instruction: Use the right hand to close the open cabinet door, then withdraw.
+  a9_b512_s4000:
+    path: checkpoints/PSI0/a9_b512_s4000
+    task_id: a9
+    task_dir: a9-pedal-open/b512
+    global_step: 4000
+    instruction: Walk to the pedal bin and step on its pedal with the left foot to open the lid.
+  a10v3_s4000:
+    path: checkpoints/PSI0/a10v3_s4000
+    task_id: a10
+    task_dir: a10-trolley-push-v3
+    global_step: 4000
+    instruction: Walk naturally to the purple platform trolley with open hands, approach its handle slowly and directly,
+      grasp with both hands, then push straight until the platform is alongside the cardboard box ahead and to the side,
+      stop, open both hands and withdraw slightly from the handle.
+  a12_cmd_s11250:
+    path: checkpoints/PSI0/a12_cmd_s11250
+    task_id: a12
+    task_dir: a12-parcel-through-bedroom-door
+    global_step: 11250
+    instruction: Carry the parcel through the open door into the bedroom without touching the door or its frame.
+  a20_trimv2_pure_s4000:
+    path: checkpoints/PSI0/a20_trimv2_pure_s4000
+    task_id: a20
+    task_dir: a20-basket-transfer/b512-trimv2-pure
+    global_step: 4000
+    instruction: Grasp the basket handle with the right hand from the v10 round table, walk while raising it, place and
+      release it on the long desk, then withdraw the open right hand diagonally backward and upward without an additional
+      downward arm return.
+  a29_v1_b512_s4000:
+    path: checkpoints/PSI0/a29_v1_b512_s4000
+    task_id: a29
+    task_dir: a29-drawer-close/b512
+    global_step: 4000
+    instruction: Walk to the cabinet beside the worktop and close its pulled-out top drawer. Approach with both hands
+      open, raising the left hand on the way, stop square in front of the cabinet, lay the open hand on the drawer front
+      and push it home in one motion, then take the hand away and stand. Keep the pushing hand visible in the head or
+      torso camera.
+  b1_v2_b512_s4000:
+    path: checkpoints/PSI0/b1_v2_b512_s4000
+    task_id: b1
+    task_dir: b1-riceball-microwave/b512-v2
+    global_step: 4000
+    instruction: Pick up the rice ball with the left hand, put it into the microwave, and close the microwave door.
+  b5_standing_b512_s4000:
+    path: checkpoints/PSI0/b5_standing_b512_s4000
+    task_id: b5
+    task_dir: b5-chair-push-standing-start/b512
+    global_step: 4000
+    instruction: Establish and verify a stable two-hand grasp around the chair back, straighten it by stepping into position
+      behind it, then walk forward to push it under the table.
+  b6v6pure_s4000:
+    path: checkpoints/PSI0/b6v6pure_s4000
+    task_id: b6
+    task_dir: b6-pedal-bin/b512-v6-pure
+    global_step: 4000
+    instruction: Pick up the chip barrel from the cart, walk to the pedal bin, step on its pedal and drop it in.
+  b7black_leaddrop_s4000:
+    path: checkpoints/PSI0/b7black_leaddrop_s4000
+    task_id: b7a
+    task_dir: b7-black-clothes-hamper/b512-leaddrop
+    global_step: 4000
+    instruction: Walk to the clothes stand, take the black garment off the hanger with the right hand and drop it into
+      the laundry hamper.
+  b7green_leaddrop_s4000:
+    path: checkpoints/PSI0/b7green_leaddrop_s4000
+    task_id: b7b
+    task_dir: b7-green-clothes-hamper/b512-leaddrop
+    global_step: 4000
+    instruction: Walk around the right side of the black side table to the clothes stand, take the green garment off
+      the hanger with the right hand and drop it into the laundry hamper.
+  b8_s4000:
+    path: checkpoints/PSI0/b8_s4000
+    task_id: b8
+    task_dir: b8-table-wipe
+    global_step: 4000
+    instruction: Approach the flat block with a naturally aligned wrist, stop before closing the hand, wipe sideways
+      at a top-view 45-degree heading, then set the block on the tabletop and release it.
+  b17_v2_cmd_s51000:
+    path: checkpoints/PSI0/b17_v2_cmd_s51000
+    task_id: b17
+    task_dir: b17-tray-carry-bar-expert-v2
+    global_step: 51000
+    instruction: Carry the tray with the two mugs from the bar island to the booth table.
+  c6_s4000:
+    path: checkpoints/PSI0/c6_s4000
+    task_id: c6
+    task_dir: c6-bathroom-door-fetch
+    global_step: 4000
+    instruction: Open the bathroom door, take the tea bottle from the bathroom vanity and put it on the dining table.

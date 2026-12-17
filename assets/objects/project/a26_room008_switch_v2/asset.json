@@ -1,0 +1,33 @@
+{
+  "id": "articulated:project:a26_room008_switch_v2",
+  "type": "articulated",
+  "status": "simulation_validated_scan_reconstruction",
+  "files": {
+    "newton_usd": "assets/objects/project/a26_room008_switch_v2/switch.usda"
+  },
+  "joint_behaviors": [
+    {
+      "kind": "bistable_switch",
+      "joint": "rocker_hinge",
+      "detent_rad": 0.15,
+      "stiffness_nm_per_rad": 1.5,
+      "damping_nm_s_per_rad": 0.001
+    }
+  ],
+  "provenance": {
+    "source": "humanoid-benchmark/task-scenes scenes/008",
+    "source_image": "survey002/view_02.jpg",
+    "source_faces": 145,
+    "moving_faces": 15,
+    "source_colour_unchanged": true,
+    "method": "exact triangle clipping and barycentric original vertex colours",
+    "boundary": "inferred engineering rectangle, not measured real rocker boundary",
+    "hidden_reconstruction": "2 mm rocker sides, recessed copied-colour backing; all source records retained"
+  },
+  "limitations": [
+    "Rocker travel +/-0.15 rad, 3 g mass and snap spring are explicit uncalibrated engineering assumptions.",
+    "The right gang is configured as the room light; the static scan has no electrical wiring metadata.",
+    "Static scan does not resolve real rocker edges. This is a scan-coloured simulation reconstruction, not a certified faithful original mechanism."
+  ],
+  "validation_report": "debug/tasks/a26_turn_on_light/switch_repair016/report.json"
+}

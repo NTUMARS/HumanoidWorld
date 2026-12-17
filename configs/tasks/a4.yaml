@@ -1,0 +1,83 @@
+# a4: take the hanging garment down from the drying rack in scene 075, the public laundry room. Start: a garment
+# hangs on the drying rack by the window; the robot is near the rack. Flow: walk up to the rack and take the garment
+# down. End: the garment off the rack and held in the hand, not dropped on the floor; the rack not knocked over.
+# The task's evaluation config (class a4(TaskEnv)): scene, start, randomization, judgement. No scripted expert.
+# The task's page: evaluation/runners/task_data/a4/README.md.
+schema_version: 2
+id: a4
+instruction: Walk to the drying rack by the window and take the hanging garment down.
+# Sharpa-90 scanned scene 075, the public laundry room (HF humanoid-benchmark/task-scenes); its collision, washer and
+# garment files are git files, its display is built once from the cleaned scan on HF (evaluation/runners/task_data/a4/tools/scene/).
+scene: sharpa90_laundry_075
+physics_profile: sharpa90_laundry_075_collection_sole_outline
+layout:
+  # The room's picture: the cleaned scan (HF task-scenes scenes_clean/075: the washing machines' brand marks painted
+  # over; colours only, geometry and collision as in the scan).
+  background_fields: {background_field: visual_clean_usd}
+  # The wall frame of the scene (configs/scenes/sharpa90_laundry_075.json laundry_authoring): origin (-5.3, -0.45),
+  # u along the washer wall (0.9874, -0.1582), v into the room (0.1582, 0.9874). The window: on the end wall of the
+  # washer row (its inner face at u -2.4), from v -0.65 to v 1.05, 1.0-2.3 m above the floor (the scan's bright
+  # points, evaluation/runners/task_data/a4/README.md). The washers' plinth: front face at v -0.948. The room's door: the far end
+  # (u +2.8). The scene's washer (number 3, articulated) stays shut: it is not part of this task.
+  fixed_object_joints:
+    washer: {hinge: 0.0}
+  # The robot near the rack: (u -0.20, v -0.15), 1.75 m from the rack, 0.8 m before the washers' plinth, facing
+  # it.
+  robot_start: {position_xy_m: [-5.521, -0.567], yaw_deg: 165.0}
+  # The drying rack by the window: the EKRAR stand (a free rigid body, 5.2 kg: its measured mass) at
+  # (u -1.90, v 0.35): 0.5 m before the window wall, in the middle of the window. One garment on it: the
+  # adapter EKRAR_one_garment_rigid.usda is the clothes task's rigid adapter (the stand's tube colliders) with the
+  # black garment's display taken off.
+  add_instances:
+    - name: clothes_rack
+      asset_id: object:project:eai_ekrar_hanging_clothes_001
+      adapter_usd: assets/objects/project/eai_ekrar_hanging_clothes_001/EKRAR_one_garment_rigid.usda
+      loader: rigid_usd
+      position_m: [-7.121, 0.196, 0.0]
+      mass_kg: 5.2
+      rotation_deg: [0.0, 0.0, -9.1]
+  # The garment: the rack's green linen one as one-way cloth (engine/home_soft/garment.py; its physics file:
+  # evaluation/runners/task_data/a4/tools/scene/build_garment.py): it hangs frozen until a hand comes within 10 cm, its top rides a
+  # kinematic hook rail, the grip pin holds it in a confirmed grasp (not physical: the enclosed cloth follows the
+  # hand, as in the training data), vertex contacts only and 6 VBD iterations for 5 ms per physics tick.
+  # It meets the robot, the rack's tubes and the floor.
+  add_garments:
+    - name: garment
+      file: assets/objects/project/sharpa90_laundry_garment_001/GreenLinen.npz
+      stand: clothes_rack
+      full_surface_contact: false
+      iterations: 6
+      pin_rule: either
+randomization:
+  # The training data's ranges, each drawn uniformly per episode, along the world axes.
+  # L1: the rack (and the garment on it: SceneManager.place_garments_on_stands) moved +-5 cm in x and y and turned
+  # +-30 deg about its floor contact. L3: the robot's start +-15 cm in x and y, its heading +-20 deg.
+  L1:
+    objects:
+      clothes_rack: {xy_m: [0.05, 0.05], yaw_deg: 30.0}
+  L3:
+    robot: {xy_m: [0.15, 0.15], yaw_deg: 20.0}
+success:
+  # The assignment's end: the garment off the rack (the runtime's state 'free': its top has left the hook's branch),
+  # held in the hand (the hand's grip holds it), not on the floor (its lowest point at least garment_floor_clear_m
+  # above it), the rack not knocked over (its upright axis within rack_tilt_max_deg of vertical: a free-standing
+  # coat stand rests upright or lies fallen, nothing between); the robot standing. The rack's displacement is
+  # recorded with the result (props moved up to 5 cm are accepted, the number reported).
+  hand: right
+  garment_floor_clear_m: 0.05
+  rack_tilt_max_deg: 10.0
+  radius_m: 0.2
+  yaw_tol_deg: 15.0
+episode:
+  max_duration_s: 60.0
+  # The episode's start, the ready posture (both upper arms hanging naturally, both forearms held level in front;
+  # UPPER_BODY joints, rad), the hands open with the thumbs opposed. The reset brings the arms there and the episode
+  # starts once the robot has stood stable for ready_stable_s (thumbs, arms, legs and pelvis at rest in every control
+  # period), at the latest after ready_max_s.
+  ready_arms:
+    left: {shoulder_pitch: 0.02, shoulder_roll: 0.23, shoulder_yaw: 0.0, elbow: -0.10, wrist_roll: -0.45, wrist_pitch: 0.0,
+           wrist_yaw: 0.0}
+    right: {shoulder_pitch: 0.02, shoulder_roll: -0.23, shoulder_yaw: 0.0, elbow: -0.10, wrist_roll: 0.54, wrist_pitch: 0.0,
+            wrist_yaw: 0.0}
+    ready_stable_s: 5.0
+    ready_max_s: 15.0

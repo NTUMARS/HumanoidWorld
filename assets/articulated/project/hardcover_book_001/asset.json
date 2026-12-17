@@ -1,0 +1,65 @@
+{
+  "id": "articulated:project:hardcover_book_001",
+  "type": "articulated",
+  "source": "Project Blender model",
+  "source_url": "https://www.ikea.com/jp/en/campaigns/tlp-bookshelf-pub972d9580/",
+  "status": "closed_composite_upright_two_box_gpu_grip_passed",
+  "files": {
+    "visual_usd": "assets/articulated/project/hardcover_book_001/hardcover_book_001.usda",
+    "visual_glb": "assets/articulated/project/hardcover_book_001/hardcover_book_001.glb",
+    "deformable_tetrahedral": "assets/articulated/project/hardcover_book_001/physics/hardcover_book_001_closed_tetrahedral.npz",
+    "material": "assets/articulated/project/hardcover_book_001/physics/material.json",
+    "legacy_deformable_surface": "assets/articulated/project/hardcover_book_001/physics/hardcover_book_001_pages_surface.npz",
+    "legacy_material": "assets/articulated/project/hardcover_book_001/physics/material_surface_legacy.json",
+    "legacy_page_packets": "assets/articulated/project/hardcover_book_001/physics/hardcover_book_001_pages_tetrahedral.npz",
+    "legacy_page_packet_material": "assets/articulated/project/hardcover_book_001/physics/material_page_packets_legacy.json",
+    "modified_visual_usd": "assets/articulated/project/hardcover_book_001/hardcover_book_001.usdc",
+    "blender": "assets/objects/project/household_props_002/household_props_002.blend",
+    "build_script": "assets/objects/project/household_props_002/build_blender.py",
+    "physics_build_script": "evaluation/runners/build_standing_book_trial.py"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "description": "A5 class closed hardcover; 152 x 214 x 28 mm; connected boards, spine and page-block volume",
+  "physics": {
+    "material": "connected closed-book boards, spine and effective paper block",
+    "mass_kg": 0.4800000000000021,
+    "poisson": 0.3,
+    "thickness_m": 0.028,
+    "region_labels": [
+      "lower_board",
+      "spine",
+      "upper_board",
+      "page_block"
+    ],
+    "region_mass_kg": [
+      0.03,
+      0.02,
+      0.03,
+      0.4
+    ],
+    "region_young_pa": [
+      1440000000.0,
+      1440000000.0,
+      1440000000.0,
+      200000000.0
+    ],
+    "young_basis": "Board value from measured paperboard cross-direction; page-block value is uncalibrated effective stiffness",
+    "paperboard_modulus_reference": "https://www.jstage.jst.go.jp/article/jjsem/7/2/7_2_129/_pdf",
+    "material_volume_m3": 0.0009107840054221146,
+    "yield_strain_estimate": 0.015,
+    "particle_count": 936,
+    "tetrahedron_count": 3672,
+    "surface_triangle_count": 1164,
+    "tet_region_count": 4,
+    "solver": "Newton 1.5.1 VBD tetrahedral solid",
+    "calibration": "Isolated CUDA two-box upright pinch, 80 mm lift and shake passed; no robot-hand validation",
+    "simulation_frame": "Rest book local Y is vertical in the upright trial; closed composite has no page turning"
+  },
+  "material_reference": "https://clairefontaine.eu/en/papers/c-opak-2/",
+  "validation_report": "debug/reports/standing_book_two_hand_tray_20261001.md",
+  "physical_limits": "The closed composite is tested in isolation; the authored visual is display-only.",
+  "composition": "One connected 28 mm closed-book tetrahedral composite with separately parameterized 2 mm boards, spine and 24 mm page block; book remains closed"
+}

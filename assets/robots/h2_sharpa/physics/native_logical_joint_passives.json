@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "native_logical_hinge_fields",
+  "source_example": "configs/examples/trace_h2_sonic.json",
+  "source_mjcf": "upstream/SONIC_unitree_h2/assets/robots/h2/H2_loop.xml",
+  "source_mjcf_sha256": "399284179c4b7067b82cc5dc910b832936f35c0d7981dc8954897251f731e458",
+  "source_sim_config": "upstream/SONIC_unitree_h2/config/sim/h2.yaml",
+  "source_sim_config_sha256": "4b02147ccd75771f7cdd99d68e53b90ad032204214f76fe9115eca5b168cd66e",
+  "selection": "All 31 native named logical body/head hinges, reading each hinge's own fields in its own matching coordinate",
+  "fields": ["armature", "damping", "frictionloss"],
+  "closed_loop_outputs": "Map only the named output hinge's own fields. Additional motor-side and auxiliary-link passive contributions are not copied or projected.",
+  "scope": "Exact native own-coordinate passive-field mapping, including the eight output hinges. Additional reflected linkage terms, geometric/inertial differences and complete closed-chain equivalence remain unmodeled."
+}

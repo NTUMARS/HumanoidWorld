@@ -1,0 +1,4546 @@
+{
+ "schema_version": 1,
+ "task": "a30_umbrella_stand",
+ "date": "2026-12-12",
+ "ordinary": 50,
+ "generalization": 300,
+ "counts": {
+  "A": 100,
+  "B": 50,
+  "C": 50,
+  "D": 50,
+  "E": 50
+ },
+ "seed_contract": {
+  "scene": "scene_seed = the a30 episode seed: reset(seed, L1 L3) draws the stand and robot start; the robot and the umbrella start at frame 0 of training episode start_episode, carried onto that start (D: its arm posture instead)",
+  "model": "inference_seed S: each policy request samples with S * 100000 + frame",
+  "generalization": "the case is fixed by the scene seed (a30_generalization.PIPELINE, offset from 240000); E: the placed Kosmo scene in params"
+ },
+ "budget_s": 30,
+ "cases": [
+  {
+   "case_id": "O01",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230000,
+   "start_episode": 50,
+   "inference_seed": 42
+  },
+  {
+   "case_id": "O02",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230001,
+   "start_episode": 51,
+   "inference_seed": 43
+  },
+  {
+   "case_id": "O03",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230002,
+   "start_episode": 52,
+   "inference_seed": 44
+  },
+  {
+   "case_id": "O04",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230003,
+   "start_episode": 53,
+   "inference_seed": 45
+  },
+  {
+   "case_id": "O05",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230004,
+   "start_episode": 54,
+   "inference_seed": 46
+  },
+  {
+   "case_id": "O06",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230005,
+   "start_episode": 55,
+   "inference_seed": 47
+  },
+  {
+   "case_id": "O07",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230006,
+   "start_episode": 56,
+   "inference_seed": 48
+  },
+  {
+   "case_id": "O08",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230007,
+   "start_episode": 57,
+   "inference_seed": 49
+  },
+  {
+   "case_id": "O09",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230008,
+   "start_episode": 58,
+   "inference_seed": 50
+  },
+  {
+   "case_id": "O10",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230009,
+   "start_episode": 59,
+   "inference_seed": 51
+  },
+  {
+   "case_id": "O11",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230010,
+   "start_episode": 60,
+   "inference_seed": 52
+  },
+  {
+   "case_id": "O12",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230011,
+   "start_episode": 61,
+   "inference_seed": 53
+  },
+  {
+   "case_id": "O13",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230012,
+   "start_episode": 62,
+   "inference_seed": 54
+  },
+  {
+   "case_id": "O14",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230013,
+   "start_episode": 63,
+   "inference_seed": 55
+  },
+  {
+   "case_id": "O15",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230014,
+   "start_episode": 64,
+   "inference_seed": 56
+  },
+  {
+   "case_id": "O16",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230015,
+   "start_episode": 65,
+   "inference_seed": 57
+  },
+  {
+   "case_id": "O17",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230016,
+   "start_episode": 66,
+   "inference_seed": 58
+  },
+  {
+   "case_id": "O18",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230017,
+   "start_episode": 67,
+   "inference_seed": 59
+  },
+  {
+   "case_id": "O19",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230018,
+   "start_episode": 68,
+   "inference_seed": 60
+  },
+  {
+   "case_id": "O20",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230019,
+   "start_episode": 69,
+   "inference_seed": 61
+  },
+  {
+   "case_id": "O21",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230020,
+   "start_episode": 70,
+   "inference_seed": 62
+  },
+  {
+   "case_id": "O22",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230021,
+   "start_episode": 71,
+   "inference_seed": 63
+  },
+  {
+   "case_id": "O23",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230022,
+   "start_episode": 72,
+   "inference_seed": 64
+  },
+  {
+   "case_id": "O24",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230023,
+   "start_episode": 73,
+   "inference_seed": 65
+  },
+  {
+   "case_id": "O25",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230024,
+   "start_episode": 74,
+   "inference_seed": 66
+  },
+  {
+   "case_id": "O26",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230025,
+   "start_episode": 75,
+   "inference_seed": 67
+  },
+  {
+   "case_id": "O27",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230026,
+   "start_episode": 76,
+   "inference_seed": 68
+  },
+  {
+   "case_id": "O28",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230027,
+   "start_episode": 77,
+   "inference_seed": 69
+  },
+  {
+   "case_id": "O29",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230028,
+   "start_episode": 78,
+   "inference_seed": 70
+  },
+  {
+   "case_id": "O30",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230029,
+   "start_episode": 79,
+   "inference_seed": 71
+  },
+  {
+   "case_id": "O31",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230030,
+   "start_episode": 80,
+   "inference_seed": 72
+  },
+  {
+   "case_id": "O32",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230031,
+   "start_episode": 81,
+   "inference_seed": 73
+  },
+  {
+   "case_id": "O33",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230032,
+   "start_episode": 82,
+   "inference_seed": 74
+  },
+  {
+   "case_id": "O34",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230033,
+   "start_episode": 83,
+   "inference_seed": 75
+  },
+  {
+   "case_id": "O35",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230034,
+   "start_episode": 84,
+   "inference_seed": 76
+  },
+  {
+   "case_id": "O36",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230035,
+   "start_episode": 85,
+   "inference_seed": 77
+  },
+  {
+   "case_id": "O37",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230036,
+   "start_episode": 86,
+   "inference_seed": 78
+  },
+  {
+   "case_id": "O38",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230037,
+   "start_episode": 87,
+   "inference_seed": 79
+  },
+  {
+   "case_id": "O39",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230038,
+   "start_episode": 88,
+   "inference_seed": 80
+  },
+  {
+   "case_id": "O40",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230039,
+   "start_episode": 89,
+   "inference_seed": 81
+  },
+  {
+   "case_id": "O41",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230040,
+   "start_episode": 90,
+   "inference_seed": 82
+  },
+  {
+   "case_id": "O42",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230041,
+   "start_episode": 91,
+   "inference_seed": 83
+  },
+  {
+   "case_id": "O43",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230042,
+   "start_episode": 92,
+   "inference_seed": 84
+  },
+  {
+   "case_id": "O44",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230043,
+   "start_episode": 93,
+   "inference_seed": 85
+  },
+  {
+   "case_id": "O45",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230044,
+   "start_episode": 94,
+   "inference_seed": 86
+  },
+  {
+   "case_id": "O46",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230045,
+   "start_episode": 95,
+   "inference_seed": 87
+  },
+  {
+   "case_id": "O47",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230046,
+   "start_episode": 96,
+   "inference_seed": 88
+  },
+  {
+   "case_id": "O48",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230047,
+   "start_episode": 97,
+   "inference_seed": 89
+  },
+  {
+   "case_id": "O49",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230048,
+   "start_episode": 98,
+   "inference_seed": 90
+  },
+  {
+   "case_id": "O50",
+   "suite": "ordinary",
+   "category": "plain",
+   "scene_seed": 230049,
+   "start_episode": 99,
+   "inference_seed": 91
+  },
+  {
+   "case_id": "A001",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240000,
+   "start_episode": 0,
+   "inference_seed": 92
+  },
+  {
+   "case_id": "A002",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240001,
+   "start_episode": 1,
+   "inference_seed": 93
+  },
+  {
+   "case_id": "A003",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240002,
+   "start_episode": 2,
+   "inference_seed": 94
+  },
+  {
+   "case_id": "A004",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240003,
+   "start_episode": 3,
+   "inference_seed": 95
+  },
+  {
+   "case_id": "A005",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": 12.0
+   },
+   "scene_seed": 240004,
+   "start_episode": 4,
+   "inference_seed": 96
+  },
+  {
+   "case_id": "A006",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": -12.0
+   },
+   "scene_seed": 240005,
+   "start_episode": 5,
+   "inference_seed": 97
+  },
+  {
+   "case_id": "A007",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.25
+   },
+   "scene_seed": 240006,
+   "start_episode": 6,
+   "inference_seed": 98
+  },
+  {
+   "case_id": "A008",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.3
+   },
+   "scene_seed": 240007,
+   "start_episode": 7,
+   "inference_seed": 99
+  },
+  {
+   "case_id": "A009",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.35
+   },
+   "scene_seed": 240008,
+   "start_episode": 8,
+   "inference_seed": 100
+  },
+  {
+   "case_id": "A010",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 0
+   },
+   "scene_seed": 240009,
+   "start_episode": 9,
+   "inference_seed": 101
+  },
+  {
+   "case_id": "A011",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 1
+   },
+   "scene_seed": 240010,
+   "start_episode": 10,
+   "inference_seed": 102
+  },
+  {
+   "case_id": "A012",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 2
+   },
+   "scene_seed": 240011,
+   "start_episode": 11,
+   "inference_seed": 103
+  },
+  {
+   "case_id": "A013",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "wood_floor"
+   },
+   "scene_seed": 240012,
+   "start_episode": 12,
+   "inference_seed": 104
+  },
+  {
+   "case_id": "A014",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "tiles"
+   },
+   "scene_seed": 240013,
+   "start_episode": 13,
+   "inference_seed": 105
+  },
+  {
+   "case_id": "A015",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     0.8,
+     1.0,
+     1.2
+    ],
+    "name": "cool"
+   },
+   "scene_seed": 240014,
+   "start_episode": 14,
+   "inference_seed": 106
+  },
+  {
+   "case_id": "A016",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.2,
+     1.0,
+     0.8
+    ],
+    "name": "warm"
+   },
+   "scene_seed": 240015,
+   "start_episode": 15,
+   "inference_seed": 107
+  },
+  {
+   "case_id": "A017",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240016,
+   "start_episode": 16,
+   "inference_seed": 108
+  },
+  {
+   "case_id": "A018",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240017,
+   "start_episode": 17,
+   "inference_seed": 109
+  },
+  {
+   "case_id": "A019",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "carpet"
+   },
+   "scene_seed": 240018,
+   "start_episode": 18,
+   "inference_seed": 110
+  },
+  {
+   "case_id": "A020",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.0,
+     1.15,
+     1.0
+    ],
+    "name": "green"
+   },
+   "scene_seed": 240019,
+   "start_episode": 19,
+   "inference_seed": 111
+  },
+  {
+   "case_id": "B001",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240020,
+   "start_episode": 20,
+   "drawn": 30.6738,
+   "inference_seed": 112
+  },
+  {
+   "case_id": "B002",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240021,
+   "start_episode": 21,
+   "drawn": 26.6554,
+   "inference_seed": 113
+  },
+  {
+   "case_id": "B003",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240022,
+   "start_episode": 22,
+   "drawn": 0.1625,
+   "inference_seed": 114
+  },
+  {
+   "case_id": "B004",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240023,
+   "start_episode": 23,
+   "drawn": 0.1875,
+   "inference_seed": 115
+  },
+  {
+   "case_id": "B005",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240024,
+   "start_episode": 24,
+   "drawn": 0.3691,
+   "inference_seed": 116
+  },
+  {
+   "case_id": "B006",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240025,
+   "start_episode": 25,
+   "drawn": 0.3119,
+   "inference_seed": 117
+  },
+  {
+   "case_id": "B007",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+y",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240026,
+   "start_episode": 26,
+   "drawn": 0.3051,
+   "inference_seed": 118
+  },
+  {
+   "case_id": "B008",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240027,
+   "start_episode": 27,
+   "drawn": 28.2859,
+   "inference_seed": 119
+  },
+  {
+   "case_id": "B009",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240028,
+   "start_episode": 28,
+   "drawn": 27.4671,
+   "inference_seed": 120
+  },
+  {
+   "case_id": "B010",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240029,
+   "start_episode": 29,
+   "drawn": 0.1765,
+   "inference_seed": 121
+  },
+  {
+   "case_id": "C001",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240030,
+   "start_episode": 30,
+   "inference_seed": 122
+  },
+  {
+   "case_id": "C002",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240031,
+   "start_episode": 31,
+   "inference_seed": 123
+  },
+  {
+   "case_id": "C003",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240032,
+   "start_episode": 32,
+   "inference_seed": 124
+  },
+  {
+   "case_id": "C004",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240033,
+   "start_episode": 33,
+   "inference_seed": 125
+  },
+  {
+   "case_id": "C005",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240034,
+   "start_episode": 34,
+   "inference_seed": 126
+  },
+  {
+   "case_id": "C006",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240035,
+   "start_episode": 35,
+   "inference_seed": 127
+  },
+  {
+   "case_id": "C007",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240036,
+   "start_episode": 36,
+   "inference_seed": 128
+  },
+  {
+   "case_id": "C008",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240037,
+   "start_episode": 37,
+   "inference_seed": 129
+  },
+  {
+   "case_id": "C009",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240038,
+   "start_episode": 38,
+   "inference_seed": 130
+  },
+  {
+   "case_id": "C010",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240039,
+   "start_episode": 39,
+   "inference_seed": 131
+  },
+  {
+   "case_id": "D001",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240040,
+   "start_episode": null,
+   "inference_seed": 132
+  },
+  {
+   "case_id": "D002",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240041,
+   "start_episode": null,
+   "inference_seed": 133
+  },
+  {
+   "case_id": "D003",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240042,
+   "start_episode": null,
+   "inference_seed": 134
+  },
+  {
+   "case_id": "D004",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240043,
+   "start_episode": null,
+   "inference_seed": 135
+  },
+  {
+   "case_id": "D005",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240044,
+   "start_episode": null,
+   "inference_seed": 136
+  },
+  {
+   "case_id": "D006",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240045,
+   "start_episode": null,
+   "inference_seed": 137
+  },
+  {
+   "case_id": "D007",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240046,
+   "start_episode": null,
+   "inference_seed": 138
+  },
+  {
+   "case_id": "D008",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240047,
+   "start_episode": null,
+   "inference_seed": 139
+  },
+  {
+   "case_id": "D009",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240048,
+   "start_episode": null,
+   "inference_seed": 140
+  },
+  {
+   "case_id": "D010",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240049,
+   "start_episode": null,
+   "inference_seed": 141
+  },
+  {
+   "case_id": "E001",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240050,
+   "start_episode": 50,
+   "inference_seed": 142
+  },
+  {
+   "case_id": "E002",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240051,
+   "start_episode": 51,
+   "inference_seed": 143
+  },
+  {
+   "case_id": "E003",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240052,
+   "start_episode": 52,
+   "inference_seed": 144
+  },
+  {
+   "case_id": "E004",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240053,
+   "start_episode": 53,
+   "inference_seed": 145
+  },
+  {
+   "case_id": "E005",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240054,
+   "start_episode": 54,
+   "inference_seed": 146
+  },
+  {
+   "case_id": "E006",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240055,
+   "start_episode": 55,
+   "inference_seed": 147
+  },
+  {
+   "case_id": "E007",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240056,
+   "start_episode": 56,
+   "inference_seed": 148
+  },
+  {
+   "case_id": "E008",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240057,
+   "start_episode": 57,
+   "inference_seed": 149
+  },
+  {
+   "case_id": "E009",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240058,
+   "start_episode": 58,
+   "inference_seed": 150
+  },
+  {
+   "case_id": "E010",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240059,
+   "start_episode": 59,
+   "inference_seed": 151
+  },
+  {
+   "case_id": "A021",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240060,
+   "start_episode": 60,
+   "inference_seed": 152
+  },
+  {
+   "case_id": "A022",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240061,
+   "start_episode": 61,
+   "inference_seed": 153
+  },
+  {
+   "case_id": "A023",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": 12.0
+   },
+   "scene_seed": 240062,
+   "start_episode": 62,
+   "inference_seed": 154
+  },
+  {
+   "case_id": "A024",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": -12.0
+   },
+   "scene_seed": 240063,
+   "start_episode": 63,
+   "inference_seed": 155
+  },
+  {
+   "case_id": "A025",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240064,
+   "start_episode": 64,
+   "inference_seed": 156
+  },
+  {
+   "case_id": "A026",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240065,
+   "start_episode": 65,
+   "inference_seed": 157
+  },
+  {
+   "case_id": "A027",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.25
+   },
+   "scene_seed": 240066,
+   "start_episode": 66,
+   "inference_seed": 158
+  },
+  {
+   "case_id": "A028",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.3
+   },
+   "scene_seed": 240067,
+   "start_episode": 67,
+   "inference_seed": 159
+  },
+  {
+   "case_id": "A029",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.35
+   },
+   "scene_seed": 240068,
+   "start_episode": 68,
+   "inference_seed": 160
+  },
+  {
+   "case_id": "A030",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 0
+   },
+   "scene_seed": 240069,
+   "start_episode": 69,
+   "inference_seed": 161
+  },
+  {
+   "case_id": "A031",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 1
+   },
+   "scene_seed": 240070,
+   "start_episode": 70,
+   "inference_seed": 162
+  },
+  {
+   "case_id": "A032",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 2
+   },
+   "scene_seed": 240071,
+   "start_episode": 71,
+   "inference_seed": 163
+  },
+  {
+   "case_id": "A033",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "wood_floor"
+   },
+   "scene_seed": 240072,
+   "start_episode": 72,
+   "inference_seed": 164
+  },
+  {
+   "case_id": "A034",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "tiles"
+   },
+   "scene_seed": 240073,
+   "start_episode": 73,
+   "inference_seed": 165
+  },
+  {
+   "case_id": "A035",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     0.8,
+     1.0,
+     1.2
+    ],
+    "name": "cool"
+   },
+   "scene_seed": 240074,
+   "start_episode": 74,
+   "inference_seed": 166
+  },
+  {
+   "case_id": "A036",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.2,
+     1.0,
+     0.8
+    ],
+    "name": "warm"
+   },
+   "scene_seed": 240075,
+   "start_episode": 75,
+   "inference_seed": 167
+  },
+  {
+   "case_id": "A037",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240076,
+   "start_episode": 76,
+   "inference_seed": 168
+  },
+  {
+   "case_id": "A038",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240077,
+   "start_episode": 77,
+   "inference_seed": 169
+  },
+  {
+   "case_id": "A039",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": 12.0
+   },
+   "scene_seed": 240078,
+   "start_episode": 78,
+   "inference_seed": 170
+  },
+  {
+   "case_id": "A040",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": -12.0
+   },
+   "scene_seed": 240079,
+   "start_episode": 79,
+   "inference_seed": 171
+  },
+  {
+   "case_id": "B011",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240080,
+   "start_episode": 80,
+   "drawn": 0.1818,
+   "inference_seed": 172
+  },
+  {
+   "case_id": "B012",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240081,
+   "start_episode": 81,
+   "drawn": 0.388,
+   "inference_seed": 173
+  },
+  {
+   "case_id": "B013",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240082,
+   "start_episode": 82,
+   "drawn": 0.3807,
+   "inference_seed": 174
+  },
+  {
+   "case_id": "B014",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240083,
+   "start_episode": 83,
+   "drawn": 33.139,
+   "inference_seed": 175
+  },
+  {
+   "case_id": "B015",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240084,
+   "start_episode": 84,
+   "drawn": 34.2385,
+   "inference_seed": 176
+  },
+  {
+   "case_id": "B016",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240085,
+   "start_episode": 85,
+   "drawn": 0.1619,
+   "inference_seed": 177
+  },
+  {
+   "case_id": "B017",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240086,
+   "start_episode": 86,
+   "drawn": 0.1421,
+   "inference_seed": 178
+  },
+  {
+   "case_id": "B018",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+y",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240087,
+   "start_episode": 87,
+   "drawn": 0.3596,
+   "inference_seed": 179
+  },
+  {
+   "case_id": "B019",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240088,
+   "start_episode": 88,
+   "drawn": 25.0168,
+   "inference_seed": 180
+  },
+  {
+   "case_id": "B020",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240089,
+   "start_episode": 89,
+   "drawn": 0.3386,
+   "inference_seed": 181
+  },
+  {
+   "case_id": "C011",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240090,
+   "start_episode": 90,
+   "inference_seed": 182
+  },
+  {
+   "case_id": "C012",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240091,
+   "start_episode": 91,
+   "inference_seed": 183
+  },
+  {
+   "case_id": "C013",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240092,
+   "start_episode": 92,
+   "inference_seed": 184
+  },
+  {
+   "case_id": "C014",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240093,
+   "start_episode": 93,
+   "inference_seed": 185
+  },
+  {
+   "case_id": "C015",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240094,
+   "start_episode": 94,
+   "inference_seed": 186
+  },
+  {
+   "case_id": "C016",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240095,
+   "start_episode": 95,
+   "inference_seed": 187
+  },
+  {
+   "case_id": "C017",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240096,
+   "start_episode": 96,
+   "inference_seed": 188
+  },
+  {
+   "case_id": "C018",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240097,
+   "start_episode": 97,
+   "inference_seed": 189
+  },
+  {
+   "case_id": "C019",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240098,
+   "start_episode": 98,
+   "inference_seed": 190
+  },
+  {
+   "case_id": "C020",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240099,
+   "start_episode": 99,
+   "inference_seed": 191
+  },
+  {
+   "case_id": "D011",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240100,
+   "start_episode": null,
+   "inference_seed": 192
+  },
+  {
+   "case_id": "D012",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240101,
+   "start_episode": null,
+   "inference_seed": 193
+  },
+  {
+   "case_id": "D013",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240102,
+   "start_episode": null,
+   "inference_seed": 194
+  },
+  {
+   "case_id": "D014",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240103,
+   "start_episode": null,
+   "inference_seed": 195
+  },
+  {
+   "case_id": "D015",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240104,
+   "start_episode": null,
+   "inference_seed": 196
+  },
+  {
+   "case_id": "D016",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240105,
+   "start_episode": null,
+   "inference_seed": 197
+  },
+  {
+   "case_id": "D017",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240106,
+   "start_episode": null,
+   "inference_seed": 198
+  },
+  {
+   "case_id": "D018",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240107,
+   "start_episode": null,
+   "inference_seed": 199
+  },
+  {
+   "case_id": "D019",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240108,
+   "start_episode": null,
+   "inference_seed": 200
+  },
+  {
+   "case_id": "D020",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240109,
+   "start_episode": null,
+   "inference_seed": 201
+  },
+  {
+   "case_id": "E011",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240110,
+   "start_episode": 110,
+   "inference_seed": 202
+  },
+  {
+   "case_id": "E012",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240111,
+   "start_episode": 111,
+   "inference_seed": 203
+  },
+  {
+   "case_id": "E013",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240112,
+   "start_episode": 112,
+   "inference_seed": 204
+  },
+  {
+   "case_id": "E014",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240113,
+   "start_episode": 113,
+   "inference_seed": 205
+  },
+  {
+   "case_id": "E015",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240114,
+   "start_episode": 114,
+   "inference_seed": 206
+  },
+  {
+   "case_id": "E016",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240115,
+   "start_episode": 115,
+   "inference_seed": 207
+  },
+  {
+   "case_id": "E017",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240116,
+   "start_episode": 116,
+   "inference_seed": 208
+  },
+  {
+   "case_id": "E018",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240117,
+   "start_episode": 117,
+   "inference_seed": 209
+  },
+  {
+   "case_id": "E019",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240118,
+   "start_episode": 118,
+   "inference_seed": 210
+  },
+  {
+   "case_id": "E020",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240119,
+   "start_episode": 119,
+   "inference_seed": 211
+  },
+  {
+   "case_id": "A041",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "carpet"
+   },
+   "scene_seed": 240120,
+   "start_episode": 120,
+   "inference_seed": 212
+  },
+  {
+   "case_id": "A042",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.0,
+     1.15,
+     1.0
+    ],
+    "name": "green"
+   },
+   "scene_seed": 240121,
+   "start_episode": 121,
+   "inference_seed": 213
+  },
+  {
+   "case_id": "A043",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240122,
+   "start_episode": 122,
+   "inference_seed": 214
+  },
+  {
+   "case_id": "A044",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240123,
+   "start_episode": 123,
+   "inference_seed": 215
+  },
+  {
+   "case_id": "A045",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240124,
+   "start_episode": 124,
+   "inference_seed": 216
+  },
+  {
+   "case_id": "A046",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240125,
+   "start_episode": 125,
+   "inference_seed": 217
+  },
+  {
+   "case_id": "A047",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": 12.0
+   },
+   "scene_seed": 240126,
+   "start_episode": 126,
+   "inference_seed": 218
+  },
+  {
+   "case_id": "A048",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": -12.0
+   },
+   "scene_seed": 240127,
+   "start_episode": 127,
+   "inference_seed": 219
+  },
+  {
+   "case_id": "A049",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.25
+   },
+   "scene_seed": 240128,
+   "start_episode": 128,
+   "inference_seed": 220
+  },
+  {
+   "case_id": "A050",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.3
+   },
+   "scene_seed": 240129,
+   "start_episode": 129,
+   "inference_seed": 221
+  },
+  {
+   "case_id": "A051",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.35
+   },
+   "scene_seed": 240130,
+   "start_episode": 130,
+   "inference_seed": 222
+  },
+  {
+   "case_id": "A052",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 0
+   },
+   "scene_seed": 240131,
+   "start_episode": 131,
+   "inference_seed": 223
+  },
+  {
+   "case_id": "A053",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 1
+   },
+   "scene_seed": 240132,
+   "start_episode": 132,
+   "inference_seed": 224
+  },
+  {
+   "case_id": "A054",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 2
+   },
+   "scene_seed": 240133,
+   "start_episode": 133,
+   "inference_seed": 225
+  },
+  {
+   "case_id": "A055",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "wood_floor"
+   },
+   "scene_seed": 240134,
+   "start_episode": 134,
+   "inference_seed": 226
+  },
+  {
+   "case_id": "A056",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "tiles"
+   },
+   "scene_seed": 240135,
+   "start_episode": 135,
+   "inference_seed": 227
+  },
+  {
+   "case_id": "A057",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     0.8,
+     1.0,
+     1.2
+    ],
+    "name": "cool"
+   },
+   "scene_seed": 240136,
+   "start_episode": 136,
+   "inference_seed": 228
+  },
+  {
+   "case_id": "A058",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.2,
+     1.0,
+     0.8
+    ],
+    "name": "warm"
+   },
+   "scene_seed": 240137,
+   "start_episode": 137,
+   "inference_seed": 229
+  },
+  {
+   "case_id": "A059",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240138,
+   "start_episode": 138,
+   "inference_seed": 230
+  },
+  {
+   "case_id": "A060",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240139,
+   "start_episode": 139,
+   "inference_seed": 231
+  },
+  {
+   "case_id": "B021",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240140,
+   "start_episode": 140,
+   "drawn": 0.3708,
+   "inference_seed": 232
+  },
+  {
+   "case_id": "B022",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240141,
+   "start_episode": 141,
+   "drawn": 26.9878,
+   "inference_seed": 233
+  },
+  {
+   "case_id": "B023",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240142,
+   "start_episode": 142,
+   "drawn": 0.1753,
+   "inference_seed": 234
+  },
+  {
+   "case_id": "B024",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240143,
+   "start_episode": 143,
+   "drawn": 0.1608,
+   "inference_seed": 235
+  },
+  {
+   "case_id": "B025",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240144,
+   "start_episode": 144,
+   "drawn": 30.0224,
+   "inference_seed": 236
+  },
+  {
+   "case_id": "B026",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+y",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240145,
+   "start_episode": 145,
+   "drawn": 0.255,
+   "inference_seed": 237
+  },
+  {
+   "case_id": "B027",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240146,
+   "start_episode": 146,
+   "drawn": 28.247,
+   "inference_seed": 238
+  },
+  {
+   "case_id": "B028",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240147,
+   "start_episode": 147,
+   "drawn": 0.1788,
+   "inference_seed": 239
+  },
+  {
+   "case_id": "B029",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240148,
+   "start_episode": 148,
+   "drawn": 0.1919,
+   "inference_seed": 240
+  },
+  {
+   "case_id": "B030",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240149,
+   "start_episode": 149,
+   "drawn": 0.3328,
+   "inference_seed": 241
+  },
+  {
+   "case_id": "C021",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240150,
+   "start_episode": 0,
+   "inference_seed": 242
+  },
+  {
+   "case_id": "C022",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240151,
+   "start_episode": 1,
+   "inference_seed": 243
+  },
+  {
+   "case_id": "C023",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240152,
+   "start_episode": 2,
+   "inference_seed": 244
+  },
+  {
+   "case_id": "C024",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240153,
+   "start_episode": 3,
+   "inference_seed": 245
+  },
+  {
+   "case_id": "C025",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240154,
+   "start_episode": 4,
+   "inference_seed": 246
+  },
+  {
+   "case_id": "C026",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240155,
+   "start_episode": 5,
+   "inference_seed": 247
+  },
+  {
+   "case_id": "C027",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240156,
+   "start_episode": 6,
+   "inference_seed": 248
+  },
+  {
+   "case_id": "C028",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240157,
+   "start_episode": 7,
+   "inference_seed": 249
+  },
+  {
+   "case_id": "C029",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240158,
+   "start_episode": 8,
+   "inference_seed": 250
+  },
+  {
+   "case_id": "C030",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240159,
+   "start_episode": 9,
+   "inference_seed": 251
+  },
+  {
+   "case_id": "D021",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240160,
+   "start_episode": null,
+   "inference_seed": 252
+  },
+  {
+   "case_id": "D022",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240161,
+   "start_episode": null,
+   "inference_seed": 253
+  },
+  {
+   "case_id": "D023",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240162,
+   "start_episode": null,
+   "inference_seed": 254
+  },
+  {
+   "case_id": "D024",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240163,
+   "start_episode": null,
+   "inference_seed": 255
+  },
+  {
+   "case_id": "D025",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240164,
+   "start_episode": null,
+   "inference_seed": 256
+  },
+  {
+   "case_id": "D026",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240165,
+   "start_episode": null,
+   "inference_seed": 257
+  },
+  {
+   "case_id": "D027",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240166,
+   "start_episode": null,
+   "inference_seed": 258
+  },
+  {
+   "case_id": "D028",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240167,
+   "start_episode": null,
+   "inference_seed": 259
+  },
+  {
+   "case_id": "D029",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240168,
+   "start_episode": null,
+   "inference_seed": 260
+  },
+  {
+   "case_id": "D030",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240169,
+   "start_episode": null,
+   "inference_seed": 261
+  },
+  {
+   "case_id": "E021",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240170,
+   "start_episode": 20,
+   "inference_seed": 262
+  },
+  {
+   "case_id": "E022",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240171,
+   "start_episode": 21,
+   "inference_seed": 263
+  },
+  {
+   "case_id": "E023",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240172,
+   "start_episode": 22,
+   "inference_seed": 264
+  },
+  {
+   "case_id": "E024",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240173,
+   "start_episode": 23,
+   "inference_seed": 265
+  },
+  {
+   "case_id": "E025",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240174,
+   "start_episode": 24,
+   "inference_seed": 266
+  },
+  {
+   "case_id": "E026",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240175,
+   "start_episode": 25,
+   "inference_seed": 267
+  },
+  {
+   "case_id": "E027",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240176,
+   "start_episode": 26,
+   "inference_seed": 268
+  },
+  {
+   "case_id": "E028",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240177,
+   "start_episode": 27,
+   "inference_seed": 269
+  },
+  {
+   "case_id": "E029",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240178,
+   "start_episode": 28,
+   "inference_seed": 270
+  },
+  {
+   "case_id": "E030",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240179,
+   "start_episode": 29,
+   "inference_seed": 271
+  },
+  {
+   "case_id": "A061",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240180,
+   "start_episode": 30,
+   "inference_seed": 272
+  },
+  {
+   "case_id": "A062",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240181,
+   "start_episode": 31,
+   "inference_seed": 273
+  },
+  {
+   "case_id": "A063",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": 12.0
+   },
+   "scene_seed": 240182,
+   "start_episode": 32,
+   "inference_seed": 274
+  },
+  {
+   "case_id": "A064",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": -12.0
+   },
+   "scene_seed": 240183,
+   "start_episode": 33,
+   "inference_seed": 275
+  },
+  {
+   "case_id": "A065",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "carpet"
+   },
+   "scene_seed": 240184,
+   "start_episode": 34,
+   "inference_seed": 276
+  },
+  {
+   "case_id": "A066",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.0,
+     1.15,
+     1.0
+    ],
+    "name": "green"
+   },
+   "scene_seed": 240185,
+   "start_episode": 35,
+   "inference_seed": 277
+  },
+  {
+   "case_id": "A067",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240186,
+   "start_episode": 36,
+   "inference_seed": 278
+  },
+  {
+   "case_id": "A068",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240187,
+   "start_episode": 37,
+   "inference_seed": 279
+  },
+  {
+   "case_id": "A069",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.25
+   },
+   "scene_seed": 240188,
+   "start_episode": 38,
+   "inference_seed": 280
+  },
+  {
+   "case_id": "A070",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.3
+   },
+   "scene_seed": 240189,
+   "start_episode": 39,
+   "inference_seed": 281
+  },
+  {
+   "case_id": "A071",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.35
+   },
+   "scene_seed": 240190,
+   "start_episode": 40,
+   "inference_seed": 282
+  },
+  {
+   "case_id": "A072",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 0
+   },
+   "scene_seed": 240191,
+   "start_episode": 41,
+   "inference_seed": 283
+  },
+  {
+   "case_id": "A073",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 1
+   },
+   "scene_seed": 240192,
+   "start_episode": 42,
+   "inference_seed": 284
+  },
+  {
+   "case_id": "A074",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 2
+   },
+   "scene_seed": 240193,
+   "start_episode": 43,
+   "inference_seed": 285
+  },
+  {
+   "case_id": "A075",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "wood_floor"
+   },
+   "scene_seed": 240194,
+   "start_episode": 44,
+   "inference_seed": 286
+  },
+  {
+   "case_id": "A076",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "tiles"
+   },
+   "scene_seed": 240195,
+   "start_episode": 45,
+   "inference_seed": 287
+  },
+  {
+   "case_id": "A077",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     0.8,
+     1.0,
+     1.2
+    ],
+    "name": "cool"
+   },
+   "scene_seed": 240196,
+   "start_episode": 46,
+   "inference_seed": 288
+  },
+  {
+   "case_id": "A078",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.2,
+     1.0,
+     0.8
+    ],
+    "name": "warm"
+   },
+   "scene_seed": 240197,
+   "start_episode": 47,
+   "inference_seed": 289
+  },
+  {
+   "case_id": "A079",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240198,
+   "start_episode": 48,
+   "inference_seed": 290
+  },
+  {
+   "case_id": "A080",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240199,
+   "start_episode": 49,
+   "inference_seed": 291
+  },
+  {
+   "case_id": "B031",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240200,
+   "start_episode": 50,
+   "drawn": 0.3386,
+   "inference_seed": 292
+  },
+  {
+   "case_id": "B032",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240201,
+   "start_episode": 51,
+   "drawn": 27.0749,
+   "inference_seed": 293
+  },
+  {
+   "case_id": "B033",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240202,
+   "start_episode": 52,
+   "drawn": 25.5891,
+   "inference_seed": 294
+  },
+  {
+   "case_id": "B034",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240203,
+   "start_episode": 53,
+   "drawn": 0.1381,
+   "inference_seed": 295
+  },
+  {
+   "case_id": "B035",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240204,
+   "start_episode": 54,
+   "drawn": 0.1938,
+   "inference_seed": 296
+  },
+  {
+   "case_id": "B036",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240205,
+   "start_episode": 55,
+   "drawn": 29.8792,
+   "inference_seed": 297
+  },
+  {
+   "case_id": "B037",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+y",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240206,
+   "start_episode": 56,
+   "drawn": 0.2793,
+   "inference_seed": 298
+  },
+  {
+   "case_id": "B038",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240207,
+   "start_episode": 57,
+   "drawn": 0.2762,
+   "inference_seed": 299
+  },
+  {
+   "case_id": "B039",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240208,
+   "start_episode": 58,
+   "drawn": 0.3561,
+   "inference_seed": 300
+  },
+  {
+   "case_id": "B040",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240209,
+   "start_episode": 59,
+   "drawn": 26.1542,
+   "inference_seed": 301
+  },
+  {
+   "case_id": "C031",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240210,
+   "start_episode": 60,
+   "inference_seed": 302
+  },
+  {
+   "case_id": "C032",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240211,
+   "start_episode": 61,
+   "inference_seed": 303
+  },
+  {
+   "case_id": "C033",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240212,
+   "start_episode": 62,
+   "inference_seed": 304
+  },
+  {
+   "case_id": "C034",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240213,
+   "start_episode": 63,
+   "inference_seed": 305
+  },
+  {
+   "case_id": "C035",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240214,
+   "start_episode": 64,
+   "inference_seed": 306
+  },
+  {
+   "case_id": "C036",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240215,
+   "start_episode": 65,
+   "inference_seed": 307
+  },
+  {
+   "case_id": "C037",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240216,
+   "start_episode": 66,
+   "inference_seed": 308
+  },
+  {
+   "case_id": "C038",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240217,
+   "start_episode": 67,
+   "inference_seed": 309
+  },
+  {
+   "case_id": "C039",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240218,
+   "start_episode": 68,
+   "inference_seed": 310
+  },
+  {
+   "case_id": "C040",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240219,
+   "start_episode": 69,
+   "inference_seed": 311
+  },
+  {
+   "case_id": "D031",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240220,
+   "start_episode": null,
+   "inference_seed": 312
+  },
+  {
+   "case_id": "D032",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240221,
+   "start_episode": null,
+   "inference_seed": 313
+  },
+  {
+   "case_id": "D033",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240222,
+   "start_episode": null,
+   "inference_seed": 314
+  },
+  {
+   "case_id": "D034",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240223,
+   "start_episode": null,
+   "inference_seed": 315
+  },
+  {
+   "case_id": "D035",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240224,
+   "start_episode": null,
+   "inference_seed": 316
+  },
+  {
+   "case_id": "D036",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240225,
+   "start_episode": null,
+   "inference_seed": 317
+  },
+  {
+   "case_id": "D037",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240226,
+   "start_episode": null,
+   "inference_seed": 318
+  },
+  {
+   "case_id": "D038",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240227,
+   "start_episode": null,
+   "inference_seed": 319
+  },
+  {
+   "case_id": "D039",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240228,
+   "start_episode": null,
+   "inference_seed": 320
+  },
+  {
+   "case_id": "D040",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240229,
+   "start_episode": null,
+   "inference_seed": 321
+  },
+  {
+   "case_id": "E031",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240230,
+   "start_episode": 80,
+   "inference_seed": 322
+  },
+  {
+   "case_id": "E032",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240231,
+   "start_episode": 81,
+   "inference_seed": 323
+  },
+  {
+   "case_id": "E033",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240232,
+   "start_episode": 82,
+   "inference_seed": 324
+  },
+  {
+   "case_id": "E034",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240233,
+   "start_episode": 83,
+   "inference_seed": 325
+  },
+  {
+   "case_id": "E035",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240234,
+   "start_episode": 84,
+   "inference_seed": 326
+  },
+  {
+   "case_id": "E036",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240235,
+   "start_episode": 85,
+   "inference_seed": 327
+  },
+  {
+   "case_id": "E037",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240236,
+   "start_episode": 86,
+   "inference_seed": 328
+  },
+  {
+   "case_id": "E038",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240237,
+   "start_episode": 87,
+   "inference_seed": 329
+  },
+  {
+   "case_id": "E039",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240238,
+   "start_episode": 88,
+   "inference_seed": 330
+  },
+  {
+   "case_id": "E040",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240239,
+   "start_episode": 89,
+   "inference_seed": 331
+  },
+  {
+   "case_id": "A081",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": 12.0
+   },
+   "scene_seed": 240240,
+   "start_episode": 90,
+   "inference_seed": 332
+  },
+  {
+   "case_id": "A082",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": -12.0
+   },
+   "scene_seed": 240241,
+   "start_episode": 91,
+   "inference_seed": 333
+  },
+  {
+   "case_id": "A083",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240242,
+   "start_episode": 92,
+   "inference_seed": 334
+  },
+  {
+   "case_id": "A084",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240243,
+   "start_episode": 93,
+   "inference_seed": 335
+  },
+  {
+   "case_id": "A085",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.25
+   },
+   "scene_seed": 240244,
+   "start_episode": 94,
+   "inference_seed": 336
+  },
+  {
+   "case_id": "A086",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.3
+   },
+   "scene_seed": 240245,
+   "start_episode": 95,
+   "inference_seed": 337
+  },
+  {
+   "case_id": "A087",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "lighting",
+   "params": {
+    "image_gain": 0.35
+   },
+   "scene_seed": 240246,
+   "start_episode": 96,
+   "inference_seed": 338
+  },
+  {
+   "case_id": "A088",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 0
+   },
+   "scene_seed": 240247,
+   "start_episode": 97,
+   "inference_seed": 339
+  },
+  {
+   "case_id": "A089",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 1
+   },
+   "scene_seed": 240248,
+   "start_episode": 98,
+   "inference_seed": 340
+  },
+  {
+   "case_id": "A090",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "distractors",
+   "params": {
+    "set": 2
+   },
+   "scene_seed": 240249,
+   "start_episode": 99,
+   "inference_seed": 341
+  },
+  {
+   "case_id": "A091",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "wood_floor"
+   },
+   "scene_seed": 240250,
+   "start_episode": 100,
+   "inference_seed": 342
+  },
+  {
+   "case_id": "A092",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "tiles"
+   },
+   "scene_seed": 240251,
+   "start_episode": 101,
+   "inference_seed": 343
+  },
+  {
+   "case_id": "A093",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "floor_texture",
+   "params": {
+    "texture": "carpet"
+   },
+   "scene_seed": 240252,
+   "start_episode": 102,
+   "inference_seed": 344
+  },
+  {
+   "case_id": "A094",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     0.8,
+     1.0,
+     1.2
+    ],
+    "name": "cool"
+   },
+   "scene_seed": 240253,
+   "start_episode": 103,
+   "inference_seed": 345
+  },
+  {
+   "case_id": "A095",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.2,
+     1.0,
+     0.8
+    ],
+    "name": "warm"
+   },
+   "scene_seed": 240254,
+   "start_episode": 104,
+   "inference_seed": 346
+  },
+  {
+   "case_id": "A096",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "colour_cast",
+   "params": {
+    "gains": [
+     1.0,
+     1.15,
+     1.0
+    ],
+    "name": "green"
+   },
+   "scene_seed": 240255,
+   "start_episode": 105,
+   "inference_seed": 347
+  },
+  {
+   "case_id": "A097",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "overexposure",
+   "params": {
+    "ev": 2.0
+   },
+   "scene_seed": 240256,
+   "start_episode": 106,
+   "inference_seed": 348
+  },
+  {
+   "case_id": "A098",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "noise_blur",
+   "params": {
+    "noise_sigma": 0.0392156862745098,
+    "blur_sigma_px224": 1.0
+   },
+   "scene_seed": 240257,
+   "start_episode": 107,
+   "inference_seed": 349
+  },
+  {
+   "case_id": "A099",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": 12.0
+   },
+   "scene_seed": 240258,
+   "start_episode": 108,
+   "inference_seed": 350
+  },
+  {
+   "case_id": "A100",
+   "suite": "generalization",
+   "category": "A",
+   "kind": "camera_pose",
+   "params": {
+    "pitch_deg": -12.0
+   },
+   "scene_seed": 240259,
+   "start_episode": 109,
+   "inference_seed": 351
+  },
+  {
+   "case_id": "B041",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240260,
+   "start_episode": 110,
+   "drawn": 0.1744,
+   "inference_seed": 352
+  },
+  {
+   "case_id": "B042",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240261,
+   "start_episode": 111,
+   "drawn": 0.1288,
+   "inference_seed": 353
+  },
+  {
+   "case_id": "B043",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240262,
+   "start_episode": 112,
+   "drawn": 33.6693,
+   "inference_seed": 354
+  },
+  {
+   "case_id": "B044",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240263,
+   "start_episode": 113,
+   "drawn": 0.3179,
+   "inference_seed": 355
+  },
+  {
+   "case_id": "B045",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+x",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240264,
+   "start_episode": 114,
+   "drawn": 0.3487,
+   "inference_seed": 356
+  },
+  {
+   "case_id": "B046",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_position",
+   "params": {
+    "axis": "+y",
+    "range_m": [
+     0.25,
+     0.4
+    ]
+   },
+   "scene_seed": 240265,
+   "start_episode": 115,
+   "drawn": 0.3857,
+   "inference_seed": 357
+  },
+  {
+   "case_id": "B047",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": 1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240266,
+   "start_episode": 116,
+   "drawn": 25.695,
+   "inference_seed": 358
+  },
+  {
+   "case_id": "B048",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "robot_heading",
+   "params": {
+    "sign": -1,
+    "range_deg": [
+     25.0,
+     35.0
+    ]
+   },
+   "scene_seed": 240267,
+   "start_episode": 117,
+   "drawn": 30.9605,
+   "inference_seed": 359
+  },
+  {
+   "case_id": "B049",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-x",
+    "range_m": [
+     0.13,
+     0.2
+    ]
+   },
+   "scene_seed": 240268,
+   "start_episode": 118,
+   "drawn": 0.1878,
+   "inference_seed": 360
+  },
+  {
+   "case_id": "B050",
+   "suite": "generalization",
+   "category": "B",
+   "kind": "stand_position",
+   "params": {
+    "axis": "-y",
+    "range_m": [
+     0.12,
+     0.2
+    ]
+   },
+   "scene_seed": 240269,
+   "start_episode": 119,
+   "drawn": 0.1859,
+   "inference_seed": 361
+  },
+  {
+   "case_id": "C041",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240270,
+   "start_episode": 120,
+   "inference_seed": 362
+  },
+  {
+   "case_id": "C042",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240271,
+   "start_episode": 121,
+   "inference_seed": 363
+  },
+  {
+   "case_id": "C043",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240272,
+   "start_episode": 122,
+   "inference_seed": 364
+  },
+  {
+   "case_id": "C044",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240273,
+   "start_episode": 123,
+   "inference_seed": 365
+  },
+  {
+   "case_id": "C045",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240274,
+   "start_episode": 124,
+   "inference_seed": 366
+  },
+  {
+   "case_id": "C046",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240275,
+   "start_episode": 125,
+   "inference_seed": 367
+  },
+  {
+   "case_id": "C047",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240276,
+   "start_episode": 126,
+   "inference_seed": 368
+  },
+  {
+   "case_id": "C048",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240277,
+   "start_episode": 127,
+   "inference_seed": 369
+  },
+  {
+   "case_id": "C049",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "taller_stand",
+   "params": {
+    "scale_z": 1.2
+   },
+   "scene_seed": 240278,
+   "start_episode": 128,
+   "inference_seed": 370
+  },
+  {
+   "case_id": "C050",
+   "suite": "generalization",
+   "category": "C",
+   "kind": "narrower_stand",
+   "params": {
+    "scale_xy": 0.85
+   },
+   "scene_seed": 240279,
+   "start_episode": 129,
+   "inference_seed": 371
+  },
+  {
+   "case_id": "D041",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240280,
+   "start_episode": null,
+   "inference_seed": 372
+  },
+  {
+   "case_id": "D042",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240281,
+   "start_episode": null,
+   "inference_seed": 373
+  },
+  {
+   "case_id": "D043",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240282,
+   "start_episode": null,
+   "inference_seed": 374
+  },
+  {
+   "case_id": "D044",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240283,
+   "start_episode": null,
+   "inference_seed": 375
+  },
+  {
+   "case_id": "D045",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240284,
+   "start_episode": null,
+   "inference_seed": 376
+  },
+  {
+   "case_id": "D046",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "right_forward_30",
+    "offsets_deg": {
+     "right_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240285,
+   "start_episode": null,
+   "inference_seed": 377
+  },
+  {
+   "case_id": "D047",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "left_forward_30",
+    "offsets_deg": {
+     "left_shoulder_pitch": -30.0
+    }
+   },
+   "scene_seed": 240286,
+   "start_episode": null,
+   "inference_seed": 378
+  },
+  {
+   "case_id": "D048",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "elbows_bent_30",
+    "offsets_deg": {
+     "left_elbow": -30.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240287,
+   "start_episode": null,
+   "inference_seed": 379
+  },
+  {
+   "case_id": "D049",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "arms_out_20",
+    "offsets_deg": {
+     "left_shoulder_roll": 20.0,
+     "right_shoulder_roll": -20.0
+    }
+   },
+   "scene_seed": 240288,
+   "start_episode": null,
+   "inference_seed": 380
+  },
+  {
+   "case_id": "D050",
+   "suite": "generalization",
+   "category": "D",
+   "kind": "arm_posture",
+   "params": {
+    "name": "mixed",
+    "offsets_deg": {
+     "right_shoulder_pitch": -20.0,
+     "left_shoulder_roll": 15.0,
+     "right_elbow": -30.0
+    }
+   },
+   "scene_seed": 240289,
+   "start_episode": null,
+   "inference_seed": 381
+  },
+  {
+   "case_id": "E041",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240290,
+   "start_episode": 140,
+   "inference_seed": 382
+  },
+  {
+   "case_id": "E042",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240291,
+   "start_episode": 141,
+   "inference_seed": 383
+  },
+  {
+   "case_id": "E043",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240292,
+   "start_episode": 142,
+   "inference_seed": 384
+  },
+  {
+   "case_id": "E044",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240293,
+   "start_episode": 143,
+   "inference_seed": 385
+  },
+  {
+   "case_id": "E045",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240294,
+   "start_episode": 144,
+   "inference_seed": 386
+  },
+  {
+   "case_id": "E046",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "19_058_hotel_guest_room"
+   },
+   "scene_seed": 240295,
+   "start_episode": 145,
+   "inference_seed": 387
+  },
+  {
+   "case_id": "E047",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "24_044_hair_salon"
+   },
+   "scene_seed": 240296,
+   "start_episode": 146,
+   "inference_seed": 388
+  },
+  {
+   "case_id": "E048",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "02_Kosmo_multi_room_residence"
+   },
+   "scene_seed": 240297,
+   "start_episode": 147,
+   "inference_seed": 389
+  },
+  {
+   "case_id": "E049",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "21_029_reception_and_service_area"
+   },
+   "scene_seed": 240298,
+   "start_episode": 148,
+   "inference_seed": 390
+  },
+  {
+   "case_id": "E050",
+   "suite": "generalization",
+   "category": "E",
+   "kind": "cross_scene",
+   "params": {
+    "scene": "05_089_residential_interior"
+   },
+   "scene_seed": 240299,
+   "start_episode": 149,
+   "inference_seed": 391
+  }
+ ]
+}

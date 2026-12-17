@@ -1,0 +1,359 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = """Write the EKRAR stand's rigid-collision adapter for the clothes task (offline asset operation).
+
+The package's 28 rigid colliders are leg bands and a centre band, collided as convex hulls (MuJoCo). Four of them
+bridge empty space: Band_05_Center (z 1.10-1.24 m) reaches 3.7 cm past the visible tubes (22 % of its volume more
+than 2 cm away), Band_03/06/08 (the lower ring at z 0.84, the hook level 1.24-1.40, the top branches 1.57-1.69) 2-2.9
+cm, so a hand reaching for a garment met an invisible wall beside the hooks; the package itself gives cloth the
+visible mesh for that reason (ekrar_scene.add_to_builder). The adapter references the stand USD unchanged (body,
+mass, centre of mass, visuals, garments) and in its collider scope deactivates those 12 bands and adds the stand's
+tube capsules (cloth_capsules.json, fit to the visible mesh: 98.6 % of the surface within 6 mm) as rigid colliders
+with the package's physics material. The well-fitting leg bands (within 0.9 cm) and the three foot soles still carry
+the stand on the floor; capsule ends below FLOOR_CLEAR_M are cut back so no capsule meets the floor."""
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World" (
+    prepend references = @../../../bundles/user/ekrar_hanging_clothes_v7/ensemble_rigid_display.usda@</World>
+)
+{
+    over "EKRAR"
+    {
+        over "Colliders"
+        {
+            over "Band_03_Leg_1" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_03_Leg_2" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_03_Leg_3" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_05_Center" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_06_Leg_1" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_06_Leg_2" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_06_Leg_3" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_08_Leg_1" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_08_Leg_2" (
+                active = false
+            )
+            {
+            }
+
+            over "Band_08_Leg_3" (
+                active = false
+            )
+            {
+            }
+
+            def Capsule "Tube_00" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 1.2498775589732969
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00892
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.9932974, 0.11556311, 0.002345327, 0)
+                double3 xformOp:translate = (-0.00020172375907396493, 0.15474160824014127, 0.6671600000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_01" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 1.2654262326394743
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00897
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.993599, -0.054775365, 0.0987961, 0)
+                double3 xformOp:translate = (-0.13314892708397844, -0.07541050524091161, 0.675535)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_02" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 1.2510052010634816
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00894
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.9934105, -0.055660978, -0.10018669, 0)
+                double3 xformOp:translate = (0.13280818469665262, -0.07810333529268847, 0.66801)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_03" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.4953391566391656
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00901
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.98990583, 0.07166468, 0.122272514, 0)
+                double3 xformOp:translate = (0.062135, -0.03551, 1.44964)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_04" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.4943519270722022
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00894
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.9912932, 0.06082061, -0.11678455, 0)
+                double3 xformOp:translate = (-0.06378, -0.038865, 1.449155)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_05" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.5175556222281815
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00898
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.13557385, 0.9894964, 0.050166026, 0)
+                double3 xformOp:translate = (0.00215, 0.07066, 1.438375)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_06" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.2479888989450939
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00882
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.9877379, 0.082997195, 0.13223213, 0)
+                double3 xformOp:translate = (0.041639999999999996, -0.02157, 1.29851)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_07" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.20059347671347644
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00556
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.9807164, -0.19489104, 0.01458887, 0)
+                double3 xformOp:translate = (-0.010700000000000001, 0.023870000000000002, 1.265315)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_08" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.04885008700094607
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00855
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.7072515, -0.0013024866, -0.7069608, 0)
+                double3 xformOp:translate = (0.06894499999999999, -0.039474999999999996, 0.84029)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_09" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.04784089150507125
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00961
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.7084358, -0.0033931113, 0.70576715, 0)
+                double3 xformOp:translate = (-0.13263, -0.078705, 1.60534)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_10" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.047966106783853116
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00935
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.7056311, -0.027329367, -0.7080522, 0)
+                double3 xformOp:translate = (-0.07395499999999999, -0.042135, 1.35305)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_11" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.046811336233865415
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00817
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.7080125, 0.6091782, 0.3572397, 0)
+                double3 xformOp:translate = (0.13404, -0.07666, 1.60612)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_12" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.03265557532795895
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00839
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.9863131, -0.16470745, 0.0076066586, 0)
+                double3 xformOp:translate = (0.001075, 0.158775, 1.60637)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_13" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.05176689579258157
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00938
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.7131593, -0.58738214, 0.38260424, 0)
+                double3 xformOp:translate = (-0.069435, -0.040514999999999995, 0.840535)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_14" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.03525697945088319
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00921
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.7083091, -0.60445666, -0.3645961, 0)
+                double3 xformOp:translate = (0.08072499999999999, -0.046305, 1.3532)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_15" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.12182793316805475
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00843
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.13811521, 0.9886315, -0.059430808, 0)
+                double3 xformOp:translate = (-0.00497, 0.034995, 1.2368000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_16" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.05511129557540814
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00583
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.8411777, 0.5402474, -0.023512462, 0)
+                double3 xformOp:translate = (0.00043000000000000004, 0.08050500000000001, 0.83832)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Capsule "Tube_17" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.05727261911245202
+                custom rel material:binding:physics = </World/EKRAR/Looks/OfficialPBR>
+                uniform token purpose = "guide"
+                double radius = 0.00576
+                token visibility = "invisible"
+                quatf xformOp:orient = (0.55507725, 0.83153176, 0.021075327, 0)
+                double3 xformOp:translate = (0.0002, 0.083905, 1.35091)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+}
+

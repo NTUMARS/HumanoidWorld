@@ -1,0 +1,74 @@
+{
+  "id": "articulated:project:scan_platform_trolley_1106",
+  "type": "articulated",
+  "source": "assets/objects/project/1106_trolley.zip",
+  "source_sha256": "d7a770e26f9ef63aab014e2eb7258bb8656c9b98d97aa3c48a84b31795795035",
+  "status": "scan_cutout_candidate",
+  "files": {
+    "newton_usd": "assets/articulated/project/scan_platform_trolley_1106/trolley.usdc",
+    "usd": "assets/articulated/project/scan_platform_trolley_1106/trolley.usdc",
+    "source_zip": "assets/objects/project/1106_trolley.zip",
+    "scan_fit": "assets/articulated/project/scan_platform_trolley_1106/scan_fit.json",
+    "cutout_ply": "assets/articulated/project/scan_platform_trolley_1106/trolley_cutout.ply",
+    "source_selection": "assets/articulated/project/scan_platform_trolley_1106/source_selection.npz",
+    "builder": "infra/assets/prepare_scanned_trolley.py"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "deck_center_xy_floor"
+  },
+  "geometry": {
+    "size_m": [
+      0.6326577020158985,
+      0.43067149841896335,
+      0.7950563702576634
+    ],
+    "deck_size_m": [
+      0.6009040010977613,
+      0.40271526192970164,
+      0.026
+    ],
+    "handle_center_m": [
+      -0.30943,
+      0.0007,
+      0.78753
+    ],
+    "handle_radius_m": 0.01,
+    "handle_grasp_y_m": [
+      -0.09,
+      0.09
+    ],
+    "wheel_radius_m": 0.04
+  },
+  "physics": {
+    "mass_kg": 6.0,
+    "tyre_static_friction": 0.7,
+    "tyre_dynamic_friction": 0.7,
+    "wheel_roll_friction_nm": 0.012,
+    "wheel_roll_damping_nms": 0.0004,
+    "caster_swivel_friction_nm": 0.004,
+    "caster_swivel_damping_nms": 0.001,
+    "frame_mass_kg": 4.4,
+    "fork_mass_kg": 0.1,
+    "wheel_mass_kg": 0.3
+  },
+  "display": {
+    "kind": "native_gaussian_scan",
+    "gaussians": 88382,
+    "scale": 1.0,
+    "radiance_gain": 1.0,
+    "casts_shadows": true
+  },
+  "limitations": [
+    "Scale is exactly 1; alignment is a proper rigid transform.",
+    "Deck robust colour-component bounds: approximately 600.9 x 402.7 mm.",
+    "Top tube robust cross-section fit: radius 9.4 mm, median surface residual 1.7 mm; collider rounded to 10 mm.",
+    "Handle centre and backwards lean fitted from the scan; upper corner centreline interpolates measured cross-sections.",
+    "Wheel underside is sparse: 40 mm radius, 28 mm width and passive caster trail are retained estimates; no visual rescaling.",
+    "Mass and friction remain prior estimates, not a calibration of the captured object.",
+    "Rear wheel centres estimated at Y +/-0.13 m, front at +/-0.18 m; underside returns are sparse and require review.",
+    "Steel contact time constant 1 ms and impedance 0.99 are numerical conditioning parameters, not measured material compliance; dimensions, mass and friction are unchanged."
+  ]
+}

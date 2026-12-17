@@ -1,0 +1,358 @@
+{
+ "doc": "A5 category E (cross scene): six kosmo_assets rooms (HF humanoid-benchmark/kosmo_assets@621c7f35, registered by task_scene_build.py + task_scene_collision.py). Each placement is a robot start (scene frame, levelled floor) whose task footprint - the robot-frame rectangle 0.5 m behind to 2.7 m ahead of the start, 0.8 m to either side, covering the start, carton, trolley and the carry - is mesh floor with at least min_margin_m clearance (5 cm grid) to every obstacle: source triangle centroids 0.06-1.9 m and the simulator collision boxes (collision.usda). Minimum margin 0.21 m (the base room has >= 2 m). Of 15 screened rooms eight pass (041, 086, 003, 075, 081, 082, 087 have at most 0.20 m against the collision boxes); 047 (grocery) is dropped because its placements fall on the poorly reconstructed street outside the shop (render check 2026-12-10). rows: rollouts per room (50 in all). Room 024 dropped; 029/040/044/051 10 rows each, 080/085 5 each.",
+ "min_margin_m": 0.21,
+ "footprint_robot_frame_m": {
+  "forward": [
+   -0.5,
+   2.7
+  ],
+  "left": [
+   -0.8,
+   0.8
+  ]
+ },
+ "rooms": [
+  {
+   "scene": "kosmo_029_reception",
+   "kosmo_id": "029",
+   "kosmo_scene": "KS-IN-CE-M-R1-F1_01_202610241520",
+   "valid_placements": 15574,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -3.41,
+      0.47
+     ],
+     "yaw_deg": 0,
+     "margin_m": 0.92
+    },
+    {
+     "robot_xy_m": [
+      -1.31,
+      0.47
+     ],
+     "yaw_deg": 180,
+     "margin_m": 0.9
+    },
+    {
+     "robot_xy_m": [
+      -2.16,
+      0.37
+     ],
+     "yaw_deg": 180,
+     "margin_m": 0.85
+    },
+    {
+     "robot_xy_m": [
+      -4.16,
+      0.37
+     ],
+     "yaw_deg": 0,
+     "margin_m": 0.85
+    },
+    {
+     "robot_xy_m": [
+      -4.86,
+      0.37
+     ],
+     "yaw_deg": 0,
+     "margin_m": 0.85
+    },
+    {
+     "robot_xy_m": [
+      -5.56,
+      0.37
+     ],
+     "yaw_deg": 0,
+     "margin_m": 0.82
+    },
+    {
+     "robot_xy_m": [
+      -2.71,
+      0.82
+     ],
+     "yaw_deg": 195,
+     "margin_m": 0.81
+    },
+    {
+     "robot_xy_m": [
+      -0.61,
+      0.62
+     ],
+     "yaw_deg": 180,
+     "margin_m": 0.71
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_040_sofa_showroom",
+   "kosmo_id": "040",
+   "kosmo_scene": "KS-IN-CE-S-R1-F1_01_202611011122",
+   "valid_placements": 4198,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      2.44,
+      4.0
+     ],
+     "yaw_deg": 270,
+     "margin_m": 0.6
+    },
+    {
+     "robot_xy_m": [
+      2.44,
+      1.85
+     ],
+     "yaw_deg": 90,
+     "margin_m": 0.6
+    },
+    {
+     "robot_xy_m": [
+      2.54,
+      3.3
+     ],
+     "yaw_deg": 240,
+     "margin_m": 0.45
+    },
+    {
+     "robot_xy_m": [
+      1.44,
+      1.35
+     ],
+     "yaw_deg": 60,
+     "margin_m": 0.45
+    },
+    {
+     "robot_xy_m": [
+      1.74,
+      2.0
+     ],
+     "yaw_deg": 60,
+     "margin_m": 0.38
+    },
+    {
+     "robot_xy_m": [
+      2.49,
+      1.15
+     ],
+     "yaw_deg": 90,
+     "margin_m": 0.35
+    },
+    {
+     "robot_xy_m": [
+      2.99,
+      2.4
+     ],
+     "yaw_deg": 210,
+     "margin_m": 0.29
+    },
+    {
+     "robot_xy_m": [
+      3.29,
+      1.4
+     ],
+     "yaw_deg": 120,
+     "margin_m": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_044_barbershop",
+   "kosmo_id": "044",
+   "kosmo_scene": "KS-IN-CE-XS-R0-F1_03_202611041106",
+   "valid_placements": 4723,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -4.79,
+      -2.68
+     ],
+     "yaw_deg": 150,
+     "margin_m": 0.51
+    },
+    {
+     "robot_xy_m": [
+      -5.84,
+      -1.08
+     ],
+     "yaw_deg": 300,
+     "margin_m": 0.51
+    },
+    {
+     "robot_xy_m": [
+      -6.64,
+      -1.58
+     ],
+     "yaw_deg": 330,
+     "margin_m": 0.51
+    },
+    {
+     "robot_xy_m": [
+      -4.74,
+      -0.18
+     ],
+     "yaw_deg": 240,
+     "margin_m": 0.45
+    },
+    {
+     "robot_xy_m": [
+      -5.94,
+      -2.28
+     ],
+     "yaw_deg": 60,
+     "margin_m": 0.45
+    },
+    {
+     "robot_xy_m": [
+      -4.84,
+      -1.48
+     ],
+     "yaw_deg": 180,
+     "margin_m": 0.35
+    },
+    {
+     "robot_xy_m": [
+      -5.14,
+      -0.83
+     ],
+     "yaw_deg": 270,
+     "margin_m": 0.32
+    },
+    {
+     "robot_xy_m": [
+      -7.14,
+      -2.13
+     ],
+     "yaw_deg": 0,
+     "margin_m": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_051_screening_hall",
+   "kosmo_id": "051",
+   "kosmo_scene": "KS-IN-CE-S-R0-F1_01_202610081424",
+   "valid_placements": 5606,
+   "rows": 10,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -6.12,
+      -6.98
+     ],
+     "yaw_deg": 105,
+     "margin_m": 0.65
+    },
+    {
+     "robot_xy_m": [
+      -6.27,
+      -6.18
+     ],
+     "yaw_deg": 105,
+     "margin_m": 0.65
+    },
+    {
+     "robot_xy_m": [
+      -6.62,
+      -5.08
+     ],
+     "yaw_deg": 285,
+     "margin_m": 0.65
+    },
+    {
+     "robot_xy_m": [
+      -6.92,
+      -3.53
+     ],
+     "yaw_deg": 285,
+     "margin_m": 0.63
+    },
+    {
+     "robot_xy_m": [
+      -5.97,
+      -7.78
+     ],
+     "yaw_deg": 105,
+     "margin_m": 0.61
+    },
+    {
+     "robot_xy_m": [
+      -6.82,
+      -4.23
+     ],
+     "yaw_deg": 285,
+     "margin_m": 0.61
+    },
+    {
+     "robot_xy_m": [
+      -7.02,
+      -2.83
+     ],
+     "yaw_deg": 285,
+     "margin_m": 0.6
+    },
+    {
+     "robot_xy_m": [
+      -7.12,
+      -2.13
+     ],
+     "yaw_deg": 285,
+     "margin_m": 0.52
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_080_residence",
+   "kosmo_id": "080",
+   "kosmo_scene": "KS-IN-RS-XS-R1-F1_01_202609161646",
+   "valid_placements": 141,
+   "rows": 5,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -4.65,
+      -1.24
+     ],
+     "yaw_deg": 180,
+     "margin_m": 0.25
+    },
+    {
+     "robot_xy_m": [
+      -6.75,
+      -1.24
+     ],
+     "yaw_deg": 0,
+     "margin_m": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "kosmo_085_residence",
+   "kosmo_id": "085",
+   "kosmo_scene": "KS-IN-RS-XS-R2-F1_01_202609151742",
+   "valid_placements": 387,
+   "rows": 5,
+   "placements": [
+    {
+     "robot_xy_m": [
+      -3.06,
+      0.86
+     ],
+     "yaw_deg": 105,
+     "margin_m": 0.25
+    },
+    {
+     "robot_xy_m": [
+      -3.66,
+      3.11
+     ],
+     "yaw_deg": 285,
+     "margin_m": 0.22
+    }
+   ]
+  }
+ ]
+}

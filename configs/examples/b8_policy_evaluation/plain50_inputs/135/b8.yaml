@@ -1,0 +1,80 @@
+contacts:
+  overrides:
+  - mu: 0.15
+    reason: Owner requested easier sliding under downward hand pressure (2026-11-02).
+    shape: (^|/)wiping_table/collision/top$
+  - body: /objects/wiping_tool$
+    mu: 0.15
+    reason: Lower the tool/table pair; hand/tool friction remains 1.0 under native
+      maximum mixing.
+episode:
+  max_duration_s: 40.0
+expert:
+  approach_completion: enclosure
+  approach_settle_s: 8.0
+  grasp_min_command: 0.5
+  grasp_reference: model_pinch
+  hand: right
+  hand_rotation_deg:
+  - -62.0
+  - -55.0
+  - -110.0
+  hold_s: 1.0
+  lift_m: 0.02
+  object: wiping_tool
+  orientation_settle_s: 6.0
+  pregrasp_up_m: 0.05
+  raise_hand_rotation_deg:
+  - -90.0
+  - -105.0
+  - -90.0
+  raise_offset_in_box_m:
+  - -0.14
+  - 0.02
+  - 0.3
+  reach_time_scale: 2.0
+  reach_tracking: joint
+  transit_planner: curobo
+  transit_speed_mps: 0.2
+id: b8
+instruction: Approach the flat block with a naturally aligned wrist, stop before closing
+  the hand, wipe sideways at a top-view 45-degree heading, then set the block on the
+  tabletop and release it.
+layout:
+  add_fixed_objects:
+  - asset_id: object:project:eai_b3_desk_75cm_001
+    loader: rigid_usd
+    name: wiping_table
+    position_m:
+    - -1.9
+    - -5.275
+    - 0.0
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 180.0
+  add_instances:
+  - asset_id: object:project:wood_brick_proxy_large_001
+    loader: rigid_usd
+    name: wiping_tool
+    position_m:
+    - -1.9614441259947986
+    - -5.093434232616909
+    - 0.75
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 7.667960342482092
+  keep_articulated: true
+  robot_start:
+    position_xy_m:
+    - -1.8657217980951837
+    - -4.702800656143632
+    yaw_deg: -89.47675188601316
+qa:
+  movable_objects:
+  - wiping_tool
+scene: eai_room_fridge_001
+schema_version: 2
+success:
+  pickup_lift_min_m: 0.03

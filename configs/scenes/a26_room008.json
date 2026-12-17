@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "a26_room008",
+  "compiler": "gaussian_floor_v1",
+  "background_asset": "scene:project:a26_room008_eval_v1",
+  "background_field": "visual_usd",
+  "collision_field": "collision_usd",
+  "light_intensity": 60.0,
+  "robot_initial_pose": {
+    "position": [
+      -4.042098344911209,
+      -0.4394303121686454,
+      0.793
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      128.9402526102421
+    ],
+    "ground_height_m": 0
+  },
+  "fixed_objects": [
+    {
+      "name": "wall_switch",
+      "asset_id": "articulated:project:a26_wall_switch_reference_v3",
+      "loader": "articulated_usd",
+      "position_m": [
+        -4.734399193009917,
+        0.6082430795531304,
+        1.3025678041128614
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        -51.05974738975788
+      ],
+      "collision_approximation": "authored"
+    }
+  ],
+  "instances": [],
+  "area_lights": [
+    {
+      "name": "room_light_00",
+      "position_m": [
+        -5.289380947451132,
+        3.803790085108435,
+        2.6557174210261114
+      ],
+      "target_m": [
+        -5.289380947451132,
+        3.803790085108435,
+        1.6557174210261114
+      ],
+      "width_m": 0.16,
+      "height_m": 0.16,
+      "intensity": 6000.0,
+      "temperature_k": 4500.0
+    },
+    {
+      "name": "room_light_01",
+      "position_m": [
+        -3.938363998116917,
+        2.846237012540217,
+        2.4700367191949084
+      ],
+      "target_m": [
+        -3.938363998116917,
+        2.846237012540217,
+        1.4700367191949084
+      ],
+      "width_m": 0.16,
+      "height_m": 0.16,
+      "intensity": 6000.0,
+      "temperature_k": 4500.0
+    },
+    {
+      "name": "room_light_02",
+      "position_m": [
+        -2.2790973021443053,
+        3.915670095895149,
+        2.4722972808492942
+      ],
+      "target_m": [
+        -2.2790973021443053,
+        3.915670095895149,
+        1.4722972808492942
+      ],
+      "width_m": 0.16,
+      "height_m": 0.16,
+      "intensity": 6000.0,
+      "temperature_k": 4500.0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# A9 pedal bin: walk to the pedal bin and open its lid with the left foot (main 8996efef / b1a09ffa; evaluation/task_suites/a9,
+# runner evaluation/runners/a9_gen_eval.py). Test interface only: no reference model is published, bring your own (--policy).
+id: a9
+robot: g1
+task_config: configs/tasks/a9.yaml
+scene: eai_room_fridge_001
+assets: [runtime_g1, scene:eai_room_fridge_001]
+prepare:  # E: five kosmo_assets captures (10 / 11 / 12 / 20 / 25), pinned by evaluation/task_suites/a9/kosmo_placements.json
+- evaluation/runners/task_data/a9/tools/generalization/fetch_kosmo.py assets/external/kosmo_assets
+runner: {kind: task_suites, task: A9, input: assets/external/kosmo_assets}
+budget_s: 60
+reference_policy: null
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the stall-trimmed expert data (evaluation/train.py --task a9); no baseline recipe is published yet
+  dataset: humanoid-benchmark/a9-pedal-open
+  revision: 37ccc5cdb94a9cea66ade0a3130cbca4b4c0fe73
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act}

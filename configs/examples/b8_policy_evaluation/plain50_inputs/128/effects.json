@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "tool": "wiping_tool",
+  "table": "wiping_table",
+  "hand": "right",
+  "patch_center_in_table_m": [
+    0.052156647133038164,
+    -0.21172316352221454
+  ],
+  "table_size_m": [
+    0.24,
+    0.12
+  ],
+  "mask_size_px": [
+    360,
+    180
+  ],
+  "stain_blobs": [
+    [
+      -0.017324809051788723,
+      -0.004514607801929772,
+      0.014897387331632489,
+      0.007084593527422267
+    ],
+    [
+      -0.010935674000488293,
+      -0.002106691443619974,
+      0.016453775005294134,
+      0.006299789651020216
+    ],
+    [
+      -0.00436670216436626,
+      -0.0002988562410207964,
+      0.013679184500428154,
+      0.00738120922284303
+    ],
+    [
+      0.002178751240143613,
+      0.0015874554959332745,
+      0.013528392194032427,
+      0.007227437852756101
+    ],
+    [
+      0.00858670712241638,
+      0.003932570319993453,
+      0.013437354107740591,
+      0.007546661217762397
+    ],
+    [
+      0.015718272039442524,
+      0.0038631393864201427,
+      0.016365000660028488,
+      0.007511197148751128
+    ]
+  ],
+  "stain_color_rgb": [
+    68,
+    37,
+    24
+  ],
+  "tool_size_m": [
+    0.075,
+    0.05,
+    0.045
+  ],
+  "edge_feather_m": 0.0015,
+  "removal_rate_per_s": 35.0,
+  "opacity_cutoff": 0.012,
+  "contact_tolerance_m": 0.0,
+  "cleaning_stages": [
+    "wipe_stroke"
+  ],
+  "visual_scale": [
+    1.6,
+    1.3,
+    1.2222222222222223
+  ],
+  "corner_radius_m": 0.02,
+  "mesh_face_grid": 10,
+  "grip_indent_radius_m": 0.022,
+  "grip_indent_max_m": 0.01,
+  "grip_force_scale_n": 3.0,
+  "press_force_scale_n": 4.0,
+  "press_compression_max_fraction": 0.08,
+  "recovery_tau_s": 0.12,
+  "table_skin_clearance_m": 0.0004,
+  "table_skin_penetration_m": 0.006,
+  "mask_display_stride": 2,
+  "limits": "Visual shell deformation over the unchanged rigid collider. Cleaning requires measured loaded tabletop contact and loaded opposing grasp. Projected collision-bottom footprint is an agreed visual cleaning model, not fluid absorption or true elastic mechanics.",
+  "stain_blob_yaw_deg": [
+    16.68281307871446,
+    16.68281307871446,
+    16.68281307871446,
+    16.68281307871446,
+    16.68281307871446,
+    16.68281307871446
+  ],
+  "stain_edge_phase_rad": [
+    -1.7573921851395604,
+    -1.844591565933764,
+    1.0127243490409974,
+    -0.7751816546603991,
+    0.28979256513535523,
+    -2.713736083571221
+  ],
+  "stain_randomization": {
+    "seed": 5576837474061390728,
+    "pattern_type": "irregular_smear",
+    "center_offset_table_xy_m": [
+      0.03149526497344766,
+      0.001025665705292337
+    ],
+    "yaw_deg": 16.68281307871446,
+    "conservative_size_xy_m": [
+      0.06751475835265738,
+      0.027318282156408826
+    ],
+    "blob_count": 6,
+    "position_coupling": {
+      "algorithm": "robot_forward_coupled_positions/v1",
+      "source_robot_yaw_deg": -97.17329654636711,
+      "robot_heading_delta_deg": -3.586648273183556,
+      "source_tool_world_xy_m": [
+        -1.8839694563348643,
+        -5.0870245511086996
+      ],
+      "source_stain_world_xy_m": [
+        -1.8164952411315898,
+        -5.061025761072724
+      ],
+      "stain_world_xy_m": [
+        -1.9521566232911802,
+        -5.063276931845217
+      ],
+      "stain_center_robot_forward_left_m": [
+        0.35102566570529165,
+        -0.031495264973447616
+      ],
+      "neutral_recentering_world_xy_m": [
+        -0.11500002384185781,
+        9.536743217353205e-08
+      ],
+      "positions_coupled": true,
+      "tool_yaw_and_stain_shapes_retained": true
+    }
+  }
+}

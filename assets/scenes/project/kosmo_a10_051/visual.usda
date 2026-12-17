@@ -1,0 +1,129 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Scene"
+{
+    matrix4d xformOp:transform = ( (0.9999932602826328, 0.00001757477163579447, -0.003671386718658925, 0), (0.00001757477163579447, 0.9999541712832715, 0.009573663056177167, 0), (0.003671386718658925, -0.009573663056177167, 0.9999474315659043, 0), (0.006825076507411154, -0.017797357734750108, 1.8684667857109845, 1) )
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Room" (
+        prepend references = @../../../external/kosmo_assets/environments/20_051_tiered_screening_room/gaussian.usdz@
+    )
+    {
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 2.220446049250313e-16, -1, 0), (0, 1, 2.220446049250313e-16, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        over "Gaussians"
+        {
+            over "chunk_0000"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0001"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0002"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0003"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0004"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0005"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0006"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0007"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0008"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0009"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0010"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0011"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0012"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0013"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0014"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0015"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0016"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0017"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0018"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0019"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+
+            over "chunk_0020"
+            {
+                uniform token colorSpace:name = "lin_rec709_scene"
+            }
+        }
+    }
+}
+

@@ -1,0 +1,16 @@
+# A1 bread into the microwave (main 2f97d407; evaluation/task_suites/a1, runner evaluation/runners/a1_gen_eval.py)
+id: a1
+robot: g1
+task_config: configs/tasks/a1_bread_microwave.yaml
+scene: eai_room_fridge_001
+assets: [runtime_g1, objects:a1_bread, scene:eai_room_fridge_001, rooms:a1_e]
+runner: {kind: task_suites, task: A1, input: assets/external/kosmo_assets}
+budget_s: 60
+reference_policy: ACT/a1_b512_s4000
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data for training (evaluation/train.py --task a1); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/a1-bread-microwave
+  revision: 25fbd889fd7745bcdebcec3d6f30d46eed226cd8
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act, steps: 4000, batch_size: 512, seed: 0}

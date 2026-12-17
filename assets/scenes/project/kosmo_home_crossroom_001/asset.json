@@ -1,0 +1,36 @@
+{
+  "id": "scene:project:kosmo_home_crossroom_001",
+  "type": "scene",
+  "source": "Kosmo v1 home_1 (JoeyYuzy/humanoidBench kosmo_v1/home_1/usd/interactive_metal_handle_v8.usdc, revision c4e852846f7e634ab7b574cff054ac4bf63b5a0a, pbr_metal_v8; mirror humanoid-benchmark/kosmo-v1-source)",
+  "status": "built_not_robot_validated",
+  "files": {
+    "visual_usd": "assets/bundles/user/kosmo_home_crossroom_001/background.usdc",
+    "collision_usd": "assets/scenes/project/kosmo_home_crossroom_001/collision.usda",
+    "build_report": "assets/scenes/project/kosmo_home_crossroom_001/build_report.json"
+  },
+  "coordinate_policy": "Source frame (Kosmo home_1 interactive stage): Z-up, metres, floor levelled to z = 0 by the source (flat_floor_v4)",
+  "collision_floor": {
+    "bounds_xy_m": [
+      -7.2,
+      -10.6,
+      4.2,
+      4.6
+    ],
+    "top_z_m": 0.0,
+    "thickness_m": 0.1,
+    "friction": 0.7,
+    "restitution": 0.0,
+    "contact_gap": 0.0,
+    "contact_margin": 0.0,
+    "height_source": "the source's own floor collider (Cube top at z = 0) and its levelled floor splats"
+  },
+  "limitations": [
+    "Walls, fixtures and furniture collide as 2.5D floor-standing boxes from opaque splat centres (5 cm cells, overhangs solid, tops above 1.5 m full height, lower tops rounded up to 2 cm); glass (shower screen, windows) has few splats and may lack collision.",
+    "The ten scanned seats are static display and static boxes here (the source makes them movable).",
+    "The bathroom vanity and the dining table collide as measured oriented boxes (vanity top 0.847 m from the splats, table top 0.743 m from the source collider); objects standing on them are visual only.",
+    "The bathroom door is the articulated asset articulated:project:kosmo_home_bathroom_door_001 placed by the scene config.",
+    "Payloads are ignored by Git; deliver through the HF asset dataset."
+  ],
+  "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/kosmo_crossroom_build.py <kosmo_v1>/home_1/usd/interactive_metal_handle_v8.usdc",
+  "validation_document": "assets/GAUSSIAN_SCENES.md"
+}

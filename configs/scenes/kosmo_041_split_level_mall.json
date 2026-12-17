@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "kosmo_041_split_level_mall",
+  "compiler": "gaussian_floor_v1",
+  "background_asset": "scene:project:kosmo_041_split_level_mall",
+  "background_field": "visual_usd",
+  "collision_field": "collision_usd",
+  "light_intensity": 1000,
+  "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
+  "robot_initial_pose": {
+    "position": [
+      -1.95,
+      -1.14,
+      0.793
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      300.0
+    ],
+    "ground_height_m": 0
+  },
+  "instances": []
+}

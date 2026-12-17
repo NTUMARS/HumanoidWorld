@@ -1,0 +1,61 @@
+{
+  "creation": "Project-authored procedural reference reconstruction; no vendor CAD imported",
+  "manufacturer_reference": "Schneider Electric Vivace KB31_1_WE, 2022-06-10 datasheet",
+  "product_url": "https://www.se.com/th/en/product/KB31_1_WE/switch-vivace-16ax-250v-1-way-1-gang-white/",
+  "datasheet_url": "https://kelanicables.com/front_img/220616051107Vivace_KB31_1_WE_%281%29.pdf",
+  "manual_url": "https://www.se.com/sg/en/download/document/IS18039/",
+  "reference_files": [
+    {
+      "file": "references/KB31_1_WE.pdf",
+      "sha256": "2e60c51bd2019aca905fb1b9111195fdf92b5954536864797c2114696ea40ee5",
+      "bytes": 149627
+    },
+    {
+      "file": "references/single_datasheet_page1.png",
+      "sha256": "eef4da3d1a823e062cc35dc37133a76cd506274259542b8e2cd86fb7b18ff273",
+      "bytes": 199348
+    }
+  ],
+  "documented": {
+    "faceplate_width_height_m": [
+      0.087,
+      0.087
+    ],
+    "projecting_depth_m": 0.008,
+    "embedding_depth_m": 0.035,
+    "fastener_spacing_m": 0.0603,
+    "gangs": 1,
+    "material": "white polycarbonate"
+  },
+  "estimated_from_front_photo": {
+    "button_width_height_m": [
+      0.0505,
+      0.0505
+    ],
+    "button_centre_tangent_m": [
+      0.0
+    ],
+    "corner_radii_m": [
+      0.0008,
+      0.0015
+    ]
+  },
+  "engineering_assumptions": {
+    "detent_deg": 4.0,
+    "rocker_mass_kg": 0.003,
+    "stiffness_nm_per_rad": 1.5,
+    "damping_nm_s_per_rad": 0.001,
+    "hinge_locations_m": {
+      "rocker": [
+        0.004,
+        0.0,
+        0.0
+      ]
+    },
+    "hidden_housing": "simplified annular mounting grid and closed rear housing; electrical internals not reconstructed"
+  },
+  "reference_copyright": "Reference PDF/photo copyright Schneider Electric; reference-only, not applied as texture",
+  "not_a_scan_asset": true,
+  "not_manufacturer_cad": true,
+  "helper_reused": "assets/objects/project/ceramic_studio_green_rack_001/build_usd.py"
+}

@@ -1,0 +1,214 @@
+{
+  "builder": "assets/objects/project/ceramic_studio_pitcher_001/build_usd.py",
+  "pitcher": {
+    "output": {
+      "path": "assets/objects/project/ceramic_studio_pitcher_001/pitcher.usda",
+      "sha256": "2b89725154d48c51392afa9e99151aa291130bf42826738545348e456390e08d",
+      "size_bytes": 396625
+    },
+    "colliders": [
+      {
+        "path": "/Pitcher/collision/body",
+        "vertices": 48,
+        "triangles": 92,
+        "bounds_m": [
+          [
+            -0.03732,
+            -0.03732,
+            0.0
+          ],
+          [
+            0.03732,
+            0.03732,
+            0.135
+          ]
+        ]
+      },
+      {
+        "path": "/Pitcher/collision/spout",
+        "vertices": 24,
+        "triangles": 44,
+        "bounds_m": [
+          [
+            0.02916,
+            -0.02278,
+            0.112
+          ],
+          [
+            0.0515,
+            0.02278,
+            0.135
+          ]
+        ]
+      },
+      {
+        "path": "/Pitcher/collision/handle_top",
+        "vertices": 32,
+        "triangles": 60,
+        "bounds_m": [
+          [
+            -0.06879,
+            -0.013,
+            0.10902
+          ],
+          [
+            -0.03421,
+            0.013,
+            0.13698
+          ]
+        ]
+      },
+      {
+        "path": "/Pitcher/collision/handle_top_corner",
+        "vertices": 68,
+        "triangles": 132,
+        "bounds_m": [
+          [
+            -0.09684,
+            -0.013,
+            0.10597
+          ],
+          [
+            -0.06597,
+            0.013,
+            0.13684
+          ]
+        ]
+      },
+      {
+        "path": "/Pitcher/collision/handle_bar",
+        "vertices": 32,
+        "triangles": 60,
+        "bounds_m": [
+          [
+            -0.097,
+            -0.013,
+            0.032
+          ],
+          [
+            -0.071,
+            0.013,
+            0.108
+          ]
+        ]
+      },
+      {
+        "path": "/Pitcher/collision/handle_bottom_corner",
+        "vertices": 68,
+        "triangles": 132,
+        "bounds_m": [
+          [
+            -0.09684,
+            -0.013,
+            0.00316
+          ],
+          [
+            -0.06597,
+            0.013,
+            0.03403
+          ]
+        ]
+      },
+      {
+        "path": "/Pitcher/collision/handle_bottom",
+        "vertices": 32,
+        "triangles": 60,
+        "bounds_m": [
+          [
+            -0.06879,
+            -0.013,
+            0.00302
+          ],
+          [
+            -0.03421,
+            0.013,
+            0.03098
+          ]
+        ]
+      }
+    ],
+    "mass_kg": 0.18,
+    "center_of_mass_m": [
+      -0.011,
+      0.0,
+      0.058
+    ],
+    "diagonal_inertia_kg_m2": [
+      0.00109504,
+      0.00135514,
+      0.00045724
+    ],
+    "frame": "origin at the bottom centre, +Z up the axis, spout at +X, handle at -X"
+  },
+  "geometry": {
+    "pitcher": {
+      "outer_radius_m": 0.037,
+      "height_m": 0.135,
+      "cavity": {
+        "inner_radius_m": 0.0345,
+        "floor_height_m": 0.005,
+        "rim_height_m": 0.135,
+        "capacity_ml": 486.1
+      },
+      "spout": {
+        "point_m": [
+          0.049,
+          0.0,
+          0.135
+        ],
+        "width_m": 0.022,
+        "half_angle_deg": 38.0
+      },
+      "handle": {
+        "bar_axis_x_m": -0.084,
+        "bar_radius_m": 0.013,
+        "bar_z_m": [
+          0.032,
+          0.108
+        ],
+        "gap_to_body_m": 0.034,
+        "opening_height_m": 0.082,
+        "arms_z_m": [
+          0.016,
+          0.124
+        ]
+      }
+    },
+    "tumbler": {
+      "outer_radius_m": 0.034,
+      "inner_radius_m": 0.0315,
+      "floor_height_m": 0.006,
+      "rim_height_m": 0.095,
+      "capacity_ml": 277.4
+    }
+  },
+  "contact": {
+    "friction": 1.0,
+    "torsional_friction_m": 0.01,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1
+  },
+  "colours": {
+    "glaze": [
+      0.86,
+      0.83,
+      0.76
+    ],
+    "band": [
+      0.07,
+      0.15,
+      0.4
+    ]
+  }
+}

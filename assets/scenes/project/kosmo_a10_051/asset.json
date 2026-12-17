@@ -1,0 +1,94 @@
+{
+  "id": "scene:project:kosmo_a10_051",
+  "type": "scene",
+  "source": "humanoid-benchmark/kosmo_assets environments/20_051_tiered_screening_room@dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "status": "a10_cross_scene_kosmo",
+  "files": {
+    "visual_usd": "assets/scenes/project/kosmo_a10_051/visual.usda",
+    "collision_usd": "assets/scenes/project/kosmo_a10_051/collision.usda"
+  },
+  "coordinate_policy": "Kosmo Z-up capture frame, floor under the lane levelled onto z=0 (capture_to_scene)",
+  "collision_floor": {
+    "bounds_xy_m": [
+      -8.9,
+      -9.44,
+      -4.0,
+      0.06
+    ],
+    "top_z_source_units": 0.0,
+    "friction": 0.7,
+    "restitution": 0.0
+  },
+  "source_revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "capture_to_z_up": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.220446049250313e-16,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      2.220446049250313e-16,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "floor_z_capture": -1.8721738401055337,
+  "capture_to_scene": [
+    [
+      0.9999932602826328,
+      1.757477163579447e-05,
+      -0.003671386718658925,
+      0.0
+    ],
+    [
+      1.757477163579447e-05,
+      0.9999541712832715,
+      0.009573663056177167,
+      0.0
+    ],
+    [
+      0.003671386718658925,
+      -0.009573663056177167,
+      0.9999474315659043,
+      0.0
+    ],
+    [
+      0.006825076507411154,
+      -0.017797357734750108,
+      1.8684667857109845,
+      1.0
+    ]
+  ],
+  "floor_fit": {
+    "z_ax_by_c": [
+      0.003671579727856234,
+      -0.009574166355111161,
+      -1.868565013247739
+    ],
+    "tilt_deg": 0.587492129741339,
+    "lane_floor_splats": 163861,
+    "residual_quantiles_m": [
+      -0.012584846876586857,
+      0.0006484359219161018,
+      0.004469332367859343
+    ]
+  },
+  "splat_chunks": 21,
+  "limitations": [
+    "Static boxes from splat centres; overhangs are solid; evaluation only."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "object:project:ceramic_tumbler_001",
+  "type": "object",
+  "source": "Project-authored procedural household prop",
+  "status": "scaled_authoring_tests_passed_contact_revalidation_pending",
+  "files": {
+    "authoring": "src/humanoid_newton/assets/household_props.py",
+    "newton_usd": "assets/objects/project/ceramic_tumbler_001/ceramic_tumbler_001.usda",
+    "exporter": "infra/assets/export_ceramic_tumbler.py"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "physics": {
+    "mass_kg": 0.108,
+    "nominal_outer_size_m": [0.0674746132, 0.0674746132, 0.0927775932],
+    "uniform_linear_scale_from_original": 0.8434326653,
+    "volume_ratio_from_original": 0.6,
+    "primitive_colliders": 13,
+    "collision_mesh_triangles": 0
+  },
+  "runtime": {
+    "compiler": "home_v1",
+    "standalone_usd": true
+  },
+  "limitations": [
+    "The 60%-volume geometry and mass have not been revalidated in a Newton drop/contact trial",
+    "Imported into Newton by the home compiler; no registered grasp-success evaluator",
+    "No actual G1 grasp validation"
+  ]
+}

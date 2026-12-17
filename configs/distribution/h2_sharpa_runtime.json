@@ -1,0 +1,1417 @@
+{
+  "schema_version": 1,
+  "id": "h2_sharpa_experimental_runtime",
+  "platform": "linux-x86_64",
+  "delivery_profile": "h2_sharpa",
+  "source_roots": [],
+  "registered_models": [],
+  "executables": [],
+  "explicit_files": {
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/conversion_receipt.json": {
+      "size_bytes": 7839,
+      "sha256": "ef49893a8ff4a7497b4c1f3b0025984b515f066659ea1705c3876ce09d6872ba",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/floor_analysis.json": {
+      "size_bytes": 2255,
+      "sha256": "f2128beaeec0e07eb1916617472c6e0a64a541b2dcfe704481343b5a1a348cf5",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/placement_analysis.json": {
+      "size_bytes": 2259,
+      "sha256": "49741af22df91660d85b9bb3b239dcc2a9c4a3214b415539706aa379e90176ce",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/splats.usdc": {
+      "size_bytes": 233406552,
+      "sha256": "1ef9811d461040bacd84cadd27cbc6624ef25ea672cf8023bec2578f2592de9b",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v12/build_receipt.json": {
+      "size_bytes": 20133,
+      "sha256": "b6ff08d05118221495ffe2435cc2e514cc70cad02e3cf139b2871d978809c252",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v12/table.usda": {
+      "size_bytes": 25456,
+      "sha256": "bf3e54c1ca5d6ea4715897370f934a1c8fe60dc8ea427cbb7e456511d711a2f9",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/build_receipt.json": {
+      "size_bytes": 10318,
+      "sha256": "b29468e3a8abfa43b5c7c8433b6d39cefc4e8ef930f4d3aea91e20b6685cde17",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/room_without_table.usdc": {
+      "size_bytes": 1362970,
+      "sha256": "78cb7eb6229f271d62079b818dbac5ebf28ea6c06d1246a7dd8301e30af1b143",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/table_indices.npy": {
+      "size_bytes": 277016,
+      "sha256": "6f47c662134172f13fdf5a87fb8e90ad1912ac33d2e5e65cf0ff06549de20566",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/table_source_scan.usdc": {
+      "size_bytes": 8081591,
+      "sha256": "02bdc2909b86d32bd60ec66830c37f36b32ce440a04c5c9a2d06bc371478555d",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/build_receipt.json": {
+      "size_bytes": 10644,
+      "sha256": "737fd6a6bdddcf7650ec5e6fc0dad05c30b976e911f85097a397448149a032ee",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/table.usda": {
+      "size_bytes": 51758,
+      "sha256": "98d840211bc7fdd4599b1aa1131356295c0982b318de6a08acd9ffd72d5a66b5",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/tabletop_edge_source_radiance.png": {
+      "size_bytes": 2005,
+      "sha256": "fb8461ba22f8b86d9ccff5691b4e81dca4c8fed1f604eb3dbfb5991b2d4ecce9",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/tabletop_source_radiance.png": {
+      "size_bytes": 317364,
+      "sha256": "b39ab6a58bd121b2df873fbac7924d54456375c43fd4606c6d3525a7a3637e11",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/tabletop_underside_source_radiance.png": {
+      "size_bytes": 69,
+      "sha256": "79509ae84bdab1318f0e3edc913e528f852ca362206f6212a8494c8009739f70",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/wood_source_radiance.png": {
+      "size_bytes": 120201,
+      "sha256": "97a90ff8421587c943c33469ed4b0173a9c07ea7fe576751534e6c88c2a6e220",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v5/build_receipt.json": {
+      "size_bytes": 12305,
+      "sha256": "1fa4dc1804cf8cb49fe652817e9c15adb5a1f91bfd38749493fd49865c40bc84",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v5/table.usda": {
+      "size_bytes": 1056,
+      "sha256": "b311d74d65f0600eccddb235690ab017721746492c0dea82424ba3154a1b7f33",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v7/build_receipt.json": {
+      "size_bytes": 14672,
+      "sha256": "242ee85898bf1946cd2a0efce119ab047c1d6f4ecfa8d33f235aac0a96223c61",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v7/table.usda": {
+      "size_bytes": 7530,
+      "sha256": "e7f33a8feef54e9e04d8f46fb15be5e1a77b8557d9dbe6cf8682bd78370b7724",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v8/build_receipt.json": {
+      "size_bytes": 16270,
+      "sha256": "172502e38ff1f87cecea996c0d1453377798a7ce679ec45010d4a83023a75ba0",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v8/local_environment.png": {
+      "size_bytes": 741705,
+      "sha256": "ef826284cb95b5e18ed408cd4a79dc2296a1becc0f49f7d88dc9b02b2cf097b5",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v8/table.usda": {
+      "size_bytes": 16873,
+      "sha256": "5470e405cfbefd19ca0c0c2b7d107e8a2909530510eb5974cc8fb74c27e5158f",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v9/build_receipt.json": {
+      "size_bytes": 16313,
+      "sha256": "556c238b8565d7bedda81ed7b2fca964974dab713cc7ff59335be210414e945c",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v9/local_environment.png": {
+      "size_bytes": 741812,
+      "sha256": "89e5149b197bbedb9c407119756d9d2edfd2b1e51d1374ad8611d65873076607",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v9/table.usda": {
+      "size_bytes": 17851,
+      "sha256": "d72f179c26dccc80c27ff26fbaa59bc470b8d028fa21d4ab164ac81a223c3acf",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/table_waist_118_v1/local_environment.png": {
+      "size_bytes": 749711,
+      "sha256": "e08a2723af5ca9c429521d874e3e60f6fc734535967bd2b4eb5b3eb946d91edb",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/preview.webp": {
+      "size_bytes": 128480,
+      "sha256": "8d4a0f954c0f4bd2bcb82726fd22d1cbdaa53721a18f62c5d7e3e8dc03b163d3",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/provenance.json": {
+      "size_bytes": 10684,
+      "sha256": "57cea380e51307bfbf0bca1496f1e37220ea3ca0fa215c511f99368381572618",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/means_l.webp": {
+      "size_bytes": 1388938,
+      "sha256": "7f0a7ca8402608cb4ed2f7fc2963683f936c0e54cff3cee08100574979ed0460",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/means_u.webp": {
+      "size_bytes": 259800,
+      "sha256": "a1be173baf0d7d5e3e9a6a315d8f3377d3519828e8896423920832b933d20734",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/meta.json": {
+      "size_bytes": 15736,
+      "sha256": "1521f185693e78b09da6383b60860751be224cfc6f3e956a7789306edcafe0d6",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/quats.webp": {
+      "size_bytes": 1733074,
+      "sha256": "74dd2ce5d539b4f9315eebb49753a13d7ee48db6e79c4fff94f852c5bb6d2afc",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/scales.webp": {
+      "size_bytes": 1485906,
+      "sha256": "e741f5ac4e93de403dafd28031a6fe559b6a5e693dfe41681194b7b46bd86acc",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/sh0.webp": {
+      "size_bytes": 1877844,
+      "sha256": "63fd2bf18620c6af66a12529246ce81edf3e4014f702820ce831cfa54d31b323",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/shN_centroids.webp": {
+      "size_bytes": 2516328,
+      "sha256": "8f4d3e2ed358f41f24adeb4ebeb314ab1ec1a98d7b6f2e50890ec39d0f66ee08",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/shN_labels.webp": {
+      "size_bytes": 989250,
+      "sha256": "93468c0e1c4ce4d09d9095e772f3d3c319676e08a65c089dc433cf20db48afbe",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/means_l.webp": {
+      "size_bytes": 1261652,
+      "sha256": "ec6383f2cb43d0906b484097a8f845f35518c69f8602f4bfc8c89d671dc7eefc",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/means_u.webp": {
+      "size_bytes": 268090,
+      "sha256": "1edb483129943a2bff0239369b5f6c23a7f2af217b48194dfbb5a882ce8ef25a",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/meta.json": {
+      "size_bytes": 15683,
+      "sha256": "0f96182cf937fe655f8d7e5de7214aadaf805d24d6e59fc87c119984dcf85f8c",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/quats.webp": {
+      "size_bytes": 1528830,
+      "sha256": "a4c242bfde49326fe7fab1ef6ecdc1092377497e9322025c27a1acdd4597dd66",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/scales.webp": {
+      "size_bytes": 1300000,
+      "sha256": "d3b0eb2a55a5e57153839b326c42592e0d1f0c2ea95d954b961cd4d10ec462d7",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/sh0.webp": {
+      "size_bytes": 1639156,
+      "sha256": "b30b1e723bb0f5f3cf0bcaff8f1c04277842c20d2996749f6b2397c54c554b5b",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/shN_centroids.webp": {
+      "size_bytes": 2484456,
+      "sha256": "8c4766bc7a5190a96af658e16187304d7a462b40fad02cfac889d1068b1192bf",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/shN_labels.webp": {
+      "size_bytes": 867056,
+      "sha256": "992ff872298ff389a7bc5531c933ef7e1a2a05bb11feaa952ed019e5b7d987fe",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/lod-meta.json": {
+      "size_bytes": 17442,
+      "sha256": "5b96e3a2f0399617658263cbf42ddda222624cd52e87be064f32481710e2200b",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/scene.voxel.bin": {
+      "size_bytes": 19878840,
+      "sha256": "29ffa25694febbcaba6949958e1876f8c803dd8e30068519f9ba1c6b22d8faf2",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/scene.voxel.json": {
+      "size_bytes": 621,
+      "sha256": "442fab30df9a08ebc3e09bafb66af41a34db714d824fc214a59c644168c2433c",
+      "mode": 436
+    },
+    "assets/bundles/user/ceramic_studio_13b9a601/source/viewer-settings.json": {
+      "size_bytes": 2385,
+      "sha256": "8ff9b0f8192bac3da7033e504e830272c7d77cfb9bdec662e95979e1c499c727",
+      "mode": 436
+    },
+    "assets/materials/polyhaven/home_001/white_oak_veneer_diff_1k.jpg": {
+      "size_bytes": 595257,
+      "sha256": "8fdec14fd3c06de907693c9c3241037dc93327ad907296371a2f74a0becd8187",
+      "mode": 420
+    },
+    "assets/materials/polyhaven/home_001/white_oak_veneer_nor_gl_1k.jpg": {
+      "size_bytes": 623607,
+      "sha256": "9e8dd65e443d92107caa4cd30403d78946a8b8c5a6029e6446c7368865b1d1c0",
+      "mode": 420
+    },
+    "assets/materials/polyhaven/home_001/white_oak_veneer_rough_1k.jpg": {
+      "size_bytes": 520649,
+      "sha256": "a8670e80f203bd031ac3c80f0f606383be51a0ee108e016fa19cad6b9bd373e7",
+      "mode": 420
+    },
+    "assets/materials/project/ivory_quartz_001/base_color.png": {
+      "size_bytes": 2615792,
+      "sha256": "e2946031b47387ca0da63aabeacd7c97b0e48e96d3d5eed76b478e9a5a2a0bc7",
+      "mode": 420
+    },
+    "cache/i4h/assets/h2_with_sharpa/H2_with_sharpa_flat.usd": {
+      "size_bytes": 56143928,
+      "sha256": "ce62cfe7ff33427ca66039eebc8683bec126e587565b0c226e31e64fb7cf6746",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/fetch_manifest.json": {
+      "size_bytes": 49884,
+      "sha256": "76e99a9dbd878b7588bd55e4b603aefa251c8ceb38337d7d54732a223ce02615",
+      "mode": 436
+    },
+    "cache/i4h/assets/h2_with_sharpa/teleop_configs/sharpa_wave_left_dexpilot.yml": {
+      "size_bytes": 905,
+      "sha256": "09ea5aa8bc1501e5ad5a4deed6bf0cba5bb65c19b08269942fc4b91521bb1506",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/teleop_configs/sharpa_wave_right_dexpilot.yml": {
+      "size_bytes": 933,
+      "sha256": "06118fe72f4fa666146137a760f83864fc7c2044ef2866b3e899a879183beea3",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/H2_with_sharpa_hands.urdf": {
+      "size_bytes": 94696,
+      "sha256": "9b00c1df01079b317bb89cccb4a6ea76cb2f31e999383c71587bf04d693acae1",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/head_pitch_link.stl": {
+      "size_bytes": 39484,
+      "sha256": "b9f084dc3c6dfa647de1d2256e015a90b6e4802897a946bdaf7fb8bc95b9808b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/head_yaw_link.stl": {
+      "size_bytes": 1122984,
+      "sha256": "7f9ad04b2061e7ec34881a6c38b35c41844ea5733b5f9097395c0fe4611a2104",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_ankle_pitch_link.stl": {
+      "size_bytes": 331484,
+      "sha256": "89694804959f8ba529f139815a16a3e965b71f58c732a5fb73df591af7fce529",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_ankle_roll_link.stl": {
+      "size_bytes": 36284,
+      "sha256": "74ac986409514a7a64b2075b9bea9b3ea535be4a0afddb7f5469474a56a24c09",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_elbow_link.stl": {
+      "size_bytes": 472684,
+      "sha256": "3da8b8c0a387fd91911a3fb3dda3ce6a0c56903490d9e08b4536216066211b5f",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_pitch_link.stl": {
+      "size_bytes": 196284,
+      "sha256": "92940bf80ab039c73deee7efe5544cd1be2c838f31014f85df6a8118ba65bf79",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_roll_link.stl": {
+      "size_bytes": 1217384,
+      "sha256": "b17ddc42849a741783de089bcfa9366a0dbac2d412b0b7d9765c8f1b4c897bc1",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_yaw_link.stl": {
+      "size_bytes": 300884,
+      "sha256": "4db0dc55a3216daf23098b3cd0fcd0f493ee6834de19ba30c9b9b9105ca73a76",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_knee_link.stl": {
+      "size_bytes": 698284,
+      "sha256": "bcf1bcb72b13e3890d81ea901c4b76a54a8ec402e98cea179a26afa42e35ae19",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_pitch_link.stl": {
+      "size_bytes": 266384,
+      "sha256": "8002706d5dea52c81218a4f8a263a8946aa7bd7bfd63519067560bb24a4a6a43",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_roll_link.stl": {
+      "size_bytes": 304084,
+      "sha256": "72c95d87a523b7345beb9c27b6d1286fa2722a0780c3f35d8a296ca923a400ff",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_yaw_link.stl": {
+      "size_bytes": 289984,
+      "sha256": "0359487eabd083e8af22f39ee480582d67d721db1b423a3b6e4ec27b89e4af45",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_wrist_pitch_link.stl": {
+      "size_bytes": 26584,
+      "sha256": "aeca94fc8df7212899d0b925ab6084b3a800cfabb51a9a0c748cbddcc3259340",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_wrist_roll_link.stl": {
+      "size_bytes": 200484,
+      "sha256": "1e65c4ab8980228731e2a7aa03536ed37e467903545a099d2dc1761fa8165015",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/pelvis.stl": {
+      "size_bytes": 689984,
+      "sha256": "d22a3f5b7223c947e4f12b3632e0cc9697cdb23b014e2cd7122e1b639cd5dfd9",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_ankle_pitch_link.stl": {
+      "size_bytes": 330084,
+      "sha256": "3cf7609e41ba5e68828ece413dcf094e53ce5e7cb0d4a367711a82f161bd4a67",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_ankle_roll_link.stl": {
+      "size_bytes": 36284,
+      "sha256": "b154a7cc719db8866c4e9592afc75f1225c6d40f51b4940022ce07ce0940dfb1",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_elbow_link.stl": {
+      "size_bytes": 476884,
+      "sha256": "ebdb0944c76fe93163a0043ba3639174ee1bd4561b3c3212f35adb64a45f8718",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_pitch_link.stl": {
+      "size_bytes": 198484,
+      "sha256": "8dc3813d21c902d0414106c56cc8ea399cf9b50f53cccff817ffa84de700ac97",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_roll_link.stl": {
+      "size_bytes": 1223884,
+      "sha256": "e015681899a7fcebf7e768d25f1a9896dded2f610d8d846d23a9f15cf4599892",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_yaw_link.stl": {
+      "size_bytes": 297484,
+      "sha256": "79c9259351b63634b6d920cfb4e604fb912afcab74d2950ffdb08e9d1a55fe86",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_knee_link.stl": {
+      "size_bytes": 700884,
+      "sha256": "541db1cd593ab4b49f7707fdee28383a502a28ddc2b0782db233ac9c2102277a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_pitch_link.stl": {
+      "size_bytes": 266584,
+      "sha256": "def627c008549a8d01506b2f9a45358e4eacef3dfe0e41db3a3f376984f42f12",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_roll_link.stl": {
+      "size_bytes": 304084,
+      "sha256": "57f6709e2f4ed83f190c48e8d8358c6c082f04676798f5520bb8e5046dd939be",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_yaw_link.stl": {
+      "size_bytes": 289484,
+      "sha256": "a0887440ace338736d5aa1ca6cfd16225a3c7e833be404d7c2b7ebc2180a146d",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_wrist_pitch_link.stl": {
+      "size_bytes": 26584,
+      "sha256": "a7a4bdc4ed718102b9d0b7b664bd0b4b21e32ab461ae9e5c0f24e7e1daf94590",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_wrist_roll_link.stl": {
+      "size_bytes": 200484,
+      "sha256": "cbfc8715bc87bd1ac29ef0ca4aa2c9f2056a25367e5402deed04deea327583a4",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_HB1_4F.STL": {
+      "size_bytes": 191684,
+      "sha256": "b28a529aadb4a084912f3697b117ba43fd13c6f3136e48166b5dd1616d9f3eef",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_HB1_TH.STL": {
+      "size_bytes": 189684,
+      "sha256": "df2dcfc770ecf81e893a65d28994ff608556156f4e9a0b447086ab6de485cd75",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_Visual_HB1_TH.STL": {
+      "size_bytes": 336184,
+      "sha256": "16584576da037618d311cee65a7a459adeae36ae854d0c974c225ceb3c0f145a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_visual_HB1_4F.STL": {
+      "size_bytes": 398784,
+      "sha256": "5123fd1776cfc82895f9f0b6ba4098522baaad9ebaaa3110ff1246775cfbd737",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/MCP_VL.STL": {
+      "size_bytes": 75184,
+      "sha256": "587e34505de3b4f5b7131e6554e0ab92a18a3c28d250ea46eaf728c4539bf77d",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_4F.STL": {
+      "size_bytes": 149884,
+      "sha256": "88b214c5c614b4b5f0c7cf195a90825b41e20745b1b65442854b371ff065e858",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_TH.STL": {
+      "size_bytes": 211384,
+      "sha256": "437f363ca7a40b6e9b9152ebb81db249c51de71565cdb44b7df6e2cdf0da3312",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MCP_VL_visual.STL": {
+      "size_bytes": 322584,
+      "sha256": "0e8b15c4d8426a26cb222b8c1592f5e913c079aebdc0abaecda273b7d8ed0f3a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP.STL": {
+      "size_bytes": 37084,
+      "sha256": "1f0a96877af9ec35f20941ae696e9e22cedc6e341703657b0c6d0ebc982897a9",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP_visual.STL": {
+      "size_bytes": 369384,
+      "sha256": "0e9ac7a8208ab2478cdff8ae40036b93e040a05f89ae0c43ece83a62fdf15293",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP.STL": {
+      "size_bytes": 82484,
+      "sha256": "6e4434712a5c668dbeda169e727629e95d4a9492fca431126543109451e2484f",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP_visual.STL": {
+      "size_bytes": 559934,
+      "sha256": "881e6eeeaecbf0a8bd6b11fa7f41a5aa139900635fe82b765586460c9a9c1580",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_hand_C_MC.STL": {
+      "size_bytes": 174184,
+      "sha256": "01e17ed8392d99e76d1c00a849749610c3f7715f18ea12b107ba56eba3541fee",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_hand_C_MC_visual.STL": {
+      "size_bytes": 689384,
+      "sha256": "41301682f7da6d9b9f16d2c9248169a8d257c3c816d4ae8df0258187d06fa54b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_pinky_MC.STL": {
+      "size_bytes": 41984,
+      "sha256": "f7a7192ae246a6b88f9096332216013c8f6be507ee0dc9bfd4444518453b0c13",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_pinky_MC_visual.STL": {
+      "size_bytes": 193684,
+      "sha256": "d49c63f5adeca6b1f6e329d7e541b09fdc48259d88aec3ff4c5ac371648cb881",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_CMC_VL.STL": {
+      "size_bytes": 317984,
+      "sha256": "9c862ce10c4958ef967ed46fed837fafb20dd2c84a23ef9ee4f793576ef1fb93",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MC.STL": {
+      "size_bytes": 171084,
+      "sha256": "3f15b81f22feec350ae2f60a7c69ca36028bd580d6cf4722d4f759d401ea02f9",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MCP_VL_visual.STL": {
+      "size_bytes": 300784,
+      "sha256": "47f990c04f09174666773687f9e4e1b4031dd150481c1d26719bbba874ae0709",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MC_visual.STL": {
+      "size_bytes": 580084,
+      "sha256": "da4fb47f6126ca3b653689aea6d958e08dde7d0c232a3043773e18f447aa121a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_PP.STL": {
+      "size_bytes": 83784,
+      "sha256": "2847673ad531a6d1fe3d12b3433d080358727def9acade9f0319c18579676b13",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_PP_visual.STL": {
+      "size_bytes": 772184,
+      "sha256": "7f4a561b611af82e27bb5c8d6838d574e71e2ede42d25edf1f57c2b54ebde072",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_HB1_4F.STL": {
+      "size_bytes": 191684,
+      "sha256": "b28a529aadb4a084912f3697b117ba43fd13c6f3136e48166b5dd1616d9f3eef",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_HB1_TH.STL": {
+      "size_bytes": 189684,
+      "sha256": "df2dcfc770ecf81e893a65d28994ff608556156f4e9a0b447086ab6de485cd75",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_Visual_HB1_TH.STL": {
+      "size_bytes": 336184,
+      "sha256": "db4e895306f51b7cc369b01b705d276b6d69c773033d7e01c8bafbf2d1ecd7e8",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_visual_HB1_4F.STL": {
+      "size_bytes": 398784,
+      "sha256": "5123fd1776cfc82895f9f0b6ba4098522baaad9ebaaa3110ff1246775cfbd737",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/MCP_VL.STL": {
+      "size_bytes": 75184,
+      "sha256": "350f66d656fef760a7f4f0c4a026951e9d831ca65a9c5e4e34825b694ed6b11a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_4F.STL": {
+      "size_bytes": 149884,
+      "sha256": "88b214c5c614b4b5f0c7cf195a90825b41e20745b1b65442854b371ff065e858",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_TH.STL": {
+      "size_bytes": 211384,
+      "sha256": "437f363ca7a40b6e9b9152ebb81db249c51de71565cdb44b7df6e2cdf0da3312",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MCP_VL_visual.STL": {
+      "size_bytes": 322584,
+      "sha256": "ec48548aaafa6589112e9b609ed58f1b5e7ec0157ca15e0e4e8c93bff706a9d0",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP.STL": {
+      "size_bytes": 37084,
+      "sha256": "98ad7e6e990f61857d6ad28860bba7e0dcba78761a513d60fdc527e9d56bbe8e",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP_visual.STL": {
+      "size_bytes": 369384,
+      "sha256": "af867d754ae0f3d5c38610f72cf4699789c82bb0391c2a406e6924f76e850ec6",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP.STL": {
+      "size_bytes": 81784,
+      "sha256": "ed975b59e2569759ff28a397dab71d84667161d3b90b41d625bc5e1f5ac6536c",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP_visual.STL": {
+      "size_bytes": 560734,
+      "sha256": "aa8b0ac6b6a7769033daa149416035712b23b79af0a7ddeb83d62142f8ff8a14",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_hand_C_MC.STL": {
+      "size_bytes": 174184,
+      "sha256": "8c52941db271e9331f0b32ec581c078af7f8cb372fb97f021d5b1dec2d2426ae",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_hand_C_MC_visual.STL": {
+      "size_bytes": 692184,
+      "sha256": "9234e513974246de38de76ce5f2a48078ebb014e890083219e2bd93caef55b60",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_pinky_MC.STL": {
+      "size_bytes": 41884,
+      "sha256": "1f8207aff0f2f6ca2f1de1a8bbbbcd4183300bc3778d55821c2aae9b490b7dd3",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_pinky_MC_visual.STL": {
+      "size_bytes": 218284,
+      "sha256": "5ae38bab4f573bd147e5a5e231eb399e2396575884cd36e574235258a048e53b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_CMC_VL_visual.STL": {
+      "size_bytes": 317984,
+      "sha256": "ebaf499965a51e4b539b7ec5481efbddaf2003b69d0e5e72425a430cecd187b0",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MC.STL": {
+      "size_bytes": 149584,
+      "sha256": "deb6d97eb2d7223d72c23ebb32f874644dcf78848389f14dcabe3016aae5dd6c",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MCP_VL_visual.STL": {
+      "size_bytes": 300784,
+      "sha256": "30d656738130093b7023100c73fac065a173aaba2e4314034c050c984005d634",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MC_visual.STL": {
+      "size_bytes": 625334,
+      "sha256": "81f4bf8c39117b7bf7a4f0fdeb577948056139a84927adc55e9b049434a41a3b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_PP.STL": {
+      "size_bytes": 85884,
+      "sha256": "795b35f943c4272314d5e72497aaea2ef998458b0259a6609577d3694aeff869",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_PP_visual.STL": {
+      "size_bytes": 719834,
+      "sha256": "1024905f9af3ad14160ce55d2e1d98fb7028274f7b267bee8b057754eb165faa",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/torso_link.stl": {
+      "size_bytes": 526884,
+      "sha256": "140e5c368b8581507ba178e0417f034611efea9b49359372ef392565c671631f",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/waist_roll_link.stl": {
+      "size_bytes": 13084,
+      "sha256": "0a49a541585cfdab14ac0627a7c7c1a5d980f1f2f9fae69c5fe9c28461bc8d58",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/meshes/waist_yaw_link.stl": {
+      "size_bytes": 20684,
+      "sha256": "5a6f78ad483044c456a7744d57a912779afbc232876fa05a7bb5106fc47de981",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/left_sharpa_wave.urdf": {
+      "size_bytes": 33305,
+      "sha256": "e3834b6e091d6a79df26459101d69487496a852fdfacd9460558860ff63031cd",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_HB1_4F.STL": {
+      "size_bytes": 191684,
+      "sha256": "b28a529aadb4a084912f3697b117ba43fd13c6f3136e48166b5dd1616d9f3eef",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_HB1_TH.STL": {
+      "size_bytes": 189684,
+      "sha256": "df2dcfc770ecf81e893a65d28994ff608556156f4e9a0b447086ab6de485cd75",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_Visual_HB1_TH.STL": {
+      "size_bytes": 336184,
+      "sha256": "16584576da037618d311cee65a7a459adeae36ae854d0c974c225ceb3c0f145a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_visual_HB1_4F.STL": {
+      "size_bytes": 398784,
+      "sha256": "5123fd1776cfc82895f9f0b6ba4098522baaad9ebaaa3110ff1246775cfbd737",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/MCP_VL.STL": {
+      "size_bytes": 75184,
+      "sha256": "587e34505de3b4f5b7131e6554e0ab92a18a3c28d250ea46eaf728c4539bf77d",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/elastomer_HB1_4F.STL": {
+      "size_bytes": 149884,
+      "sha256": "88b214c5c614b4b5f0c7cf195a90825b41e20745b1b65442854b371ff065e858",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/elastomer_HB1_TH.STL": {
+      "size_bytes": 211384,
+      "sha256": "437f363ca7a40b6e9b9152ebb81db249c51de71565cdb44b7df6e2cdf0da3312",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_MCP_VL_visual.STL": {
+      "size_bytes": 322584,
+      "sha256": "0e8b15c4d8426a26cb222b8c1592f5e913c079aebdc0abaecda273b7d8ed0f3a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_MP.STL": {
+      "size_bytes": 37084,
+      "sha256": "1f0a96877af9ec35f20941ae696e9e22cedc6e341703657b0c6d0ebc982897a9",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_MP_visual.STL": {
+      "size_bytes": 369384,
+      "sha256": "0e9ac7a8208ab2478cdff8ae40036b93e040a05f89ae0c43ece83a62fdf15293",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_PP.STL": {
+      "size_bytes": 82484,
+      "sha256": "6e4434712a5c668dbeda169e727629e95d4a9492fca431126543109451e2484f",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_PP_visual.STL": {
+      "size_bytes": 559934,
+      "sha256": "881e6eeeaecbf0a8bd6b11fa7f41a5aa139900635fe82b765586460c9a9c1580",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_hand_C_MC.STL": {
+      "size_bytes": 174184,
+      "sha256": "01e17ed8392d99e76d1c00a849749610c3f7715f18ea12b107ba56eba3541fee",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_hand_C_MC_visual.STL": {
+      "size_bytes": 689384,
+      "sha256": "41301682f7da6d9b9f16d2c9248169a8d257c3c816d4ae8df0258187d06fa54b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_pinky_MC.STL": {
+      "size_bytes": 41984,
+      "sha256": "f7a7192ae246a6b88f9096332216013c8f6be507ee0dc9bfd4444518453b0c13",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_pinky_MC_visual.STL": {
+      "size_bytes": 193684,
+      "sha256": "d49c63f5adeca6b1f6e329d7e541b09fdc48259d88aec3ff4c5ac371648cb881",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_CMC_VL.STL": {
+      "size_bytes": 317984,
+      "sha256": "9c862ce10c4958ef967ed46fed837fafb20dd2c84a23ef9ee4f793576ef1fb93",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_MC.STL": {
+      "size_bytes": 171084,
+      "sha256": "3f15b81f22feec350ae2f60a7c69ca36028bd580d6cf4722d4f759d401ea02f9",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_MCP_VL_visual.STL": {
+      "size_bytes": 300784,
+      "sha256": "47f990c04f09174666773687f9e4e1b4031dd150481c1d26719bbba874ae0709",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_MC_visual.STL": {
+      "size_bytes": 580084,
+      "sha256": "da4fb47f6126ca3b653689aea6d958e08dde7d0c232a3043773e18f447aa121a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_PP.STL": {
+      "size_bytes": 83784,
+      "sha256": "2847673ad531a6d1fe3d12b3433d080358727def9acade9f0319c18579676b13",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_PP_visual.STL": {
+      "size_bytes": 772184,
+      "sha256": "7f4a561b611af82e27bb5c8d6838d574e71e2ede42d25edf1f57c2b54ebde072",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_HB1_4F.STL": {
+      "size_bytes": 191684,
+      "sha256": "b28a529aadb4a084912f3697b117ba43fd13c6f3136e48166b5dd1616d9f3eef",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_HB1_TH.STL": {
+      "size_bytes": 189684,
+      "sha256": "df2dcfc770ecf81e893a65d28994ff608556156f4e9a0b447086ab6de485cd75",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_Visual_HB1_TH.STL": {
+      "size_bytes": 336184,
+      "sha256": "db4e895306f51b7cc369b01b705d276b6d69c773033d7e01c8bafbf2d1ecd7e8",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_visual_HB1_4F.STL": {
+      "size_bytes": 398784,
+      "sha256": "5123fd1776cfc82895f9f0b6ba4098522baaad9ebaaa3110ff1246775cfbd737",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/MCP_VL.STL": {
+      "size_bytes": 75184,
+      "sha256": "350f66d656fef760a7f4f0c4a026951e9d831ca65a9c5e4e34825b694ed6b11a",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/elastomer_HB1_4F.STL": {
+      "size_bytes": 149884,
+      "sha256": "88b214c5c614b4b5f0c7cf195a90825b41e20745b1b65442854b371ff065e858",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/elastomer_HB1_TH.STL": {
+      "size_bytes": 211384,
+      "sha256": "437f363ca7a40b6e9b9152ebb81db249c51de71565cdb44b7df6e2cdf0da3312",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_MCP_VL_visual.STL": {
+      "size_bytes": 322584,
+      "sha256": "ec48548aaafa6589112e9b609ed58f1b5e7ec0157ca15e0e4e8c93bff706a9d0",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_MP.STL": {
+      "size_bytes": 37084,
+      "sha256": "98ad7e6e990f61857d6ad28860bba7e0dcba78761a513d60fdc527e9d56bbe8e",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_MP_visual.STL": {
+      "size_bytes": 369384,
+      "sha256": "af867d754ae0f3d5c38610f72cf4699789c82bb0391c2a406e6924f76e850ec6",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_PP.STL": {
+      "size_bytes": 81784,
+      "sha256": "ed975b59e2569759ff28a397dab71d84667161d3b90b41d625bc5e1f5ac6536c",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_PP_visual.STL": {
+      "size_bytes": 560734,
+      "sha256": "aa8b0ac6b6a7769033daa149416035712b23b79af0a7ddeb83d62142f8ff8a14",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_hand_C_MC.STL": {
+      "size_bytes": 174184,
+      "sha256": "8c52941db271e9331f0b32ec581c078af7f8cb372fb97f021d5b1dec2d2426ae",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_hand_C_MC_visual.STL": {
+      "size_bytes": 692184,
+      "sha256": "9234e513974246de38de76ce5f2a48078ebb014e890083219e2bd93caef55b60",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_pinky_MC.STL": {
+      "size_bytes": 41884,
+      "sha256": "1f8207aff0f2f6ca2f1de1a8bbbbcd4183300bc3778d55821c2aae9b490b7dd3",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_pinky_MC_visual.STL": {
+      "size_bytes": 218284,
+      "sha256": "5ae38bab4f573bd147e5a5e231eb399e2396575884cd36e574235258a048e53b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_CMC_VL_visual.STL": {
+      "size_bytes": 317984,
+      "sha256": "ebaf499965a51e4b539b7ec5481efbddaf2003b69d0e5e72425a430cecd187b0",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_MC.STL": {
+      "size_bytes": 149584,
+      "sha256": "deb6d97eb2d7223d72c23ebb32f874644dcf78848389f14dcabe3016aae5dd6c",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_MCP_VL_visual.STL": {
+      "size_bytes": 300784,
+      "sha256": "30d656738130093b7023100c73fac065a173aaba2e4314034c050c984005d634",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_MC_visual.STL": {
+      "size_bytes": 625334,
+      "sha256": "81f4bf8c39117b7bf7a4f0fdeb577948056139a84927adc55e9b049434a41a3b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_PP.STL": {
+      "size_bytes": 85884,
+      "sha256": "795b35f943c4272314d5e72497aaea2ef998458b0259a6609577d3694aeff869",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_PP_visual.STL": {
+      "size_bytes": 719834,
+      "sha256": "1024905f9af3ad14160ce55d2e1d98fb7028274f7b267bee8b057754eb165faa",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/right_sharpa_wave.urdf": {
+      "size_bytes": 33357,
+      "sha256": "fb6106d864f28c125ae3fe84ec96ae8348faa58a10c3bdf94cc0927b854cf75b",
+      "mode": 384
+    },
+    "cache/i4h/assets/h2_with_sharpa/usd_fetch_manifest.json": {
+      "size_bytes": 312,
+      "sha256": "074c0a85aad819e3769e8e51bd04fe5666bf96bd7bf3fbeaa9f9e5fd1cae4aea",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/models/sonic_h2_released/README.md": {
+      "size_bytes": 1471,
+      "sha256": "9ee2071d8fed85f1045eccc0168d10fd48d4d73e8916f6a6dc98c3ebf5cc4f14",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/models/sonic_h2_released/SHA256SUMS": {
+      "size_bytes": 260,
+      "sha256": "d8f5d87d1967f6e03ebd61d7b500083ccf08eef64bb55167e0fb93f347de848a",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/models/sonic_h2_released/deployment_manifest.json": {
+      "size_bytes": 2416,
+      "sha256": "d11bcc3ffbebd5738a8e5352f44edb543834cd5f7e68301099a6ab5619c01d8f",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/models/sonic_h2_released/model_decoder.onnx": {
+      "size_bytes": 40743596,
+      "sha256": "6d44817fc666d83537df0caac13a8d46fb1574f0283bdb7e7b9f12e839474433",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/models/sonic_h2_released/model_encoder.onnx": {
+      "size_bytes": 16933612,
+      "sha256": "6c9d7536726237eb889162b3b3b6ea410bf891eb5b9fc16b5c2e1edbabc4bfba",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/models/sonic_h2_released/model_encoder_full.onnx": {
+      "size_bytes": 66317960,
+      "sha256": "c0938bb3da2f9b10d3e3a518ede0fd5d77b5c4c23a7fbc3c6c2fcddbf1cbac48",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_ang_vel.csv": {
+      "size_bytes": 17582,
+      "sha256": "61c9e2ebf257caf0f51ca09a0ab11da98daf3dd3403d95c8e8fea40530366017",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_lin_vel.csv": {
+      "size_bytes": 17806,
+      "sha256": "0ebe87858b802011734ec033482a11eb616fdde4926677e652a538f914a1d6f2",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_pos.csv": {
+      "size_bytes": 17340,
+      "sha256": "a2ca9f6e207c89e397d383b24f42b023fc1bedd585fdec59a66b0490aff40e97",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_quat.csv": {
+      "size_bytes": 23377,
+      "sha256": "659d834ad12dd3b2c53022313be452482f04dbc7525c54c3f7123c4e413183a6",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/h2_joint_pos.csv": {
+      "size_bytes": 176633,
+      "sha256": "06671b2ed5fbc9ac8ae567924a3d4688f6562fe922ca7553db6ad1d097a5a982",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/h2_joint_vel.csv": {
+      "size_bytes": 177319,
+      "sha256": "f0724fe359bd22186abfb9db410e4efa63c7c84caf181ff04da5a0dbb23d60de",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/joint_pos.csv": {
+      "size_bytes": 165578,
+      "sha256": "1f11cf3b296d304ced566ba605f2d48987e18ff14d220b61bd2c5cf4e3ff2b41",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/joint_vel.csv": {
+      "size_bytes": 166255,
+      "sha256": "7fd96480cd0e5fd585cbc2baf38449ac46e507f27be97ac71213ef2a8e357260",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/metadata.txt": {
+      "size_bytes": 455,
+      "sha256": "3e7268c7e674a3e03c40562f0971d2da8a0e5b78943a8dc9a07b046449035369",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/reference.json": {
+      "size_bytes": 1382,
+      "sha256": "0342a9626346cc8cd0b979b6c62e70851ddf6623b22b220ce3195ef4bae0f1cd",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/smpl_joint.csv": {
+      "size_bytes": 413939,
+      "sha256": "8c1153ec2ec19683a9e915f0c4c9cbbbbc29e4484d4e8c93598caec8231d40be",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/smpl_pose.csv": {
+      "size_bytes": 346108,
+      "sha256": "330c94a66f6e52120601798cf8009455bdf1ca3fbf73173809c53fe59337a3e8",
+      "mode": 436
+    },
+    "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/smpl_root_quat.csv": {
+      "size_bytes": 23293,
+      "sha256": "8576bcad530d73506e7c7f8a16df606d86df96dfe3a7668791a0d47f19d3c41e",
+      "mode": 436
+    }
+  },
+  "source_pins": {
+    "i4h_workflows": {
+      "repository": "https://github.com/isaac-for-healthcare/i4h-workflows.git",
+      "revision": "2ab93f52bb0d34e4f0d420c2ca84b61de6253bde",
+      "checkout": "upstream/i4h-workflows",
+      "required_source_files": [
+        "arena/i4h_arena/embodiments/manifest/h2_sharpa.yaml",
+        "arena/i4h_arena/embodiments/tablecloth.py"
+      ],
+      "license_files": [
+        {
+          "path": "upstream/i4h-workflows/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "runtime_installation": "Source dependency only. Do not reinstall the removed Isaac Sim tablecloth runtime."
+    },
+    "trace_h2": {
+      "repository": "https://github.com/QinnyuLan/SONIC_unitree_h2.git",
+      "revision": "dc7656cd4d454ad878e23ff55f7335e3600dc213",
+      "checkout": "upstream/SONIC_unitree_h2",
+      "required_source_files": [
+        "config/sim/h2.yaml",
+        "src/sim/dds.py",
+        "src/runtime/include/policy_parameters.hpp",
+        "requirements/sim.lock"
+      ],
+      "license_files": [
+        {
+          "path": "upstream/SONIC_unitree_h2/LICENSE",
+          "sha256": "24ab66be50d1aca4fc5e029ef76ce4ceaac6557ea21665caf4b140695a76ffee"
+        },
+        {
+          "path": "upstream/SONIC_unitree_h2/licenses/sonic/LICENSE.txt",
+          "sha256": "4d42f1db12bb3b31150f735fdb3e18f40c7984f50f17bcad783e9bb5251e74b7"
+        }
+      ],
+      "model_label": "Released full_finetune; preserve deployment_manifest.json and all three ONNX hashes."
+    },
+    "unitree_sdk2_python": {
+      "repository": "https://github.com/unitreerobotics/unitree_sdk2_python.git",
+      "revision": "892693efe035ae3db7a62ed429ebd0bc15f88ca7",
+      "checkout": "upstream/SONIC_unitree_h2/third_party/unitree_sdk2_python",
+      "parent": "trace_h2",
+      "license_files": [
+        {
+          "path": "upstream/SONIC_unitree_h2/third_party/unitree_sdk2_python/LICENSE",
+          "sha256": "a5d73fc4aca9074e3e6fe0b1a0ba763cf9514b2249b7390ed20fe8d53630bf25"
+        }
+      ]
+    },
+    "curobo": {
+      "repository": "https://github.com/songlin/curobo.git",
+      "revision": "5810bc9cb69129a0e1a8aad47704bd6da35370c0",
+      "checkout": "upstream/SIMPLE/third_party/curobo",
+      "planning_profile": "configs/planning/h2_sharpa_curobo.json",
+      "license_files": [
+        {
+          "path": "upstream/SIMPLE/third_party/curobo/LICENSE",
+          "sha256": "797d1e69fe7fd1c502e87af12c5a0ed08a84c7a8a22af1c7a3589cbfadff4364"
+        },
+        {
+          "path": "upstream/SIMPLE/third_party/curobo/LICENSE_ASSETS",
+          "sha256": "208e6ee6488630aaba4d9f06113844f58c8867d3be6348c122a6aa8b9e2409c1"
+        }
+      ]
+    }
+  },
+  "task_entries": [
+    {
+      "id": "h2_sonic_sharpa",
+      "config": "configs/examples/h2_sonic_sharpa.json",
+      "entrypoint": "evaluation/runners/h2_sonic_sharpa_run.py",
+      "cpu_check": "evaluation/runners/h2_sonic_sharpa_sim.py --check",
+      "renderer": "evaluation/runners/h2_sonic_sharpa_render.py",
+      "status": "Experimental SONIC body control plus independent open Sharpa fingers."
+    },
+    {
+      "id": "h2_sharpa_eai_pick_bottle",
+      "config": "configs/examples/h2_sonic_sharpa_eai.json",
+      "entrypoint": "evaluation/runners/h2_sonic_sharpa_run.py --experiment-config configs/examples/h2_sonic_sharpa_eai.json",
+      "renderer": "evaluation/runners/h2_sonic_sharpa_render.py --photoreal",
+      "planner": "configs/planning/h2_sharpa_curobo.json",
+      "scene": "eai_room_fridge_001",
+      "status": "Experimental prototype, not TaskEnv."
+    },
+    {
+      "id": "h2_sharpa_ceramic_studio",
+      "config": "configs/examples/h2_sharpa_ceramic_studio.json",
+      "entrypoint": "evaluation/runners/h2_sharpa_scene_preview.py --config configs/examples/h2_sharpa_ceramic_studio.json",
+      "cpu_check": "--prepare-only",
+      "scene": "ceramic_studio_13b9a601",
+      "status": "Static canonical robot display and clean table preview; no robot physics, walking or manipulation qualification."
+    },
+    {
+      "id": "trace_h2_native_reference",
+      "config": "configs/examples/trace_h2_sonic.json",
+      "entrypoint": "infra/examples/trace_h2_sonic.sh",
+      "cpu_check": "check",
+      "status": "Original closed-chain H2 reference without Sharpa; keep separate from combined robot experiments."
+    }
+  ],
+  "requires": {
+    "base_runtime_manifest": "assets/runtime_distribution.json",
+    "base_runtime_id": "g1_benchmark_runtime",
+    "scene_asset_manifest": "assets/distribution.json",
+    "eai_scene": "eai_room_fridge_001",
+    "renderer_modules": [
+      "OmniPBR.mdl"
+    ],
+    "g1_shared_finish_payloads": [
+      "assets/materials/ambientcg_rubber/Rubber004/Rubber004.png",
+      "assets/materials/ambientcg_rubber/Rubber004/Rubber004_1K-JPG_Color.jpg",
+      "assets/materials/ambientcg_rubber/Rubber004/Rubber004_1K-JPG_NormalDX.jpg",
+      "assets/materials/ambientcg_rubber/Rubber004/Rubber004_1K-JPG_Roughness.jpg",
+      "assets/materials/inspire_palm_wave/palm_wave_height_preview.png",
+      "assets/materials/inspire_palm_wave/palm_wave_normal_dx.png",
+      "assets/materials/nvidia_vmaterials/aluminum_anodized/textures/analum_dirt_norm.jpg",
+      "assets/materials/nvidia_vmaterials/aluminum_anodized/textures/analum_multi_smudges.jpg",
+      "assets/materials/nvidia_vmaterials/aluminum_anodized/textures/analum_scratches_dist.png",
+      "assets/materials/nvidia_vmaterials/aluminum_anodized/textures/analum_scratches_norm.png",
+      "assets/materials/nvidia_vmaterials/aluminum_anodized/textures/analum_worn_norm.jpg"
+    ],
+    "project_sources": "All project-owned Python, shell, JSON configurations, asset manifests, documentation and tests arrive through Git; public dependency sources arrive through source_pins."
+  },
+  "environment": {
+    "project_python": ".venv_sim/bin/python",
+    "planner_python": ".venv_curobo/bin/python",
+    "trace_simulator_python": "upstream/SONIC_unitree_h2/.venv_sim/bin/python",
+    "native_runtime": "upstream/SONIC_unitree_h2/build/runtime/bin/sonic_h2_runtime",
+    "native_build_entry": "infra/examples/trace_h2_sonic.sh build",
+    "curobo_install_entry": "infra/planning/install_curobo_env.sh",
+    "native_tensorrt": "10.13.3.9",
+    "native_cuda": "13.0.88",
+    "curobo_cuda": "12.4",
+    "rebuild_generated_engines": true,
+    "removed_i4h_runtime_must_remain_absent": true
+  },
+  "inventory": {
+    "file_count": 198,
+    "size_bytes": 508068298,
+    "publish_file_limit": 500,
+    "publish_byte_limit": 1073741824,
+    "groups": {
+      "ceramic_authoring_sources": {
+        "file_count": 9,
+        "size_bytes": 8459262,
+        "files": [
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v12/build_receipt.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/build_receipt.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/table_indices.npy",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/table_source_scan.usdc",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/build_receipt.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v5/build_receipt.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v7/build_receipt.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v8/build_receipt.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v9/build_receipt.json"
+        ]
+      },
+      "ceramic_lighting_textures": {
+        "file_count": 3,
+        "size_bytes": 2233228,
+        "files": [
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v8/local_environment.png",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v9/local_environment.png",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_waist_118_v1/local_environment.png"
+        ]
+      },
+      "ceramic_material_textures": {
+        "file_count": 4,
+        "size_bytes": 4355305,
+        "files": [
+          "assets/materials/polyhaven/home_001/white_oak_veneer_diff_1k.jpg",
+          "assets/materials/polyhaven/home_001/white_oak_veneer_nor_gl_1k.jpg",
+          "assets/materials/polyhaven/home_001/white_oak_veneer_rough_1k.jpg",
+          "assets/materials/project/ivory_quartz_001/base_color.png"
+        ]
+      },
+      "ceramic_original_download": {
+        "file_count": 21,
+        "size_bytes": 39659567,
+        "files": [
+          "assets/bundles/user/ceramic_studio_13b9a601/preview.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/means_l.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/means_u.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/meta.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/quats.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/scales.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/sh0.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/shN_centroids.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_0/shN_labels.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/means_l.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/means_u.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/meta.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/quats.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/scales.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/sh0.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/shN_centroids.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/0_1/shN_labels.webp",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/lod-meta.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/scene.voxel.bin",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/scene.voxel.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/source/viewer-settings.json"
+        ]
+      },
+      "ceramic_provenance": {
+        "file_count": 4,
+        "size_bytes": 23037,
+        "files": [
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/conversion_receipt.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/floor_analysis.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/placement_analysis.json",
+          "assets/bundles/user/ceramic_studio_13b9a601/provenance.json"
+        ]
+      },
+      "ceramic_runtime_layers": {
+        "file_count": 8,
+        "size_bytes": 234890046,
+        "files": [
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/splats.usdc",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v12/table.usda",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v3/room_without_table.usdc",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/table.usda",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v5/table.usda",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v7/table.usda",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v8/table.usda",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v9/table.usda"
+        ]
+      },
+      "ceramic_runtime_textures": {
+        "file_count": 4,
+        "size_bytes": 439639,
+        "files": [
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/tabletop_edge_source_radiance.png",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/tabletop_source_radiance.png",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/tabletop_underside_source_radiance.png",
+          "assets/bundles/user/ceramic_studio_13b9a601/derived/table_clean_v4/wood_source_radiance.png"
+        ]
+      },
+      "h2_sharpa_robot": {
+        "file_count": 126,
+        "size_bytes": 92461832,
+        "files": [
+          "cache/i4h/assets/h2_with_sharpa/H2_with_sharpa_flat.usd",
+          "cache/i4h/assets/h2_with_sharpa/fetch_manifest.json",
+          "cache/i4h/assets/h2_with_sharpa/teleop_configs/sharpa_wave_left_dexpilot.yml",
+          "cache/i4h/assets/h2_with_sharpa/teleop_configs/sharpa_wave_right_dexpilot.yml",
+          "cache/i4h/assets/h2_with_sharpa/urdf/H2_with_sharpa_hands.urdf",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/head_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/head_yaw_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_ankle_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_ankle_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_elbow_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_hip_yaw_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_knee_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_shoulder_yaw_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_wrist_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/left_wrist_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/pelvis.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_ankle_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_ankle_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_elbow_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_hip_yaw_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_knee_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_shoulder_yaw_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_wrist_pitch_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/right_wrist_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_Visual_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/DP_visual_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/MCP_VL.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/elastomer_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_MP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_hand_C_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_hand_C_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_pinky_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_pinky_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_CMC_VL.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_left/left_thumb_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_Visual_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/DP_visual_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/MCP_VL.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/elastomer_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_MP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_hand_C_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_hand_C_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_pinky_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_pinky_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_CMC_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/sharpa_right/right_thumb_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/torso_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/waist_roll_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/meshes/waist_yaw_link.stl",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/left_sharpa_wave.urdf",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_Visual_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/DP_visual_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/MCP_VL.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/elastomer_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/elastomer_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_MP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_MP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_hand_C_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_hand_C_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_pinky_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_pinky_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_CMC_VL.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_left/left_thumb_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_Visual_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/DP_visual_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/MCP_VL.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/elastomer_HB1_4F.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/elastomer_HB1_TH.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_MP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_MP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_hand_C_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_hand_C_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_pinky_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_pinky_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_CMC_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_MC.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_MCP_VL_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_MC_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_PP.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/meshes_right/right_thumb_PP_visual.STL",
+          "cache/i4h/assets/h2_with_sharpa/urdf/sharpa_standalone/right_sharpa_wave.urdf",
+          "cache/i4h/assets/h2_with_sharpa/usd_fetch_manifest.json"
+        ]
+      },
+      "trace_h2_models": {
+        "file_count": 6,
+        "size_bytes": 123999315,
+        "files": [
+          "upstream/SONIC_unitree_h2/models/sonic_h2_released/README.md",
+          "upstream/SONIC_unitree_h2/models/sonic_h2_released/SHA256SUMS",
+          "upstream/SONIC_unitree_h2/models/sonic_h2_released/deployment_manifest.json",
+          "upstream/SONIC_unitree_h2/models/sonic_h2_released/model_decoder.onnx",
+          "upstream/SONIC_unitree_h2/models/sonic_h2_released/model_encoder.onnx",
+          "upstream/SONIC_unitree_h2/models/sonic_h2_released/model_encoder_full.onnx"
+        ]
+      },
+      "trace_h2_walking_clip": {
+        "file_count": 13,
+        "size_bytes": 1547067,
+        "files": [
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_ang_vel.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_lin_vel.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_pos.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/body_quat.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/h2_joint_pos.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/h2_joint_vel.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/joint_pos.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/joint_vel.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/metadata.txt",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/reference.json",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/smpl_joint.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/smpl_pose.csv",
+          "upstream/SONIC_unitree_h2/motions/example_h2_replay/walking_quip_360_R_002__A428/smpl_root_quat.csv"
+        ]
+      }
+    },
+    "mode_policy": "Tracked LFS payloads retain their Git-index executable mode; untracked payloads retain current regular-file permission bits. Source files are not chmodded."
+  },
+  "exclude_patterns": [
+    "cache/i4h/assets/h2_with_sharpa/scene_sources/**",
+    "cache/i4h/environments/**",
+    "**/.venv*/**",
+    "**/*.trt",
+    "**/build/**",
+    "results/outputs/**",
+    "**/__pycache__/**",
+    "assets/bundles/user/ceramic_studio_13b9a601/derived/lod0.ply"
+  ],
+  "notes": "Verified additive H2 payload inventory. Preserve original payload bytes, source pins and licences. Ceramic Studio remains CC BY-NC 4.0 and experimental. Restore the base G1/EAI runtime first, then pinned sources and this separate H2 delivery. No completed H2 TaskEnv task or motion qualification is claimed."
+}

@@ -1,0 +1,20 @@
+{
+  "purpose": "Runtime inputs of the eai clothes-to-hamper expert (debug/newton/eai_clothes_pick.py, eai_cloth_runtime.py). Copied on 2026-10-20 from local run outputs, which git ignores, so collaborators get them through the asset dataset.",
+  "files": {
+    "settled_garments.npz": {
+      "read_by": "eai_cloth_runtime.SETTLED",
+      "content": "Settled hang of the EKRAR package garments (fine mesh, stand frame), the start state of the coarse VBD garments",
+      "source": "debug/outputs/eai_clothes_rehang_121800/settled_garments.npz (2026-10-18)"
+    },
+    "ep53.npz": {
+      "read_by": "eai_clothes_pick.py --episode (default)",
+      "content": "Real G1 episode 53 of the clothes-to-hamper recordings (wb_my_task_sonic_v11, 30 fps), converted for eai_real_replay.held_frames",
+      "source": "debug/outputs/real_replay/ep53.npz (2026-10-18)"
+    },
+    "ep53_reference_run/metadata.json, ep53_reference_run/states.jsonl": {
+      "read_by": "eai_clothes_pick.py --reference-run (default; reference_route reads the pelvis path)",
+      "content": "Simulated replay of ep53 in eai_room_fridge_001 with cloth: body labels and body poses over simulation time",
+      "source": "debug/outputs/eai_real_replay_ep53_cloth_180605 (2026-10-18), only these two files"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Variant for Newton/OVRtx scenes. Visuals and joint parameters come from garbage.xml;
+     collision uses box proxies for the bin walls, bottom, pedal and lid. -->
+<mujoco model="garbage_bin">
+  <compiler angle="radian" meshdir="."/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <asset>
+    <material name="metal_silver" rgba="0.59255 0.800023 0.482419 1" metallic="0.85" roughness="0.22"/>
+    <material name="Plastic_Black" rgba="0.001548 0.001548 0.001548 1" metallic="0" roughness="0.45"/>
+    <mesh name="garbage_main_metal_silver" file="../meshes/garbage_main_metal_silver.stl"/>
+    <mesh name="garbage_main_Plastic_Black" file="../meshes/garbage_main_Plastic_Black.stl"/>
+    <mesh name="pedal_visual" file="../meshes/pedal_Plastic_Black.stl"/>
+    <mesh name="cover_visual" file="../meshes/cover_Plastic_Black.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="garbage_main">
+      <geom name="garbage_main_metal_silver_geom" type="mesh" mesh="garbage_main_metal_silver" material="metal_silver" contype="0" conaffinity="0" density="1"/>
+      <geom name="garbage_main_Plastic_Black_geom" type="mesh" mesh="garbage_main_Plastic_Black" material="Plastic_Black" contype="0" conaffinity="0" density="1"/>
+
+      <!-- The visible inner base is at z=0.02 m. Keep this fixed support
+           inside the wall proxies and above the scene floor. -->
+      <geom name="garbage_main_bottom_collision_box" type="box" pos="0 0 0.01"
+            size="0.158 0.1205 0.01" contype="2" conaffinity="1"
+            friction="0.8 0.01 0.001" rgba="0 0 0 0"/>
+
+      <!-- The imported kitchen countertop is convexified 20 mm above its
+           visible top.  Inset only the four wall proxies at the bottom:
+           collision z=[0.02,0.50], visual body z=[0.00,0.515].  This keeps
+           every proxy inside the model and lets the visible base settle at
+           the visible countertop z=0.85. -->
+      <body name="garbage_main_back" pos="0 -0.1325 0.26">
+        <geom name="garbage_main_back_collision_box" type="box" size="0.18 0.01 0.24" contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0" density="150"/>
+      </body>
+      <body name="garbage_main_front" pos="0 0.1325 0.26">
+        <geom name="garbage_main_front_collision_box" type="box" size="0.18 0.01 0.24" contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0" density="150"/>
+      </body>
+      <body name="garbage_main_left" pos="0.17 0 0.26">
+        <geom name="garbage_main_left_collision_box" type="box" size="0.01 0.1425 0.24" contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0" density="150"/>
+      </body>
+      <body name="garbage_main_right" pos="-0.17 0 0.26">
+        <geom name="garbage_main_right_collision_box" type="box" size="0.01 0.1425 0.24" contype="2" conaffinity="1" friction="0.8 0.01 0.001" rgba="0 0 0 0" density="150"/>
+      </body>
+
+      <body name="pedal" pos="0 0.1345 0.065" quat="0.5 0.5 0.5 0.5">
+        <joint name="pedal_hinge" type="hinge" axis="0 0 -1" limited="true"
+               range="0 0.5235987755982988" solreflimit="0.001 1" damping="0.005" frictionloss="0.002"/>
+        <geom name="pedal_visual_geom" type="mesh" mesh="pedal_visual" material="Plastic_Black" contype="0" conaffinity="0" density="1"/>
+        <body name="pedal_box" pos="0.05 -0.01 0" quat="0.707106769 0.707106769 0 0">
+          <!-- Preserve the original 0.084 kg box inertia while testing a shallower
+               contact proxy. Moving the geom toward the top preserves the sole
+               contact surface; the original full-height box hit the floor early. -->
+          <inertial pos="0 0 0" mass="0.084" diaginertia="0.000288575 0.000053375 0.0003248"/>
+          <geom name="pedal_collision_box" type="box" pos="0 0 -0.0075" size="0.04 0.10 0.01" contype="2" conaffinity="1" rgba="0 0 0 0" density="150"/>
+        </body>
+      </body>
+
+      <body name="cover" pos="0 -0.1675 0.51" quat="0 -0.707106769 0 0.707106769">
+        <!-- Newton's MJCF importer ignores springdamper, so these are the stiffness and damping
+             MuJoCo derives from the original springdamper="0.35 1". -->
+        <joint name="cover_hinge" type="hinge" axis="0 0 -1" limited="true"
+               range="0 1.745329252" solreflimit="0.001 1" springref="0"
+               stiffness="0.035612377" damping="0.024928664" frictionloss="0.003"/>
+        <geom name="cover_visual_geom" type="mesh" mesh="cover_visual" material="Plastic_Black" contype="0" conaffinity="0" density="1"/>
+        <body name="cover_box" pos="0 -0.1675 0" quat="0 0.707106769 0 -0.707106769">
+          <!-- Proxy box for a hollow plastic lid, not a 20 mm solid slab. density=60 gives about
+               0.123 kg: enough for gravity to close it, light enough that the robot can open it
+               without an unrealistic contact force. -->
+          <geom name="cover_collision_box" type="box" size="0.18 0.1425 0.01" contype="2" conaffinity="1" rgba="0 0 0 0" density="60"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <!-- lid angle = 100/30 x pedal angle -->
+    <joint name="pedal_cover_link" joint1="cover_hinge" joint2="pedal_hinge"
+           polycoef="0 3.3333333333333335 0 0 0" solref="0.004 1"/>
+  </equality>
+  <!-- No position actuator on the pedal: contact (robot or mouse) drives it, and the lid spring
+       returns it through the equality constraint. A servo would lock the pedal at 0 degrees. -->
+  <contact>
+    <exclude body1="garbage_main" body2="pedal"/>
+    <exclude body1="garbage_main" body2="cover"/>
+    <exclude body1="pedal" body2="cover"/>
+  </contact>
+</mujoco>

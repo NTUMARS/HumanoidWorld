@@ -1,0 +1,483 @@
+{
+ "schema_version": 2,
+ "id": "c6",
+ "instruction": "Open the bathroom door, take the tea bottle from the bathroom vanity and put it on the dining table.",
+ "scene": "kosmo_home_crossroom_001",
+ "physics_profile": "kosmo_crossroom_collection_sole_outline",
+ "layout": {
+  "robot_start": {
+   "position_xy_m": [
+    -3.35,
+    -0.2
+   ],
+   "yaw_deg": -110.0
+  },
+  "fixed_object_joints": {
+   "bathroom_door": {
+    "hinge": -12.0
+   }
+  },
+  "add_instances": [
+   {
+    "name": "tea_bottle",
+    "asset_id": "object:project:square_tea_bottle_500ml_001",
+    "loader": "rigid_usd",
+    "position_m": [
+     -5.254,
+     -1.533,
+     0.849
+    ],
+    "rotation_deg": [
+     0.0,
+     0.0,
+     6.0
+    ]
+   }
+  ]
+ },
+ "randomization": {
+  "L1": {
+   "objects": {
+    "tea_bottle": {
+     "xy_m": [
+      0.02,
+      0.02
+     ],
+     "yaw_deg": 5.0
+    }
+   }
+  },
+  "L3": {
+   "robot": {
+    "xy_m": [
+     0.07,
+     0.07
+    ],
+    "yaw_deg": 10.0
+   }
+  }
+ },
+ "success": {
+  "radius_m": 0.08,
+  "yaw_tol_deg": 8.0
+ },
+ "expert": {
+  "speed_mps": 0.4,
+  "narrow_arms": {
+   "pitch_rad": 0.2,
+   "roll_in_rad": 0.2,
+   "elbow_rad": 0.2
+  },
+  "timing": {
+   "joint_min_s": 0.4,
+   "reach_settle_s": 0.3,
+   "walk_settle_s": 0.25,
+   "lower_on_walk_s": 1.2,
+   "release_back_s": 0.4,
+   "off_door_s": 0.5
+  },
+  "door_stance": {
+   "xy_m": [
+    -3.978,
+    -1.258
+   ],
+   "yaw_deg": 182.0,
+   "radius_m": 0.05,
+   "yaw_tol_deg": 5.0,
+   "settle_s": 0.1,
+   "via_xy_m": [
+    -3.575,
+    -0.8,
+    -3.65,
+    -1.1
+   ],
+   "corrections": 0,
+   "max_walks": 3,
+   "walk_offset_m": [
+    0.0,
+    0.0
+   ],
+   "narrow_on_walk": true,
+   "narrow_s": 0.6
+  },
+  "door_stance_lever": {
+   "xy_m": [
+    -3.879,
+    -1.385
+   ],
+   "yaw_deg": 178.0,
+   "radius_m": 0.05,
+   "yaw_tol_deg": 5.0,
+   "via_xy_m": [
+    -3.51,
+    -0.73,
+    -3.65,
+    -1.1
+   ],
+   "corrections": 0,
+   "max_walks": 3,
+   "walk_offset_m": [
+    0.0,
+    0.0
+   ]
+  },
+  "door": {
+   "hand": "right",
+   "first_push_with": "palm",
+   "lever_push": {
+    "goal_deg": 30.0,
+    "stop_deg": 26.0,
+    "s": 1.5,
+    "lever_deg": 15.0
+   },
+   "mode": "palm",
+   "wrist_limits": {
+    "deviation_deg": 20.0,
+    "flexion_deg": 55.0
+   },
+   "walk_in_open_deg": 70.0,
+   "swing_wait_s": 0.0,
+   "step_min_deg": 25.0,
+   "step_wait_max_s": 0.6,
+   "raise_on_walk": false,
+   "raise_s": 1.2,
+   "palm_push": {
+    "s_m": 0.35,
+    "z_m": 0.9,
+    "rise_gap_m": 0.1,
+    "gap_m": 0.01,
+    "press_in_m": 0.005,
+    "goal_deg": 45.0,
+    "step_deg": 5.0,
+    "s": 0.9,
+    "throw": true,
+    "rise_via": true,
+    "via_elbow": false,
+    "rise_clearance_min_m": 0.04,
+    "via_samples": 300,
+    "contacts": [
+     [
+      0.35,
+      0.85
+     ],
+     [
+      0.4,
+      0.85
+     ],
+     [
+      0.35,
+      0.9
+     ],
+     [
+      0.4,
+      0.9
+     ],
+     [
+      0.45,
+      0.9
+     ],
+     [
+      0.3,
+      0.9
+     ],
+     [
+      0.35,
+      0.95
+     ],
+     [
+      0.4,
+      0.95
+     ]
+    ],
+    "prefer_within_deg": 0.0
+   },
+   "inner_push": {
+    "s_m": 0.5,
+    "z_m": 0.95,
+    "rise_gap_m": 0.1,
+    "gap_m": 0.01,
+    "throw": true,
+    "rise_via": true,
+    "rise_clearance_min_m": 0.04,
+    "via_samples": 300,
+    "press_in_m": 0.005,
+    "goal_deg": 85.0,
+    "step_deg": 5.0,
+    "s": 0.8,
+    "skip_within_deg": 8.0,
+    "contacts": [
+     [
+      0.5,
+      0.95
+     ],
+     [
+      0.55,
+      0.95
+     ],
+     [
+      0.45,
+      0.95
+     ],
+     [
+      0.4,
+      0.95
+     ],
+     [
+      0.5,
+      0.9
+     ]
+    ]
+   },
+   "above_m": 0.05,
+   "reach_speed_mps": 0.4,
+   "touch_speed_mps": 0.15,
+   "bar_settle_s": 0.7,
+   "bar_tolerance_m": 0.008,
+   "reach_range_m": [
+    0.3,
+    0.55
+   ],
+   "release_speed_mps": 0.25,
+   "press_deg": 28.0,
+   "press_extra_m": 0.012,
+   "press_tries": 3,
+   "press_speed_mps": 0.08,
+   "press_overshoot_max_m": 0.04,
+   "bar_closed_loop": false,
+   "touch_correct": false,
+   "touch_press": false,
+   "push_waist_pitch_rad": 0.15,
+   "first_push": {
+    "goal_deg": 24.0,
+    "stop_deg": 20.0,
+    "s": 1.5,
+    "lever_deg": 35.0
+   },
+   "sweep": {
+    "s_m": 0.35,
+    "z_m": 1.0,
+    "gap_m": 0.03,
+    "goal_deg": 60.0,
+    "s": 0.7
+   },
+   "inner_sweep": {
+    "s_m": 0.55,
+    "z_m": 1.0,
+    "gap_m": 0.03,
+    "goal_deg": 88.0,
+    "s": 0.8
+   },
+   "release_up_m": 0.06,
+   "release_back_m": 0.1
+  },
+  "threshold": {
+   "xy_m": [
+    -4.104,
+    -1.268
+   ],
+   "yaw_deg": 166.0,
+   "radius_m": 0.07,
+   "yaw_tol_deg": 15.0,
+   "corrections": 0,
+   "max_walks": 2,
+   "timeout_s": 4.0
+  },
+  "inner": {
+   "xy_m": [
+    -4.305,
+    -1.166
+   ],
+   "yaw_deg": 160.0,
+   "radius_m": 0.07,
+   "yaw_tol_deg": 15.0,
+   "corrections": 0,
+   "max_walks": 2,
+   "timeout_s": 4.0,
+   "right_back": {
+    "pitch_rad": 0.2,
+    "roll_in_rad": 0.2,
+    "elbow_rad": 0.2
+   }
+  },
+  "inside": {
+   "xy_m": [
+    -5.02,
+    -1.121
+   ],
+   "yaw_deg": -104.0,
+   "radius_m": 0.1,
+   "yaw_tol_deg": 6.0,
+   "via_xy_m": [
+    -4.3,
+    -1.19,
+    -4.691,
+    -1.2
+   ],
+   "slow_from_m": 0.2,
+   "slow_speed_mps": 0.2,
+   "corrections": 0,
+   "max_walks": 3,
+   "open_thumb": true,
+   "aim_ahead_m": 0.06,
+   "short_max_m": 0.07
+  },
+  "grasp": {
+   "grasp_height_m": 0.11,
+   "lift_m": 0.05,
+   "approach_speed_mps": 0.05,
+   "approach_pause_m": 0.05,
+   "pregrasp_back_m": 0.1,
+   "correct_gain": 0.5,
+   "correct_every": 15,
+   "close_s": 0.8,
+   "lift_speed_mps": 0.15,
+   "slide_settle_s": 0.3,
+   "slide_from_plan": true,
+   "rebias_slide": true,
+   "lift_natural": true,
+   "push_stop_m": 0.02,
+   "close_cmd": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.0
+   ],
+   "pause_settle_s": 1.0
+  },
+  "carry": {
+   "forward_m": 0.3,
+   "lateral_m": -0.04,
+   "base_z_m": 0.88,
+   "speed_mps": 0.15,
+   "narrow_left": true
+  },
+  "exit": {
+   "turn_yaw_deg": -14.0,
+   "turn_tol_deg": 10.0,
+   "stop": {
+    "xy_m": [
+     -3.8,
+     -1.13
+    ],
+    "yaw_deg": 70.0,
+    "radius_m": 0.1,
+    "yaw_tol_deg": 10.0,
+    "via_xy_m": [
+     -4.68,
+     -1.11
+    ],
+    "max_walks": 1
+   },
+   "gap": {
+    "xy_m": [
+     -3.45,
+     -0.4
+    ],
+    "yaw_deg": 85.0,
+    "speed_mps": 0.25,
+    "radius_m": 0.12,
+    "yaw_tol_deg": 30.0,
+    "via_xy_m": [
+     -3.575,
+     -0.85
+    ],
+    "max_walks": 1,
+    "final_turn": false
+   },
+   "via_xy_m": [
+    -3.18,
+    -0.24,
+    -1.63,
+    -0.37,
+    -0.7,
+    -0.55
+   ]
+  },
+  "lower_tuck": {
+   "ahead_m": 0.05,
+   "right_m": 0.24,
+   "z_m": 0.8,
+   "s": 0.8
+  },
+  "table_stance": {
+   "xy_m": [
+    0.455,
+    1.0215
+   ],
+   "yaw_deg": 75.0,
+   "radius_m": 0.08,
+   "yaw_tol_deg": 8.0,
+   "slow_from_m": 0.2,
+   "slow_speed_mps": 0.2,
+   "corrections": 1,
+   "max_walks": 3
+  },
+  "place": {
+   "xy_m": [
+    0.655,
+    1.382
+   ],
+   "table_top_z_m": 0.743,
+   "above_m": 0.04,
+   "press_m": 0.01,
+   "touch_m": 0.004,
+   "move_speed_mps": 0.15,
+   "lower_speed_mps": 0.05,
+   "settle_s": 0.15,
+   "relax_s": 0.1,
+   "open_s": 0.8,
+   "open_min_s": 0.3,
+   "clear_m": 0.12,
+   "clear_speed_mps": 0.15,
+   "thumb_s": 0.25,
+   "wrist_limits": {
+    "deviation_deg": 32.0,
+    "flexion_deg": 45.0
+   },
+   "lift_off_m": 0.12,
+   "back_step_m": 0.05,
+   "back_step_s": 0.3,
+   "back_steps": 6,
+   "tips_ahead_max_m": 0.22,
+   "retract_pose": {
+    "back_m": [
+     0.18,
+     0.15,
+     0.2,
+     0.12
+    ],
+    "up_m": [
+     0.0,
+     0.03,
+     -0.03,
+     0.06
+    ],
+    "down_deg": [
+     0.0,
+     10.0,
+     20.0
+    ],
+    "deviation_deg": 20.0,
+    "flexion_deg": 45.0,
+    "clearance_m": 0.04,
+    "starts": 40
+   },
+   "tuck_shoulder_rad": 0.45,
+   "withdraw_ahead_m": 0.1,
+   "withdraw_right_m": 0.24,
+   "withdraw_z_m": 0.95,
+   "withdraw_s": 1.5
+  },
+  "final_stand_s": 1.5
+ },
+ "episode": {
+  "max_duration_s": 160.0
+ },
+ "qa": {
+  "movable_objects": [
+   "tea_bottle"
+  ]
+ }
+}

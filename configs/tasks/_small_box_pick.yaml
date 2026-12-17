@@ -1,0 +1,368 @@
+# Prototype (files starting with "_" are not tasks): single-hand pick of the scanned small carton, then two steps.
+schema_version: 2
+id: small_box_pick
+instruction: Walk with the SONIC carried-arm posture, stop and squat without a separate
+  arm raise, then pick up the upright scanned small carton naturally with the right
+  hand, stand steadily, walk two forward steps and stop while retaining the carton;
+  keep the left hand open and relaxed throughout.
+scene: eai_room_fridge_001
+# Two physics substeps per 5 ms simulation tick.
+physics_profile: small_box_pick_two_substeps
+layout:
+  keep_articulated: true
+  robot_start:
+    position_xy_m:
+    - -1.28
+    - -2.885
+    yaw_deg: 180.0
+  add_instances:
+  - name: parcel
+    asset_id: object:project:small_box_scan_001
+    loader: rigid_usd
+    position_m:
+    - -2.98
+    - -2.85
+    - 0.002
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 90.0
+randomization:
+  # Independent world X/Y offsets within +-20 cm for both objects.
+  # Explicit task-only XY caps override the fixed-standing defaults.
+  # CPU sampling is not physical qualification of the expanded domain.
+  L1:
+    objects:
+      parcel:
+        xy_m: [0.20, 0.20]
+        xy_limit_m: 0.20
+        yaw_deg: 3.0
+  L3:
+    robot:
+      xy_m: [0.20, 0.20]
+      xy_limit_m: 0.20
+      yaw_deg: 5.0
+expert:
+  floor_posture_mode: 4
+  squat_height_m: 0.4
+  waist_pitch_rad: 0.275
+  squat_duration_s: 2.5
+  settle_s: 0.28
+  # The incoming walk already completes its native stopped settling.
+  # Do not append another stationary hold before the stance/descent plan.
+  initial_settle_s: 0.0
+  source: parcel
+  grasp_strategy: upper_side_center
+  edge_inset_along_m: 0.0
+  open_height_fraction: 0.5
+  approach_side_clearance_m: 0.003
+  approach_retreat_options_m:
+  - 0.0
+  - 0.003
+  - 0.006
+  - 0.009
+  - 0.012
+  approach_raise_options_m:
+  - 0.0
+  - 0.002
+  - 0.004
+  preferred_grasp_angle_deg: 35.0
+  front_grasp_height_m: 0.48
+  thumb_contact_advance_rad: 0.03
+  holding_finger_tracking: false
+  confirmed_contact_fingers: 3
+  finger_contact_advance_rad: 0.04
+  unloaded_finger_closure_rate_per_s: 0.15
+  finger_wrap_settle_s: 6.0
+  thumb_closure_rate_per_s: 0.6
+  grasp_hand: right
+  single_grasp_frame_yaw_deg: 0.0
+  single_grasp_strategy: web_thickness
+  single_closure_control: power_gesture
+  single_approach_joint_stream: true
+  single_approach_world_reference: true
+  single_screen_filtered_approach: true
+  single_replan_open_approach: true
+  single_measured_reference_clock: true
+  single_approach_reference_friction: true
+  single_approach_reference_inertia: true
+  # Prepare and screen the final bounded curve before execution. The native
+  # motor PD, gravity, effort limits and actual contact checks are unchanged.
+  single_prepared_joint_reference: true
+  single_prepared_fast_timing: true
+  single_approach_ik_continuity_weight: 0.02
+  single_prepared_clear_transit: true
+  single_clear_motion_duration_scale: 1.5
+  single_approach_duration_scale: 1.15
+  single_reuse_confirmed_approach_stop: true
+  single_direct_oriented_reapproach: true
+  single_lower_pregrasp_orientation: true
+  # Send the existing open/opposed preshape during lowering; retain its
+  # measured verification before the clear-space grasp orientation and approach.
+  single_preshape_during_lowering: true
+  inactive_descent_outward_rad: 0.6
+  # Closures keep an opposed thumb and several fingers throughout 0.4-0.6 s. Keep the measured wrap verification
+  # and the separate 0.5 s preload.
+  single_power_gesture_s: 0.6
+  single_web_tilt_options_deg:
+  - -85.0
+  - -80.0
+  - -90.0
+  single_web_yaw_options_deg:
+  - 0.0
+  single_web_plane_roll_deg: -20.0
+  single_web_height_fractions:
+  - 0.96
+  single_web_depth_options_m:
+  - 0.074
+  - 0.054
+  # Prefer the measured long-axis centre to reduce eccentric carrying torque;
+  # existing edge proposals remain fallbacks under the same physical checks.
+  single_web_centered_grasp: true
+  single_web_ik_seed_rad:
+    shoulder_pitch: -0.6993621568063256
+    shoulder_roll: -0.3184217145095094
+    shoulder_yaw: 0.17717071768558748
+    elbow: 0.4927685605168649
+    wrist_roll: -0.9716987233332391
+    wrist_pitch: 0.14990266368198682
+    wrist_yaw: 0.13416876764573324
+  retention_contract: single_hand_opposed
+  arrival_capture_stages:
+  - approach_grasp_hand
+  closure_feedback_stages:
+  - close_grasp_thumb
+  - close_grasp_hand
+  thumb_hold_mode: measured_contact_tracking
+  thumb_fixed_preload_rad: 0.02
+  minimum_contact_fingers: 1
+  preclose_motion_policy: stop
+  allow_joint_pose_fallback: true
+  grip_aperture_compliance: false
+  grip_normal_force_n: 6.0
+  grip_force_ramp_s: 0.5
+  grip_contact_filter_s: 0.1
+  lift_distance_m: 0.08
+  standing_height_m: 0.78
+  carry_waist_pitch_rad: 0.15
+  rise_duration_s: 1.8
+  lift_hold_s: 0.6
+  walk_radius_m: 0.045
+  walk_yaw_tol_deg: 3.0
+  single_measured_descent_pregrasp: true
+  single_direct_from_descent: true
+  pregrasp_outward_m: 0.11
+  clear_orientation_retreat_options_m:
+  - 0.1
+  - 0.06
+  clear_orientation_retreat_outward_options:
+  - 0.0
+  - 0.5
+  - 1.0
+  - 2.0
+  clear_orientation_drop_options_m:
+  - 0.05
+  - 0.025
+  - 0.0
+  clear_orientation_outward_options_m:
+  - 0.0
+  - 0.02
+  - 0.04
+  - 0.06
+  pregrasp_up_options_m:
+  - 0.035
+  - 0.025
+  - 0.01
+  staging_shoulder_roll_rad: 0.65
+  staging_elbow_rad: 1.05
+  staging_duration_s: 2.8
+  speed_mps: 0.5
+  walk_settle_s: 1.0
+  # Single-hand pickup, stand, then walk two steps at the same slow-walk speed as the incoming walk.
+  carry_walk_steps: 2
+  carry_walk_mode: 1
+  carry_walk_speed_mps: 0.5
+  carry_walk_transition_s: 0.6
+  measured_stance_waist_turn_rad: 0.0
+  # The descent already targets zero waist yaw; avoid another zero-angle phase.
+  measured_stance_waist_turn_s: 0.0
+  arm_planner: cpu
+  arm_control: reference_pd
+  start_arm_stream_at_measured: true
+  carry_hand_height_m: 0.78
+  grip_aperture_preserve_wrists: true
+  floor_arm_posture:
+    # Canonical CPU pregrasp seed at the recorded incoming stance. This is a
+    # clear staging posture, never evidence of actual enclosure or motor arrival.
+    shoulder_pitch: -0.2646922591553947
+    shoulder_roll: 0.35852271971014676
+    shoulder_yaw: 0.26423228306333774
+    elbow: -0.06518046018459062
+    wrist_roll: -1.1409245742636078
+    wrist_pitch: 0.24999899999999997
+    wrist_yaw: 0.2499989999999998
+  payload_gravity_compensation: true
+  payload_compensation_ramp_s: 0.5
+  open_enclosure_replans: 3
+  reorient_open_enclosure: true
+  enclosure_margin_preference_m: 0.002
+  grasp_along_retreat_options_m:
+  - 0.0
+  - 0.005
+  - 0.01
+  - 0.015
+  - 0.02
+  - 0.03
+  - 0.04
+  natural_wrist_reference_rad:
+  - 0.0
+  - 0.0
+  natural_grasp_along_m: -0.04
+  natural_wrist_yaw_excursion_rad: 0.25
+  natural_wrist_pitch_excursion_rad: 0.25
+  loaded_orientation_tracking_weight: 100.0
+  preserve_loaded_grasp: true
+  loaded_waist_straighten_s: 0.8
+  loaded_carry_hand_forward_m: 0.3
+  body_tracking_position_weight: 1.0
+  natural_payload_collision_weight: 3.0
+  payload_pair_weight: 100.0
+  payload_roll_weight: 1.0
+  freeze_closure_bias: false
+  contact_cartesian_feedback: true
+  floor_torso_level_passes: 0
+  floor_torso_level_s: 2.0
+  check_applied_arm_references: true
+  empty_arm_settle_s: 0.16
+  stationary_verification_s: 0.5
+  closure_verify_s: 4.0
+  thumb_first_verify_s: 1.2
+  open_enclosure_verify_s: 0.8
+  fine_motion_min_s: 0.4
+  body_transition_settle_s: 0.2
+  reach_during_squat: true
+  squat_reach_replan_s: 0.4
+  squat_reach_max_rows_per_period: 1.5
+  squat_reach_finish_s: 0.4
+  pregrasp_residual_m: 0.015
+  pregrasp_normal_error: 0.04
+  full_empty_hand_orientation_tracking: true
+  pickup_stance_m:
+  - -2.67
+  - -2.885
+  pickup_yaw_deg: 180.0
+  third_person_eye_m:
+  - -0.9
+  - -4.3
+  - 1.3
+  third_person_target_m:
+  - -2.1
+  - -2.85
+  - 0.65
+  left_detail_eye_offset_m:
+  - 0.25
+  - 0.7
+  - 0.2
+  right_detail_eye_offset_m:
+  - 0.25
+  - -0.7
+  - 0.2
+  independent_hand_angles: true
+  paired_motion_lead_options_s:
+  - 0.0
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  - 0.6
+  - 1.6
+  body_reference:
+    body_motion:
+      shift_s: 0.6
+      step_s: 0.8
+      recenter_s: 0.4
+      step_lift_m: 0.045
+      support_com_fraction: 0.85
+      left_step_forward_m: 0.12
+      right_step_forward_m: 0.12
+      lower_s: 3.0
+      ik_iterations: 60
+      arm_iterations: 40
+      coupled_iterations: 1
+      final_approach_s: 1.2
+      adaptive_lower: false
+      center_lateral_on_source: false
+      descent_hand_along_m: 0.0
+      initial_blend_s: 0.4
+      use_stance_controller: true
+      skip_steps: true
+      native_stance_steps: false
+      stance_scope: full
+      turn_out_in_place_s: 0.8
+      com_forward_m: 0.0
+      descent_aperture_m: 0.08
+      keep_open_arm_reference: true
+      # Allow small shoulder/elbow clearance adjustments during the squat,
+      # rather than raising both hands beforehand or lifting the pelvis back up.
+      empty_arm_clearance: true
+      retry_flexed_knee_seed: true
+    floor_hand_local_m:
+    - 0.16
+    - -0.1
+    - 0.45
+    midpoint_keyframe:
+      contact_height_fraction: 0.5
+      pelvis_height_m: 0.4
+      torso_pitch_rad: 0.55
+      pelvis_pitch_share: 0.5
+      foot_forward_m: 0.1
+      foot_width_m: 0.42
+      foot_yaw_out_rad: 0.2
+      body_iterations: 100
+      balance_iterations: 6
+      hand_half_span_m: 0.25
+      source_clearance_m: 0.002
+      source_avoidance_weight: 1000.0
+      arm_iterations: 120
+    approach_clearance_m: 0.08
+    elbow_plane_weight: 0.5
+    palm_normal_weight: 2.0
+    forearm_level_weight: 0.0
+    forearm_heading_weight: 0.0
+    contact_target_body: hand_base_link
+  natural_grasp_max_angle_deg: 85.0
+  empty_grasp_collision_weight: 0.02
+  reference_self_collision_weight: 0.002
+  closure_full_position_feedback: true
+  closure_command:
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.0
+  small_lift_duration_s: 1.2
+  stop_at_measured_enclosure: true
+  # Keep the complete screened world goal while settling: freezing a transient measured enclosure loses opposition.
+  # The stopped-enclosure readiness gate still has to confirm before closing.
+  capture_stopped_enclosure: false
+  freeze_measured_arrival_plan: true
+  rebase_measured_arrival_feedback: true
+  cartesian_orientation_feedback: true
+  loaded_cartesian_feedback: true
+  loaded_feedback_gain_per_s: 1.0
+  floor_arm_posture_by_side:
+    left:
+      shoulder_pitch: -1.0
+      shoulder_roll: 0.7
+      elbow: 0.6
+  single_clear_settle_s: 0.8
+success:
+  lift_min_m: 0.05
+episode:
+  # Recording watchdog only; quality review looks at hesitation, not total duration.
+  max_duration_s: 75.0
+qa:
+  max_hesitation_s: 1.0
+  movable_objects:
+  - parcel

@@ -1,0 +1,13 @@
+#usda 1.0
+(
+    defaultPrim = "Trolley"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Trolley" (
+    prepend references = @Trolley.usdc@
+)
+{
+}
+

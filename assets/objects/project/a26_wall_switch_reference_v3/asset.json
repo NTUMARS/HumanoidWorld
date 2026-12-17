@@ -1,0 +1,26 @@
+{
+  "id": "articulated:project:a26_wall_switch_reference_v3",
+  "type": "articulated",
+  "status": "single_switch_simulation_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/a26_wall_switch_reference_v3/switch.usda",
+    "visual_usd": "assets/objects/project/a26_wall_switch_reference_v3/visual.usdc",
+    "collision_usd": "assets/objects/project/a26_wall_switch_reference_v3/collision.usdc"
+  },
+  "joint_behaviors": [
+    {
+      "kind": "bistable_switch",
+      "joint": "rocker_hinge",
+      "detent_rad": 0.06981317007977318,
+      "stiffness_nm_per_rad": 1.5,
+      "damping_nm_s_per_rad": 0.001
+    }
+  ],
+  "provenance": "provenance.json",
+  "limitations": [
+    "Project-authored reference reconstruction, not a scan or original manufacturer CAD.",
+    "Published dimensions, photo-derived proportions and estimated mechanics are recorded separately.",
+    "No electrical circuit certification or measured actuation-force calibration."
+  ],
+  "validation_report": "debug/tasks/a26_turn_on_light/reference_switch019/report.json"
+}

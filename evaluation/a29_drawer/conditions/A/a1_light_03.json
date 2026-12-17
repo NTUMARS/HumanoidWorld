@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "name": "a1_light_03",
+ "category": "A1",
+ "note": "Lights re-gained and re-coloured, dome changed (this render stage has a dome light only); the unlit scan follows through a mild display gain (a1_appearance.json).",
+ "appearance": {
+  "config": "a1_appearance.json",
+  "preset": "a1_light_03"
+ },
+ "display": {
+  "overlay_layers": [
+   "assets/bundles/user/eai_room_fridge_001/a29_black_marble_look_v1.usdc",
+   "assets/bundles/user/eai_room_fridge_001/a29_marble_countertops_overlay_v1.usdc"
+  ],
+  "lights": {
+   "intensity_scale": 1.4,
+   "temperature_k": 9000,
+   "dome_intensity_scale": 0.4
+  }
+ },
+ "image": {
+  "midtone_lift": {
+   "gain": 0.68,
+   "toe": 0.12
+  }
+ }
+}

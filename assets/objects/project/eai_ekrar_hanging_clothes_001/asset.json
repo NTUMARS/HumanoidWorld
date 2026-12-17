@@ -1,0 +1,54 @@
+{
+  "id": "object:project:eai_ekrar_hanging_clothes_001",
+  "type": "object",
+  "source": "User-provided Newton_EKRAR_Straight_v7 package",
+  "status": "registered_rigid_display_cpu_scene_build_passed",
+  "files": {
+    "newton_usd": "assets/bundles/user/ekrar_hanging_clothes_v7/ensemble_rigid_display.usda",
+    "source_usd": "assets/bundles/user/ekrar_hanging_clothes_v7/Newton_EKRAR_Straight_v7/EKRAR_Hanging_Clothes.usd",
+    "source_readme": "assets/bundles/user/ekrar_hanging_clothes_v7/Newton_EKRAR_Straight_v7/README.txt"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "coat_stand_floor_contact"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "collision_shapes": 28,
+    "garments": "BlackLinen and GreenLinen Gaussian visuals move with the stand; their package-specific VBD solver is not active in this scene"
+  },
+  "garment_measurements": {
+    "source": "Owner's measurements of the two real garments, 2026-11-01. Photos and videos in real_measure/ at the repository root (git-ignored).",
+    "method": "Mass on a scale. Squeezed circumference: the whole garment gathered and squeezed tight in the hands, a tape measure round it (taken as the tightest the robot hand can squeeze it). Overhang test: the garment folded into a strip on a table and pushed slowly over the edge; photographed at three overhangs. Chord angle: from the edge to the free end, below horizontal, read from the photos (mean of the underside and centre-line chords; the photos are oblique, about +-5 deg). Bending length c: Peirce's cantilever relation l/c = (8 tan(theta) / cos(theta/2))^(1/3) at each overhang.",
+    "garments": {
+      "GreenLinen": {
+        "fabric": "cotton oxford shirting (basket weave in the photos; care label not read)",
+        "mass_kg": 0.29,
+        "squeezed_circumference_m": 0.16,
+        "overhang_m": [0.14, 0.2, 0.26],
+        "chord_angle_deg": [15, 45, 61],
+        "bending_length_m": [0.108, 0.097, 0.102],
+        "photos": ["real_measure/green1.HEIC", "real_measure/green2.HEIC", "real_measure/green3.HEIC"],
+        "video": "real_measure/green_clothes_video.MOV"
+      },
+      "BlackLinen": {
+        "fabric": "cotton twill (diagonal twill lines in the photos; care label not read)",
+        "mass_kg": 0.354,
+        "squeezed_circumference_m": 0.16,
+        "overhang_m": [0.15, 0.23, 0.28],
+        "chord_angle_deg": [14, 45, 57],
+        "bending_length_m": [0.119, 0.112, 0.116],
+        "photos": ["real_measure/black1.HEIC", "real_measure/black2.HEIC", "real_measure/black3.HEIC"],
+        "video": "real_measure/black_clothes_video.MOV"
+      }
+    }
+  },
+  "limitations": [
+    "The black and green garments are not independently dynamic or graspable in the registered room scene.",
+    "Source package validation is not validation of this scene placement or robot interaction.",
+    "The clothes task (b9) loads it through EKRAR_clothes_rigid.usda (instance adapter_usd; evaluation/runners/eai_stand_rigid_adapter.py, 2026-10-31): the package's centre band and its lower-ring, hook-level and top-branch bands reached 2-3.7 cm past the visible tubes, so they are replaced by the tube capsules of cloth_capsules.json (fit to the visible mesh); the leg bands and foot soles still carry the stand. Body, mass and visuals are unchanged.",
+    "The stand body's own pose in its USD (/World/EKRAR: -4 mm, -1.01 deg yaw) is part of the package frame in the world (eai_cloth_runtime.stand_frame); cloth colliders, hooks and garments use it since 2026-10-31."
+  ]
+}

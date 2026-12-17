@@ -1,0 +1,56 @@
+{
+  "frames": 4,
+  "render_size": [
+    1280,
+    800
+  ],
+  "fixed_step_capture": true,
+  "render_backend": "Newton ViewerRTX / OVRTX",
+  "surface": true,
+  "target_render_fps": 30.0,
+  "warmup_render_frames_excluded": 60,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "simulation_time_s": 0.06666666666666667,
+  "cuda_graph": true,
+  "solver": "pbf",
+  "discarded_wall_time_s": 0.0,
+  "remaining_backlog_s": 0.0,
+  "samples": [
+    {
+      "time_s": 0.016666666666666666,
+      "angle_deg": 0.0,
+      "target_deg": 0.0,
+      "initial_sleep": true,
+      "particles": 25600,
+      "initial_water_ml": 400.00000000000006,
+      "bottle_ml": 400.0000000000001,
+      "cup_ml": 0.0,
+      "spilled_ml": 0.0,
+      "airborne_ml": 0.0,
+      "finite": true,
+      "max_wall_penetration_mm": 0.0,
+      "min_height_m": 0.14913778007030487,
+      "max_speed_m_s": 0.0,
+      "density_ratio_mean": 1.0833642482757568,
+      "density_ratio_max": 1.454931616783142
+    }
+  ],
+  "final": {
+    "time_s": 0.06666666666666667,
+    "angle_deg": 0.0,
+    "target_deg": 0.0,
+    "initial_sleep": true,
+    "particles": 25600,
+    "initial_water_ml": 400.00000000000006,
+    "bottle_ml": 400.0000000000001,
+    "cup_ml": 0.0,
+    "spilled_ml": 0.0,
+    "airborne_ml": 0.0,
+    "finite": true,
+    "max_wall_penetration_mm": 0.0,
+    "min_height_m": 0.14913778007030487,
+    "max_speed_m_s": 0.0,
+    "density_ratio_mean": 1.0833642482757568,
+    "density_ratio_max": 1.454931616783142
+  }
+}

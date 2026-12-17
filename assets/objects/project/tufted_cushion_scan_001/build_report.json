@@ -1,0 +1,107 @@
+{
+  "asset_id": "object:project:tufted_cushion_scan_001",
+  "output": {
+    "path": "assets/objects/project/tufted_cushion_scan_001/tufted_cushion_scan.usdc",
+    "sha256": "1ec41adf8bebf81f8ca00da1a39c07e0b45cc59d7186f9ddc7303f32b77221c2",
+    "size_bytes": 1605003
+  },
+  "volume": {
+    "path": "assets/objects/project/tufted_cushion_scan_001/volume.npz",
+    "sha256": "9accc65e6fc913040afaa1d057cfa362ce4d530798b2d3c2f69898baa3902f6f",
+    "size_bytes": 729822
+  },
+  "visual": {
+    "path": "assets/objects/project/tufted_cushion_scan_001/visual.npz",
+    "sha256": "13555e8e25af06803a9c231413360b82aa261aeea9c0cb098305edac7a36a02b",
+    "size_bytes": 928282
+  },
+  "physics": {
+    "path": "assets/objects/project/tufted_cushion_scan_001/physics.json",
+    "sha256": "cc8bce8e54da9ac641c93682c32d73e2748082d6553238566969d0215a680e1a",
+    "size_bytes": 1097
+  },
+  "sources": [
+    {
+      "path": "assets/bundles/user/tufted_cushion_scan_20261101/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+      "sha256": "4454bb1f2fbade77f7544e22676dc840c232e1489b9746cae0d237c411beec9a",
+      "size_bytes": 34544153
+    }
+  ],
+  "frame": {
+    "scan_centre_m": [
+      -0.07305573586671946,
+      -0.40418115633145657,
+      -0.4631158045608467
+    ],
+    "scan_to_cushion_rotation": [
+      [
+        0.7586975363363184,
+        -0.5785945372386843,
+        -0.29934329762791445
+      ],
+      [
+        0.17575895681069365,
+        -0.26066213601908406,
+        0.9492966027258213
+      ],
+      [
+        -0.6272852919190899,
+        -0.7728412594598723,
+        -0.09607054813240419
+      ]
+    ],
+    "outline_centre_offset_m": [
+      -0.030031849631267996,
+      0.03237587001937771
+    ],
+    "bend_coefficients": [
+      -0.003692424757908393,
+      0.04140779898483351,
+      -0.033779606203754066,
+      -0.2710904675480609,
+      0.42876041314629504,
+      -0.08765776349320728
+    ],
+    "bend_range_m": 0.04835002797232211
+  },
+  "outline_m": [
+    0.3735876744075811,
+    0.3626012000855895
+  ],
+  "thickness_fit": {
+    "thickness_m": 0.06467644244801046,
+    "power": 12.0,
+    "rim_m": 0.015,
+    "rms_m": 0.011773821965085404
+  },
+  "thickness_survey_cells": 133,
+  "splats": 27901,
+  "tag_splats": 555,
+  "particles": 1700,
+  "tetrahedra": 6912,
+  "surface_triangles": 2016,
+  "surface_vertices": 1010,
+  "volume_m3": 0.004513965298698416,
+  "density_kg_m3": 52.94679603959621,
+  "mass_kg": 0.239,
+  "min_shape_eta": 0.30088637694990006,
+  "mean_shape_eta": 0.6460825797135049,
+  "splats_outside_volume": 22809,
+  "material": {
+    "young_pa": 250.0,
+    "poisson": 0.15,
+    "damping_pa_s": 10.0,
+    "friction": 0.7,
+    "cover": {
+      "stretch_n_per_m": 183.0,
+      "area_n_per_m": 183.0,
+      "damping_n_s_per_m": 1.83,
+      "bending_n_m": 2.5,
+      "bending_damping": 0.025
+    }
+  },
+  "mass_evidence": "Weighed 2026-11-01 (239 g)",
+  "assumptions": "Poisson ratio, damping and friction are not measured; the fill is one uniform material",
+  "origin": "bottom centre of the lying cushion (particle contact skin at z 0); +Z the slub-woven front, +Y towards the tied edge",
+  "runtime_generation": false
+}

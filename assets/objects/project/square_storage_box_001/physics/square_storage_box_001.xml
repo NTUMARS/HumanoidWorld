@@ -1,0 +1,18 @@
+<mujoco model="square_storage_box_001">
+  <compiler angle="radian" autolimits="true" />
+  <asset>
+    <mesh name="visual_mesh" file="../square_storage_box_001.obj" />
+  </asset>
+  <worldbody>
+    <body name="square_storage_box_001" pos="0 0 0">
+      <freejoint />
+      <inertial pos="0 0 0.06" mass="0.48" diaginertia="0.00288 0.00288 0.004608" />
+      <geom name="visual" type="mesh" mesh="visual_mesh" contype="0" conaffinity="0" density="0" rgba="0.71 0.81 0.85 1" />
+      <geom name="collision_floor" type="box" size="0.12 0.12 0.002" pos="0 0 0.002" density="0" friction="0.8 0.04 0.01" />
+      <geom name="collision_x_negative" type="box" size="0.002 0.12 0.058" pos="-0.118 0 0.062" density="0" friction="0.8 0.04 0.01" />
+      <geom name="collision_x_positive" type="box" size="0.002 0.12 0.058" pos="0.118 0 0.062" density="0" friction="0.8 0.04 0.01" />
+      <geom name="collision_y_negative" type="box" size="0.116 0.002 0.058" pos="0 -0.118 0.062" density="0" friction="0.8 0.04 0.01" />
+      <geom name="collision_y_positive" type="box" size="0.116 0.002 0.058" pos="0 0.118 0.062" density="0" friction="0.8 0.04 0.01" />
+    </body>
+  </worldbody>
+</mujoco>

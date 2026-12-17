@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "a30_collection_sole_outline",
+  "scene_id": "eai_room_fridge_001",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "control_clock": "simulation",
+  "policy_asset": "model:sonic:v1.1",
+  "planner_asset": "model:planner:v2",
+  "robot_spawn_translation_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "third_camera_offset_m": [
+    -0.9,
+    -0.5,
+    0.6
+  ],
+  "physics": {
+    "dt_s": 0.005,
+    "num_substeps": 2,
+    "cuda_graph": true,
+    "use_mujoco_contacts": false,
+    "nconmax": 4096,
+    "njmax": 4096,
+    "enable_multiccd": true,
+    "contact_overrides": [
+      {
+        "body": "ankle_roll_link$",
+        "solref": [
+          0.005,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "solmix": 1000.0,
+        "gap": 0.01,
+        "reason": "The floor and the pedal are hard (the real floor never gives). With the project's default contact at 5 ms the G1's toe went 10-15 mm into the floor at toe-off (the ankle pitched about 7 deg within a 30 Hz frame and the front sole spheres sank instead of lifting the heel; standing 0.45 mm; demo_randomized seeds 23, 25, 40, 51, 56, 2026-11-02). Time constant 2 x 2.5 ms, impedance 0.95-0.99 over 1 mm, a 1 cm detection gap (no force before touching), solmix 1000 so every foot contact (floor, pedal plate, bin) uses these; the floor keeps the project default for the props. b6_press_probe.py walks and the task's press, 2026-11-02: deepest sole sphere 2.3-7.9 mm at 0.01 s / 5 ms (3 starts), 0.5-1.6 mm at 0.005 s / 2.5 ms with collisions every substep (6 starts, lid opened 6 of 6)."
+      },
+      {
+        "shape": "umbrella_stand/collision/hull",
+        "solref": [
+          0.005,
+          1.0
+        ],
+        "solmix": 1000.0,
+        "optional": true,
+        "reason": "A30: glazed ceramic stand, hard contact like the b6 bin shell"
+      },
+      {
+        "body": "/objects/umbrella$",
+        "condim": 6,
+        "reason": "A30: condim 6 enables the existing torsional and rolling friction of the umbrella (the B1 rice-ball precedent, eai_fridge_pico_collection_b1); sliding friction, mass, geometry unchanged. Without it the umbrella pivots and slides out of the INSPIRE fist (lanes r1-r6, 2026-12-02)."
+      }
+    ],
+    "collision_decimation": 1,
+    "usd_convex_hull_shapes": [
+      "waste_can_001/collision/hull$"
+    ],
+    "usd_convex_hull_shapes_reason": "b6's chip barrel collides as the convex hull its USD authors (engine/scene_builder.py hull_usd_collision_meshes): imported with the scene's schema resolvers it stayed a triangle mesh, and landing upright at 3.4 m/s it went through the pedal bin's 2 cm floor box and was shot out of the bin or tipped the bin in about one drop in five (smokes p12c, p12e, p15a seeds 14, 14, 4; debug/newton/b6_bin_contact_probe.py --hull-barrel: every recorded and flat drop stays in the bin as the convex hull, 2026-11-03). Only b6 adds the barrel. Since 2026-11-07 the hull is a straight 66.8 mm cylinder."
+  },
+  "cameras": {
+    "renderer": "newton_warp",
+    "fps": 30,
+    "samples_per_pixel": 1,
+    "left_view": "chest",
+    "enable_head_camera": true,
+    "head_profile": "d455_nominal_rgb",
+    "width": 640,
+    "height": 400
+  },
+  "objective": {
+    "kind": "manual_collection",
+    "success_evaluator": null,
+    "notes": "Manual PICO refrigerator-opening probe on eai_room_fridge_001; no task-success evaluator."
+  },
+  "robot_mjcf_field": "inspire_controller_mjcf_sole_outline",
+  "notes": "A30 (079 umbrella stand): eai_fridge_pico_collection_sole_outline without the pedal-bin overrides; the stand hard. eai_fridge_pico_collection with the G1 sole-outline foot collision (infra/assets/g1_sole_outline_mjcf.py), two 2.5 ms physics substeps per 5 ms tick with the collisions found again in each (collision_"
+}

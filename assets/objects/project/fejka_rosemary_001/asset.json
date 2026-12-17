@@ -1,0 +1,51 @@
+{
+  "id": "object:project:fejka_rosemary_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry from IKEA product specification and visual reference",
+  "source_revision": "ikea_sunlight_001_20261006_refined",
+  "status": "authored_rigid_visual_and_collision_load_unverified",
+  "files": {
+    "usd": "assets/objects/project/fejka_rosemary_001/fejka_rosemary_001.usdc",
+    "newton_usd": "assets/objects/project/fejka_rosemary_001/fejka_rosemary_001.usdc",
+    "glb": "assets/objects/project/fejka_rosemary_001/fejka_rosemary_001.glb",
+    "texture": "assets/objects/project/fejka_rosemary_001/textures/base_color.png",
+    "preview": "assets/objects/project/fejka_rosemary_001/preview.png",
+    "ovrtx_preview": "assets/objects/project/fejka_rosemary_001/ovrtx_preview.png",
+    "physics": "assets/objects/project/fejka_rosemary_001/physics/material.json",
+    "mesh_stats": "assets/objects/project/fejka_rosemary_001/mesh_stats.json",
+    "builder": "assets/objects/project/ikea_sunlight_001/build_blender.py",
+    "specification": "assets/objects/project/ikea_sunlight_001/specs.json",
+    "source_records": "assets/objects/project/ikea_sunlight_001/source_records.json",
+    "readme": "assets/objects/project/ikea_sunlight_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.0665,
+    "nominal_outer_size_m": [
+      0.21,
+      0.21,
+      0.2
+    ],
+    "static_friction_estimate": 0.42,
+    "dynamic_friction_estimate": 0.336,
+    "mass_evidence": "engineering proxy: IKEA packaged weight × 0.95; unpackaged product not weighed",
+    "friction_evidence": "material-pair engineering estimate, not an IKEA SKU measurement",
+    "geometry": "single rigid body, per-mesh convex-hull collision"
+  },
+  "appearance_reference_url": "https://www.ikea.com/sg/en/p/fejka-artificial-potted-plant-in-outdoor-rosemary-20610745/",
+  "artwork_source_url": null,
+  "ikea_article_number": "206.107.45",
+  "order_row": 27,
+  "ordered_quantity": 1,
+  "limitations": [
+    "Nominal dimensions may include documented estimated secondary extents",
+    "Mass is inferred from packaged weight; friction and inertia are engineering estimates",
+    "Triangle budget limits silhouette detail; plush moduli remain uncalibrated estimates"
+  ]
+}

@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "kosmo_075_laundry_room"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Splats: humanoid-benchmark/kosmo_assets environments/17_075_communal_laundry/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+)
+
+def Xform "kosmo_075_laundry_room"
+{
+    matrix4d xformOp:transform = ((0.999993325, 0.000009687, -0.003653673, 0.000000000), (-0.003653673, 0.005302640, -0.999979266, 0.000000000), (0.000009687, 0.999985941, 0.005302640, 0.000000000), (0.000000000, 0.000000000, 1.288786365, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Gaussians" (
+        prepend references = @../../../external/kosmo_assets/environments/17_075_communal_laundry/gaussian.usdz@</World/Gaussians>
+    )
+    {
+    }
+}

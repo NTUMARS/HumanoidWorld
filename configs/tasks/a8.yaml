@@ -1,0 +1,162 @@
+# a8, turn the microwave knob (scene 079, residential interior; G1 + Inspire/DFX; start: the microwave's knob at
+# off, done: turned to the given setting).
+#
+# Scene hws_079_a8: the 079 scan, the HF humanoid-benchmark/task-scenes scenes_clean/079 splats aligned onto the raw
+# 079 frame (visual.usda Align; collision from the raw scan for the dining room). The microwave stands in the dining
+# sideboard's open niche, the vase that stood there and the splats inside the
+# microwave hidden (splat_cleanup.usdc). Its power knob is at 1.235 m, above the G1's shoulder: the robot turns it with
+# the index fingertip (expert.poke), a key pinch turning the hand about the knob axis there is out of SONIC's arm range.
+# Field reference: configs/tasks/_template.yaml. Check without a GPU: bash scripts/hb.sh check a8
+schema_version: 2
+id: a8
+instruction: Turn the microwave's power knob to Med.
+scene: hws_079_a8
+camera_look: auto_exposure
+
+layout:
+  # In front of the sideboard, facing it (+x), one step (0.25 m) behind the expert's stance (expert.stance).
+  robot_start: {position_xy_m: [-1.505, -0.606], yaw_deg: -90.0}  # the dining table north end, 0.25 m behind the stance, facing it (-y)
+  add_instances:  # a free articulated root: L1 moves it on the table at reset
+    # The IKEA TILLREDA microwave with turning knobs in the sideboard's niche, door to the dining room (-x), on the
+    # niche floor as the splats show it (1.030; the scan's collision boxes there, 1.056, are inactive under it), its
+    # back 3 cm off the niche's back. At the start it is off: power knob at Min, timer at 0, door shut.
+    - name: microwave
+      asset_id: articulated:project:eai_ikea_tillreda_microwave_knobs_001
+      loader: articulated_usd
+      position_m: [-1.53, -1.48, 0.772]  # on the cleaned dining table (top 0.772), its knobs facing north (+y) to the robot
+      rotation_deg: [0.0, 0.0, 180.0]
+      # joints at the asset defaults (door shut, both knobs at 0); instances take no initial_joint_deg
+
+randomization:
+  # Randomization of the microwave on the table and the robot start. The microwave (0.44 x 0.324 m, its front
+  # 5 cm inside the table's north rim at the layout pose): x +-5 cm, y -5..+1 cm (at most 5 cm) (the
+  # north rim curves back at the corners), yaw +-15 deg. The expert's stance and knob axis follow its simulated pose.
+  L1:
+    objects:
+      microwave: {xy_m: [0.05, [-0.05, 0.01]], yaw_deg: 15.0}  # moves at most 5 cm
+  L3:
+    robot: {xy_m: [0.10, 0.10], yaw_deg: 15.0}
+
+success:
+  # Med (90 deg): the oven lamp lights above 85 deg (asset interaction.lamp.on_when).
+  # The power knob's click stop (asset interaction.knobs.power_knob_joint.levels: 0 Min, 1 230 W, 2 Med, 3 540 W,
+  # 4 Max) at the end, within tolerance_deg of it, the right hand off the knob, standing.
+  power_level: 2  # Med (90 deg); the lamp lights above 85
+  tolerance_deg: 10.0
+
+expert:
+  power_joint: microwave/physics/power_knob_joint
+  timer_joint: microwave/physics/timer_knob_joint
+  door_joint: microwave/physics/door_hinge
+  speed_mps: 0.3
+  # The start's arms: upper arms vertical, forearms level (elbows 90 deg), held from the reset's
+  # settle (run.settle_s, not recorded) and through the walk; the expert first holds them start_still_frames frames.
+  start_arms: {shoulder_pitch_deg: 0.0, shoulder_roll_deg: 0.0, shoulder_yaw_deg: 0.0, elbow_deg: 0.0}
+  start_still_frames: 0  # the recording starts after 5 still frames (TaskEnv reset override in a8.py)
+  # The stance: 0.55 m in front of the power knob (body origin (0.087, -1.546, 1.235)) and 0.15 m to its left: the
+  # fingertip stroke keeps the arm in SONIC's range with 4 cm of stance error either way (a8poke.py: 0.1-0.2 mm).
+  stance: {xy_m: [-1.505, -0.856], yaw_deg: -90.0, rel_m: [-0.025, -0.624], rel_yaw_deg: 90.0, radius_m: 0.02, yaw_tol_deg: 4.0, face_travel: false, max_walks: 2}  # facing the goal heading (short ~20 cm walks: face_travel turns out and back)
+  lean: {waist_pitch_deg: 0.0, s: 0.1, hold_s: 0.0, step_deg: 2.0, retries: 2}  # the waist forward at the stance before the arm rises
+  final_stand_s: 0.6
+  poke:
+    # Palm-top turning: fingertip pokes missed the knob by the arm's 5-20 mm sway at
+    # this height (the knob 35.5 mm across, the pad 4 mm into its side). The open hand instead, palm down, the fingers
+    # into the niche tilted up elev_deg (negative), their pads pressed onto the knob's top (radius_m above the axis,
+    # 12 mm into it), then slid to the right (rack and pinion): the four fingers span 7 cm across and the pads
+    # 2 cm along the axis, so the sway only moves the contact. a8palm.py: IK 0.3 mm over the stroke at this stance.
+    mode: top
+    hand: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    shape_s: 0.8
+    tip_h: [-0.020, 0.170, 0.011]  # the middle/ring pads, 9 mm back from the fingertips
+    axis_h: [-0.08, 0.825, 0.559]
+    palm_h: [-0.977, -0.212, 0.006]  # the palm's normal (the fingers curl toward -x_h)
+    roll_deg: 20.0
+    elev_deg: -15.0
+    yaw_deg: 0.0
+    out_m: 0.005  # the pads this far out of the panel (the knob reaches 15.5 mm out)
+    radius_m: 0.0058  # the pads 12 mm into the knob's top (17.75 mm)
+    clear_m: 0.045  # above the knob between strokes
+    back_m: 0.04  # out of the niche between strokes
+    top_from_m: -0.012  # the stroke from 12 mm left of the axis ...
+    top_to_m: 0.035  # ... to 35 mm right of it (47 mm: about 150 deg rolled)
+    line_mps: 0.02
+    phi0_deg: 0.0
+    sweep_deg: 0.0
+    sweep_dps: 40.0
+    return_dps: 90.0
+    move_mps: 0.08
+    press_mps: 0.03
+    max_strokes: 6
+    fix_rounds: 1
+    fix_tol_m: 0.004
+    fresh_offset: true
+    done_within_deg: 8.0
+    overturn_deg: 2.0
+  pinch:
+    # Key pinch of the right INSPIRE (command order pinky, ring, middle, index, thumb_bend, thumb_rotation; 1 open):
+    # middle, ring, pinky curled, the index hooked at 1.176 rad, the thumb unrotated; the thumb bent to 0.209 rad
+    # closes the index-thumb gap to 35.8 mm (the knob is 35.5 mm across), across the knob (hand z), the knob axis
+    # along the hand's (0, 1, 0.07) (fingers into the panel). mid_h: the pinch centre in the hand frame at that bend.
+    preshape: [0.0, 0.0, 0.0, 0.125, 1.0, 1.0]  # key pinch (niche p28/p29, 180 deg turned): the index hooked, the thumb unrotated and open
+    close: [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]  # index and thumb both bent past the knob: they squeeze it from both sides
+    release: [0.0, 0.0, 0.0, 0.125, 1.0, 1.0]
+    mid_h: [-0.0334, 0.1053, 0.0666]
+    axis_h: [0.0, 1.0, 0.07]
+    knob_point_m: [-1.705, -1.318, 0.977]  # fallback/check only: the expert takes the knob from the simulation
+    axis_xy: [0.0, -1.0]
+    axis_rel: [0.0, 1.0]  # in the microwave frame (follows L1 yaw); the knob axis into the front panel
+    knob_front_m: 0.0155  # the knob front face out of the panel from the knob body origin (collision cylinder)
+    knob_depth_m: 0.006  # the pinch centre this far behind the front face (at 8 mm the thumb tip touches the panel)
+    start_candidates_deg: [20, 25, 30, 15, 35, 10, 40]  # table key pinch: one 92 deg grip, the knob 0.20 m right, 0.46 m ahead (a8hum.py 0.1 mm)
+    grasp_tol: [0.0045, 0.06]  # niche: the knob above the shoulder, the wrist 2-3 deg off at the grasp (p11)
+    start_deg: 40.0  # the hand turns 40 -> 110 deg per grip: the index barely below level and the curled fingers off the timer knob below (from 100 they swept it 8-21 deg, collect v35; from 25 the pre-approach pose was out of reach, collect v36)
+    turn_deg: 92.0
+    stage_turn_deg: 92.0
+    turn_tol_m: 0.008  # one 90 deg grip: 9 mm (incl. 50 mm/rad) over the turn (lean 7 deg)
+    max_stages: 1  # p7: one grip only (the gate rejects a re-grasp; the second grip only cost time) (8)
+    overturn_deg: 2.0
+    done_within_deg: 8.0  # the knob settles a few deg back off Max on release (collect v35 ep 14)
+    turn_speed_dps: 110.0
+    # the arm in a person's range (shoulder pitch, roll, yaw, elbow, wrist roll, wrist pitch (deviation), wrist yaw
+    # (flexion)): min, max per joint; the null-space reference posture
+    arm_range_deg: [-120, 10, -60, 15, -40, 40, -30, 110, -113, 113, -32, 32, -45, 45]
+    arm_ref_deg: [-40, -10, 0, 60, 0, 0, 0]
+    restep_radius_m: 0.012  # a corrective step onto the stance when no arm pose reaches the knob (collect v39)
+    raise_back_m: 0.05  # the lift pose: behind and above the pre-approach pose, clear of the sideboard's front
+    raise_above_m: 0.02
+    lift_wrist_deg: [32.0, 45.0]  # the lift waypoint: |wrist pitch|, |wrist yaw| at most (25/30 left no lift pose, collect v38)
+    wrist_command_cap_deg: [33.0, 50.0]  # |wrist pitch|, |wrist yaw| of the streamed command incl. the bias (natural gate 35/55)
+    seed_deg: [-42, -53, 40, 2, -100, 11, 32]  # table key pinch, grip start 20 (a8hum.py)
+    approach_m: 0.03
+    clear_out_m: 0.06  # e5: out along the axis before opening the hand and lowering (timer knob swept, e4)
+    offset_tol_m: 0.003  # measured pinch-point offset, corrected in free space
+    bias_ki: 0.05  # joint-space integral bias on the SONIC arm tracking, per control period
+    bias_lag: 8  # the row this many periods back is compared with the measured arm (tracking lag)
+    bias_max_deg: 45.0
+    converge_s: 0.35  # e2 timing (0.5)  # hold a pose up to this long until every arm joint is within converge_deg of its command
+    converge_deg: 0.3
+    near_m: 0.012  # the approach stops this far in front of the knob to converge, then slides on slowly
+    near_fix_rounds: 1  # p28: the measured error at the near pose corrected before the pinch
+    pinch_fix_rounds: 0  # table t3: correct across the axis at the pinch pose too
+    side_shift_m: 0.012  # table t12: the key pinch approached with the index 12 mm off the knob side (thumb 5 mm off the other side)
+    side_h: [0.0, 0.0, -1.0]  # thumb -> index across the knob in the hand frame (hand_geometry: thumb +z 18 mm, index -z 18 mm)
+    side_guard: true  # the slide stops where the index touches the knob
+    side_press_m: -0.008
+    side_speed_mps: 0.05
+    near_fix_gain: 0.35
+    pinch_attempts: 1  # a missed pinch: open, back off, shift by the measured error across the axis, again
+    retry_gain: 0.8
+    middle_shift_m: 0.0  # a pinch with the middle finger on the knob jams it: shift the hand away from it
+    tuck: {elbow_deg: -30.0}  # the forearm up before the raise (G1 elbow 0: forearm level)
+    retreat_m: 0.07
+    raise_speed_mps: 0.7  # e2 timing (0.5)
+    approach_speed_mps: 0.2  # e2 timing (0.15)
+    settle_s: 0.2
+    close_s: 0.8
+    release_s: 0.3
+
+episode:
+  max_duration_s: 15.5  # p7: the gate rejects > 15 s (25.0)
+
+qa:
+  movable_objects: []

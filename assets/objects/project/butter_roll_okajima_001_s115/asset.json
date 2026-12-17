@@ -1,0 +1,52 @@
+{
+  "id": "object:project:butter_roll_okajima_001_s115",
+  "type": "object",
+  "source": "Uniformly scaled copy (x1.15 about the base centre) of object:project:butter_roll_okajima_001 for the A1 generalization suite (debug/tasks/a1_bread_microwave/tools/generalization/make_scaled_bread.py)",
+  "source_url": "https://sketchfab.com/3d-models/butterrolllow-poly-12k-tri-37ae05c23fe34e3199ee6d2175fbe23f",
+  "source_sha256": "1bb9bce2792129b7ceeaa802bc2a5caf836ad337d11ff33115e7a600834da26b",
+  "license": "CC BY 4.0",
+  "license_status": "CC BY 4.0 (commercial use allowed); attribution required: \"ButterRoll(Low Poly, 1.2k Tri)\" by okajima (https://sketchfab.com/okajima), modified (reoriented, rescaled, converted to USD)",
+  "status": "evaluation_only_scaled_copy",
+  "files": {
+    "newton_usd": "assets/objects/project/butter_roll_okajima_001_s115/butter_roll_okajima_001_s115.usda",
+    "visual_usd": "assets/objects/project/butter_roll_okajima_001_s115/visual/butter_roll_visual.usdc",
+    "builder": "debug/tasks/a1_bread_microwave/tools/generalization/make_scaled_bread.py",
+    "source_asset": "assets/objects/project/butter_roll_okajima_001/asset.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "geometry": {
+    "size_m": [
+      0.1495,
+      0.07601,
+      0.04669
+    ],
+    "frame": "butter roll lying on its flat base; long axis along x, width along y",
+    "visual_triangles": 1162
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.06844,
+    "mass_evidence": "Estimate for a butter roll of this size (35-50 g); not measured",
+    "collision": "one convex hull mesh (264 vertices, 178 cm3) of the visual, hull vertices merged on a 6 mm grid",
+    "friction": {
+      "static": 0.8,
+      "dynamic": 0.7,
+      "restitution": 0.0
+    },
+    "friction_evidence": "Estimate for a dry bread crust; not measured",
+    "parameter_status": "mass x1.5209 of butter_roll_okajima_001 (same bread, scaled volume)"
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  },
+  "limitations": [
+    "Chosen for task A1 (bread into the microwave) as a photoreal stand-in from Objaverse; the real-robot bread is not specified.",
+    "Rigid body: a real roll compresses slightly under a grasp.",
+    "Mass and friction are estimates; the source's unlit material has baked shading."
+  ]
+}

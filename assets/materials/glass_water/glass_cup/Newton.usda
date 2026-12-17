@@ -1,0 +1,717 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    prepend references = @./Asset.usdc@
+)
+{
+    point3f physics:centerOfMass = (0, 0, 0.045)
+    float3 physics:diagonalInertia = (0.0013, 0.0013, 0.0025)
+    bool physics:kinematicEnabled = 0
+    float physics:mass = 0.5
+    bool physics:rigidBodyEnabled = 1
+
+    def Material "PhysicsMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 1
+        float physics:restitution = 0
+        float physics:staticFriction = 1
+    }
+
+    def "Colliders"
+    {
+        def Cylinder "Base" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.004
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double radius = 0.075
+            double3 xformOp:translate = (0, 0, 0.002)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Wall_00" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 0
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.0745, 0, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_01" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 7.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.07386264217234886, 0.009724201320393842, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_02" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 15
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.07196147405853559, 0.019282018860137796, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_03" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 22.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.06882902517209086, 0.028509915711199187, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_04" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 30
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.06451889258194068, 0.03724999999999999, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_05" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 37.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.05910482385169702, 0.045352726461149684, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_06" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 45
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.05267945519839779, 0.05267945519839779, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_07" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 52.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.045352726461149684, 0.05910482385169702, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_08" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 60
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.037250000000000005, 0.06451889258194067, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_09" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 67.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.02850991571119919, 0.06882902517209086, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_10" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 75
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.019282018860137796, 0.07196147405853559, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_11" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 82.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.009724201320393852, 0.07386264217234886, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_12" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (4.5618093268238906e-18, 0.0745, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_13" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 97.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.009724201320393843, 0.07386264217234886, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_14" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 105
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.019282018860137785, 0.07196147405853559, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_15" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 112.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.028509915711199166, 0.06882902517209087, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_16" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 120
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.037249999999999985, 0.06451889258194068, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_17" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 127.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.045352726461149684, 0.05910482385169702, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_18" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 135
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.052679455198397784, 0.05267945519839779, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_19" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 142.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.05910482385169701, 0.045352726461149705, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_20" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 150
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.06451889258194068, 0.03724999999999999, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_21" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 157.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.06882902517209086, 0.028509915711199197, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_22" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 165
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.07196147405853558, 0.019282018860137817, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_23" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 172.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.07386264217234886, 0.009724201320393873, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_24" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 180
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.0745, 9.123618653647781e-18, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_25" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 187.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.07386264217234886, -0.009724201320393856, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_26" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 195
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.07196147405853559, -0.0192820188601378, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_27" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 202.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.06882902517209087, -0.02850991571119918, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_28" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 210
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.06451889258194068, -0.03724999999999998, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_29" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 217.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.05910482385169702, -0.045352726461149684, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_30" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 225
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.05267945519839782, -0.05267945519839776, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_31" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 232.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.045352726461149705, -0.059104823851697, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_32" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 240
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.03725000000000003, -0.06451889258194067, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_33" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 247.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.028509915711199166, -0.06882902517209087, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_34" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 255
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.019282018860137785, -0.07196147405853559, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_35" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 262.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-0.009724201320393845, -0.07386264217234886, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_36" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 270
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (-1.3685427980471671e-17, -0.0745, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_37" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 277.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.00972420132039382, -0.07386264217234888, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_38" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 285
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.01928201886013776, -0.07196147405853559, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_39" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 292.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.02850991571119914, -0.06882902517209087, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_40" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 300
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.037250000000000005, -0.06451889258194067, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_41" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 307.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.04535272646114963, -0.05910482385169706, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_42" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 315
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.05267945519839778, -0.0526794551983978, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_43" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 322.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.059104823851697, -0.04535272646114971, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_44" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 330
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.06451889258194066, -0.03725000000000003, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_45" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 337.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.06882902517209087, -0.02850991571119917, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_46" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 345
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.07196147405853556, -0.019282018860137855, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "Wall_47" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            custom rel material:binding:physics = </Asset/PhysicsMaterial>
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 2
+            float xformOp:rotateZ = 352.5
+            float3 xformOp:scale = (0.0015, 0.0049052346, 0.045)
+            double3 xformOp:translate = (0.07386264217234886, -0.00972420132039385, 0.049)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+    }
+}
+

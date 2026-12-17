@@ -1,0 +1,173 @@
+schema_version: 2
+id: box_to_trolley_v2_factory
+instruction: Clamp the floor carton between both open palms, lift it, and put it on the low platform trolley's deck.
+scene: factory_equipment_room_001
+layout:
+  keep_articulated: true
+  robot_start: {position_xy_m: [-8.171, -7.08], yaw_deg: 90.0}  # 4.65 + 4 cm random back: the feet met the desk chair
+  add_instances:
+    - name: big_box
+      asset_id: object:project:big_box_scan_20261106
+      loader: rigid_usd
+      position_m: [-8.4, -6.0, 0.1515]
+      rotation_deg: [90.0, 0.0, 90.0]
+    # Beside the carton, to the robot's right: after lifting, the robot turns 90 deg in place and faces the trolley's
+    # long side (the handle at the far, south end), steps up and sets the carton down. Walking forward with the carton
+    # in front, the swinging thighs knock it loose; SONIC's slow side-step barely translates (8 cm in 17 s).
+    - name: trolley
+      asset_id: object:project:trolley_scan_20261106
+      loader: rigid_usd
+      position_m: [-8.011, -5.29, 0.0]
+       # deck near edge 3 cm past the carton's far face (~0.37 m walk); 8 cm east so
+                                        # the offset deck target (below) stays straight ahead of the robot
+      rotation_deg: [0.0, 0.0, 180.0]
+randomization:
+  L1:
+    objects:
+      big_box: {xy_m: [0.10, 0.10], yaw_deg: 10.0}
+      trolley: {xy_m: [0.10, 0.10], yaw_deg: 10.0}
+  L3:
+    robot: {xy_m: [0.10, 0.10], yaw_deg: 10.0}
+expert:
+  box: big_box
+  trolley: trolley
+  # Asset frame: x 0.403, y 0.303 (up after the layout rotation), z 0.458; its origin is on one 0.403 x 0.303 face.
+  carton:
+    centre_in_body_m: [0.0, 0.0, 0.229]
+    width_axis_in_body: [0.0, 0.0, 1.0]   # 0.458 m, across the robot: clamped between the palms
+    depth_axis_in_body: [1.0, 0.0, 0.0]   # 0.403 m, along the robot's heading
+    up_axis_in_body: [0.0, 1.0, 0.0]      # 0.303 m
+    width_m: 0.458
+    depth_m: 0.403
+    height_m: 0.303
+  approach: {yaw_deg: 90.0, arms_held: true, pelvis_to_box_m: 0.35, coast_m: 0.12, max_walks: 1, speed_mps: 0.3, radius_m: 0.04, yaw_tol_deg: 4.0, timeout_s: 12.0,
+             slow_from_m: 0.30, slow_speed_mps: 0.2, stall_s: 2.5, attempts: 3}
+  start_arm: {shoulder_pitch: -0.3, shoulder_roll: 0.15, shoulder_yaw: -0.1, elbow: 0.3}
+  ready: {forward_m: 0.30, halfwidth_m: 0.29, height_m: 0.80, move_s: 1.0}
+  com_forward_m: 0.03
+  wrist_roll_limit_rad: 1.4
+  wrist_pitch_limit_rad: 0.15
+  wrist_yaw_limit_rad: 0.15
+  pelvis_weight: 25.0
+  joint_max: {waist_pitch_joint: 0.30}
+  knee_clearance_m: 0.06
+  grip:
+    z_offset_m: 0.10
+    hand_command: [0.7, 0.7, 0.7, 0.7, 1.0, 1.0]
+    count_wrist: true         # the clamp force counts palm-side hand and wrist contact (a hug's forearm)
+    palm_axis_only: false      # only the palm normal set: flat on the wall, the fingers in line with the forearm
+    left_palm_roll_deg: 6.0
+    right_palm_roll_deg: 4.0  # top of each palm outward: the open thumb pad and the finger pads touch together
+                              # (registered meshes; the hands are not exact mirrors), a contact spread against pitch
+    back_m: 0.04
+    fingers_pitch_deg: -45.0
+    open_gap_m: 0.05          # pre-clamp: each pad 5 cm outside its wall
+    approach_mps: 0.14
+    touch_N: 0.5
+    force_gain_mps_per_N: 0.02
+    max_squeeze_m: 0.40       # commanded at most this far inside the wall (the real hand stops at it)
+    clamp_max_tilt_deg: 8.0
+    clamp_max_rise_m: 0.04
+    clamp_timeout_s: 5.0
+    height_gain_per_s: 0.0    # measured pad height feedback during the clamp and lift
+    max_height_correction_m: 0.08
+    clamp_force_N: 12.0
+    carry_force_gain_mps_per_N: 0.03  # hold/turn/walk on the planner
+    carry_max_extra_m: 0.12
+    carry_height_gain_per_s: 0.0
+    carry_max_lift_m: 0.15
+    carry_raise_m: 0.0       # above the lift height before the walk (walk_to holds the arms; they sag in the walk)
+    side_gain_per_s: 1.5
+    max_side_shift_m: 0.12
+    symmetric_squeeze: true
+    carry_force_N: 24.0
+    orientation_gain_per_s: 0.0
+    max_orientation_rad: 0.6
+    level_gain_per_s: 0.0     # carton pitch feedback while lifting: rotate both hand goals about the carton's centre
+    max_level_rad: 0.6
+    lift_force_N: 8.0
+    clamp_hold_s: 0.1
+  expected_aim_error_left_m: [-0.01, 0.07, 0.025]
+  expected_aim_error_right_m: [0.07, -0.01, 0.035]
+  descent:
+    - {s: 2.8, phase: lower, pelvis_z: 0.63, torso_pitch: 1.40, hand_out_m: 0.10, hand_up_m: 0.10, natural: true, wrist_limits_rad: [0.6, 0.45, 0.4]}  # palms 0.35 m up as before the deeper grip (z 0.05); 0.12/0.25 spread the arms straight out (CPU)
+    - {s: 1.2, phase: lower, pelvis_z: 0.63, torso_pitch: 1.40, hand_out_m: 0.08, hand_up_m: 0.0, steady: true, wrist_limits_rad: [0.6, 0.45, 0.4]}  # straight down 0.25 m beside the walls
+  descent_settle_s: 0.2
+  aim: {s: 0.5, pelvis_z: 0.63, torso_pitch: 1.40, steady: true, wrist_limits_rad: [0.6, 0.45, 0.4], max_moves: 1, gain: 0.6, tolerance_m: 0.07,
+        forward_tolerance_m: 0.07, lateral_tolerance_m: 0.045, outward_tolerance_m: 0.12, max_bias_m: 0.15,
+        settle_s: 0.15}
+  clamp: {s: 1.5, pelvis_z: 0.63, torso_pitch: 1.40, steady: true}
+  lift:
+    - {s: 0.6, phase: lift_up, rise_m: 0.04, hold_body: true}  # off the floor with the body held
+    - {s: 1.2, phase: hug_up, rise_m: 0.25, hold_body: true}
+    # lift_rise kept at 3.5 + 2.2 s: at 2.8 + 1.6 s the carton swung 15-62 deg in the palms (b4)
+    - {s: 3.5, phase: lift_rise, pelvis_z: 0.72, torso_pitch: 0.95, box_forward_m: 0.30, box_z_m: 0.42, steady: true}
+    - {s: 2.2, phase: lift_rise, pelvis_z: 0.76, torso_pitch: 0.45, box_forward_m: 0.30, box_z_m: 0.55, steady: true}
+    - {s: 1.0, phase: lift_stand, pelvis_z: 0.77, torso_pitch: 0.12, box_forward_m: 0.30, box_z_m: 0.58, steady: true}
+    - {s: 1.3, phase: lift_carry, pelvis_z: 0.78, torso_pitch: 0.08, box_forward_m: 0.38, box_z_m: 0.60, steady: true}  # upright first, then out
+    - {s: 0.8, phase: lift_level, pelvis_z: 0.79, torso_pitch: 0.02, box_forward_m: 0.40, box_z_m: 0.60, steady: true}
+      # in front, clear of the swinging thighs; wrists ~0.5 rad deviation (CPU)
+  lift_knee_clearance_m: -0.15  # the hug brings the carton back to the body: no knee plane for the lift
+  hold_s: 0.2
+  deck_top_m: 0.1648   # above the trolley origin (asset README)
+  deck_size_m: [0.594, 0.399]
+  place:
+    depth_past_edge_m: 0.21
+    deck_offset_m: [0.18, 0.0, 0.0]
+    com_margin_m: 0.06       # the carton's centre of mass at least this far inside the deck edges
+    ankle_to_box_m: 0.46
+    pelvis_ahead_of_ankles_m: 0.025
+    turn_to_deck: false      # turn in place to face the deck centre, then set the carton down without a step
+    turn_timeout_s: 8.0
+    turn_rate_deg_s: 20.0
+    walk_if_over_m: 0.05
+    coast_m: 0.08
+    step_timeout_s: 12.0
+    walk_resend_s: 0.3
+    speed_mps: 0.30
+    slowdown_per_s: 2.5      # held near 0.3 m/s until ~0.12 m out (1.2 kept the whole short walk at the floor)
+    walk_grip_force_N: 30.0
+    walk_grip_s: 0.4
+    long_offset_limit_m: 0.02
+    walk_arm_every_s: 0.8
+    walk_straight: true      # on the present heading (veers 5-20 cm; the place re-centres along the deck)
+    walk_square: false
+    walk_max: 2
+    walk_retries: 0
+    walk_retry_over_m: 0.05
+    walk_extra_m: -0.02
+    radius_m: 0.05
+    yaw_tol_deg: 5.0
+    settle_s: 0.4
+    keys:
+      - {s: 1.7, phase: place_over, pelvis_z: 0.74, torso_pitch: 0.50, above_m: 0.08, steady: true}  # 0.70: with the straight wrists the carton pitched with the leaning torso, 20-22 deg
+      - {s: 1.6, phase: place_down, pelvis_z: 0.72, torso_pitch: 0.90, above_m: -0.10, steady: true}
+    support_settle_s: 0.3
+    deck_relax_N: 10.0  # the squeeze eases once the deck bears on the carton: tilted 10-29 deg in the palms it rested on one edge
+    open_s: 0.8
+    clear_N: 1.0
+    open_pelvis_z: 0.75      # the release rises a little from the place stoop (0.72 / 0.90)
+    open_torso_pitch: 0.70
+    open_up_m: 0.0
+    release_gap_m: 0.02      # the palms 2 cm off the walls (+ the step) - not the 5 cm pre-clamp gap
+    right_back_m: 0.05        # (0.08 with up 0.10: handle contacts 40-94 N in 6/8, b7)
+    right_up_m: 0.06
+    release_wrist_limits_rad: [0.6, 0.45, 0.4]
+    left_out_m: 0.04
+    right_in_m: 0.0  # 0.03: the right hand stayed on the carton at the release in 4/8 (b6); its light handle touch (b5) is the lesser fault
+    clear_wait_s: 1.0  # the release check ends at 0.3 s clear (early), at most this long
+    open_steps_m: [0.10]
+    withdraw_joint_min: {waist_pitch_joint: -0.05}
+    withdraw_keys:   # hands back off the carton, narrow (the right hand beside the handle), half up; SONIC stands
+      - {s: 1.5, phase: withdraw, pelvis_z: 0.76, torso_pitch: 0.45, hand_forward_m: 0.28, halfwidth_m: 0.27, hand_z_m: 0.62}
+      # streamed on to upright (the hands in the ready pose) before the planner takes over: handed over at 26 deg bent,
+      # SONIC caught its balance with 0.2-0.6 m of staggering steps and a foot met the trolley (b5/b6/p1)
+      - {s: 1.2, phase: withdraw, pelvis_z: 0.79, torso_pitch: 0.04, hand_forward_m: 0.30, halfwidth_m: 0.29, hand_z_m: 0.80}
+    stand_grace_s: 2.5         # the tilt-tracking fall check paused while the planner stands the robot up
+    stand_with_start_arms: true
+    final_s: 2.5
+  stop_after: null
+episode:
+  max_duration_s: 75.0
+qa:
+  movable_objects: [big_box]

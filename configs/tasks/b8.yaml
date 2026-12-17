@@ -1,0 +1,80 @@
+# B8 development stage: pick up the proxy; wiping and cleaning reward remain pending.
+# The table pose is inherited from the legacy microwave layout (b13.json).
+schema_version: 2
+id: b8
+instruction: Approach the flat block with a naturally aligned wrist, stop before closing the hand, wipe sideways at a top-view 45-degree heading, then set the block on the tabletop and release it.
+scene: eai_room_fridge_001
+
+layout:
+  keep_articulated: true
+  # Face the unchanged table, with the wiping tool ahead of the right shoulder.
+  robot_start: {position_xy_m: [-1.75, -4.71], yaw_deg: -90.0}
+  add_fixed_objects:
+    - name: wiping_table
+      asset_id: object:project:eai_b3_desk_75cm_001
+      loader: rigid_usd
+      position_m: [-1.9, -5.275, 0.0]
+      rotation_deg: [0.0, 0.0, 180.0]
+  add_instances:
+    # Bottom-centred asset: z=0.75 rests on the 75 cm tabletop.
+    # Centre is 17.5 cm behind the front edge (+y), centred along the table width.
+    - name: wiping_tool
+      asset_id: object:project:wood_brick_proxy_large_001
+      loader: rigid_usd
+      position_m: [-1.9, -5.075, 0.75]
+      rotation_deg: [0.0, 0.0, 8.0]
+
+qa:
+  movable_objects: [wiping_tool]
+
+# Lower tabletop sliding resistance while retaining the hand's native mu=1.0.
+# Equal-priority MuJoCo contacts use max(mu_a,mu_b), so both wiping sides need the lower value.
+contacts:
+  overrides:
+    - shape: '(^|/)wiping_table/collision/top$'
+      mu: 0.15
+      reason: Owner requested easier sliding under downward hand pressure (2026-11-02).
+    - body: '/objects/wiping_tool$'
+      mu: 0.15
+      reason: Lower the tool/table pair; hand/tool friction remains 1.0 under native maximum mixing.
+
+expert:
+  hand: right
+  object: wiping_tool
+  # Shared registered cuRobo MotionGen for raise/pregrasp; keep the final approach and lift straight.
+  # Set to line to compare CPU line-IK transits. No automatic backend substitution.
+  transit_planner: curobo
+  # Requested hand-distance timing for both transits, also used by native pose tracking.
+  transit_speed_mps: 0.20
+  # Stream both arms and a continuous measured-entry waist reference through SONIC's upper-body interface.
+  # sonic_pose selects native three-point tracking for comparisons.
+  reach_tracking: joint
+  # Double arm-path time and slow the reference filter/correction, including approach and lift.
+  reach_time_scale: 2.0
+  # Finite-box candidate screened against official INSPIRE hulls; rotation relative to the measured box.
+  # Keep the hand closer to the forearm direction instead of pointing the fingers steeply downward.
+  hand_rotation_deg: [-62.0, -55.0, -110.0]
+  # Derive the pinch TCP from the official closing pads and this block's projected thickness.
+  grasp_reference: model_pinch
+  # Keep a mild 15-degree finger elevation during the table-edge lift, reducing the preceding upward wrist bend.
+  raise_hand_rotation_deg: [-90.0, -105.0, -90.0]
+  # This task's box frame has -X to the robot's right and +Y away from the table.
+  raise_offset_in_box_m: [-0.14, 0.02, 0.30]
+  # Transfer almost horizontally from the table-edge raise, then use a short final descent.
+  pregrasp_up_m: 0.05
+  orientation_settle_s: 6.0
+  # Stop chasing the exact centre once the measured open hand can enclose the finite block.
+  # Physical stillness, a fresh enclosure check and retained contacts remain mandatory.
+  approach_completion: enclosure
+  approach_settle_s: 8.0
+  # RH56DFX real power-grasp floor; contact loss must not drive the fingers to command zero.
+  grasp_min_command: 0.5
+  # Clear the surface briefly, then prepare the wipe close to the tabletop.
+  lift_m: 0.02
+  hold_s: 1.0
+
+success:
+  pickup_lift_min_m: 0.03
+
+episode:
+  max_duration_s: 40.0

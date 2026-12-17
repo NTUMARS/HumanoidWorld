@@ -1,0 +1,90 @@
+# Task template (benchmark v2); files starting with "_" are not tasks. To add a task:
+#   1. copy this file to configs/tasks/<id>.yaml and set id to the file stem;
+#   2. add src/humanoid_newton/tasks/<id>.py with a TaskEnv subclass named <id> (id == file stem == module == class)
+#      that overrides play_expert() and run_reward();
+#   3. bash scripts/hb.sh check <id>          (CPU: config, scene, assets, layout, randomization, task class)
+#   4. bash scripts/hb.sh smoke <id> --seed 0 (GPU, own network namespace: one episode, expert and reward)
+# Units follow the key suffix (_m metres, _s seconds, _deg degrees, _mps metres per second, _kg); every number
+# must be finite. Positions are scene coordinates; for eai_room_fridge_001 read them off the room map
+# (docs/scenes.md#eai-room-map).
+
+schema_version: 2  # required: this schema
+id: my_task  # required: equals the file stem, the module name and the class name (snake_case)
+instruction: Put the bottle on the counter beside the fridge.  # required: language instruction stored per episode
+scene: eai_room_fridge_001  # required; use the assigned scene in docs/benchmark.md
+# Optional: the physics/controller profile, a registered collection scenario (configs/index.json); default
+# eai_fridge_pico_collection. eai_fridge_pico_collection_sole_outline adds the G1 sole-outline foot collision and a
+# hard foot contact (b6).
+physics_profile: eai_fridge_pico_collection
+# Optional: the robot views' camera look. auto_exposure: the D455's per-frame auto exposure and a response fitted on
+# the real pillow and trash-bin demos (rendering/robot_cameras.py AutoExposureLook, assets/robots/g1/camera_look/
+# auto_exposure.json). Without it the mounts' LUT (asset.json camera_mounts colour_lut), fitted
+# on one scene, applies.
+camera_look: auto_exposure
+
+# Optional: contact parameters applied after the physics profile. Each override selects a collision shape or body
+# by regular expression. For example, mu sets sliding friction on the selected shapes.
+contacts:
+  overrides: []
+
+# Optional: the task-owned scene layout; runtime/task_scene_layout.py documents every field. Without it (or with
+# {}) the scene keeps its background, furniture and fixed objects, and its instances and articulated prop load
+# only when kept here; the task adds its own objects.
+# randomization is not a layout field here: it is the top-level section below.
+layout:
+  keep_articulated: true  # keep the scene's articulated prop (eai: the pedal bin)
+  # articulated_floating: false  # give it a free root body (needs keep_articulated)
+  # keep_instances: []  # scene instances to keep, by name
+  # keep_visual_instances: []  # collision-free scene decorations to keep, by name
+  # remove_furniture: []  # scene furniture to drop, by name
+  # background_fields: {background_field: <asset file field>, collision_field: <asset file field>}
+  robot_start: {position_xy_m: [-2.9, -2.85], yaw_deg: 180.0}  # robot root (pelvis); height from the scene
+  add_instances:  # task-owned dynamic props; the asset origin is its bottom
+    - name: bottle_001  # snake_case, unique: the label for L1, props_unmoved and recordings
+      asset_id: object:project:square_tea_bottle_500ml_001  # registered in assets/index.json
+      loader: rigid_usd  # rigid_usd (default) or articulated_usd (a floating multi-body prop such as a cart)
+      position_m: [-3.5, -2.4, 0.0]
+      rotation_deg: [0.0, 0.0, 0.0]  # extrinsic XYZ
+      # mass_kg: 0.5  # a measured mass over the package's
+      # collision_approximation: authored  # rigid_usd only: collide as the asset's authored physics:approximation
+      #                                    # (e.g. convexHull); absent: meshes collide as triangle meshes
+      # adapter_usd: assets/<path>.usda  # display-only USD in place of the package's
+  # add_fixed_objects: []  # task-owned fixed props: name, asset_id, loader, position_m, rotation_deg and, for an
+  #                        # articulated one, optional initial_joint_deg {joint name: degrees}
+  # add_primitives: []  # task-owned static boxes in the scene primitive schema
+  # position_offsets: []  # moves named scene parts before placement (runtime/scene_offsets.py)
+
+# Optional: per-episode randomization levels the task supports; runtime/task_randomization.py holds the limits
+# and the RNG streams. A collection config chooses which defined levels its episodes enable. L1 and L3 apply at
+# the soft reset between episodes; L0 and L2 need a scene rebuild and are skipped there with a notice.
+randomization:
+  L1:  # object pose: half-ranges around the layout pose of task objects (limits 0.05 m, 30 deg)
+    objects:
+      bottle_001: {xy_m: [0.03, 0.03], yaw_deg: 15.0}
+  L3:  # robot start: half-ranges around layout.robot_start (limits 0.15 m, 20 deg)
+    robot: {xy_m: [0.1, 0.1], yaw_deg: 10.0}
+  # L0:  # appearance: textures and materials of scene primitives, dome light factor within [0.6, 1.5]
+  #   light_intensity_scale: [0.8, 1.25]
+  # L2:  # support height: dz_m choices in 5 mm steps within +-2 cm; moves the support and what rests on it
+  #   supports: [{kind: primitive, name: <support primitive>, dz_m: [-0.01, 0.0, 0.01], with_instances: [bottle_001]}]
+
+# Optional: thresholds read by the task's run_reward() and get_score(); free-form, task-specific keys.
+success:
+  radius_m: 0.2
+
+# Optional: default parameters of the task's play_expert(); free-form, task-specific keys.
+expert:
+  speed_mps: 0.4  # SONIC planner speed: minimum 0.2 m/s (below it the planner stands still)
+
+# Optional: episode limits.
+episode:
+  max_duration_s: 60.0  # time budget of one episode in simulated seconds
+
+# Optional: this task's collection acceptance gates (src/humanoid_newton/collect/qa.py); the collect profile
+# (configs/collect/*.yaml) sets the defaults and the prop tolerance (props must not move, 0.005 m).
+qa:
+  # Free bodies the task is meant to move: an instance name (covers every body of that prop, e.g. the label
+  # objects/bottle_001/entity) or any whole path segment of a recorded object_pose label. Every other
+  # recorded free body must stay within the tolerance on every frame.
+  movable_objects: [bottle_001]
+  min_pelvis_z_m: 0.6  # pelvis height kept on every frame; overrides the collect profile (lower it for squatting)

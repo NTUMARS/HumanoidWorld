@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "name": "a7_camera_pitch",
+ "category": "A7",
+ "note": "Head and chest camera mounts pitched 12 degrees further down.",
+ "display": {
+  "overlay_layers": [
+   "assets/bundles/user/eai_room_fridge_001/a29_black_marble_look_v1.usdc",
+   "assets/bundles/user/eai_room_fridge_001/a29_marble_countertops_overlay_v1.usdc"
+  ],
+  "camera_pitch_deg": {
+   "head": -12.0,
+   "chest": -12.0
+  }
+ },
+ "image": {
+  "midtone_lift": {
+   "gain": 0.68,
+   "toe": 0.12
+  }
+ }
+}

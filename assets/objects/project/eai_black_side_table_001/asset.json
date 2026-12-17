@@ -1,0 +1,46 @@
+{
+  "id": "object:project:eai_black_side_table_001",
+  "type": "object",
+  "source": "User-provided SteelBlackGlassTable_BaseHighlights_v10 scan package (Drive Humanoid_benchmark/SteelBlackGlassTable_BaseHighlights_v10.zip, uploaded 2026-10-17 21:27)",
+  "source_revision": "v10 (base-ring highlight regeneration; physics unchanged since v8)",
+  "status": "registered_scan_rigid_render_check_pending",
+  "files": {
+    "usd": "assets/bundles/user/steel_black_glass_table_v10/SteelBlackGlassTable_BaseHighlights_v10/SteelGlassTable.usd",
+    "newton_usd": "assets/bundles/user/steel_black_glass_table_v10/SteelBlackGlassTable_BaseHighlights_v10/SteelGlassTable.usd",
+    "basket_support_adapter_usd": "assets/objects/project/eai_black_side_table_001/steel_glass_table_newton.usda",
+    "source_readme": "assets/bundles/user/steel_black_glass_table_v10/SteelBlackGlassTable_BaseHighlights_v10/README.txt",
+    "source_archive": "assets/bundles/user/drive_clothing_20261017/SteelBlackGlassTable_BaseHighlights_v10.zip",
+    "procedural_stand_in_usd": "assets/objects/project/eai_black_side_table_001/eai_black_side_table_001.usda",
+    "procedural_builder": "assets/objects/project/eai_black_side_table_001/build_table.py",
+    "newton_collision_builder": "assets/objects/project/eai_black_side_table_001/build_newton_collision.py",
+    "newton_collision_report": "assets/objects/project/eai_black_side_table_001/newton_collision_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "geometry": {
+    "diameter_m": 0.428,
+    "height_m": 0.582,
+    "gaussians": 56860,
+    "frame": "black glass top in a steel ring, two diagonal steel rails, open steel base ring"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 2.7248,
+    "mass_evidence": "Package estimate from assumed 1 mm steel wall and 5 mm glass; not measured",
+    "collision_shapes": 131
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  },
+  "limitations": [
+    "Scan scale, mass and friction are not ruler- or hardware-calibrated.",
+    "The package was validated under Newton 1.6; this project's runtime is Newton 1.5.1.",
+    "Default display is the package's repaired Gaussian geometry with a separate black-glass reflection mesh; it is not measured geometry.",
+    "Scene placement and robot contact require separate verification.",
+    "2026-11-05: the basket support adapter references v10 with the same-size GlassTop analytical cylinder. The original thin mesh hull produced ~10kN lateral basket-floor contact without robot contact; trial11 shows stable source support with zero planar basket drift and 0.169N maximum individual contact through preparation/docking/orientation. Full transfer validation remains pending; visual source and contact settings unchanged."
+  ]
+}

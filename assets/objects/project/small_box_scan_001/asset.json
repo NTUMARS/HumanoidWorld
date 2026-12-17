@@ -1,0 +1,41 @@
+{
+  "id": "object:project:small_box_scan_001",
+  "type": "object",
+  "source": "Provided 1106_small_box.zip scan scan",
+  "status": "isolated_scan_physical_pickup_demo_verified",
+  "files": {
+    "newton_usd": "assets/objects/project/small_box_scan_001/carton.usda",
+    "visual_usd": "assets/objects/project/small_box_scan_001/carton_visual.usda",
+    "build_report": "assets/objects/project/small_box_scan_001/build_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "geometry": {
+    "size_m": [
+      0.2287740717854657,
+      0.08744641028773142,
+      0.23884902831912042
+    ]
+  },
+  "physics": {
+    "mass_kg": 0.1,
+    "mass_basis": "Owner confirmed 100 g on 2026-11-08; no independent weighing record supplied",
+    "static_friction": 0.6,
+    "dynamic_friction": 0.6
+  },
+  "runtime": {
+    "loader": "rigid_usd"
+  },
+  "limitations": [
+    "Enclosing cuboid; hidden cardboard interior and material properties not measured"
+  ],
+  "display": {
+    "lighting_model": "captured_radiance_with_native_shadows",
+    "casts_shadows": true,
+    "receives_shadows": true,
+    "notes": "Original Gaussian radiance is preserved; scene lights occlude it but do not relight its albedo."
+  }
+}

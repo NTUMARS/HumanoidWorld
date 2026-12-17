@@ -1,0 +1,63 @@
+{
+  "id": "object:project:gosig_golden_dog_plush_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry from IKEA product specification and visual reference",
+  "source_revision": "ikea_sunlight_001_20261006_refined",
+  "status": "gpu_two_box_soft_grasp_lift_shake_passed",
+  "files": {
+    "usd": "assets/objects/project/gosig_golden_dog_plush_001/gosig_golden_dog_plush_001.usdc",
+    "newton_usd": "assets/objects/project/gosig_golden_dog_plush_001/gosig_golden_dog_plush_001.usdc",
+    "glb": "assets/objects/project/gosig_golden_dog_plush_001/gosig_golden_dog_plush_001.glb",
+    "texture": "assets/objects/project/gosig_golden_dog_plush_001/textures/base_color.png",
+    "preview": "assets/objects/project/gosig_golden_dog_plush_001/preview.png",
+    "ovrtx_preview": "assets/objects/project/gosig_golden_dog_plush_001/ovrtx_preview.png",
+    "physics": "assets/objects/project/gosig_golden_dog_plush_001/physics/material.json",
+    "mesh_stats": "assets/objects/project/gosig_golden_dog_plush_001/mesh_stats.json",
+    "builder": "assets/objects/project/ikea_sunlight_001/build_blender.py",
+    "specification": "assets/objects/project/ikea_sunlight_001/specs.json",
+    "source_records": "assets/objects/project/ikea_sunlight_001/source_records.json",
+    "readme": "assets/objects/project/ikea_sunlight_001/README.md",
+    "tetrahedral_mesh": "assets/objects/project/gosig_golden_dog_plush_001/physics/deformable_core.npz",
+    "visual_surface": "assets/objects/project/gosig_golden_dog_plush_001/physics/visual_surface.npz",
+    "head_texture": "assets/objects/project/gosig_golden_dog_plush_001/textures/head_detail.png"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "body_type": "deformable",
+    "mass_kg": 0.192,
+    "nominal_outer_size_m": [
+      0.23,
+      0.4,
+      0.25
+    ],
+    "static_friction_estimate": 0.75,
+    "dynamic_friction_estimate": 0.6,
+    "mass_evidence": "engineering proxy: IKEA packaged weight × 0.96; unpackaged product not weighed",
+    "friction_evidence": "material-pair engineering estimate, not an IKEA SKU measurement",
+    "geometry": "tetrahedral effective solid"
+  },
+  "appearance_reference_url": "https://www.ikea.com/sg/en/p/gosig-golden-soft-toy-dog-golden-retriever-50169341/",
+  "artwork_source_url": null,
+  "ikea_article_number": "501.693.41",
+  "order_row": 24,
+  "ordered_quantity": 1,
+  "limitations": [
+    "Nominal dimensions may include documented estimated secondary extents",
+    "Mass is inferred from packaged weight; friction and inertia are engineering estimates",
+    "Triangle budget limits silhouette detail; plush moduli remain uncalibrated estimates"
+  ],
+  "local_validation_evidence": {
+    "video": "datasets/ikea_sunlight_plush_grasps_001/gosig_golden_dog_plush_001_grasp_success.mp4",
+    "summary": "datasets/ikea_sunlight_plush_grasps_001/gosig_golden_dog_plush_001_result.json",
+    "trace": "datasets/ikea_sunlight_plush_grasps_001/gosig_golden_dog_plush_001_trace.json",
+    "minimum_lift_during_shake_m": 0.10738146305084229,
+    "maximum_planar_slip_m": 0.0166122040829078,
+    "mesh_content_sha256": "36dd917ae526f72026caa908832b1b162bf4f1adda9debb4f76fa9f33a6984dc",
+    "material_parameters_sha256": "0edb65871024bc03e759573dd37101eeb670807bf20af897a9b4adc354974fef"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "young_modulus_pa": 250.0,
+  "poisson_ratio": 0.15,
+  "density": 52.94679603959621,
+  "mass_kg": 0.239,
+  "damping_pa_s": 10.0,
+  "contact_damping": 1.0,
+  "friction": 0.7,
+  "friction_velocity_epsilon_m_s": 0.01,
+  "particle_radius_m": 0.012,
+  "edge_particle_radius_m": 0.01,
+  "edge_band_m": 0.012,
+  "edge_bottom_only": true,
+  "volume_m3": 0.004513965298698416,
+  "size_m": [
+    0.3735876744075811,
+    0.3626012000855895,
+    0.06467644244801046
+  ],
+  "cover": {
+    "stretch_n_per_m": 183.0,
+    "area_n_per_m": 183.0,
+    "damping_n_s_per_m": 1.83,
+    "bending_n_m": 2.5,
+    "bending_damping": 0.025
+  },
+  "parameter_status": "Mass weighed (239 g). Inset mesh (2.4 cm cells, 1.6 cm along the tied edge, 2026-11-03) at 12 VBD iterations: fill 250 Pa and cover bending 2.5 from the owner table-edge test (two thirds over: 39.3 deg for 34) and cup test (3.22 cm for 4; owner: need not be that soft); cover stretch from the hang test; contact radius 12 mm with the particle surface inset by it, 10 mm for the seam rows lower half (6 mm until 2026-11-03 18:47 let the b4 fingers into the stretched seam; README). Poisson ratio, damping and friction are estimates",
+  "compression_barrier": {
+    "volume_ratio": 0.2,
+    "stiffness_pa": 20000000.0,
+    "reason": "Real fibre fill densifies; the stable Neo-Hookean fill (250 Pa) has no compression limit: a palm on the cushion top crushed tetrahedra under it to zero volume and turned them over (b4 pillow78 policy run 20261104_085612_policy26: volume ratio -2.9 %, 19 frames inverted, 122 frames below 5 % at simulation precision; inversions also in seeds 6, 18, 26 of 2026-11-04). Below 10 % of the rest volume the energy 0.5 k (0.1 - J)^2 (0.2 stiffened the owner's cup test 3.04 -> 2.85 cm), k 250 kPa (1000 times the fill: the palm's about 2.5 kPa then keeps J above 0.09; 25 kPa left 0.2 % in seed 26, no inversion), engine/home_soft/compression_barrier.py; above it the native energy (2026-11-04). 2026-11-11: below 15 % of the rest volume (was 10 %), 10 MPa (was 250 kPa). The INSPIRE pinch of task b4's grasp (10 N fingers on the tied edge's 1.25-5 cm3 seam cells) turned a column of seam tetrahedra over at simulation precision (b4._watch_tets: J -0.15..-0.55 in 200-370 frames of the carry at 250 kPa and 2.5 MPa): fibre fill densifies, it never turns over. 25 MPa (J 0.1) stopped it but blew up 1-2 runs in 10 (nonfinite state, J -15; 100 MPa likewise); 10 MPa at J 0.1 left shallow turnover (J down to -0.09 in 6 of 7 runs); 10 MPa from J 0.15: 7 runs without turnover or blow-up (20261111_094306-094330, J at least 0.0001). The cup test 2.94 cm (3.04 before; owner: need not be that soft). 2026-11-11 evening: below 20 % at 20 MPa. At 15 % / 10 MPa the carry (the cushion hanging from the pinch and swinging in the turn and the walk) still turned 1-10 seam cells next to the thumb tip and the middle finger over in 20 of 34 production r6 episodes (J -0.004..-0.087; no hand point inside the tetrahedra, b4_hand_penetration on r6 6005). Same seeds (b4 smokes 20261111_121053-..._K10*): 15 % / 10 MPa 3 of 3 turned over; 25 % / 10 MPa 0 of 3 (cup 2.66 cm); 15 % / 20 MPa 2 of 9 (cup 2.95); 20 % / 20 MPa 0 of 4, lowest J 0.089 (cup 2.81 cm, table edge 39.32 deg unchanged); 15 % / 40 MPa blew 3 of 4 up (nonfinite). The smallest change to the owner's cup calibration without turnover."
+  },
+  "inversion_guard": {
+    "volume_ratio": 0.05,
+    "reason": "The compression barrier is a finite penalty: the INSPIRE pinch still turned single seam tetrahedra over within one frame in about 1 of 30 episodes (r11 11049, r12 12022, r15 15003; no hand point inside the volume). Real fill densifies and never turns inside out. engine/home_soft/inversion_guard.py scales a VBD vertex step back (1, 1/2, 1/4, 1/8, 0) rather than take an adjacent tetrahedron below this volume ratio. A/B over r16-r26 (2026-11-12, same configs, 3 shards each): with the guard 0 of 83 screened episodes turned over (lowest ratio under 0.05 in 1), without it 1 of 86 (3); accepted 91 of 169 against 85 of 174, solver errors 4 against 5."
+  },
+  "tied_edge": {
+    "radius_m": 0.009,
+    "band_m": 0.0245,
+    "reason": "the simulated fingers holding the tied edge should stand where the real ones do (29 real demos: command 0.5, measured 0.50). The particles within 2.45 cm of the tied (+Y) edge (300 of 1700, both halves) contact at 9 mm instead of 12 / 10 mm: with the b4 grip at 0.5 the ring, middle and index fingers stand at 0.53-0.54, 0.63-0.65 and 0.68-0.69 (0.57, 0.70, 0.72 at 12 mm), the cushion held in 3 of 3 runs, no hand point inside the tetrahedra, and the feel tests unchanged (cup 2.81 cm, table edge 39.30 deg, hang 0.31 %). 7.5 mm let the thumb into the edge from below, 6 mm held too lightly (the cushion slid out). evaluation/runners/task_data/b4/20261114_grip_align, b4 phase log 9.3, docs/3dgs_assets_pipeline/03_3_1_soft_cushion.md (Finger closure)."
+  }
+}

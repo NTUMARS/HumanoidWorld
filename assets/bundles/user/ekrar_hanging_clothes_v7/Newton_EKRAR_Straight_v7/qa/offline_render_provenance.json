@@ -1,0 +1,12 @@
+{
+  "method": "Offline scene QA directly from asset data; no browser or UI access.\n\nNative anisotropic Gaussians plus a software z-buffer of the original EKRAR\ntriangles. Rack uses its base-color texture and simple diffuse preview lighting.\n",
+  "source": "EKRAR original mesh/basecolor + g.deform(saved Newton state)",
+  "closeups": "Isolate the named garment to avoid foreground occlusion by the other garment. Overview and floor view include both.",
+  "files": [
+    "fold_overview.png",
+    "fold_black.png",
+    "fold_black_rear.png",
+    "fold_green.png",
+    "fold_green_rear.png"
+  ]
+}

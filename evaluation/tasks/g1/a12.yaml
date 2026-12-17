@@ -1,0 +1,16 @@
+id: a12
+robot: g1
+task_config: configs/tasks/a12.yaml
+scene: task_scan_081
+assets: [runtime_g1, task:a12]
+runner: {kind: task_suites, task: A12, input: cache/a12}
+budget_s: 30
+reference_policy: ACT/a12_step5000
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data for training (evaluation/train.py --task a12); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/a12-parcel-through-bedroom-door
+  revision: 764beca50b375fa00c1cfde43a31ab6760618a8a
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act, steps: 5000, batch_size: 64}
+  note: "tag V3, the reference checkpoint's dataset (humanoid-benchmark/act a12-parcel-through-bedroom-door/b64/step-005000)"

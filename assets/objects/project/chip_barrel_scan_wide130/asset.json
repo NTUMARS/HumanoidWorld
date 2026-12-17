@@ -1,0 +1,46 @@
+{
+  "id": "object:project:chip_barrel_scan_wide130",
+  "type": "object",
+  "source": "Scaled copy (x1.3 x1.3 x1 about the bottom centre) of object:project:chip_barrel_scan_001 for the b6 generalization suite (make_scaled_barrels.py, 2026-11-17)",
+  "status": "evaluation_only_scaled_copy",
+  "files": {
+    "newton_usd": "assets/objects/project/chip_barrel_scan_wide130/chip_barrel_scan.usdc",
+    "visual_usd": "assets/objects/project/chip_barrel_scan_wide130/chip_barrel_scan.usdc"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre; +Z the barrel axis, open end up"
+  },
+  "geometry": {
+    "diameter_m": 0.0858,
+    "rim_diameter_m": 0.1071,
+    "height_m": 0.256,
+    "gaussians": 5919
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.3414,
+    "friction": {
+      "static": 0.5,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "collision": "One straight convex 48-gon cylinder 66 mm across, base to top; the 5 mm rolled lip is left out",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.005,
+    "parameter_status": "mass x1.690 of the registered barrel (same material, scaled volume)"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "visual": "ParticleField3DGaussianSplat /ChipBarrel/visual",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "The bottom (on the table during the scan) is not seen; the wall's straight radius is extended to it.",
+    "The visual is straightened, its wall rounded to one radius and the 1.5-9.5 cm bands filled with copied wall splats (build_usd.shape_visual); not measured.",
+    "Rigid; the open end's interior is not modelled for contact (nothing enters it in the tasks).",
+    "Friction and the empty barrel's wall/bottom split are not measured; replace FRICTION and EMPTY_WALL_SHARE in build_usd.py with measurements (the 78 g ballast sits at the base)."
+  ]
+}

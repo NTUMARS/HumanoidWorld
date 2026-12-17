@@ -1,0 +1,60 @@
+{
+  "id": "object:project:rice_roll_drive_001",
+  "type": "object",
+  "source": "Original package rice_roll_Newton_minimal_package_10.31x6.04x5.71cm.zip; immutable native tetrahedral Newton package retained with per-file hashes",
+  "source_sha256": "8274a8c0acaf97704d418df2806838c277b4ab89e30c55a41bdef32aeed84c3d",
+  "license": "CC-BY-4.0; TextureCan Others0016 coat-normal details: CC0",
+  "license_status": "CC-BY-4.0",
+  "status": "registered_native_free_tetra_volume_cpu_support_checked_robot_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/rice_roll_drive_001/visual/rice_roll_visual.usdc",
+    "visual_usd": "assets/objects/project/rice_roll_drive_001/visual/rice_roll_visual.usdc",
+    "deformable_volume": "assets/bundles/user/rice_roll_001/teammate_package_20261029/asset/newton/volume.npz",
+    "deformable_visual": "assets/bundles/user/rice_roll_001/teammate_package_20261029/asset/newton/visual.npz",
+    "physics_parameters": "assets/bundles/user/rice_roll_001/teammate_package_20261029/asset/newton/physics.json",
+    "material_parameters": "assets/bundles/user/rice_roll_001/teammate_package_20261029/asset/manifest.json",
+    "source_archive": "assets/bundles/user/rice_roll_001/rice_roll_original.zip",
+    "source_provenance": "assets/bundles/user/rice_roll_001/provenance.json",
+    "builder": "assets/objects/project/rice_roll_drive_001/build_usd.py",
+    "build_report": "assets/objects/project/rice_roll_drive_001/build_report.json",
+    "readme": "assets/objects/project/rice_roll_drive_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom center; local Z is long axis"
+  },
+  "geometry": {
+    "size_xyz_m": [
+      0.0604,
+      0.0571,
+      0.1031
+    ],
+    "particle_count": 1215,
+    "tetrahedron_count": 5376,
+    "visual_vertex_count": 7351,
+    "visual_triangle_count": 14080
+  },
+  "physics": {
+    "body_type": "deformable_volume",
+    "parameters_source": "files.physics_parameters",
+    "contact_stiffness_n_per_m": 50000.0,
+    "contact_margin_m": 0.002,
+    "contact_defaults_source": "Original newton_rice.py DEFAULTS and RiceScene SolverVBD options; values absent from physics.json",
+    "parameter_status": "Original modelling assumptions, not measured or calibrated",
+    "rigid_body_particle_contact_buffer_size": 4096
+  },
+  "runtime": {
+    "loader": "soft_volume",
+    "visual_mesh_prim": "mesh",
+    "source_stack": "Newton 1.6.0, Warp 1.17.0, Python 3.13; adapted to project Newton 1.5.1 without upgrading environments"
+  },
+  "limitations": [
+    "Rice and cling film are one effective viscoelastic solid; film sheets and individual grains are not separately simulated.",
+    "Original mass, material and contact parameters are unmeasured assumptions.",
+    "USD visual uses standard UsdPreviewSurface; independent coat normal remains in source but is not separately shaded.",
+    "A preview or load test does not qualify robot grasp, microwave insertion or task success.",
+    "v2 particle recording/reset and offline deformed-volume export remain unimplemented."
+  ]
+}

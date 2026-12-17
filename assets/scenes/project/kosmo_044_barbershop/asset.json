@@ -1,0 +1,71 @@
+{
+  "id": "scene:project:kosmo_044_barbershop",
+  "type": "scene",
+  "source": "HF humanoid-benchmark/kosmo_assets@621c7f35 capture KS-IN-CE-XS-R0-F1_03_202611041106",
+  "status": "built_not_robot_validated",
+  "files": {
+    "visual_usd": "assets/bundles/user/kosmo_044_barbershop/background.usda",
+    "collision_usd": "assets/scenes/project/kosmo_044_barbershop/collision.usda",
+    "collision_halfspace_usd": "assets/scenes/project/kosmo_044_barbershop/collision_halfspace.usda",
+    "source_collision_mesh_ply": "assets/bundles/user/kosmo_044_barbershop/derived/collision_mesh_source.ply",
+    "source_scene_usd": "assets/bundles/user/kosmo_044_barbershop/044/scene.usd",
+    "preview_image": "assets/bundles/user/kosmo_044_barbershop/044/cover_image.png"
+  },
+  "source_splats": 4248167,
+  "source_collision_triangles": 4731317,
+  "source_validation": {
+    "passed": true,
+    "gaussian_points": 4248167,
+    "collision_faces": 4731317,
+    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling",
+    "ordered_triangle_sha256": [
+      "6c721c1907a7a4398d6f28b7fd753d13974fbb67b8dcfd0e18e912a1204d04dc"
+    ]
+  },
+  "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
+  "floor_fit": {
+    "plane_zup_source": [
+      0.0006586447990820698,
+      -0.01217478888935275,
+      -1.5235638509455711
+    ],
+    "tilt_deg": 0.6985494438227615,
+    "floor_area_m2": 62.1248933436851,
+    "floor_triangles": 545527,
+    "floor_residual_mm_p5_p50_p95": [
+      -7.8,
+      0.0,
+      10.2
+    ],
+    "floor_bounds_xy_m": [
+      -10.89,
+      -6.28,
+      1.17,
+      3.32
+    ]
+  },
+  "collision_floor": {
+    "bounds_xy_m": [
+      -9.19,
+      -5.78,
+      1.36,
+      3.52
+    ],
+    "top_z_m": 0.0,
+    "thickness_m": 0.1,
+    "friction": 0.7,
+    "restitution": 0.0,
+    "contact_gap": 0.0,
+    "contact_margin": 0.0,
+    "height_source": "source collision mesh: upward triangles within 25 mm of the fitted floor plane, levelled; median at z = 0"
+  },
+  "limitations": [
+    "Walls and equipment collide as 2.5D floor-standing boxes from the source collision triangles (gs_scan_collision.py, 5 cm cells): overhangs (pipes, platforms) are solid down to the floor and nothing above 2.2 m collides.",
+    "Splat colour is SH degree 0 (view-independent); the scan has no metric survey beyond the source.",
+    "No robot has walked or manipulated in this scene; static H2 display only.",
+    "Payloads are git-ignored and not in the pinned HF asset delivery; reinstall by unzipping the task-scenes <id>_usd.zip into the bundle and re-running this script and gs_scan_collision.py."
+  ],
+  "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_scene_build.py --id kosmo_044_barbershop --unzipped assets/bundles/user/kosmo_044_barbershop/044 --spawn -4.74 -2.68 --spawn-yaw 150.0 --source ... --license ...; then evaluation/runners/gs_scan_collision.py kosmo_044_barbershop assets/bundles/user/kosmo_044_barbershop/derived/collision_mesh_source.ply --spawn -4.74 -2.68 --halfspace",
+  "built_at": "2026-12-10T06:30:25+00:00",
+  "validation_document": "assets/GAUSSIAN_SCENES.md"
+}

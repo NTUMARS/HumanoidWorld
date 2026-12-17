@@ -1,0 +1,89 @@
+<mujoco model="g1_inspire_hand terrain scene">
+  <include file="g1_29dof_with_inspire_hand.xml"/>
+
+  <statistic center="1.5 0 0.45" extent="4.5"/>
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.25 0.25 0.25" specular="0 0 0"/>
+    <rgba haze="0.12 0.18 0.24 1"/>
+    <global azimuth="-125" elevation="-25"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.30 0.48 0.68" rgb2="0.03 0.04 0.06"
+      width="512" height="3072"/>
+    <texture type="2d" name="terrain_grid" builtin="checker" mark="edge"
+      rgb1="0.16 0.22 0.17" rgb2="0.09 0.13 0.10" markrgb="0.55 0.70 0.55"
+      width="512" height="512"/>
+    <material name="terrain_ground" texture="terrain_grid" texuniform="true" texrepeat="12 12"
+      reflectance="0.05"/>
+    <material name="terrain_ramp" rgba="0.38 0.43 0.36 1"/>
+    <material name="terrain_step" rgba="0.34 0.38 0.42 1"/>
+    <material name="terrain_stone" rgba="0.43 0.34 0.25 1"/>
+    <material name="terrain_marker" rgba="0.85 0.55 0.12 1"/>
+  </asset>
+
+  <default>
+    <geom friction="1.15 0.01 0.001" condim="3"/>
+  </default>
+
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1" directional="true"/>
+    <light pos="2 -3 2.5" dir="-0.3 0.5 -1" directional="true" diffuse="0.35 0.35 0.35"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="terrain_ground"/>
+    <site name="com_marker" pos="0.1 0 0" size="0.05" rgba="1 0 0 1" type="sphere"/>
+
+    <!-- Flat 1 m spawn area around the robot. The obstacle lanes begin ahead. -->
+    <geom name="start_line" type="box" pos="0.72 0 0.006" size="0.025 2.7 0.006"
+      material="terrain_marker" contype="0" conaffinity="0"/>
+
+    <!-- Left lane: a 10-degree ramp, landing, and down-ramp. -->
+    <geom name="ramp_up" type="box" pos="1.55 1.45 0.145" size="0.82 0.55 0.055"
+      euler="0 -0.174533 0" material="terrain_ramp"/>
+    <geom name="ramp_landing" type="box" pos="2.65 1.45 0.285" size="0.32 0.55 0.285"
+      material="terrain_ramp"/>
+    <geom name="ramp_down" type="box" pos="3.75 1.45 0.145" size="0.82 0.55 0.055"
+      euler="0 0.174533 0" material="terrain_ramp"/>
+
+    <!-- Right lane: four ascending and four descending broad stairs. -->
+    <geom name="stair_r1" type="box" pos="1.00 -1.45 0.04" size="0.22 0.55 0.04"
+      material="terrain_step"/>
+    <geom name="stair_r2" type="box" pos="1.44 -1.45 0.08" size="0.22 0.55 0.08"
+      material="terrain_step"/>
+    <geom name="stair_r3" type="box" pos="1.88 -1.45 0.12" size="0.22 0.55 0.12"
+      material="terrain_step"/>
+    <geom name="stair_r4" type="box" pos="2.32 -1.45 0.16" size="0.22 0.55 0.16"
+      material="terrain_step"/>
+    <geom name="stair_r5" type="box" pos="2.76 -1.45 0.16" size="0.22 0.55 0.16"
+      material="terrain_step"/>
+    <geom name="stair_r6" type="box" pos="3.20 -1.45 0.12" size="0.22 0.55 0.12"
+      material="terrain_step"/>
+    <geom name="stair_r7" type="box" pos="3.64 -1.45 0.08" size="0.22 0.55 0.08"
+      material="terrain_step"/>
+    <geom name="stair_r8" type="box" pos="4.08 -1.45 0.04" size="0.22 0.55 0.04"
+      material="terrain_step"/>
+
+    <!-- Centre lane: alternating stepping stones and low cross bars. -->
+    <geom name="stone_1" type="box" pos="1.15 0.25 0.035" size="0.25 0.24 0.035"
+      euler="0 0 0.12" material="terrain_stone"/>
+    <geom name="stone_2" type="box" pos="1.75 -0.20 0.055" size="0.27 0.23 0.055"
+      euler="0 0 -0.10" material="terrain_stone"/>
+    <geom name="stone_3" type="box" pos="2.35 0.22 0.075" size="0.26 0.25 0.075"
+      euler="0 0 0.08" material="terrain_stone"/>
+    <geom name="stone_4" type="box" pos="2.95 -0.18 0.045" size="0.28 0.24 0.045"
+      euler="0 0 -0.12" material="terrain_stone"/>
+    <geom name="cross_bar_1" type="box" pos="3.48 0 0.055" size="0.055 0.62 0.055"
+      material="terrain_marker"/>
+    <geom name="cross_bar_2" type="box" pos="3.92 0 0.085" size="0.055 0.62 0.085"
+      material="terrain_marker"/>
+
+    <!-- Scattered low blocks make the far area visibly uneven. -->
+    <geom name="rough_1" type="box" pos="4.55 0.55 0.035" size="0.28 0.30 0.035"
+      euler="0.04 -0.03 0.10" material="terrain_stone"/>
+    <geom name="rough_2" type="box" pos="4.55 -0.25 0.065" size="0.32 0.27 0.065"
+      euler="-0.03 0.04 -0.08" material="terrain_stone"/>
+    <geom name="rough_3" type="box" pos="5.15 0.20 0.095" size="0.30 0.32 0.095"
+      euler="0.03 0.02 0.06" material="terrain_stone"/>
+    <geom name="rough_4" type="box" pos="5.15 -0.60 0.045" size="0.26 0.29 0.045"
+      euler="-0.02 -0.04 -0.12" material="terrain_stone"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,847 @@
+{
+  "status": "completed_and_audited",
+  "task": "example_transfer_basket",
+  "catalog_task": "A20",
+  "models": [
+    "GR00TBasket/basket_trimv2_step2000",
+    "PsiZero/basket_trimv2_step2000"
+  ],
+  "rollouts_per_model": 60,
+  "total_planned_rollouts": 120,
+  "time_budget_sim_seconds": 60,
+  "base_state": "data/example_transfer_basket/20261109_current_model_01/episodes/000/attempt_15/episode",
+  "base_state_rule": "Use the same approved initial snapshot with open hands; alter only the named factor. Spatial cases replace XY from training nominal centers, not from another randomized draw. Scene cases preserve task-relative geometry under one rigid placement.",
+  "conditions": {
+    "lighting": {
+      "temperature_k": 6500,
+      "intensity_scale": 0.12,
+      "splat_brightness_gain": 0.28,
+      "splat_tint_strength": 0.0,
+      "grade_splats": true,
+      "grade_emissive_textures": true,
+      "name": "lighting",
+      "label": "Lighting",
+      "camera_exposure_ev": -2.0
+    },
+    "color": {
+      "temperature_k": 14000,
+      "intensity_scale": 1.0,
+      "splat_brightness_gain": 0.82,
+      "splat_tint_strength": 0.85,
+      "grade_splats": true,
+      "grade_emissive_textures": true,
+      "name": "color",
+      "label": "Color"
+    },
+    "overexposure": {
+      "temperature_k": 6500,
+      "intensity_scale": 1.0,
+      "splat_brightness_gain": 1.95,
+      "splat_tint_strength": 0.0,
+      "grade_splats": true,
+      "grade_emissive_textures": true,
+      "name": "overexposure",
+      "label": "Overexposure",
+      "camera_exposure_ev": 2.0
+    },
+    "distractors": {
+      "layout": "Two registered fixed props on the target-table edge; source table unchanged.",
+      "fixed_objects": [
+        {
+          "name": "gen_cube",
+          "asset_id": "object:project:wood_cube_001",
+          "loader": "rigid_usd",
+          "position_m": [
+            -2.39,
+            -5.54,
+            0.75
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "gen_brick",
+          "asset_id": "object:project:wood_brick_001",
+          "loader": "rigid_usd",
+          "position_m": [
+            -1.41,
+            -5.54,
+            0.75
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "floor_texture": {
+      "appearance": "wood floor",
+      "geometry_and_friction": "unchanged",
+      "texture": "assets/objects/project/wood_cube_001/textures/wood_cube_001_base_color.png",
+      "texture_sha256": "21f24b7bc21f9a5a3e528783605482783a140be013e041525514f9a87a12fbeb",
+      "roughness": 0.7,
+      "points_m": [
+        [
+          -7.65,
+          -5.743,
+          0.003
+        ],
+        [
+          1.2,
+          -5.743,
+          0.003
+        ],
+        [
+          1.2,
+          1.057,
+          0.003
+        ],
+        [
+          -7.65,
+          1.057,
+          0.003
+        ]
+      ],
+      "uv": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "splat_mask_z_m": [
+        -0.15,
+        0.025
+      ]
+    },
+    "noise_blur": {
+      "blur_sigma_px": 2.5,
+      "noise_std_uint8": 18,
+      "order": "Gaussian blur then seeded Gaussian noise; clip and round uint8",
+      "views": [
+        "head",
+        "chest"
+      ],
+      "input_resolution": [
+        640,
+        480
+      ]
+    },
+    "camera_pose": {
+      "head_pitch_delta_deg": 12,
+      "chest_pitch_delta_deg": 12,
+      "method": "Actual camera extrinsics relative to registered G1 mounts"
+    }
+  },
+  "postures_file": "basket_generalization_postures.json",
+  "cases": [
+    {
+      "id": "A01",
+      "class": "A",
+      "condition": "lighting",
+      "policy_seed": 200
+    },
+    {
+      "id": "A02",
+      "class": "A",
+      "condition": "lighting",
+      "policy_seed": 201
+    },
+    {
+      "id": "A03",
+      "class": "A",
+      "condition": "lighting",
+      "policy_seed": 202
+    },
+    {
+      "id": "A04",
+      "class": "A",
+      "condition": "distractors",
+      "policy_seed": 200
+    },
+    {
+      "id": "A05",
+      "class": "A",
+      "condition": "distractors",
+      "policy_seed": 201
+    },
+    {
+      "id": "A06",
+      "class": "A",
+      "condition": "distractors",
+      "policy_seed": 202
+    },
+    {
+      "id": "A07",
+      "class": "A",
+      "condition": "floor_texture",
+      "policy_seed": 200
+    },
+    {
+      "id": "A08",
+      "class": "A",
+      "condition": "floor_texture",
+      "policy_seed": 201
+    },
+    {
+      "id": "A09",
+      "class": "A",
+      "condition": "floor_texture",
+      "policy_seed": 202
+    },
+    {
+      "id": "A10",
+      "class": "A",
+      "condition": "color",
+      "policy_seed": 200
+    },
+    {
+      "id": "A11",
+      "class": "A",
+      "condition": "color",
+      "policy_seed": 201
+    },
+    {
+      "id": "A12",
+      "class": "A",
+      "condition": "color",
+      "policy_seed": 202
+    },
+    {
+      "id": "A13",
+      "class": "A",
+      "condition": "overexposure",
+      "policy_seed": 200
+    },
+    {
+      "id": "A14",
+      "class": "A",
+      "condition": "overexposure",
+      "policy_seed": 201
+    },
+    {
+      "id": "A15",
+      "class": "A",
+      "condition": "overexposure",
+      "policy_seed": 202
+    },
+    {
+      "id": "A16",
+      "class": "A",
+      "condition": "noise_blur",
+      "policy_seed": 200
+    },
+    {
+      "id": "A17",
+      "class": "A",
+      "condition": "noise_blur",
+      "policy_seed": 201
+    },
+    {
+      "id": "A18",
+      "class": "A",
+      "condition": "noise_blur",
+      "policy_seed": 202
+    },
+    {
+      "id": "A19",
+      "class": "A",
+      "condition": "camera_pose",
+      "policy_seed": 200
+    },
+    {
+      "id": "A20",
+      "class": "A",
+      "condition": "camera_pose",
+      "policy_seed": 201
+    },
+    {
+      "id": "B01",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 1,
+      "offset_cm": [
+        -5,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.55,
+        -4.25
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B02",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 1,
+      "offset_cm": [
+        -5,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.55,
+        -4.25
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B03",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 2,
+      "offset_cm": [
+        5,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.45,
+        -4.25
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B04",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 2,
+      "offset_cm": [
+        5,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.45,
+        -4.25
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B05",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 3,
+      "offset_cm": [
+        0,
+        -5
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.3
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B06",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 3,
+      "offset_cm": [
+        0,
+        -5
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.3
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B07",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 4,
+      "offset_cm": [
+        0,
+        5
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.2
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B08",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 4,
+      "offset_cm": [
+        0,
+        5
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.2
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B09",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 5,
+      "offset_cm": [
+        4,
+        4
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.46,
+        -4.21
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B10",
+      "class": "B",
+      "condition": "basket_position",
+      "position_id": 5,
+      "offset_cm": [
+        4,
+        4
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.46,
+        -4.21
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B11",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 1,
+      "offset_cm": [
+        -12,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.47,
+        -3.5
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B12",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 1,
+      "offset_cm": [
+        -12,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.47,
+        -3.5
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B13",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 2,
+      "offset_cm": [
+        12,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.23,
+        -3.5
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B14",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 2,
+      "offset_cm": [
+        12,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.23,
+        -3.5
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B15",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 3,
+      "offset_cm": [
+        0,
+        -12
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.35,
+        -3.62
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B16",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 3,
+      "offset_cm": [
+        0,
+        -12
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.35,
+        -3.62
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B17",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 4,
+      "offset_cm": [
+        0,
+        12
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.35,
+        -3.38
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B18",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 4,
+      "offset_cm": [
+        0,
+        12
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.35,
+        -3.38
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "B19",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 5,
+      "offset_cm": [
+        -10,
+        10
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.45,
+        -3.4
+      ],
+      "policy_seed": 200
+    },
+    {
+      "id": "B20",
+      "class": "B",
+      "condition": "robot_position",
+      "position_id": 5,
+      "offset_cm": [
+        -10,
+        10
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.45,
+        -3.4
+      ],
+      "policy_seed": 201
+    },
+    {
+      "id": "D01",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 1,
+      "group": "relaxed",
+      "policy_seed": 200
+    },
+    {
+      "id": "D02",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 3,
+      "group": "right_ready",
+      "policy_seed": 200
+    },
+    {
+      "id": "D03",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 4,
+      "group": "left_ready",
+      "policy_seed": 200
+    },
+    {
+      "id": "D04",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 5,
+      "group": "both_ready",
+      "policy_seed": 200
+    },
+    {
+      "id": "D05",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 6,
+      "group": "right_forward",
+      "policy_seed": 200
+    },
+    {
+      "id": "D06",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 7,
+      "group": "left_forward",
+      "policy_seed": 200
+    },
+    {
+      "id": "D07",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 10,
+      "group": "higher_ready",
+      "policy_seed": 200
+    },
+    {
+      "id": "D08",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 11,
+      "group": "left_side_open",
+      "policy_seed": 200
+    },
+    {
+      "id": "D09",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 12,
+      "group": "right_side_open",
+      "policy_seed": 200
+    },
+    {
+      "id": "D10",
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 14,
+      "group": "both_sides_high",
+      "policy_seed": 200
+    },
+    {
+      "id": "F01",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "064",
+      "policy_seed": 200
+    },
+    {
+      "id": "F02",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "064",
+      "policy_seed": 201
+    },
+    {
+      "id": "F03",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "064",
+      "policy_seed": 202
+    },
+    {
+      "id": "F04",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "064",
+      "policy_seed": 203
+    },
+    {
+      "id": "F05",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "064",
+      "policy_seed": 204
+    },
+    {
+      "id": "F06",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "085",
+      "policy_seed": 200
+    },
+    {
+      "id": "F07",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "085",
+      "policy_seed": 201
+    },
+    {
+      "id": "F08",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "085",
+      "policy_seed": 202
+    },
+    {
+      "id": "F09",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "085",
+      "policy_seed": 203
+    },
+    {
+      "id": "F10",
+      "class": "F",
+      "condition": "cross_scene",
+      "scene": "085",
+      "policy_seed": 204
+    }
+  ],
+  "pending": [],
+  "cross_scene_static_audit": {
+    "status": "runtime_integrated_original_cohort_completed",
+    "064": "../../evaluation/runners/task_data/example_transfer_basket/20261117_flat_scene_screen/064_audit.json",
+    "085": "../../evaluation/runners/task_data/example_transfer_basket/20261117_flat_scene_screen/085_audit.json",
+    "ground_policy": {
+      "status": "implemented",
+      "selected": "Use the training-equivalent horizontal floor collision surface in the task area, retaining scene appearance and furniture collisions.",
+      "scope": "Cross-scene cases 064 and 085 only. Preserve training floor contact and friction settings. Remove conflicting scan-floor collision in the task area without removing furniture collision.",
+      "execution": "Original GR00T/Psi0 cohort completed; other cohorts retain their separate execution status."
+    },
+    "evidence_availability": "Audit JSONs and preview images are local evidence, transferred separately; selected transforms are in cross_scene_placements_file."
+  },
+  "cross_scene_placements_file": "basket_generalization_placements.json",
+  "scene_definitions": {
+    "064": "scene_064.json",
+    "085": "scene_085.json"
+  },
+  "completed_original_cohort": {
+    "manifest": "basket_generalization_original60.json",
+    "evidence": "data/eval/a20gen_1117",
+    "models": {
+      "GR00TBasket/basket_trimv2_step2000": {
+        "completed": 60,
+        "successes": 22
+      },
+      "PsiZero/basket_trimv2_step2000": {
+        "completed": 60,
+        "successes": 33
+      }
+    },
+    "counts": {
+      "A": 20,
+      "B": 20,
+      "D": 10,
+      "F": 10
+    },
+    "scope": "Original cohort only; not completion evidence for the B10+C10 revision or ACT/FM-DiT/FastWAM."
+  },
+  "validation_limits": [
+    "Completion audit covers paired starts, finite consecutive states, full videos, scene ownership and final support scoring. It is not an all-frame collision-free or full-stride certification."
+  ]
+}

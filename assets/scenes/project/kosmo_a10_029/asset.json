@@ -1,0 +1,94 @@
+{
+  "id": "scene:project:kosmo_a10_029",
+  "type": "scene",
+  "source": "humanoid-benchmark/kosmo_assets environments/21_029_reception_and_service_area@dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "status": "a10_cross_scene_kosmo",
+  "files": {
+    "visual_usd": "assets/scenes/project/kosmo_a10_029/visual.usda",
+    "collision_usd": "assets/scenes/project/kosmo_a10_029/collision.usda"
+  },
+  "coordinate_policy": "Kosmo Z-up capture frame, floor under the lane levelled onto z=0 (capture_to_scene)",
+  "collision_floor": {
+    "bounds_xy_m": [
+      -7.43,
+      -5.2,
+      3.97,
+      10.0
+    ],
+    "top_z_source_units": 0.0,
+    "friction": 0.7,
+    "restitution": 0.0
+  },
+  "source_revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "capture_to_z_up": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.220446049250313e-16,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      2.220446049250313e-16,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "floor_z_capture": -1.3056311290224238,
+  "capture_to_scene": [
+    [
+      0.9999824804088715,
+      3.085251852797657e-05,
+      -0.005919284031275387,
+      0.0
+    ],
+    [
+      3.085251852797657e-05,
+      0.9999456678016889,
+      0.010424034380048746,
+      0.0
+    ],
+    [
+      0.005919284031275387,
+      -0.010424034380048746,
+      0.9999281482105604,
+      0.0
+    ],
+    [
+      0.00739740442165937,
+      -0.01302704813742328,
+      1.2311784777104167,
+      1.0
+    ]
+  ],
+  "floor_fit": {
+    "z_ax_by_c": [
+      0.005919709372987293,
+      -0.010424783419392819,
+      -1.2312669464437935
+    ],
+    "tilt_deg": 0.6868454489409397,
+    "lane_floor_splats": 73789,
+    "residual_quantiles_m": [
+      -0.005190940264333492,
+      -0.00033811255575022514,
+      0.010503334916182326
+    ]
+  },
+  "splat_chunks": 51,
+  "limitations": [
+    "Static boxes from splat centres; overhangs are solid; evaluation only."
+  ]
+}

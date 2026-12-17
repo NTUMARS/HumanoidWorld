@@ -1,0 +1,42 @@
+{
+  "id": "object:project:ceramic_tumbler_001_s085",
+  "type": "object",
+  "source": "Project-authored procedural household prop",
+  "status": "derived_evaluation_variant",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_tumbler_001_s085/tumbler.usda"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "physics": {
+    "mass_kg": 0.0663255,
+    "nominal_outer_size_m": [
+      0.057353421220000006,
+      0.057353421220000006,
+      0.07886095421999999
+    ],
+    "uniform_linear_scale_from_original": 0.8434326653,
+    "volume_ratio_from_original": 0.6,
+    "primitive_colliders": 13,
+    "collision_mesh_triangles": 0
+  },
+  "runtime": {
+    "compiler": "home_v1",
+    "standalone_usd": true
+  },
+  "limitations": [
+    "The 60%-volume geometry and mass have not been revalidated in a Newton drop/contact trial",
+    "Imported into Newton by the home compiler; no registered grasp-success evaluator",
+    "No actual G1 grasp validation"
+  ],
+  "provenance": {
+    "source": "object:project:ceramic_tumbler_001",
+    "source_sha256": "28c30d30f58b2f3e41269682ca9200a616c801c4e5dc2dc7e153fa7c8b3cbc89",
+    "scale": 0.85,
+    "mass_power": 3,
+    "inertia_power": 5,
+    "placement_anchor": "bottom center"
+  }
+}

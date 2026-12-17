@@ -1,0 +1,174 @@
+{
+  "authoring": {
+    "source": "JoeyYuzy/humanoidBench@c4e852846f7e634ab7b574cff054ac4bf63b5a0a kosmo_v1/home_1/usd/interactive_metal_handle_v8.usdc (pbr_metal_v8)",
+    "floor_slab_bounds_xy_m": [
+      -7.2,
+      -10.6,
+      4.2,
+      4.6
+    ],
+    "obstacles": {
+      "res_m": 0.05,
+      "min_z_m": 0.06,
+      "max_z_m": 1.8,
+      "min_opacity": 0.5,
+      "min_hits": 6,
+      "tolerance_m": 0.0,
+      "tall_m": 1.5,
+      "quantum_m": 0.02,
+      "grid_source": "JoeyYuzy/humanoidBench@33e5dd87b0 kosmo_v1/home_1/usd/environment_collision_v9_grid.npz",
+      "grid_min_voxels": 1,
+      "table_margin_m": 0.1,
+      "note": "2.5D boxes on a 5 cm grid: the room from Kosmo V9 whole-home static collision voxels (2.5 cm, the scan surfels voxelised and filtered by Joey; the door sweep and the dynamic seats already cleared) unioned with the ten seats from their opaque splat centres (the seats are static display here); gs_scan_collision.height_grid/merge_boxes. Until 2026-11-08 the room came from opaque splat centres too, whose 3x3 opening dropped one-cell walls (V9 has 50 % more occupied cells in 0.3-1.5 m, mostly walls). max_z 1.8 m (2.2 until 2026-11-08): the door header at about 2.2 m became a floor-standing box 20 cm into the bathroom doorway; nothing above 1.8 m meets the 1.32 m robot"
+    },
+    "door_clearance": {
+      "radius_m": 0.74,
+      "angle_deg": [
+        -100.0,
+        3.0
+      ],
+      "jamb_margin_m": 0.03
+    },
+    "vanity": {
+      "origin_xy_m": [
+        -4.45,
+        -1.45
+      ],
+      "u": [
+        0.9703,
+        -0.242
+      ],
+      "n": [
+        -0.242,
+        -0.9703
+      ],
+      "u_range_m": [
+        -1.04,
+        0.05
+      ],
+      "n_range_m": [
+        0.18,
+        0.57
+      ],
+      "top_probe_u_m": [
+        -1.0,
+        -0.72
+      ],
+      "top_probe_n_m": [
+        0.22,
+        0.52
+      ]
+    },
+    "frame_repair": {
+      "face_x_m": 0.668,
+      "y_range_m": [
+        -0.2,
+        0.02
+      ],
+      "z_range_m": [
+        0.0,
+        2.24
+      ],
+      "spacing_m": 0.006,
+      "scale_m": [
+        0.0045,
+        0.0045,
+        0.0007
+      ],
+      "opacity": 0.84,
+      "colour_probe": {
+        "x_m": [
+          0.66,
+          0.72
+        ],
+        "y_m": [
+          0.02,
+          0.08
+        ],
+        "z_m": [
+          0.3,
+          2.0
+        ]
+      }
+    },
+    "dining_table": {
+      "corners_xy_m": [
+        [
+          0.088,
+          1.43
+        ],
+        [
+          0.88,
+          1.218
+        ],
+        [
+          1.172,
+          2.31
+        ],
+        [
+          0.38,
+          2.522
+        ]
+      ],
+      "top_z_m": 0.743
+    }
+  },
+  "door_position_m": [
+    -4.2253675675779885,
+    -0.8462080748929749,
+    0.015
+  ],
+  "door_yaw_deg": -104.00434610699425,
+  "background": {
+    "file": "assets/bundles/user/kosmo_home_crossroom_001/background.usdc",
+    "splats": {
+      "/kosmo_home_crossroom_001/Static/Gaussians": 7012661,
+      "/kosmo_home_crossroom_001/FloorRepair/Gaussians": 334750,
+      "/kosmo_home_crossroom_001/LocalSurfaceRepair/Gaussians": 75570,
+      "/kosmo_home_crossroom_001/Seats/Chair_dining_south_left/Scan/Gaussians": 30228,
+      "/kosmo_home_crossroom_001/Seats/Chair_dining_north_left/Scan/Gaussians": 27043,
+      "/kosmo_home_crossroom_001/Seats/Chair_dining_south_right/Scan/Gaussians": 16923,
+      "/kosmo_home_crossroom_001/Seats/Chair_dining_north_right/Scan/Gaussians": 24439,
+      "/kosmo_home_crossroom_001/Seats/Chair_bedroom_striped_chair/Scan/Gaussians": 73064,
+      "/kosmo_home_crossroom_001/Seats/Chair_bedroom_plain_chair/Scan/Gaussians": 13716,
+      "/kosmo_home_crossroom_001/Seats/Chair_living_north_armchair/Scan/Gaussians": 33129,
+      "/kosmo_home_crossroom_001/Seats/Chair_living_south_armchair/Scan/Gaussians": 43885,
+      "/kosmo_home_crossroom_001/Seats/Chair_study_round_chair/Scan/Gaussians": 37384,
+      "/kosmo_home_crossroom_001/Seats/Chair_bedroom_wood_stool/Scan/Gaussians": 12658,
+      "/kosmo_home_crossroom_001/DoorFrameRepair/Gaussians": 13801
+    },
+    "total": 7749251
+  },
+  "door": {
+    "leaf_collision_min": [
+      0.00999999977648258,
+      -0.02500000037252947,
+      0.019999999552965164
+    ],
+    "leaf_collision_max": [
+      0.6549999713897705,
+      0.025000000372528607,
+      2.2179999351501465
+    ],
+    "leaf_mass_kg": 22.0,
+    "handle_capsules": 5
+  },
+  "collision": {
+    "obstacle_boxes": 10867,
+    "room_grid_sha256": "73e4cc9afd0a5b0841406cba16f0cc9797fdce270cbbfa3c789f207940754803",
+    "room_grid_voxels_in_band": 2655008,
+    "room_cells": 32022,
+    "seat_cells": 931,
+    "seat_only_cells": 871,
+    "vanity_top_z_m": 0.8471,
+    "vanity_top_probe_points": 1826,
+    "vanity_centre_xy_m": [
+      -5.021,
+      -1.6941
+    ],
+    "table_centre_xy_m": [
+      0.63,
+      1.87
+    ]
+  }
+}

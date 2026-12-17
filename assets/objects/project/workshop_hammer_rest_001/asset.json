@@ -1,0 +1,41 @@
+{
+  "id": "object:project:workshop_hammer_rest_001",
+  "type": "object",
+  "source": "Project-authored pine block under the hammer butt (hammer-and-nail task)",
+  "status": "built_fixed_prop",
+  "files": {
+    "newton_usd": "assets/objects/project/workshop_hammer_rest_001/hammer_rest.usda",
+    "builder": "assets/objects/project/workshop_claw_hammer_001/build_usd.py"
+  },
+  "units": "SI, metres, kilograms",
+  "geometry": {
+    "size_m": [
+      0.04,
+      0.05,
+      0.047
+    ],
+    "origin": "bottom centre"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.08,
+    "friction": "grip 1.0 / steel 0.5 / pine 0.8",
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "condim": 4,
+    "priority": 1,
+    "note": "contact model of the pour-water pitcher and the glaze bottle"
+  },
+  "limitations": [
+    "Used as a fixed prop; its top supports the hammer handle 47 mm above the tabletop, between the head and the grip."
+  ]
+}

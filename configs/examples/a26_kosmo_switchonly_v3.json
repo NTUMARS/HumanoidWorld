@@ -1,0 +1,1120 @@
+{
+  "schema": "a26_switchonly_layouts_v3",
+  "repo_id": "humanoid-benchmark/kosmo_assets",
+  "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "training_switch": "articulated:project:a26_wall_switch_reference_v3",
+  "scenes": {
+    "a26_kosmo_e00_switchonly_v3": {
+      "environment": "01_EAI_single_room_apartment",
+      "source_scene": "environments/01_EAI_single_room_apartment/scene.usdc",
+      "theta_deg": 155.81733597746467,
+      "target_origin_m": [
+        -0.5946109252943188,
+        -0.8579508749212721,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          -0.5851859147621781,
+          -0.8937303250100115,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          -0.2547300159931183,
+          0.9670121669769287,
+          0.0
+        ],
+        "tangent": [
+          0.9670121669769287,
+          0.2547300159931183,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -5.182440280914307,
+          0.8420947194099426
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/00.npz",
+        "support_sha256": "8ae154c1a53b3d9a364935417fc94c65b38a6d0e38db1dcda5275a0eda6180bb",
+        "support_samples": 16696
+      },
+      "geometry_preflight": {
+        "theta_deg": 155.81733597746467,
+        "target_origin_m": [
+          -0.5946109252943188,
+          -0.8579508749212721,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            -0.5851859147621781,
+            -0.8937303250100115,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            -0.2547300159931183,
+            0.9670121669769287,
+            0.0
+          ],
+          "tangent": [
+            0.9670121669769287,
+            0.2547300159931183,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -5.182440280914307,
+            0.8420947194099426
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/00.npz",
+          "support_sha256": "8ae154c1a53b3d9a364935417fc94c65b38a6d0e38db1dcda5275a0eda6180bb",
+          "support_samples": 16696
+        },
+        "clearance_m": 0.35224461195281015,
+        "floor_sample_distance_m": 0.022283005469525937,
+        "wall_support_error_m": 0.011101179962135298,
+        "score": 0.35001631140585754,
+        "robot_xy_m": [
+          [
+            -0.917138165114443,
+            0.44311192809113376
+          ],
+          [
+            -0.8979953637273195,
+            0.6285196633579495
+          ],
+          [
+            -0.6941204084627524,
+            0.37458852954571076
+          ],
+          [
+            -0.7521260392627772,
+            0.28602322535462266
+          ],
+          [
+            -0.7573699788937481,
+            0.3792099289513391
+          ]
+        ],
+        "dock_xy_m": [
+          -0.6186709751103894,
+          -0.2955265564544687
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 9,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/placement_proposals/00_09",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.5405709285918872
+    },
+    "a26_kosmo_e01_switchonly_v3": {
+      "environment": "02_Kosmo_multi_room_residence",
+      "source_scene": "environments/02_Kosmo_multi_room_residence/scene.usdc",
+      "theta_deg": 39.34699071738111,
+      "target_origin_m": [
+        -0.9972132582811355,
+        0.049769343813807154,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          -1.0334428314713477,
+          0.057280540471822405,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          0.9791776537895203,
+          -0.20300531387329102,
+          0.0
+        ],
+        "tangent": [
+          0.20300531387329102,
+          0.9791776537895203,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -10.110227584838867,
+          3.7784180641174316
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/01.npz",
+        "support_sha256": "f1703a7dfc5871de28cb558b6b748931eb1860ee6428ee0bc4c2f6015a82752b",
+        "support_samples": 24418
+      },
+      "geometry_preflight": {
+        "theta_deg": 39.34699071738111,
+        "target_origin_m": [
+          -0.9972132582811355,
+          0.049769343813807154,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            -1.0334428314713477,
+            0.057280540471822405,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            0.9791776537895203,
+            -0.20300531387329102,
+            0.0
+          ],
+          "tangent": [
+            0.20300531387329102,
+            0.9791776537895203,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -10.110227584838867,
+            3.7784180641174316
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/01.npz",
+          "support_sha256": "f1703a7dfc5871de28cb558b6b748931eb1860ee6428ee0bc4c2f6015a82752b",
+          "support_samples": 24418
+        },
+        "clearance_m": 0.5823303184236546,
+        "floor_sample_distance_m": 0.015021383275218248,
+        "wall_support_error_m": 0.01653129660972035,
+        "score": 0.5808281800961328,
+        "robot_xy_m": [
+          [
+            0.31121439925959105,
+            -0.2414441565445628
+          ],
+          [
+            0.4686523401227509,
+            -0.34122276105717675
+          ],
+          [
+            0.15046791720441677,
+            -0.4105386403015832
+          ],
+          [
+            0.09704245489614172,
+            -0.31913740240998884
+          ],
+          [
+            0.18279735246594053,
+            -0.3559797445297405
+          ]
+        ],
+        "dock_xy_m": [
+          -0.4830261953963575,
+          -0.1793848932448287
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 0,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/layout_review/01",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.5316788355752713
+    },
+    "a26_kosmo_e02_switchonly_v3": {
+      "environment": "03_079_residential_interior",
+      "source_scene": "environments/03_079_residential_interior/scene.usdc",
+      "theta_deg": -44.72179897082163,
+      "target_origin_m": [
+        4.618106667127904,
+        -0.19385484164257605,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          4.62183389411166,
+          -0.15704305028219778,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          -0.1007358655333519,
+          -0.9949132204055786,
+          0.0
+        ],
+        "tangent": [
+          -0.9949132204055786,
+          0.1007358655333519,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -7.465561866760254,
+          6.072568416595459
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/02.npz",
+        "support_sha256": "920bdf8b9b96920e309456a4935aaa56f3b5df3796f7624843ffbb1984738266",
+        "support_samples": 8650
+      },
+      "geometry_preflight": {
+        "theta_deg": -44.72179897082163,
+        "target_origin_m": [
+          4.618106667127904,
+          -0.19385484164257605,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            4.62183389411166,
+            -0.15704305028219778,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            -0.1007358655333519,
+            -0.9949132204055786,
+            0.0
+          ],
+          "tangent": [
+            -0.9949132204055786,
+            0.1007358655333519,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -7.465561866760254,
+            6.072568416595459
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/02.npz",
+          "support_sha256": "920bdf8b9b96920e309456a4935aaa56f3b5df3796f7624843ffbb1984738266",
+          "support_samples": 8650
+        },
+        "clearance_m": 0.6110998881912668,
+        "floor_sample_distance_m": 0.02515243857427014,
+        "wall_support_error_m": 0.017709561854890667,
+        "score": 0.6085846443338399,
+        "robot_xy_m": [
+          [
+            4.463657659874134,
+            -1.5253704224627223
+          ],
+          [
+            4.380681951204769,
+            -1.6922761051476842
+          ],
+          [
+            4.278857759016673,
+            -1.3829577384305751
+          ],
+          [
+            4.364249010591731,
+            -1.3203733916223366
+          ],
+          [
+            4.336465324809091,
+            -1.4094762952473423
+          ]
+        ],
+        "dock_xy_m": [
+          4.443312357322703,
+          -0.7289688007762577
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 0,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/layout_review/02",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.4723116039028974
+    },
+    "a26_kosmo_e03_switchonly_v3": {
+      "environment": "04_085_residential_interior",
+      "source_scene": "environments/04_085_residential_interior/scene.usdc",
+      "theta_deg": -112.2328365958761,
+      "target_origin_m": [
+        -0.7272113650101062,
+        0.5572096894492802,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          -0.6917733079748984,
+          0.5678466160779294,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          -0.9577853083610535,
+          -0.2874844968318939,
+          0.0
+        ],
+        "tangent": [
+          -0.2874844968318939,
+          0.9577853083610535,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -5.603975296020508,
+          5.477756500244141
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/03.npz",
+        "support_sha256": "89112dfdd3d16ab08e437b3ee1267422edf6362d423d8bdd5a5f1a860a096aa4",
+        "support_samples": 48141
+      },
+      "geometry_preflight": {
+        "theta_deg": -112.2328365958761,
+        "target_origin_m": [
+          -0.7272113650101062,
+          0.5572096894492802,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            -0.6917733079748984,
+            0.5678466160779294,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            -0.9577853083610535,
+            -0.2874844968318939,
+            0.0
+          ],
+          "tangent": [
+            -0.2874844968318939,
+            0.9577853083610535,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -5.603975296020508,
+            5.477756500244141
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/03.npz",
+          "support_sha256": "89112dfdd3d16ab08e437b3ee1267422edf6362d423d8bdd5a5f1a860a096aa4",
+          "support_samples": 48141
+        },
+        "clearance_m": 0.6005812424462738,
+        "floor_sample_distance_m": 0.03223139901761451,
+        "wall_support_error_m": 0.009798821032696598,
+        "score": 0.5973581025445123,
+        "robot_xy_m": [
+          [
+            -2.016547081980919,
+            0.1906013879177315
+          ],
+          [
+            -2.2024987881946063,
+            0.20342472983530274
+          ],
+          [
+            -1.9556513902130532,
+            0.4158214817243915
+          ],
+          [
+            -1.8651637616129737,
+            0.36086281196881237
+          ],
+          [
+            -1.958118088942818,
+            0.35245129244308643
+          ]
+        ],
+        "dock_xy_m": [
+          -1.28849141501483,
+          0.514027453903922
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 0,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/layout_review/03",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.3978753394415668
+    },
+    "a26_kosmo_e04_switchonly_v3": {
+      "environment": "06_081_furnished_residential_interior",
+      "source_scene": "environments/06_081_furnished_residential_interior/scene.usdc",
+      "theta_deg": -71.90047701790544,
+      "target_origin_m": [
+        -1.8556225147275462,
+        -0.8455201524950606,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          -1.835492416861488,
+          -0.8144753582485063,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          -0.5440567135810852,
+          -0.8390485048294067,
+          0.0
+        ],
+        "tangent": [
+          -0.8390485048294067,
+          0.5440567135810852,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -1.56597101688385,
+          2.9399046897888184
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/04.npz",
+        "support_sha256": "f82647a61ffd22ef31d8dfdfb9c5bcd6d3cbd7eb651c9a4e6213690d1cf8ed0a",
+        "support_samples": 18977
+      },
+      "geometry_preflight": {
+        "theta_deg": -71.90047701790544,
+        "target_origin_m": [
+          -1.8556225147275462,
+          -0.8455201524950606,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            -1.835492416861488,
+            -0.8144753582485063,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            -0.5440567135810852,
+            -0.8390485048294067,
+            0.0
+          ],
+          "tangent": [
+            -0.8390485048294067,
+            0.5440567135810852,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -1.56597101688385,
+            2.9399046897888184
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/04.npz",
+          "support_sha256": "f82647a61ffd22ef31d8dfdfb9c5bcd6d3cbd7eb651c9a4e6213690d1cf8ed0a",
+          "support_samples": 18977
+        },
+        "clearance_m": 0.5883253627951586,
+        "floor_sample_distance_m": 0.02964142403538024,
+        "wall_support_error_m": 0.010569681990393391,
+        "score": 0.5853612203916205,
+        "robot_xy_m": [
+          [
+            -2.6012105102915295,
+            -1.9594711292796623
+          ],
+          [
+            -2.751261566390644,
+            -2.0700475992235745
+          ],
+          [
+            -2.7005565900862423,
+            -1.7483722605958385
+          ],
+          [
+            -2.5960072340195035,
+            -1.7317019739456643
+          ],
+          [
+            -2.661422481379128,
+            -1.7982760382872278
+          ]
+        ],
+        "dock_xy_m": [
+          -2.2555395075710436,
+          -1.241710004504188
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 0,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/layout_review/04",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 0.5520353243127452
+    },
+    "a26_kosmo_e05_switchonly_v3": {
+      "environment": "07_082_furnished_residential_interior",
+      "source_scene": "environments/07_082_furnished_residential_interior/scene.usdc",
+      "theta_deg": -49.23132059893571,
+      "target_origin_m": [
+        -3.931150509826864,
+        1.958841397165429,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          -3.924540503267224,
+          1.9952461744836683,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          -0.17864882946014404,
+          -0.9839128851890564,
+          0.0
+        ],
+        "tangent": [
+          -0.9839128851890564,
+          0.17864882946014404,
+          0.0
+        ],
+        "tangent_limits_m": [
+          0.31094062328338623,
+          4.573286533355713
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/05.npz",
+        "support_sha256": "8a72004c2c35601e55216244d9153854ac468dcfeaf81cae39c34b5b41590c64",
+        "support_samples": 13602
+      },
+      "geometry_preflight": {
+        "theta_deg": -49.23132059893571,
+        "target_origin_m": [
+          -3.931150509826864,
+          1.958841397165429,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            -3.924540503267224,
+            1.9952461744836683,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            -0.17864882946014404,
+            -0.9839128851890564,
+            0.0
+          ],
+          "tangent": [
+            -0.9839128851890564,
+            0.17864882946014404,
+            0.0
+          ],
+          "tangent_limits_m": [
+            0.31094062328338623,
+            4.573286533355713
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/05.npz",
+          "support_sha256": "8a72004c2c35601e55216244d9153854ac468dcfeaf81cae39c34b5b41590c64",
+          "support_samples": 13602
+        },
+        "clearance_m": 0.34062680679913354,
+        "floor_sample_distance_m": 0.04198554095396799,
+        "wall_support_error_m": 0.012597022709499903,
+        "score": 0.3364282527037367,
+        "robot_xy_m": [
+          [
+            -4.189811487527728,
+            0.6435913310474608
+          ],
+          [
+            -4.285653247011836,
+            0.4837262870862906
+          ],
+          [
+            -4.362842135909786,
+            0.800092994459235
+          ],
+          [
+            -4.27279455199538,
+            0.8557697305538274
+          ],
+          [
+            -4.307497922261204,
+            0.7691271502467483
+          ]
+        ],
+        "dock_xy_m": [
+          -4.147476915507419,
+          1.4391271620271833
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 24,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/placement_proposals/05_24",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.4918681824476974
+    },
+    "a26_kosmo_e06_switchonly_v3": {
+      "environment": "08_086_furnished_residential_interior",
+      "source_scene": "environments/08_086_furnished_residential_interior/scene.usdc",
+      "theta_deg": 55.22096940879562,
+      "target_origin_m": [
+        1.9669124988891746,
+        2.2912584356341625,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          1.930010037688222,
+          2.288573597495642,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          0.997363805770874,
+          0.07256319373846054,
+          0.0
+        ],
+        "tangent": [
+          -0.07256319373846054,
+          0.997363805770874,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -0.4617689549922943,
+          2.9452757835388184
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/06.npz",
+        "support_sha256": "8f823e3c07f003cd0ca2db2d770fff4795c7d45b5ecff362faa646ba378317d5",
+        "support_samples": 10376
+      },
+      "geometry_preflight": {
+        "theta_deg": 55.22096940879562,
+        "target_origin_m": [
+          1.9669124988891746,
+          2.2912584356341625,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            1.930010037688222,
+            2.288573597495642,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            0.997363805770874,
+            0.07256319373846054,
+            0.0
+          ],
+          "tangent": [
+            -0.07256319373846054,
+            0.997363805770874,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -0.4617689549922943,
+            2.9452757835388184
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/06.npz",
+          "support_sha256": "8f823e3c07f003cd0ca2db2d770fff4795c7d45b5ecff362faa646ba378317d5",
+          "support_samples": 10376
+        },
+        "clearance_m": 0.5849076187621333,
+        "floor_sample_distance_m": 0.030685033503903215,
+        "wall_support_error_m": 0.016340885980326587,
+        "score": 0.5818391154117429,
+        "robot_xy_m": [
+          [
+            3.3050975113055623,
+            2.369034462484598
+          ],
+          [
+            3.483823339851498,
+            2.316123656855831
+          ],
+          [
+            3.196732125359852,
+            2.1624205252513975
+          ],
+          [
+            3.120343722625109,
+            2.235723173488712
+          ],
+          [
+            3.212905617435486,
+            2.223741676954959
+          ]
+        ],
+        "dock_xy_m": [
+          2.524170181400567,
+          2.2114845346261727
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 6,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/placement_proposals/06_06",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.3452595604473259
+    },
+    "a26_kosmo_e07_switchonly_v3": {
+      "environment": "09_087_residential_interior",
+      "source_scene": "environments/09_087_residential_interior/scene.usdc",
+      "theta_deg": -47.89948698656992,
+      "target_origin_m": [
+        -2.046615696328331,
+        1.0069861104959514,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          -2.0408536235826205,
+          1.0435346877450016,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          -0.1557316929101944,
+          -0.9877994060516357,
+          0.0
+        ],
+        "tangent": [
+          -0.9877994060516357,
+          0.1557316929101944,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -0.41597580909729004,
+          7.351555824279785
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/07.npz",
+        "support_sha256": "a9abd0b02fed12126c228472efd6cbba74d30f16c92fc8ceef8984f242dec5ea",
+        "support_samples": 14942
+      },
+      "geometry_preflight": {
+        "theta_deg": -47.89948698656992,
+        "target_origin_m": [
+          -2.046615696328331,
+          1.0069861104959514,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            -2.0408536235826205,
+            1.0435346877450016,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            -0.1557316929101944,
+            -0.9877994060516357,
+            0.0
+          ],
+          "tangent": [
+            -0.9877994060516357,
+            0.1557316929101944,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -0.41597580909729004,
+            7.351555824279785
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/07.npz",
+          "support_sha256": "a9abd0b02fed12126c228472efd6cbba74d30f16c92fc8ceef8984f242dec5ea",
+          "support_samples": 14942
+        },
+        "clearance_m": 0.5912540264227958,
+        "floor_sample_distance_m": 0.037704253084304085,
+        "wall_support_error_m": 0.014826691329433322,
+        "score": 0.5874836011143654,
+        "robot_xy_m": [
+          [
+            -2.274636717781668,
+            -0.3139206430577819
+          ],
+          [
+            -2.36673687621834,
+            -0.47597012919598725
+          ],
+          [
+            -2.4512581569618694,
+            -0.1614829733298504
+          ],
+          [
+            -2.3625289820059314,
+            -0.10372832137342991
+          ],
+          [
+            -2.395209161993767,
+            -0.19115409827039653
+          ]
+        ],
+        "dock_xy_m": [
+          -2.250804053421804,
+          0.4823842473392632
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 0,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/layout_review/07",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.4927698445094009
+    },
+    "a26_kosmo_e08_switchonly_v3": {
+      "environment": "12_003_open_plan_office",
+      "source_scene": "environments/12_003_open_plan_office/scene.usdc",
+      "theta_deg": -103.69838821793451,
+      "target_origin_m": [
+        -3.0732707148110165,
+        -3.678971991041905,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          -3.039803634366919,
+          -3.663193699071414,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          -0.9045156836509705,
+          -0.4264402985572815,
+          0.0
+        ],
+        "tangent": [
+          -0.4264402985572815,
+          0.9045156836509705,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -3.72591233253479,
+          7.59448766708374
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/08.npz",
+        "support_sha256": "24fa8540f8d931ffd0ef4b85f1626d5b3aceb251bcb2e2c333e158f5d2eed6f6",
+        "support_samples": 6410
+      },
+      "geometry_preflight": {
+        "theta_deg": -103.69838821793451,
+        "target_origin_m": [
+          -3.0732707148110165,
+          -3.678971991041905,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            -3.039803634366919,
+            -3.663193699071414,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            -0.9045156836509705,
+            -0.4264402985572815,
+            0.0
+          ],
+          "tangent": [
+            -0.4264402985572815,
+            0.9045156836509705,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -3.72591233253479,
+            7.59448766708374
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/08.npz",
+          "support_sha256": "24fa8540f8d931ffd0ef4b85f1626d5b3aceb251bcb2e2c333e158f5d2eed6f6",
+          "support_samples": 6410
+        },
+        "clearance_m": 0.5949273765851303,
+        "floor_sample_distance_m": 0.048868903069323164,
+        "wall_support_error_m": 0.017878558532275147,
+        "score": 0.5900404862781979,
+        "robot_xy_m": [
+          [
+            -4.293923235240378,
+            -4.232863372251194
+          ],
+          [
+            -4.479718899465553,
+            -4.247778005898802
+          ],
+          [
+            -4.267125419507402,
+            -4.001100016644426
+          ],
+          [
+            -4.1694836896545,
+            -4.0420213912828915
+          ],
+          [
+            -4.260160413322695,
+            -4.064134564164171
+          ]
+        ],
+        "dock_xy_m": [
+          -3.621927190306317,
+          -3.804972276347436
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 1,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/placement_proposals/08_01",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.16862279213267
+    },
+    "a26_kosmo_e09_switchonly_v3": {
+      "environment": "10_080_residential_interior",
+      "source_scene": "environments/10_080_residential_interior/scene.usdc",
+      "theta_deg": -34.118225346620655,
+      "target_origin_m": [
+        0.15874764861200674,
+        0.7758437745183073,
+        0.0
+      ],
+      "wall": {
+        "point_m": [
+          0.15563739396293386,
+          0.8127128161399924,
+          1.3025678041128614
+        ],
+        "normal_into_room": [
+          0.08406093716621399,
+          -0.9964606165885925,
+          0.0
+        ],
+        "tangent": [
+          0.9964606165885925,
+          0.08406093716621399,
+          0.0
+        ],
+        "tangent_limits_m": [
+          -7.5741801261901855,
+          1.5063128471374512
+        ],
+        "height_m": [
+          0.12,
+          2.5
+        ],
+        "support_file": "evaluation/a26/switchonly_wall_support_v3/09.npz",
+        "support_sha256": "2c258bb35daaf66cb9437e4a7bba18a6bb425d3253ff59c32599782af327aa23",
+        "support_samples": 10318
+      },
+      "geometry_preflight": {
+        "theta_deg": -34.118225346620655,
+        "target_origin_m": [
+          0.15874764861200674,
+          0.7758437745183073,
+          0.0
+        ],
+        "wall": {
+          "point_m": [
+            0.15563739396293386,
+            0.8127128161399924,
+            1.3025678041128614
+          ],
+          "normal_into_room": [
+            0.08406093716621399,
+            -0.9964606165885925,
+            0.0
+          ],
+          "tangent": [
+            0.9964606165885925,
+            0.08406093716621399,
+            0.0
+          ],
+          "tangent_limits_m": [
+            -7.5741801261901855,
+            1.5063128471374512
+          ],
+          "height_m": [
+            0.12,
+            2.5
+          ],
+          "support_file": "evaluation/a26/switchonly_wall_support_v3/09.npz",
+          "support_sha256": "2c258bb35daaf66cb9437e4a7bba18a6bb425d3253ff59c32599782af327aa23",
+          "support_samples": 10318
+        },
+        "clearance_m": 0.6122054216209873,
+        "floor_sample_distance_m": 0.026042305806933144,
+        "wall_support_error_m": 0.010270149083021965,
+        "score": 0.609601191040294,
+        "robot_xy_m": [
+          [
+            0.2519517524966149,
+            -0.5613552506187716
+          ],
+          [
+            0.2011057056991196,
+            -0.7406794114749802
+          ],
+          [
+            0.04410178160838449,
+            -0.4553799443822266
+          ],
+          [
+            0.11651856943615033,
+            -0.3781512246487164
+          ],
+          [
+            0.10560538345452192,
+            -0.47084514571048786
+          ]
+        ],
+        "dock_xy_m": [
+          0.08540589012034382,
+          0.2177031233726031
+        ],
+        "semantic_review": {
+          "status": "wall_surface_visually_reviewed",
+          "candidate_rank": 0,
+          "evidence": "debug/tasks/a26_turn_on_light/generalization/switchonly_v3/replacement10_previews/09_00",
+          "scope": "Agent review of source-preserving renders, not owner approval"
+        }
+      },
+      "floor_offset_m": 1.3743805426713624
+    }
+  },
+  "placement": "Only trained switch transferred; each robot/switch relative pose is paired with plain. Source asset bytes unchanged.",
+  "source_files_read_only": true
+}

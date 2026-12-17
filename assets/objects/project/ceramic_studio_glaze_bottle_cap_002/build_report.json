@@ -1,0 +1,76 @@
+{
+  "builder": "assets/objects/project/ceramic_studio_glaze_bottle_001/build_usd.py",
+  "cap": {
+    "output": {
+      "path": "assets/objects/project/ceramic_studio_glaze_bottle_cap_002/glaze_bottle_cap.usda",
+      "sha256": "8d57f95fe62aa79573cf594e00fdef7525da911e85e6bcda611a0003d6ef21cf",
+      "size_bytes": 327652
+    },
+    "colliders": [
+      {
+        "path": "/GlazeBottleCap/collision/cap",
+        "vertices": 48,
+        "triangles": 92,
+        "bounds_m": [
+          [
+            -0.03026,
+            -0.03026,
+            0.0005
+          ],
+          [
+            0.03026,
+            0.03026,
+            0.02
+          ]
+        ]
+      }
+    ],
+    "mass_kg": 0.015,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.012
+    ],
+    "diagonal_inertia_kg_m2": [
+      8.75e-06,
+      8.75e-06,
+      1.35e-05
+    ],
+    "frame": "origin at the skirt bottom centre, +Z up the cap axis"
+  },
+  "geometry": {
+    "radius_m": 0.03,
+    "height_m": 0.02,
+    "ribs": 60,
+    "visual_shell": {
+      "wall_m": 0.0012,
+      "top_plate_m": 0.0025,
+      "liner_m": 0.002,
+      "inner_radius_m": 0.0288,
+      "thread_crest_radius_m": 0.027800000000000002
+    },
+    "seated_origin_height_m": 0.1585,
+    "top_height_seated_m": 0.1785
+  },
+  "seated_origin_height_by_bottle_m": {
+    "object:project:ceramic_studio_glaze_bottle_003": 0.1585
+  },
+  "colours": {
+    "look": "sage",
+    "cap": [
+      0.0232,
+      0.0232,
+      0.0212
+    ],
+    "tick": [
+      0.6867,
+      0.6445,
+      0.552
+    ],
+    "roughness": {
+      "body": 0.45,
+      "label": 0.8,
+      "cap": 0.6
+    }
+  }
+}

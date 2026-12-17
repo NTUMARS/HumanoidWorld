@@ -1,0 +1,71 @@
+#usda 1.0
+(
+    defaultPrim = "Trolley"
+    subLayers = [
+        @cart_dark_colours.usdc@
+    ]
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """b3 cart: the Trolley v3.8 package, referenced unchanged, with caster resistance for the EAI lab carpet.
+
+the real cart (about 5.23 kg, the package estimate is about right) needs about 10 N to push off and
+has some damping; the earlier estimate (about 4 N in all) let the robot's arm or body shove it 8-37 cm in the b6
+policy rollouts. Roll joints: Coulomb friction 0.0725 N m per wheel = 10 N x 0.029 m tyre radius / 4 wheels, plus
+viscous damping 2e-3 N m s/rad (about +0.7 N per wheel at 0.3 m/s). Swivel joints: friction 0.02 N m, damping
+2e-3 N m s/rad. Earlier (2026-10-20 estimate for small hard casters on low-pile carpet): roll 0.03 N m (rolling
+resistance coefficient 0.08 x 12.9 N per wheel), damping 8.4e-4; swivel 0.01 N m. Package values: roll 1.5e-4 N m,
+swivel 4e-4 N m, damping about 0. The Newton damping attribute is per degree (N m s/deg).
+
+Appearance: the real cart is black; the scan's trays rendered light grey (baked reflections).
+cart_dark_colours.usdc (darken_scan.py, factor 0.30 on the linear colour of the Frame splats, matched to the real
+head-camera frames) is sublayered over the package's colours; regenerate it with darken_scan.py."""
+)
+
+def Xform "Trolley" (
+    prepend references = @../../../bundles/user/eai_three_tier_cart_001/Trolley_Newton_SolidTrays_v3_8/Trolley.usda@
+)
+{
+    over "Joints"
+    {
+        over "Roll_1"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.0725
+        }
+        over "Swivel_1"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.02
+        }
+        over "Roll_2"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.0725
+        }
+        over "Swivel_2"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.02
+        }
+        over "Roll_3"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.0725
+        }
+        over "Swivel_3"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.02
+        }
+        over "Roll_4"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.0725
+        }
+        over "Swivel_4"
+        {
+            float newton:damping = 3.49066e-05
+            float newton:friction = 0.02
+        }
+    }
+}

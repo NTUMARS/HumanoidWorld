@@ -1,0 +1,54 @@
+{
+  "id": "object:project:mini_plush_lion_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry and procedural bitmap textures",
+  "appearance_reference_url": "https://www.ikea.com/us/en/p/djungelskog-soft-toy-mini-lion-60606100/",
+  "appearance_reference_id": "IKEA DJUNGELSKOG 606.061.00",
+  "appearance_reference_note": "The listed 5 inch length and polyester fabric informed the palm-sized design; this is an original upright stylization, not a replica or imported IKEA mesh.",
+  "source_revision": "mini_plush_lion_001_v1_20260930",
+  "status": "blender_rendered_usd_and_mujoco_load_checked_grasp_unverified",
+  "files": {
+    "usd": "assets/objects/project/mini_plush_lion_001/mini_plush_lion_001.usdc",
+    "newton_usd": "assets/objects/project/mini_plush_lion_001/mini_plush_lion_001.usdc",
+    "glb": "assets/objects/project/mini_plush_lion_001/mini_plush_lion_001.glb",
+    "mjcf": "assets/objects/project/mini_plush_lion_001/physics/mini_plush_lion_001.xml",
+    "obj": "assets/objects/project/mini_plush_lion_001/mini_plush_lion_001.obj",
+    "texture_gold": "assets/objects/project/mini_plush_lion_001/textures/gold_plush.png",
+    "texture_mane": "assets/objects/project/mini_plush_lion_001/textures/russet_mane.png",
+    "texture_cream": "assets/objects/project/mini_plush_lion_001/textures/cream_fabric.png",
+    "usd_environment_texture": "assets/objects/project/mini_plush_lion_001/textures/color_121212.hdr",
+    "authoring": "assets/objects/project/mini_plush_lion_001/mini_plush_lion_001.blend",
+    "builder": "assets/objects/project/mini_plush_lion_001/build_blender.py",
+    "physics_author": "assets/objects/project/mini_plush_lion_001/author_physics.py",
+    "grasp_hints": "assets/objects/project/mini_plush_lion_001/grasp_hints.json",
+    "preview": "assets/objects/project/mini_plush_lion_001/preview.png",
+    "readme": "assets/objects/project/mini_plush_lion_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero",
+    "front_axis": "-Y",
+    "glb_up_axis": "Y"
+  },
+  "physics": {
+    "mass_kg": 0.03,
+    "nominal_outer_size_m": [0.084, 0.089, 0.132],
+    "torso_grasp_width_m": 0.054,
+    "torso_grasp_depth_m": 0.046,
+    "collision": "rigid capsule torso, sphere head, two sphere feet",
+    "material": "polyester plush visual; rigid contact proxy",
+    "mass_and_friction_status": "engineering estimates, uncalibrated"
+  },
+  "runtime": {
+    "compiler": "home_v1_rigid_usd",
+    "standalone_mjcf": true,
+    "standalone_usd_visual": true
+  },
+  "limitations": [
+    "Visual texture suggests fabric but has no fiber geometry or deformable response",
+    "Rigid collision omits ears, arms, tail, muzzle, and mane tufts",
+    "MuJoCo OBJ visual uses a flat color; detailed fabric textures are in USD and GLB",
+    "No robot grasp, contact calibration, or scene/task integration verified"
+  ]
+}

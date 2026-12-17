@@ -1,0 +1,42 @@
+{
+  "name": "RiceRoll Blender Unified Baked",
+  "dimensions_m": [
+    0.0604,
+    0.0571,
+    0.1031
+  ],
+  "axis": "X width, Y depth, Z length; bottom-center origin; glTF uses standard Y-up conversion",
+  "uv": "U=parametric circumferential angle a/(2*pi)+0.5, V=localZ/0.1031. Preserve exported loop UV; standard Blender V up.",
+  "normal_convention": "OpenGL tangent-space +Y",
+  "textures": {
+    "basecolor": "textures/basecolor.png",
+    "normal": "textures/normal.png",
+    "roughness": "textures/roughness.png",
+    "coat_normal": "textures/coat_normal.png",
+    "coat_roughness": "textures/coat_roughness.png"
+  },
+  "shader": {
+    "base_ior": 1.46,
+    "metallic": 0,
+    "normal_strength": 1.0,
+    "base_roughness": 0.47,
+    "coat_weight": 1.0,
+    "coat_ior": 1.46,
+    "coat_roughness": 0.125,
+    "coat_normal_strength": 1.0
+  },
+  "triangles": 14080,
+  "vertices": 7042,
+  "objects": 1,
+  "source": "Built and UV mapped in Blender. Procedural rice/date maps and film crease height baked to PNG; no lighting baked into basecolor. CC0 TextureCan crumpled normal incorporated in coat normal.",
+  "newton_material": {
+    "base_ior": 1.46,
+    "metallic": 0,
+    "normal_strength": 1.0,
+    "base_roughness": 0.47,
+    "coat_weight": 1.0,
+    "coat_ior": 1.46,
+    "coat_roughness": 0.125,
+    "coat_normal_strength": 1.0
+  }
+}

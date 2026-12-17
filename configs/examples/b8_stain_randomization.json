@@ -1,0 +1,12 @@
+{
+  "purpose": "Seeded appearance-only B8 stain variants; no robot/object sampling or trajectory adaptation",
+  "base_effects": "configs/examples/b8_virtual_wipe_effects.json",
+  "scene_profile": "configs/examples/b8_randomization_regions.json",
+  "center_offsets_table_xy_m": [[-0.04, 0.04], [-0.02, 0.02]],
+  "pattern_type": "irregular_smear",
+  "width_m": [0.06, 0.12],
+  "height_m": [0.025, 0.05],
+  "yaw_deg": [-25.0, 25.0],
+  "blob_count": [3, 6],
+  "preview_seeds": [0, 1, 2, 3]
+}

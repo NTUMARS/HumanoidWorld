@@ -1,0 +1,54 @@
+schema_version: 2
+id: a26_turn_on_light
+instruction: Walk from near the refrigerator to its adjacent wall switch, press the
+  single wall rocker to turn the room lights on, withdraw and stand stably without
+  touching the refrigerator or wall.
+scene: a26_room008
+physics_profile: a26_room008_collection
+layout:
+  robot_start:
+    position_xy_m:
+    - -4.042098344911209
+    - -0.4394303121686454
+    yaw_deg: 128.9402526102421
+  fixed_object_initial_joint_deg:
+    wall_switch:
+      rocker_hinge: 4.0
+randomization:
+  # Continuous uniform offsets in world XY; the wall fixture stays fixed/OFF.
+  L3:
+    robot:
+      xy_m: [0.05, 0.05]
+      yaw_deg: 5.0
+expert:
+  status: development_prototype_not_qualified
+  switch_normal_outward:
+  - 0.628509650028536
+  - -0.7778017869746812
+  - 0.0
+  press_point_world_m:
+  - -4.7305024331797405
+  - 0.6034207084738874
+  - 1.3185678041128615
+  dock_xy_m:
+  - -4.482055099931184
+  - 0.10503093871363138
+  facing_yaw_deg: 128.9402526102421
+  speed_mps: 0.3
+  # Keep the complete hand in the head view while the index preshapes.
+  walk_right_shoulder_pitch_rad: -0.15
+  finger_elevation_rad: 0.6
+  elbow_flexion_rad: 0.6
+  shoulder_lead_rad: 0.0
+  # Keep the withdrawing hand wholly visible in randomized docking stances.
+  withdraw_clearance_m: 0.08
+success:
+  on_angle_rad: -0.06
+  radius_m: 0.045
+  yaw_tol_deg: 6.0
+episode:
+  max_duration_s: 40.0
+qa:
+  movable_objects:
+  - wall_switch
+  min_pelvis_z_m: 0.6

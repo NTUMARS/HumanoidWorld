@@ -1,0 +1,510 @@
+{
+  "output": {
+    "path": "assets/objects/project/ceramic_studio_green_rack_001/ceramic_studio_green_rack.usda",
+    "sha256": "5cc13a14f05e21b5d07aff4be94d3f0466a80971f1185657b3d69c5c1f136f5a",
+    "size_bytes": 921214
+  },
+  "colliders": [
+    {
+      "path": "/GreenRack/collision/post_front_left",
+      "size_m": [
+        0.03,
+        0.03,
+        1.05
+      ],
+      "centre_m": [
+        -0.385,
+        0.165,
+        0.525
+      ],
+      "bounds_m": [
+        [
+          -0.4,
+          0.15,
+          0.0
+        ],
+        [
+          -0.37,
+          0.18,
+          1.05
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/post_front_right",
+      "size_m": [
+        0.03,
+        0.03,
+        1.05
+      ],
+      "centre_m": [
+        0.385,
+        0.165,
+        0.525
+      ],
+      "bounds_m": [
+        [
+          0.37,
+          0.15,
+          0.0
+        ],
+        [
+          0.4,
+          0.18,
+          1.05
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/post_back_left",
+      "size_m": [
+        0.03,
+        0.03,
+        1.17
+      ],
+      "centre_m": [
+        -0.385,
+        -0.165,
+        0.585
+      ],
+      "bounds_m": [
+        [
+          -0.4,
+          -0.18,
+          0.0
+        ],
+        [
+          -0.37,
+          -0.15,
+          1.17
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/post_back_right",
+      "size_m": [
+        0.03,
+        0.03,
+        1.17
+      ],
+      "centre_m": [
+        0.385,
+        -0.165,
+        0.585
+      ],
+      "bounds_m": [
+        [
+          0.37,
+          -0.18,
+          0.0
+        ],
+        [
+          0.4,
+          -0.15,
+          1.17
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/shelf_0_plate",
+      "size_m": [
+        0.8,
+        0.36,
+        0.025
+      ],
+      "centre_m": [
+        0.0,
+        0.0,
+        0.0875
+      ],
+      "bounds_m": [
+        [
+          -0.4,
+          -0.18,
+          0.075
+        ],
+        [
+          0.4,
+          0.18,
+          0.1
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/shelf_1_plate",
+      "size_m": [
+        0.8,
+        0.36,
+        0.025
+      ],
+      "centre_m": [
+        0.0,
+        0.0,
+        0.4025
+      ],
+      "bounds_m": [
+        [
+          -0.4,
+          -0.18,
+          0.39
+        ],
+        [
+          0.4,
+          0.18,
+          0.415
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/shelf_2_plate",
+      "size_m": [
+        0.8,
+        0.36,
+        0.025
+      ],
+      "centre_m": [
+        0.0,
+        0.0,
+        0.7175
+      ],
+      "bounds_m": [
+        [
+          -0.4,
+          -0.18,
+          0.705
+        ],
+        [
+          0.4,
+          0.18,
+          0.73
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/shelf_3_plate",
+      "size_m": [
+        0.8,
+        0.36,
+        0.025
+      ],
+      "centre_m": [
+        0.0,
+        0.0,
+        1.0375
+      ],
+      "bounds_m": [
+        [
+          -0.4,
+          -0.18,
+          1.025
+        ],
+        [
+          0.4,
+          0.18,
+          1.05
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/rail_back",
+      "size_m": [
+        0.74,
+        0.02,
+        0.02
+      ],
+      "centre_m": [
+        0.0,
+        -0.165,
+        1.16
+      ],
+      "bounds_m": [
+        [
+          -0.37,
+          -0.175,
+          1.15
+        ],
+        [
+          0.37,
+          -0.155,
+          1.17
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/brace_left",
+      "size_m": [
+        0.4562,
+        0.025,
+        0.004
+      ],
+      "centre_m": [
+        -0.402,
+        0.0,
+        0.5475
+      ],
+      "bounds_m": [
+        [
+          -0.404,
+          -0.1736,
+          0.381
+        ],
+        [
+          -0.4,
+          0.1736,
+          0.714
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/brace_right",
+      "size_m": [
+        0.4562,
+        0.025,
+        0.004
+      ],
+      "centre_m": [
+        0.402,
+        0.0,
+        0.5475
+      ],
+      "bounds_m": [
+        [
+          0.4,
+          -0.1736,
+          0.381
+        ],
+        [
+          0.404,
+          0.1736,
+          0.714
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/brace_back_0",
+      "size_m": [
+        0.8228,
+        0.025,
+        0.004
+      ],
+      "centre_m": [
+        0.0,
+        -0.182,
+        0.245
+      ],
+      "bounds_m": [
+        [
+          -0.3894,
+          -0.184,
+          0.0883
+        ],
+        [
+          0.3894,
+          -0.18,
+          0.4017
+        ]
+      ]
+    },
+    {
+      "path": "/GreenRack/collision/brace_back_1",
+      "size_m": [
+        0.8228,
+        0.025,
+        0.004
+      ],
+      "centre_m": [
+        0.0,
+        -0.186,
+        0.245
+      ],
+      "bounds_m": [
+        [
+          -0.3894,
+          -0.188,
+          0.0883
+        ],
+        [
+          0.3894,
+          -0.184,
+          0.4017
+        ]
+      ]
+    }
+  ],
+  "decor": [
+    {
+      "name": "planter",
+      "pot": "planter",
+      "material": "terracotta",
+      "shelf": 0,
+      "xy": [
+        -0.2,
+        -0.02
+      ],
+      "base_m": [
+        -0.2,
+        -0.02,
+        0.1
+      ],
+      "height_m": 0.166,
+      "radius_m": 0.11200000000000002
+    },
+    {
+      "name": "flower_pot",
+      "pot": "flower_pot",
+      "material": "terracotta",
+      "shelf": 0,
+      "xy": [
+        0.16,
+        0.03
+      ],
+      "base_m": [
+        0.16,
+        0.03,
+        0.1
+      ],
+      "height_m": 0.139,
+      "radius_m": 0.07800000000000001
+    },
+    {
+      "name": "vase",
+      "pot": "vase",
+      "material": "cream_glaze",
+      "shelf": 1,
+      "xy": [
+        -0.25,
+        -0.04
+      ],
+      "base_m": [
+        -0.25,
+        -0.04,
+        0.415
+      ],
+      "height_m": 0.208,
+      "radius_m": 0.060000000000000005
+    },
+    {
+      "name": "bowl_lower",
+      "pot": "bowl",
+      "material": "dark_glaze",
+      "shelf": 1,
+      "xy": [
+        0.05,
+        0.01
+      ],
+      "base_m": [
+        0.05,
+        0.01,
+        0.415
+      ],
+      "height_m": 0.061,
+      "radius_m": 0.08400000000000002
+    },
+    {
+      "name": "bowl_upper",
+      "pot": "bowl",
+      "material": "celadon_glaze",
+      "shelf": 1,
+      "xy": [
+        0.05,
+        0.01
+      ],
+      "stack": 0.034,
+      "scale": 0.86,
+      "base_m": [
+        0.05,
+        0.01,
+        0.44899999999999995
+      ],
+      "height_m": 0.05246,
+      "radius_m": 0.07224000000000001
+    },
+    {
+      "name": "cup_0",
+      "pot": "cup",
+      "material": "cream_glaze",
+      "shelf": 2,
+      "xy": [
+        -0.22,
+        0.04
+      ],
+      "base_m": [
+        -0.22,
+        0.04,
+        0.73
+      ],
+      "height_m": 0.086,
+      "radius_m": 0.04000000000000001
+    },
+    {
+      "name": "cup_1",
+      "pot": "cup",
+      "material": "dark_glaze",
+      "shelf": 2,
+      "xy": [
+        -0.13,
+        0.06
+      ],
+      "base_m": [
+        -0.13,
+        0.06,
+        0.73
+      ],
+      "height_m": 0.086,
+      "radius_m": 0.04000000000000001
+    },
+    {
+      "name": "flower_pot_small",
+      "pot": "flower_pot",
+      "material": "terracotta",
+      "shelf": 2,
+      "xy": [
+        0.2,
+        -0.03
+      ],
+      "scale": 0.72,
+      "base_m": [
+        0.2,
+        -0.03,
+        0.73
+      ],
+      "height_m": 0.10008,
+      "radius_m": 0.05616
+    }
+  ],
+  "fixed": true,
+  "friction": 0.6,
+  "mass_kg": 14.0,
+  "center_of_mass_m": [
+    0.0,
+    0.0,
+    0.56
+  ],
+  "diagonal_inertia_kg_m2": [
+    2.32,
+    1.72,
+    0.9
+  ],
+  "geometry": {
+    "width_m": 0.8,
+    "depth_m": 0.36,
+    "shelf_tops_m": [
+      0.1,
+      0.415,
+      0.73,
+      1.05
+    ],
+    "back_rail_top_m": 1.17,
+    "post_m": 0.03,
+    "pan_lip_m": 0.025
+  },
+  "frame": "origin at the floor centre; +X width, +Y open front, +Z up",
+  "builder": {
+    "path": "assets/objects/project/ceramic_studio_green_rack_001/build_usd.py",
+    "sha256": "058e92f24c237370fa7edb179a5637082c3e93a2fa950e89ddd55c3325e36a33",
+    "size_bytes": 20207
+  },
+  "runtime_generation": false,
+  "source": "Project-authored procedural geometry; no third-party content",
+  "collision_scope": "Convex boxes per post, shelf pan, rail and brace; decor is visual only"
+}

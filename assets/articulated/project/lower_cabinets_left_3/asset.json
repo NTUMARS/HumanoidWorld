@@ -1,0 +1,68 @@
+{
+  "id": "articulated:project:eai_lower_cabinets_left_3",
+  "type": "articulated",
+  "source": "User-provided EAI scan scan; lidar-placed 18 mm door boards with albedo textures from straight-on scan photos (scene lighting divided out), laminate carcass and shelves, sink basin and drain; the scanned counter and sink stay in the room layer",
+  "status": "integrated_fixture_validated_robot_opening_not_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/lower_cabinets_left_3/lower_cabinets_left_3.usda",
+    "left_front_texture": "assets/articulated/project/lower_cabinets_left_3/lower_cabinets_left_3_left_front.png",
+    "right_front_texture": "assets/articulated/project/lower_cabinets_left_3/lower_cabinets_left_3_right_front.png"
+  },
+  "body_names": [
+    "cabinet",
+    "left_door",
+    "right_door"
+  ],
+  "joint_names": [
+    "left_hinge",
+    "right_hinge"
+  ],
+  "source_asset": "scene:project:eai_room_fridge_001",
+  "authoring_config": "configs/scenes/eai_room_fridge_001.json",
+  "validation_document": "debug/reports/eai_lower_cabinets_2026-10-16.md",
+  "geometry": {
+    "width_m": 0.89,
+    "height_m": 0.75,
+    "depth_m": 0.56,
+    "door_thickness_m_estimate": 0.018,
+    "wall_thickness_m_estimate": 0.018,
+    "door_face_x_local_m": {
+      "left": -0.0027,
+      "right": -0.0053
+    },
+    "shelves_z_local_m_estimate": [],
+    "blind_corner_extension_m": 0.0,
+    "hinge_limits_deg": {
+      "left": [
+        -90,
+        0
+      ],
+      "right": [
+        0,
+        90
+      ]
+    }
+  },
+  "placement": {
+    "scene": "eai_room_fridge_001",
+    "position_m": [
+      -6.51,
+      -3.345,
+      0.07
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      -1.2
+    ]
+  },
+  "evidence": {
+    "build_report": "debug/outputs/eai_lower_cabinets_register_20261018_184124/build_report.json",
+    "report": "debug/reports/eai_lower_cabinets_2026-10-16.md"
+  },
+  "limitations": [
+    "Door textures are straight-on photos of the closed scan; insides, blind-corner depth, basin and drain are photo estimates",
+    "Door faces follow the lidar; the textures carry the scanned seams",
+    "No handle or robot/PICO door-opening validation"
+  ]
+}

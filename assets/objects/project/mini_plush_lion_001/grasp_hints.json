@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "frame": "asset_origin_z_up_metres",
+  "status": "geometric_hint_only_not_robot_calibrated",
+  "torso_region": {
+    "center_m": [0.0, 0.0, 0.051],
+    "z_range_m": [0.035, 0.070],
+    "collision_diameter_m": 0.046,
+    "visual_width_m": 0.054,
+    "suggested_contact_sides": ["front_negative_y", "back_positive_y"]
+  },
+  "avoid_regions": ["head_above_z_0.080", "ears", "tail", "decorative_paws"],
+  "notes": "The torso capsule is the load-bearing rigid proxy. Verify hand aperture, approach, enclosure and contact force in the target robot before calling a grasp successful."
+}

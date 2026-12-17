@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "eai_fridge_pico_collection_b1",
+  "scene_id": "eai_room_fridge_001",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "control_clock": "simulation",
+  "policy_asset": "model:sonic:v1.1",
+  "planner_asset": "model:planner:v2",
+  "robot_spawn_translation_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "third_camera_offset_m": [
+    -0.9,
+    -0.5,
+    0.6
+  ],
+  "physics": {
+    "dt_s": 0.005,
+    "num_substeps": 1,
+    "cuda_graph": true,
+    "use_mujoco_contacts": false,
+    "nconmax": 4096,
+    "njmax": 4096,
+    "enable_multiccd": true,
+    "contact_overrides": [
+      {
+        "body": "/objects/rice_ball$",
+        "condim": 6,
+        "reason": "B1 task-local contact patch the v2 dataset was recorded with: condim 6 enables the existing torsional and rolling friction of the rice ball; the sliding coefficient, mass, geometry and commands are unchanged (layout source.json physics of every v2 episode)."
+      }
+    ]
+  },
+  "cameras": {
+    "renderer": "newton_warp",
+    "fps": 30,
+    "samples_per_pixel": 1,
+    "left_view": "chest",
+    "enable_head_camera": true,
+    "head_profile": "d455_nominal_rgb",
+    "width": 640,
+    "height": 400
+  },
+  "objective": {
+    "kind": "manual_collection",
+    "success_evaluator": null,
+    "notes": "Task b1 physics: eai_fridge_pico_collection plus the rice ball contact override the b1 expert dataset v2 was recorded with; success is judged by tasks/b1.py run_reward."
+  }
+}

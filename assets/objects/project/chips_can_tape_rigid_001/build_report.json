@@ -1,0 +1,78 @@
+{
+  "asset_id": "object:project:chips_can_tape_rigid_001",
+  "source_asset": "object:project:chips_can_tape_001",
+  "output": {
+    "path": "assets/objects/project/chips_can_tape_rigid_001/chips_can_rigid.usdc",
+    "sha256": "62d44849736596b5d37e08c8ace39e288efca01e258574e064687907fbffe952",
+    "size_bytes": 7512
+  },
+  "sources": [
+    {
+      "path": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/TapeWrappedCan_Hollow.usdc",
+      "sha256": "4b09249362ff55fd42b083e5c966367d4ebfb116e94489d1b1b1c2ac28a16670",
+      "size_bytes": 27454591
+    },
+    {
+      "path": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/asset.json",
+      "sha256": "2ebc7fa213766c01591d1227acccc8ade8e6e7115e73e2b30fa06464455e6e64",
+      "size_bytes": 3643
+    }
+  ],
+  "rigid_bodies": 1,
+  "convex_colliders": 1,
+  "collision_vertices": 271,
+  "collision_triangles": 538,
+  "hull_face_directions": {
+    "sides": 48,
+    "bevel_sides": 24,
+    "bevel_elevations_deg": [
+      30.0,
+      60.0
+    ],
+    "ends": 2
+  },
+  "bounds_m": [
+    [
+      -0.041786998510360725,
+      -0.04019999876618385,
+      -1.3877787807814457e-17
+    ],
+    [
+      0.04019999876618386,
+      0.040589459240436554,
+      0.2409559339284897
+    ]
+  ],
+  "size_xyz_m": [
+    0.08198699727654458,
+    0.08078945800662041,
+    0.24095593392848974
+  ],
+  "source_outer_radius_max_m": 0.04184038239023243,
+  "source_height_m": 0.24095593392848969,
+  "hull_max_radial_excess_m": 1.1770447735495737e-05,
+  "base_inscribed_radius_m": 0.0399808940541526,
+  "com_height_m": 0.10047796741127969,
+  "static_tip_angle_deg": 21.69795924588446,
+  "hull_volume_m3": 0.0012390730388418486,
+  "mass_kg": 0.10000000149011612,
+  "center_of_mass_m": [
+    0.0,
+    0.0,
+    0.10047796741127968
+  ],
+  "diagonal_inertia_kg_m2": [
+    0.000516543339472264,
+    0.000516543339472264,
+    0.00014542399730999023
+  ],
+  "friction": 0.45,
+  "origin": "bottom centre; local +Z is the can axis (lid up)",
+  "origin_lift_from_source_m": 0.12047796696424484,
+  "visual_reference": "Source USD referenced unchanged; its RigidBodyAPI/MassAPI deleted and Collision deactivated",
+  "parameters": "Source assumptions (100 g, centre of mass 20 mm below mid-height, source inertia, friction 0.45)",
+  "contact_gap_m": 0.005,
+  "contact_margin_m": 0.0,
+  "runtime_generation": false,
+  "usd_round_trip_geometry_equal": true
+}

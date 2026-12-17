@@ -1,0 +1,944 @@
+{
+  "schema_version": 1,
+  "task": "example_transfer_basket",
+  "catalog_task": "A20",
+  "status": "seed_allocation",
+  "initial_scene_lock": "configs/examples/basket_generalization_300_scene_lock.json",
+  "rollouts_per_model": 300,
+  "time_budget_sim_seconds": 60,
+  "base_state": "data/example_transfer_basket/20261109_current_model_01/episodes/000/attempt_15/episode",
+  "allocation": {
+    "A": 100,
+    "B": 50,
+    "C": 50,
+    "D": 50,
+    "E": 50
+  },
+  "composite_weights": {
+    "A": 2,
+    "B": 1,
+    "C": 1,
+    "D": 1,
+    "E": 1
+  },
+  "composite_score": "(2*A + B + C + D + E) / 6, equivalently total successes / 300",
+  "policy_seed_rule": "Reuse policy seeds within each variant and pair the same rows across models.",
+  "perturbation_seed_rule": "The scene lock holds the exact joint coordinates sampled from each finger perturbation seed.",
+  "sources": {
+    "historical_60": {
+      "path": "configs/examples/basket_generalization_original60.json",
+      "git_commit": "7a9d1f5d6119b32970ddf931ee16966f243492e0",
+      "sha256": "73288d0a2e49107326d2a16f334a7940e28b0c682a6f22297fa08a9f67302ca3"
+    },
+    "approved_basket_positions": {
+      "path": "configs/examples/basket_position_generalization_plan.json",
+      "sha256": "3b6a51b7f130492d5e0f28244e1cfd8d17e1062dccbf3b99d387f6e2de628e11"
+    },
+    "historical_geometry": {
+      "path": "configs/examples/basket_geometry_plan.json",
+      "git_commit": "7a9d1f5d6119b32970ddf931ee16966f243492e0",
+      "sha256": "76d39cbae4bbab13547f5386f75f25618c94873386959ccd81748937a6df04c2"
+    }
+  },
+  "postures_file": {
+    "path": "configs/examples/basket_generalization_postures.json",
+    "sha256": "12d87d1e4999e036628dda1645c3a533963c6ecbd98c42bd8b58da00602e098f"
+  },
+  "variants": {
+    "lighting": {
+      "class": "A",
+      "condition": "lighting",
+      "settings": {
+        "temperature_k": 6500,
+        "intensity_scale": 0.12,
+        "splat_brightness_gain": 0.28,
+        "splat_tint_strength": 0.0,
+        "grade_splats": true,
+        "grade_emissive_textures": true,
+        "name": "lighting",
+        "label": "Lighting",
+        "camera_exposure_ev": -2.0
+      }
+    },
+    "distractors": {
+      "class": "A",
+      "condition": "distractors",
+      "settings": {
+        "layout": "Two registered fixed props on the target-table edge; source table unchanged.",
+        "fixed_objects": [
+          {
+            "name": "gen_cube",
+            "asset_id": "object:project:wood_cube_001",
+            "loader": "rigid_usd",
+            "position_m": [
+              -2.39,
+              -5.54,
+              0.75
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "gen_brick",
+            "asset_id": "object:project:wood_brick_001",
+            "loader": "rigid_usd",
+            "position_m": [
+              -1.41,
+              -5.54,
+              0.75
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "floor_texture": {
+      "class": "A",
+      "condition": "floor_texture",
+      "settings": {
+        "appearance": "wood floor",
+        "geometry_and_friction": "unchanged",
+        "texture": "assets/objects/project/wood_cube_001/textures/wood_cube_001_base_color.png",
+        "texture_sha256": "21f24b7bc21f9a5a3e528783605482783a140be013e041525514f9a87a12fbeb",
+        "roughness": 0.7,
+        "points_m": [
+          [
+            -7.65,
+            -5.743,
+            0.003
+          ],
+          [
+            1.2,
+            -5.743,
+            0.003
+          ],
+          [
+            1.2,
+            1.057,
+            0.003
+          ],
+          [
+            -7.65,
+            1.057,
+            0.003
+          ]
+        ],
+        "uv": [
+          [
+            0,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "splat_mask_z_m": [
+          -0.15,
+          0.025
+        ]
+      }
+    },
+    "color": {
+      "class": "A",
+      "condition": "color",
+      "settings": {
+        "temperature_k": 14000,
+        "intensity_scale": 1.0,
+        "splat_brightness_gain": 0.82,
+        "splat_tint_strength": 0.85,
+        "grade_splats": true,
+        "grade_emissive_textures": true,
+        "name": "color",
+        "label": "Color"
+      }
+    },
+    "overexposure": {
+      "class": "A",
+      "condition": "overexposure",
+      "settings": {
+        "temperature_k": 6500,
+        "intensity_scale": 1.0,
+        "splat_brightness_gain": 1.95,
+        "splat_tint_strength": 0.0,
+        "grade_splats": true,
+        "grade_emissive_textures": true,
+        "name": "overexposure",
+        "label": "Overexposure",
+        "camera_exposure_ev": 2.0
+      }
+    },
+    "basket_position_legacy_01": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        -5,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.55,
+        -4.25
+      ]
+    },
+    "basket_position_legacy_02": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        5,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.45,
+        -4.25
+      ]
+    },
+    "basket_position_legacy_03": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        0,
+        -5
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.3
+      ]
+    },
+    "basket_position_legacy_04": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        0,
+        5
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.2
+      ]
+    },
+    "basket_position_legacy_05": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        4,
+        4
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "absolute_xy_m": [
+        -2.46,
+        -4.21
+      ]
+    },
+    "basket_position_b21": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        -10.0,
+        0.0
+      ],
+      "absolute_xy_m": [
+        -2.6,
+        -4.25
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "basket_support_pose": {
+        "z_m": 0.5729066681221053,
+        "quat_xyzw": [
+          0.0,
+          0.01439466179436654,
+          0.0,
+          0.999896391488551
+        ]
+      }
+    },
+    "basket_position_b22": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        10.0,
+        0.0
+      ],
+      "absolute_xy_m": [
+        -2.4,
+        -4.25
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "basket_support_pose": {
+        "z_m": 0.5729066068295492,
+        "quat_xyzw": [
+          0.0,
+          -0.01439434737582339,
+          0.0,
+          0.9998963960149192
+        ]
+      }
+    },
+    "basket_position_b23": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        0.0,
+        -10.0
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.35
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "basket_support_pose": {
+        "z_m": 0.5729066068295492,
+        "quat_xyzw": [
+          -0.014394347375823487,
+          0.0,
+          0.0,
+          0.9998963960149192
+        ]
+      }
+    },
+    "basket_position_b24": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        0.0,
+        10.0
+      ],
+      "absolute_xy_m": [
+        -2.5,
+        -4.15
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ],
+      "basket_support_pose": {
+        "z_m": 0.5729066681221053,
+        "quat_xyzw": [
+          0.01439466179436651,
+          0.0,
+          0.0,
+          0.999896391488551
+        ]
+      }
+    },
+    "basket_position_b25": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        -4.5,
+        -4.5
+      ],
+      "absolute_xy_m": [
+        -2.545,
+        -4.295
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ]
+    },
+    "basket_position_b26": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        -4.5,
+        4.5
+      ],
+      "absolute_xy_m": [
+        -2.545,
+        -4.205
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ]
+    },
+    "basket_position_b27": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        4.5,
+        -4.5
+      ],
+      "absolute_xy_m": [
+        -2.455,
+        -4.295
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ]
+    },
+    "basket_position_b28": {
+      "class": "B",
+      "condition": "basket_position",
+      "offset_cm": [
+        4.5,
+        4.5
+      ],
+      "absolute_xy_m": [
+        -2.455,
+        -4.205
+      ],
+      "nominal_xy_m": [
+        -2.5,
+        -4.25
+      ]
+    },
+    "robot_position_legacy_01": {
+      "class": "B",
+      "condition": "robot_position",
+      "offset_cm": [
+        -12,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.47,
+        -3.5
+      ]
+    },
+    "robot_position_legacy_02": {
+      "class": "B",
+      "condition": "robot_position",
+      "offset_cm": [
+        12,
+        0
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.23,
+        -3.5
+      ]
+    },
+    "robot_position_legacy_03": {
+      "class": "B",
+      "condition": "robot_position",
+      "offset_cm": [
+        0,
+        -12
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.35,
+        -3.62
+      ]
+    },
+    "robot_position_legacy_04": {
+      "class": "B",
+      "condition": "robot_position",
+      "offset_cm": [
+        0,
+        12
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.35,
+        -3.38
+      ]
+    },
+    "robot_position_legacy_05": {
+      "class": "B",
+      "condition": "robot_position",
+      "offset_cm": [
+        -10,
+        10
+      ],
+      "nominal_xy_m": [
+        -2.35,
+        -3.5
+      ],
+      "absolute_xy_m": [
+        -2.45,
+        -3.4
+      ]
+    },
+    "basket_scale_060": {
+      "class": "C",
+      "condition": "object_geometry",
+      "scale": 0.6,
+      "adapter_usd": "configs/examples/basket_geometry/basket_scale_060.usda",
+      "sha256": "96dc9faca5bfb6066a6a3de75c3d334ba0cf20ad26c82b41664c3102fa61a313"
+    },
+    "basket_scale_080": {
+      "class": "C",
+      "condition": "object_geometry",
+      "scale": 0.8,
+      "adapter_usd": "configs/examples/basket_geometry/basket_scale_080.usda",
+      "sha256": "ccae32a3bf008a6f37d091f2c60747f65e648590a888f36772ff74c9f689e0fa"
+    },
+    "basket_scale_090": {
+      "class": "C",
+      "condition": "object_geometry",
+      "scale": 0.9,
+      "adapter_usd": "configs/examples/basket_geometry/basket_scale_090.usda",
+      "sha256": "da1954f0f9f739070441b383c1459defa4b6ea486435ebb94c1e582486c48b92"
+    },
+    "basket_scale_110": {
+      "class": "C",
+      "condition": "object_geometry",
+      "scale": 1.1,
+      "adapter_usd": "configs/examples/basket_geometry/basket_scale_110.usda",
+      "sha256": "f29dcef93d0798efc5f8aa16c459136eb0ce38a0ce475b5dfe01c9f1bea96c82"
+    },
+    "basket_scale_120": {
+      "class": "C",
+      "condition": "object_geometry",
+      "scale": 1.2,
+      "adapter_usd": "configs/examples/basket_geometry/basket_scale_120.usda",
+      "sha256": "a50c7008aaf9fe3a187f93ec6dea5d20069a5892c17a4b2f6c43a22fa061e041"
+    },
+    "basket_scale_130": {
+      "class": "C",
+      "condition": "object_geometry",
+      "scale": 1.3,
+      "adapter_usd": "configs/examples/basket_geometry/basket_scale_130.usda",
+      "sha256": "2e15e42532da871c39ef9881dfe0b1018c415322a296cf88bc932610c441d923"
+    },
+    "basket_scale_140": {
+      "class": "C",
+      "condition": "object_geometry",
+      "scale": 1.4,
+      "adapter_usd": "configs/examples/basket_geometry/basket_scale_140.usda",
+      "sha256": "cd5fbd1063b31360bb796a040ad1a49a0a3ef62d8555a63a51c6f333c2d4aebc"
+    },
+    "arm_posture_01": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 1,
+      "group": "relaxed"
+    },
+    "arm_posture_03": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 3,
+      "group": "right_ready"
+    },
+    "arm_posture_04": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 4,
+      "group": "left_ready"
+    },
+    "arm_posture_05": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 5,
+      "group": "both_ready"
+    },
+    "arm_posture_06": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 6,
+      "group": "right_forward"
+    },
+    "arm_posture_07": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 7,
+      "group": "left_forward"
+    },
+    "arm_posture_10": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 10,
+      "group": "higher_ready"
+    },
+    "arm_posture_11": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 11,
+      "group": "left_side_open"
+    },
+    "arm_posture_12": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 12,
+      "group": "right_side_open"
+    },
+    "arm_posture_14": {
+      "class": "D",
+      "condition": "initial_posture",
+      "source_pose_id": 14,
+      "group": "both_sides_high"
+    },
+    "left_finger_configuration": {
+      "class": "D",
+      "condition": "initial_finger_configuration",
+      "hand": "left"
+    },
+    "right_finger_configuration": {
+      "class": "D",
+      "condition": "initial_finger_configuration",
+      "hand": "right"
+    },
+    "humanworld_064": {
+      "class": "E",
+      "condition": "cross_scene",
+      "scene": "064",
+      "scene_definition": "configs/examples/scene_064.json"
+    },
+    "humanworld_085": {
+      "class": "E",
+      "condition": "cross_scene",
+      "scene": "085",
+      "scene_definition": "configs/examples/scene_085.json"
+    }
+  },
+  "seed_rows": [
+    {"id": "A001", "variant": "lighting", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "A01"}},
+    {"id": "A002", "variant": "lighting", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "A02"}},
+    {"id": "A003", "variant": "lighting", "policy_seed": 202, "reference_case": {"source": "historical_60", "id": "A03"}},
+    {"id": "A004", "variant": "lighting", "policy_seed": 203},
+    {"id": "A005", "variant": "lighting", "policy_seed": 204},
+    {"id": "A006", "variant": "lighting", "policy_seed": 205},
+    {"id": "A007", "variant": "lighting", "policy_seed": 206},
+    {"id": "A008", "variant": "lighting", "policy_seed": 207},
+    {"id": "A009", "variant": "lighting", "policy_seed": 208},
+    {"id": "A010", "variant": "lighting", "policy_seed": 209},
+    {"id": "A011", "variant": "lighting", "policy_seed": 210},
+    {"id": "A012", "variant": "lighting", "policy_seed": 211},
+    {"id": "A013", "variant": "lighting", "policy_seed": 212},
+    {"id": "A014", "variant": "lighting", "policy_seed": 213},
+    {"id": "A015", "variant": "lighting", "policy_seed": 214},
+    {"id": "A016", "variant": "lighting", "policy_seed": 215},
+    {"id": "A017", "variant": "lighting", "policy_seed": 216},
+    {"id": "A018", "variant": "lighting", "policy_seed": 217},
+    {"id": "A019", "variant": "lighting", "policy_seed": 218},
+    {"id": "A020", "variant": "lighting", "policy_seed": 219},
+    {"id": "A021", "variant": "distractors", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "A04"}},
+    {"id": "A022", "variant": "distractors", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "A05"}},
+    {"id": "A023", "variant": "distractors", "policy_seed": 202, "reference_case": {"source": "historical_60", "id": "A06"}},
+    {"id": "A024", "variant": "distractors", "policy_seed": 203},
+    {"id": "A025", "variant": "distractors", "policy_seed": 204},
+    {"id": "A026", "variant": "distractors", "policy_seed": 205},
+    {"id": "A027", "variant": "distractors", "policy_seed": 206},
+    {"id": "A028", "variant": "distractors", "policy_seed": 207},
+    {"id": "A029", "variant": "distractors", "policy_seed": 208},
+    {"id": "A030", "variant": "distractors", "policy_seed": 209},
+    {"id": "A031", "variant": "distractors", "policy_seed": 210},
+    {"id": "A032", "variant": "distractors", "policy_seed": 211},
+    {"id": "A033", "variant": "distractors", "policy_seed": 212},
+    {"id": "A034", "variant": "distractors", "policy_seed": 213},
+    {"id": "A035", "variant": "distractors", "policy_seed": 214},
+    {"id": "A036", "variant": "distractors", "policy_seed": 215},
+    {"id": "A037", "variant": "distractors", "policy_seed": 216},
+    {"id": "A038", "variant": "distractors", "policy_seed": 217},
+    {"id": "A039", "variant": "distractors", "policy_seed": 218},
+    {"id": "A040", "variant": "distractors", "policy_seed": 219},
+    {"id": "A041", "variant": "floor_texture", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "A07"}},
+    {"id": "A042", "variant": "floor_texture", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "A08"}},
+    {"id": "A043", "variant": "floor_texture", "policy_seed": 202, "reference_case": {"source": "historical_60", "id": "A09"}},
+    {"id": "A044", "variant": "floor_texture", "policy_seed": 203},
+    {"id": "A045", "variant": "floor_texture", "policy_seed": 204},
+    {"id": "A046", "variant": "floor_texture", "policy_seed": 205},
+    {"id": "A047", "variant": "floor_texture", "policy_seed": 206},
+    {"id": "A048", "variant": "floor_texture", "policy_seed": 207},
+    {"id": "A049", "variant": "floor_texture", "policy_seed": 208},
+    {"id": "A050", "variant": "floor_texture", "policy_seed": 209},
+    {"id": "A051", "variant": "floor_texture", "policy_seed": 210},
+    {"id": "A052", "variant": "floor_texture", "policy_seed": 211},
+    {"id": "A053", "variant": "floor_texture", "policy_seed": 212},
+    {"id": "A054", "variant": "floor_texture", "policy_seed": 213},
+    {"id": "A055", "variant": "floor_texture", "policy_seed": 214},
+    {"id": "A056", "variant": "floor_texture", "policy_seed": 215},
+    {"id": "A057", "variant": "floor_texture", "policy_seed": 216},
+    {"id": "A058", "variant": "floor_texture", "policy_seed": 217},
+    {"id": "A059", "variant": "floor_texture", "policy_seed": 218},
+    {"id": "A060", "variant": "floor_texture", "policy_seed": 219},
+    {"id": "A061", "variant": "color", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "A10"}},
+    {"id": "A062", "variant": "color", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "A11"}},
+    {"id": "A063", "variant": "color", "policy_seed": 202, "reference_case": {"source": "historical_60", "id": "A12"}},
+    {"id": "A064", "variant": "color", "policy_seed": 203},
+    {"id": "A065", "variant": "color", "policy_seed": 204},
+    {"id": "A066", "variant": "color", "policy_seed": 205},
+    {"id": "A067", "variant": "color", "policy_seed": 206},
+    {"id": "A068", "variant": "color", "policy_seed": 207},
+    {"id": "A069", "variant": "color", "policy_seed": 208},
+    {"id": "A070", "variant": "color", "policy_seed": 209},
+    {"id": "A071", "variant": "color", "policy_seed": 210},
+    {"id": "A072", "variant": "color", "policy_seed": 211},
+    {"id": "A073", "variant": "color", "policy_seed": 212},
+    {"id": "A074", "variant": "color", "policy_seed": 213},
+    {"id": "A075", "variant": "color", "policy_seed": 214},
+    {"id": "A076", "variant": "color", "policy_seed": 215},
+    {"id": "A077", "variant": "color", "policy_seed": 216},
+    {"id": "A078", "variant": "color", "policy_seed": 217},
+    {"id": "A079", "variant": "color", "policy_seed": 218},
+    {"id": "A080", "variant": "color", "policy_seed": 219},
+    {"id": "A081", "variant": "overexposure", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "A13"}},
+    {"id": "A082", "variant": "overexposure", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "A14"}},
+    {"id": "A083", "variant": "overexposure", "policy_seed": 202, "reference_case": {"source": "historical_60", "id": "A15"}},
+    {"id": "A084", "variant": "overexposure", "policy_seed": 203},
+    {"id": "A085", "variant": "overexposure", "policy_seed": 204},
+    {"id": "A086", "variant": "overexposure", "policy_seed": 205},
+    {"id": "A087", "variant": "overexposure", "policy_seed": 206},
+    {"id": "A088", "variant": "overexposure", "policy_seed": 207},
+    {"id": "A089", "variant": "overexposure", "policy_seed": 208},
+    {"id": "A090", "variant": "overexposure", "policy_seed": 209},
+    {"id": "A091", "variant": "overexposure", "policy_seed": 210},
+    {"id": "A092", "variant": "overexposure", "policy_seed": 211},
+    {"id": "A093", "variant": "overexposure", "policy_seed": 212},
+    {"id": "A094", "variant": "overexposure", "policy_seed": 213},
+    {"id": "A095", "variant": "overexposure", "policy_seed": 214},
+    {"id": "A096", "variant": "overexposure", "policy_seed": 215},
+    {"id": "A097", "variant": "overexposure", "policy_seed": 216},
+    {"id": "A098", "variant": "overexposure", "policy_seed": 217},
+    {"id": "A099", "variant": "overexposure", "policy_seed": 218},
+    {"id": "A100", "variant": "overexposure", "policy_seed": 219},
+    {"id": "B001", "variant": "basket_position_legacy_01", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B01"}},
+    {"id": "B002", "variant": "basket_position_legacy_01", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B02"}},
+    {"id": "B003", "variant": "basket_position_legacy_02", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B03"}},
+    {"id": "B004", "variant": "basket_position_legacy_02", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B04"}},
+    {"id": "B005", "variant": "basket_position_legacy_03", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B05"}},
+    {"id": "B006", "variant": "basket_position_legacy_03", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B06"}},
+    {"id": "B007", "variant": "basket_position_legacy_04", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B07"}},
+    {"id": "B008", "variant": "basket_position_legacy_04", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B08"}},
+    {"id": "B009", "variant": "basket_position_legacy_05", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B09"}},
+    {"id": "B010", "variant": "basket_position_legacy_05", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B10"}},
+    {"id": "B011", "variant": "basket_position_b21", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B21"}},
+    {"id": "B012", "variant": "basket_position_b21", "policy_seed": 201},
+    {"id": "B013", "variant": "basket_position_b22", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B22"}},
+    {"id": "B014", "variant": "basket_position_b22", "policy_seed": 201},
+    {"id": "B015", "variant": "basket_position_b23", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B23"}},
+    {"id": "B016", "variant": "basket_position_b23", "policy_seed": 201},
+    {"id": "B017", "variant": "basket_position_b24", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B24"}},
+    {"id": "B018", "variant": "basket_position_b24", "policy_seed": 201},
+    {"id": "B019", "variant": "basket_position_b25", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B25"}},
+    {"id": "B020", "variant": "basket_position_b25", "policy_seed": 201},
+    {"id": "B021", "variant": "basket_position_b26", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B26"}},
+    {"id": "B022", "variant": "basket_position_b26", "policy_seed": 201},
+    {"id": "B023", "variant": "basket_position_b27", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B27"}},
+    {"id": "B024", "variant": "basket_position_b27", "policy_seed": 201},
+    {"id": "B025", "variant": "basket_position_b28", "policy_seed": 200, "reference_case": {"source": "approved_basket_positions", "id": "B28"}},
+    {"id": "B026", "variant": "robot_position_legacy_01", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B11"}},
+    {"id": "B027", "variant": "robot_position_legacy_01", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B12"}},
+    {"id": "B028", "variant": "robot_position_legacy_01", "policy_seed": 202},
+    {"id": "B029", "variant": "robot_position_legacy_01", "policy_seed": 203},
+    {"id": "B030", "variant": "robot_position_legacy_01", "policy_seed": 204},
+    {"id": "B031", "variant": "robot_position_legacy_02", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B13"}},
+    {"id": "B032", "variant": "robot_position_legacy_02", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B14"}},
+    {"id": "B033", "variant": "robot_position_legacy_02", "policy_seed": 202},
+    {"id": "B034", "variant": "robot_position_legacy_02", "policy_seed": 203},
+    {"id": "B035", "variant": "robot_position_legacy_02", "policy_seed": 204},
+    {"id": "B036", "variant": "robot_position_legacy_03", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B15"}},
+    {"id": "B037", "variant": "robot_position_legacy_03", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B16"}},
+    {"id": "B038", "variant": "robot_position_legacy_03", "policy_seed": 202},
+    {"id": "B039", "variant": "robot_position_legacy_03", "policy_seed": 203},
+    {"id": "B040", "variant": "robot_position_legacy_03", "policy_seed": 204},
+    {"id": "B041", "variant": "robot_position_legacy_04", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B17"}},
+    {"id": "B042", "variant": "robot_position_legacy_04", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B18"}},
+    {"id": "B043", "variant": "robot_position_legacy_04", "policy_seed": 202},
+    {"id": "B044", "variant": "robot_position_legacy_04", "policy_seed": 203},
+    {"id": "B045", "variant": "robot_position_legacy_04", "policy_seed": 204},
+    {"id": "B046", "variant": "robot_position_legacy_05", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "B19"}},
+    {"id": "B047", "variant": "robot_position_legacy_05", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "B20"}},
+    {"id": "B048", "variant": "robot_position_legacy_05", "policy_seed": 202},
+    {"id": "B049", "variant": "robot_position_legacy_05", "policy_seed": 203},
+    {"id": "B050", "variant": "robot_position_legacy_05", "policy_seed": 204},
+    {"id": "C001", "variant": "basket_scale_060", "policy_seed": 200},
+    {"id": "C002", "variant": "basket_scale_060", "policy_seed": 201},
+    {"id": "C003", "variant": "basket_scale_060", "policy_seed": 202},
+    {"id": "C004", "variant": "basket_scale_060", "policy_seed": 203},
+    {"id": "C005", "variant": "basket_scale_060", "policy_seed": 204},
+    {"id": "C006", "variant": "basket_scale_060", "policy_seed": 205},
+    {"id": "C007", "variant": "basket_scale_060", "policy_seed": 206},
+    {"id": "C008", "variant": "basket_scale_060", "policy_seed": 207},
+    {"id": "C009", "variant": "basket_scale_060", "policy_seed": 208},
+    {"id": "C010", "variant": "basket_scale_060", "policy_seed": 209},
+    {"id": "C011", "variant": "basket_scale_080", "policy_seed": 200, "reference_case": {"source": "historical_geometry", "id": "C01"}},
+    {"id": "C012", "variant": "basket_scale_080", "policy_seed": 201, "reference_case": {"source": "historical_geometry", "id": "C02"}},
+    {"id": "C013", "variant": "basket_scale_080", "policy_seed": 202},
+    {"id": "C014", "variant": "basket_scale_080", "policy_seed": 203},
+    {"id": "C015", "variant": "basket_scale_080", "policy_seed": 204},
+    {"id": "C016", "variant": "basket_scale_080", "policy_seed": 205},
+    {"id": "C017", "variant": "basket_scale_090", "policy_seed": 200, "reference_case": {"source": "historical_geometry", "id": "C03"}},
+    {"id": "C018", "variant": "basket_scale_090", "policy_seed": 201, "reference_case": {"source": "historical_geometry", "id": "C04"}},
+    {"id": "C019", "variant": "basket_scale_090", "policy_seed": 202},
+    {"id": "C020", "variant": "basket_scale_090", "policy_seed": 203},
+    {"id": "C021", "variant": "basket_scale_090", "policy_seed": 204},
+    {"id": "C022", "variant": "basket_scale_090", "policy_seed": 205},
+    {"id": "C023", "variant": "basket_scale_110", "policy_seed": 200, "reference_case": {"source": "historical_geometry", "id": "C05"}},
+    {"id": "C024", "variant": "basket_scale_110", "policy_seed": 201, "reference_case": {"source": "historical_geometry", "id": "C06"}},
+    {"id": "C025", "variant": "basket_scale_110", "policy_seed": 202},
+    {"id": "C026", "variant": "basket_scale_110", "policy_seed": 203},
+    {"id": "C027", "variant": "basket_scale_110", "policy_seed": 204},
+    {"id": "C028", "variant": "basket_scale_110", "policy_seed": 205},
+    {"id": "C029", "variant": "basket_scale_120", "policy_seed": 200, "reference_case": {"source": "historical_geometry", "id": "C07"}},
+    {"id": "C030", "variant": "basket_scale_120", "policy_seed": 201, "reference_case": {"source": "historical_geometry", "id": "C08"}},
+    {"id": "C031", "variant": "basket_scale_120", "policy_seed": 202},
+    {"id": "C032", "variant": "basket_scale_120", "policy_seed": 203},
+    {"id": "C033", "variant": "basket_scale_120", "policy_seed": 204},
+    {"id": "C034", "variant": "basket_scale_120", "policy_seed": 205},
+    {"id": "C035", "variant": "basket_scale_130", "policy_seed": 200, "reference_case": {"source": "historical_geometry", "id": "C09"}},
+    {"id": "C036", "variant": "basket_scale_130", "policy_seed": 201, "reference_case": {"source": "historical_geometry", "id": "C10"}},
+    {"id": "C037", "variant": "basket_scale_130", "policy_seed": 202},
+    {"id": "C038", "variant": "basket_scale_130", "policy_seed": 203},
+    {"id": "C039", "variant": "basket_scale_130", "policy_seed": 204},
+    {"id": "C040", "variant": "basket_scale_130", "policy_seed": 205},
+    {"id": "C041", "variant": "basket_scale_140", "policy_seed": 200},
+    {"id": "C042", "variant": "basket_scale_140", "policy_seed": 201},
+    {"id": "C043", "variant": "basket_scale_140", "policy_seed": 202},
+    {"id": "C044", "variant": "basket_scale_140", "policy_seed": 203},
+    {"id": "C045", "variant": "basket_scale_140", "policy_seed": 204},
+    {"id": "C046", "variant": "basket_scale_140", "policy_seed": 205},
+    {"id": "C047", "variant": "basket_scale_140", "policy_seed": 206},
+    {"id": "C048", "variant": "basket_scale_140", "policy_seed": 207},
+    {"id": "C049", "variant": "basket_scale_140", "policy_seed": 208},
+    {"id": "C050", "variant": "basket_scale_140", "policy_seed": 209},
+    {"id": "D001", "variant": "arm_posture_01", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D01"}},
+    {"id": "D002", "variant": "arm_posture_01", "policy_seed": 201},
+    {"id": "D003", "variant": "arm_posture_01", "policy_seed": 202},
+    {"id": "D004", "variant": "arm_posture_03", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D02"}},
+    {"id": "D005", "variant": "arm_posture_03", "policy_seed": 201},
+    {"id": "D006", "variant": "arm_posture_03", "policy_seed": 202},
+    {"id": "D007", "variant": "arm_posture_04", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D03"}},
+    {"id": "D008", "variant": "arm_posture_04", "policy_seed": 201},
+    {"id": "D009", "variant": "arm_posture_04", "policy_seed": 202},
+    {"id": "D010", "variant": "arm_posture_05", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D04"}},
+    {"id": "D011", "variant": "arm_posture_05", "policy_seed": 201},
+    {"id": "D012", "variant": "arm_posture_05", "policy_seed": 202},
+    {"id": "D013", "variant": "arm_posture_06", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D05"}},
+    {"id": "D014", "variant": "arm_posture_06", "policy_seed": 201},
+    {"id": "D015", "variant": "arm_posture_06", "policy_seed": 202},
+    {"id": "D016", "variant": "arm_posture_07", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D06"}},
+    {"id": "D017", "variant": "arm_posture_07", "policy_seed": 201},
+    {"id": "D018", "variant": "arm_posture_07", "policy_seed": 202},
+    {"id": "D019", "variant": "arm_posture_10", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D07"}},
+    {"id": "D020", "variant": "arm_posture_10", "policy_seed": 201},
+    {"id": "D021", "variant": "arm_posture_10", "policy_seed": 202},
+    {"id": "D022", "variant": "arm_posture_11", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D08"}},
+    {"id": "D023", "variant": "arm_posture_11", "policy_seed": 201},
+    {"id": "D024", "variant": "arm_posture_11", "policy_seed": 202},
+    {"id": "D025", "variant": "arm_posture_12", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D09"}},
+    {"id": "D026", "variant": "arm_posture_12", "policy_seed": 201},
+    {"id": "D027", "variant": "arm_posture_12", "policy_seed": 202},
+    {"id": "D028", "variant": "arm_posture_14", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "D10"}},
+    {"id": "D029", "variant": "arm_posture_14", "policy_seed": 201},
+    {"id": "D030", "variant": "arm_posture_14", "policy_seed": 202},
+    {"id": "D031", "variant": "left_finger_configuration", "policy_seed": 200, "perturbation_seed": 200},
+    {"id": "D032", "variant": "left_finger_configuration", "policy_seed": 201, "perturbation_seed": 201},
+    {"id": "D033", "variant": "left_finger_configuration", "policy_seed": 202, "perturbation_seed": 202},
+    {"id": "D034", "variant": "left_finger_configuration", "policy_seed": 203, "perturbation_seed": 203},
+    {"id": "D035", "variant": "left_finger_configuration", "policy_seed": 204, "perturbation_seed": 204},
+    {"id": "D036", "variant": "left_finger_configuration", "policy_seed": 205, "perturbation_seed": 205},
+    {"id": "D037", "variant": "left_finger_configuration", "policy_seed": 206, "perturbation_seed": 206},
+    {"id": "D038", "variant": "left_finger_configuration", "policy_seed": 207, "perturbation_seed": 207},
+    {"id": "D039", "variant": "left_finger_configuration", "policy_seed": 208, "perturbation_seed": 208},
+    {"id": "D040", "variant": "left_finger_configuration", "policy_seed": 209, "perturbation_seed": 209},
+    {"id": "D041", "variant": "right_finger_configuration", "policy_seed": 200, "perturbation_seed": 200},
+    {"id": "D042", "variant": "right_finger_configuration", "policy_seed": 201, "perturbation_seed": 201},
+    {"id": "D043", "variant": "right_finger_configuration", "policy_seed": 202, "perturbation_seed": 202},
+    {"id": "D044", "variant": "right_finger_configuration", "policy_seed": 203, "perturbation_seed": 203},
+    {"id": "D045", "variant": "right_finger_configuration", "policy_seed": 204, "perturbation_seed": 204},
+    {"id": "D046", "variant": "right_finger_configuration", "policy_seed": 205, "perturbation_seed": 205},
+    {"id": "D047", "variant": "right_finger_configuration", "policy_seed": 206, "perturbation_seed": 206},
+    {"id": "D048", "variant": "right_finger_configuration", "policy_seed": 207, "perturbation_seed": 207},
+    {"id": "D049", "variant": "right_finger_configuration", "policy_seed": 208, "perturbation_seed": 208},
+    {"id": "D050", "variant": "right_finger_configuration", "policy_seed": 209, "perturbation_seed": 209},
+    {"id": "E001", "variant": "humanworld_064", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "F01"}},
+    {"id": "E002", "variant": "humanworld_064", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "F02"}},
+    {"id": "E003", "variant": "humanworld_064", "policy_seed": 202, "reference_case": {"source": "historical_60", "id": "F03"}},
+    {"id": "E004", "variant": "humanworld_064", "policy_seed": 203, "reference_case": {"source": "historical_60", "id": "F04"}},
+    {"id": "E005", "variant": "humanworld_064", "policy_seed": 204, "reference_case": {"source": "historical_60", "id": "F05"}},
+    {"id": "E006", "variant": "humanworld_064", "policy_seed": 205},
+    {"id": "E007", "variant": "humanworld_064", "policy_seed": 206},
+    {"id": "E008", "variant": "humanworld_064", "policy_seed": 207},
+    {"id": "E009", "variant": "humanworld_064", "policy_seed": 208},
+    {"id": "E010", "variant": "humanworld_064", "policy_seed": 209},
+    {"id": "E011", "variant": "humanworld_064", "policy_seed": 210},
+    {"id": "E012", "variant": "humanworld_064", "policy_seed": 211},
+    {"id": "E013", "variant": "humanworld_064", "policy_seed": 212},
+    {"id": "E014", "variant": "humanworld_064", "policy_seed": 213},
+    {"id": "E015", "variant": "humanworld_064", "policy_seed": 214},
+    {"id": "E016", "variant": "humanworld_064", "policy_seed": 215},
+    {"id": "E017", "variant": "humanworld_064", "policy_seed": 216},
+    {"id": "E018", "variant": "humanworld_064", "policy_seed": 217},
+    {"id": "E019", "variant": "humanworld_064", "policy_seed": 218},
+    {"id": "E020", "variant": "humanworld_064", "policy_seed": 219},
+    {"id": "E021", "variant": "humanworld_064", "policy_seed": 220},
+    {"id": "E022", "variant": "humanworld_064", "policy_seed": 221},
+    {"id": "E023", "variant": "humanworld_064", "policy_seed": 222},
+    {"id": "E024", "variant": "humanworld_064", "policy_seed": 223},
+    {"id": "E025", "variant": "humanworld_064", "policy_seed": 224},
+    {"id": "E026", "variant": "humanworld_085", "policy_seed": 200, "reference_case": {"source": "historical_60", "id": "F06"}},
+    {"id": "E027", "variant": "humanworld_085", "policy_seed": 201, "reference_case": {"source": "historical_60", "id": "F07"}},
+    {"id": "E028", "variant": "humanworld_085", "policy_seed": 202, "reference_case": {"source": "historical_60", "id": "F08"}},
+    {"id": "E029", "variant": "humanworld_085", "policy_seed": 203, "reference_case": {"source": "historical_60", "id": "F09"}},
+    {"id": "E030", "variant": "humanworld_085", "policy_seed": 204, "reference_case": {"source": "historical_60", "id": "F10"}},
+    {"id": "E031", "variant": "humanworld_085", "policy_seed": 205},
+    {"id": "E032", "variant": "humanworld_085", "policy_seed": 206},
+    {"id": "E033", "variant": "humanworld_085", "policy_seed": 207},
+    {"id": "E034", "variant": "humanworld_085", "policy_seed": 208},
+    {"id": "E035", "variant": "humanworld_085", "policy_seed": 209},
+    {"id": "E036", "variant": "humanworld_085", "policy_seed": 210},
+    {"id": "E037", "variant": "humanworld_085", "policy_seed": 211},
+    {"id": "E038", "variant": "humanworld_085", "policy_seed": 212},
+    {"id": "E039", "variant": "humanworld_085", "policy_seed": 213},
+    {"id": "E040", "variant": "humanworld_085", "policy_seed": 214},
+    {"id": "E041", "variant": "humanworld_085", "policy_seed": 215},
+    {"id": "E042", "variant": "humanworld_085", "policy_seed": 216},
+    {"id": "E043", "variant": "humanworld_085", "policy_seed": 217},
+    {"id": "E044", "variant": "humanworld_085", "policy_seed": 218},
+    {"id": "E045", "variant": "humanworld_085", "policy_seed": 219},
+    {"id": "E046", "variant": "humanworld_085", "policy_seed": 220},
+    {"id": "E047", "variant": "humanworld_085", "policy_seed": 221},
+    {"id": "E048", "variant": "humanworld_085", "policy_seed": 222},
+    {"id": "E049", "variant": "humanworld_085", "policy_seed": 223},
+    {"id": "E050", "variant": "humanworld_085", "policy_seed": 224}
+  ]
+}

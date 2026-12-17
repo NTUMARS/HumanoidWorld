@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "category": "e_cross_scene",
+  "base_task": "trolley_push",
+  "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "note": "Replaces the HumanWorld rooms of configs/evaluation/a10_cross_scene.json (not distributed). Of the 25 kosmo_assets environments only these four hold a clear indoor 5 m x 2.4 m lane (kosmo_lane_screen.py, 2026-12-13; 14_047 and 25_024 pass only outdoors, on the street / yard outside the capture; the rest stay under 1.2 m clearance even for 4.6 x 2.0 m). 50 seeds split 13/13/12/12 in scene order. Built by evaluation/a10_dr/build_kosmo_e.py.",
+  "scenes": {
+    "kosmo_a10_002": {
+      "environment": "11_002_industrial_equipment_room",
+      "gaussian_sha256": "8464ca75ee3b160f5521f7545b79e986c7900f57fa08f03aeb043071b3a4e0dd",
+      "scene_sha256": "208c4d4f9d0d5752d06171118234b57b120b7de18bc4faf4aab644a8b63da7e2",
+      "robot_start": {
+        "position_xy_m": [
+          -9.0999,
+          -6.7587
+        ],
+        "yaw_deg": 50.0
+      },
+      "lane": {
+        "length_m": 5.0,
+        "width_m": 2.4,
+        "sampled_clearance_m": 2.102
+      },
+      "task_config": "configs/evaluation/a10_cross_scene_kosmo/tasks/kosmo_a10_002.json"
+    },
+    "kosmo_a10_008": {
+      "environment": "13_008_office_break_area",
+      "gaussian_sha256": "0e7ced15a00ed5309d0422cdd73e81ed2463f31fe0cbeaafee9d510b2c6631d8",
+      "scene_sha256": "17b9ebbe753fb71213124e12a2112e91e091b809b5bf0aa779adbf0451b9496e",
+      "robot_start": {
+        "position_xy_m": [
+          -3.6234,
+          -3.8682
+        ],
+        "yaw_deg": 20.0
+      },
+      "lane": {
+        "length_m": 5.0,
+        "width_m": 2.4,
+        "sampled_clearance_m": 1.803
+      },
+      "task_config": "configs/evaluation/a10_cross_scene_kosmo/tasks/kosmo_a10_008.json",
+      "gaussian": "assets/bundles/user/office_break_bar_001/008_fixed/008fixed.usd",
+      "gaussian_note": "splats from task-scenes 008fixed.usd (every 008 room uses the fixed capture); Z-up from 13_008 scene.usdc"
+    },
+    "kosmo_a10_029": {
+      "environment": "21_029_reception_and_service_area",
+      "gaussian_sha256": "6dbd8ea2d73cd9a1b9b4c0a15aa3abe24cb17577685c975a2d80259b2150cea8",
+      "scene_sha256": "4d2e6f9b14f52dbfa208db6ffbf1465c0f1d9eb40d7fc6c3fbeeecbee193c85c",
+      "robot_start": {
+        "position_xy_m": [
+          -1.3313,
+          0.7
+        ],
+        "yaw_deg": 150.0
+      },
+      "lane": {
+        "length_m": 5.0,
+        "width_m": 2.4,
+        "sampled_clearance_m": 1.53
+      },
+      "task_config": "configs/evaluation/a10_cross_scene_kosmo/tasks/kosmo_a10_029.json"
+    },
+    "kosmo_a10_051": {
+      "environment": "20_051_tiered_screening_room",
+      "gaussian_sha256": "1f1fc8f5146f180e3b05ccdef7d6d545bb46ce1ec6545b443c483417ee811e7d",
+      "scene_sha256": "6a0b45219e44542c07f7d618ccedc011e7f582c2fa6c09345f96006f87012376",
+      "robot_start": {
+        "position_xy_m": [
+          -6.2853,
+          -6.6181
+        ],
+        "yaw_deg": 100.0
+      },
+      "lane": {
+        "length_m": 5.0,
+        "width_m": 2.4,
+        "sampled_clearance_m": 1.265
+      },
+      "task_config": "configs/evaluation/a10_cross_scene_kosmo/tasks/kosmo_a10_051.json"
+    }
+  }
+}

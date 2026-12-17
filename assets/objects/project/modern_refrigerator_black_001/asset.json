@@ -1,0 +1,56 @@
+{
+  "id": "object:project:modern_refrigerator_black_001",
+  "type": "object",
+  "source": "Project-authored from user-provided modern refrigerator appearance references",
+  "source_revision": "modern_refrigerator_black_001_v1_20260918",
+  "status": "authored_not_validated",
+  "files": {
+    "usd": "assets/objects/project/modern_refrigerator_black_001/modern_refrigerator_black_001.usda",
+    "readme": "assets/objects/project/modern_refrigerator_black_001/README.md"
+  },
+  "sha256": "bcc75577db6d770385bf8c0ed37989da9fd6430fbacae9a3f830952088d24d5b",
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "collision_convex_hulls": 25,
+  "collision_triangles": 300,
+  "interaction_frames": [
+    {
+      "body": "main_door",
+      "joint": "main_door/hinge",
+      "hinge_local_m": [
+        0.3,
+        0.326,
+        0.5750000000000001
+      ],
+      "handle_local_m": [
+        -0.09,
+        0.348,
+        1.07
+      ],
+      "handle_collision_suffixes": [
+        "pull_lip_collision"
+      ],
+      "opening_sign": -1
+    },
+    {
+      "body": "freezer_door",
+      "joint": "freezer_door/hinge",
+      "hinge_local_m": [
+        0.3,
+        0.326,
+        1.355
+      ],
+      "handle_local_m": [
+        -0.21,
+        0.369,
+        1.1400000000000001
+      ],
+      "handle_collision_suffixes": [
+        "freezer_pull_collision"
+      ],
+      "opening_sign": -1
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "object:project:rice_roll_scan_big_1101_002_tall150",
+  "type": "object",
+  "source": "Scaled copy (body x1 y1.5 z1 about the body origin) of object:project:rice_roll_scan_big_1101_002 for the b1 generalization suite (evaluation/runners/task_data/b1/tools/generalization/make_scaled_rice.py)",
+  "source_sha256": "de26b6352721e778aaa0262b5d46132f4cf5669b05f66c1b5377af0f2ada5726",
+  "status": "evaluation_only_scaled_copy",
+  "files": {
+    "newton_usd": "assets/objects/project/rice_roll_scan_big_1101_002_tall150/rice_roll_rigid.usdc",
+    "visual_usd": "assets/objects/project/rice_roll_scan_big_1101_002_tall150/visual/rice_roll_visual.usdc",
+    "source_archive": "assets/bundles/user/big_rice_scan_1101/1101_big_rice_roll.zip",
+    "source_visual_arrays": "assets/bundles/user/big_rice_scan_1101/larger_rice_roll_prepared.npz",
+    "builder": "evaluation/runners/task_data/b1/tools/generalization/make_scaled_rice.py",
+    "source_asset": "assets/objects/project/rice_roll_scan_big_1101_002/asset.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "Matches legacy rice object axes and geometric centre; local Z long axis"
+  },
+  "geometry": {
+    "size_xyz_m": [
+      0.07569,
+      0.08457,
+      0.13231
+    ],
+    "collision_size_xyz_m": [
+      0.07569,
+      0.08457,
+      0.13231
+    ],
+    "collision_vertex_count": 96,
+    "collision_triangle_count": 188,
+    "support_plane_count": 50,
+    "visual_vertex_count": 18721,
+    "visual_triangle_count": 36480
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.444,
+    "mass_source": "Owner measured 296 g",
+    "friction": {
+      "static": 0.5,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "collision": "One closed 50-plane source-visual support envelope; existing registered builder",
+    "contact_margin_m": 0.0,
+    "contact_gap_m": 0.0,
+    "inertia": "Uniform closed-hull inertia recomputed for new dimensions and measured mass",
+    "parameter_status": "mass x1.500 of rice_roll_scan_big_1101_002 (same material, scaled volume)"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "visual_mesh_prim": "visual/surface",
+    "runtime_generation": false
+  },
+  "limitations": [
+    "Near-cylinder surface is a scan-core approximation, not recovered original topology.",
+    "Source colour retains capture lighting; underside extrapolated; no new optical detail invented.",
+    "Friction is inherited nominal, not newly measured.",
+    "No new robot grasp or full-task success is inherited from V27."
+  ]
+}

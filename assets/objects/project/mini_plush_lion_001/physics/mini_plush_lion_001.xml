@@ -1,0 +1,15 @@
+<mujoco model="mini_plush_lion_001">
+  <compiler angle="radian" autolimits="true"/>
+  <asset><mesh name="visual_mesh" file="../mini_plush_lion_001.obj"/></asset>
+  <worldbody>
+    <body name="mini_plush_lion_001" pos="0 0 0">
+      <freejoint/>
+      <inertial pos="0 0 0.062" mass="0.030" diaginertia="4.96e-5 5.13e-5 2.28e-5"/>
+      <geom name="visual" type="mesh" mesh="visual_mesh" contype="0" conaffinity="0" density="0" rgba="0.66 0.38 0.14 1"/>
+      <geom name="torso_collision" type="capsule" fromto="0 0 0.030 0 0 0.072" size="0.023" density="0" friction="0.9 0.04 0.01"/>
+      <geom name="head_collision" type="sphere" pos="0 0 0.096" size="0.027" density="0" friction="0.9 0.04 0.01"/>
+      <geom name="left_foot_collision" type="sphere" pos="-0.015 -0.006 0.012" size="0.012" density="0" friction="0.9 0.04 0.01"/>
+      <geom name="right_foot_collision" type="sphere" pos="0.015 -0.006 0.012" size="0.012" density="0" friction="0.9 0.04 0.01"/>
+    </body>
+  </worldbody>
+</mujoco>

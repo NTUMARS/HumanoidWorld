@@ -1,0 +1,184 @@
+{
+  "created_utc": "2026-10-23T04:18:05.359482+00:00",
+  "entry": "chair.usda",
+  "renderer_provided_modules": [],
+  "excluded": [
+    "B3 Gaussian room",
+    "reference photos",
+    "videos",
+    "renders",
+    "Blender projects",
+    "CAD",
+    "backups",
+    "Python environments",
+    "NVIDIA renderer binaries"
+  ],
+  "revision": "rounded_front_high_resistance_20261023",
+  "units": "meters",
+  "up_axis": "Z",
+  "runtime_controller_included": true,
+  "blender_included": false,
+  "collision_budget_with_floor": 1498,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2431,
+      "sha256": "fb03d6cfef052d9b20d5fe14ef1e4deb45767dc1e26c102ff836a2408f77ec78"
+    },
+    {
+      "path": "asset_info.json",
+      "bytes": 441,
+      "sha256": "297a693e63a74950b6eb63e52ba45006e435abdd8babfa8f6cce883c14feb294"
+    },
+    {
+      "path": "chair.usda",
+      "bytes": 341,
+      "sha256": "a823da78fe4820233c288c889c12fd3036033fccfcd7908636335d90bf6037c2"
+    },
+    {
+      "path": "chair_dynamics.py",
+      "bytes": 12731,
+      "sha256": "b5016d07e5e578b83531a10bc6f7cdaded2f75b3352a70c2b8a13720a347b276"
+    },
+    {
+      "path": "collision_geometry.py",
+      "bytes": 7061,
+      "sha256": "81044812fa008f994a3c3f0dc9217cc6b10b18bd8c060a32f98c62e8996c96b9"
+    },
+    {
+      "path": "load_physics.py",
+      "bytes": 336,
+      "sha256": "07cfce7081c8b1c68b1617269fb421b3c18f52d23336616b0d52824072562ce2"
+    },
+    {
+      "path": "motion/chair_collisions.usdc",
+      "bytes": 17487,
+      "sha256": "f034ef0e68db00751dd6f1debd59aad08c3791eb9f8bbf0590469884983cb989"
+    },
+    {
+      "path": "motion/chair_mobile.usdc",
+      "bytes": 19112177,
+      "sha256": "f291cb771a17e52d806c324780adf303a157c73b8003e86b2b792ff03e27046c"
+    },
+    {
+      "path": "motion/chair_with_collisions.usda",
+      "bytes": 165,
+      "sha256": "1241be961a396bb07bff608ed6777f956cee44958d6b74c983846f777a18de21"
+    },
+    {
+      "path": "motion/front_revision_report.json",
+      "bytes": 706,
+      "sha256": "7da5f059a7099b3dcf4eff0f9c469fd954ade4f36ba96b3c8226c5d715bd1cee"
+    },
+    {
+      "path": "motion/full_collisions.json",
+      "bytes": 150152,
+      "sha256": "4752767e1d23a18faa1f91d9f64ce4cb0ae4a795f372c311538957efb6ef5bb2"
+    },
+    {
+      "path": "motion/parameters.json",
+      "bytes": 1024,
+      "sha256": "b12743d60bd8d4cc422a2e4fc0e467457bbfe612acdc175c25e3302edfa5f5a0"
+    },
+    {
+      "path": "motion/picking.npz",
+      "bytes": 1998895,
+      "sha256": "2c53cf936635d3e88540806e73a17d33e1072a99e2f62092128c12fe68831beb"
+    },
+    {
+      "path": "motion/rig.json",
+      "bytes": 12457,
+      "sha256": "76712a93e3143df9d5929254f86f209626d121bcf1c26dddbacd8d6a16105071"
+    },
+    {
+      "path": "motion/textures/fabric_basecolor.png",
+      "bytes": 1858665,
+      "sha256": "999fd2feaa6a5643320f3ed31e8c043737a5104bec7c436ac8b10e961cd75cb2"
+    },
+    {
+      "path": "motion/textures/fabric_normal.png",
+      "bytes": 5650000,
+      "sha256": "62a030afdf95d40fbc70ae609b87baab2fac9625f7ba1da7c58a9b874eb69c5d"
+    },
+    {
+      "path": "motion/textures/fabric_roughness.png",
+      "bytes": 900823,
+      "sha256": "767e604bedcc289e2f9249ebb16c647ad52d4fbf3b67a6d5f522b4f3dd22c1e6"
+    },
+    {
+      "path": "motion/textures/frame_basecolor.png",
+      "bytes": 253436,
+      "sha256": "ed466bf54bd262fa9697c0b624a09fc9f9ab30ba93c7691e606e86f758088eed"
+    },
+    {
+      "path": "motion/textures/frame_normal.png",
+      "bytes": 447302,
+      "sha256": "4aec506a24cd06e2916caf79de5d24e55eadf27299011b7894b0b03959dabf7f"
+    },
+    {
+      "path": "motion/textures/frame_roughness.png",
+      "bytes": 115793,
+      "sha256": "bb5245c38e8ff0e293c22dcd2cabc180dd53cf5809bd9af932b3558cc6218a71"
+    },
+    {
+      "path": "motion/textures/mesh_basecolor_opacity.png",
+      "bytes": 2342358,
+      "sha256": "755f7fab05274e05dad4b6a0ecd100111a03336b0f1603b6286fa014174d9d5c"
+    },
+    {
+      "path": "motion/textures/mesh_normal.png",
+      "bytes": 1233837,
+      "sha256": "4b30a152d059473261b7fe3cf9983d0320c4bb5547ac20aec7a87ec2181ffe60"
+    },
+    {
+      "path": "motion/textures/pad_basecolor.png",
+      "bytes": 3256295,
+      "sha256": "3721308c9ef3744ab0c581ea61ff1ed5d75e830223480262ca44756d7b2c09fd"
+    },
+    {
+      "path": "motion/textures/pad_normal.png",
+      "bytes": 7652100,
+      "sha256": "4b04f822041edbeda32296f927b7de86c733d318cedd812f20efe217815bc0ba"
+    },
+    {
+      "path": "motion/textures/pad_roughness.png",
+      "bytes": 1723482,
+      "sha256": "d773835c89098512c2bee1f2188aeb6b4c2fd55d39176bb560ce8ad7ebc1cd20"
+    },
+    {
+      "path": "motion/textures/paint_normal.png",
+      "bytes": 24546,
+      "sha256": "e552e855e40f15c282e3f413e24f1af67e1a5cd883f84cb43bf74cf37dfc41fc"
+    },
+    {
+      "path": "motion/textures/paint_roughness.png",
+      "bytes": 23117,
+      "sha256": "4f2eb685a49f7b0c432ec766e9e6951801d91b04a8d7f24c6cd070569435c7de"
+    },
+    {
+      "path": "motion/textures/seat_photo_basecolor.png",
+      "bytes": 11259296,
+      "sha256": "df7a808329deb8eb8c5473f63f8a15fbfa2cd21b7b5a4429bb5224c3cab7d6a6"
+    },
+    {
+      "path": "motion/textures/tire_basecolor.png",
+      "bytes": 591548,
+      "sha256": "e5eb0caee6ab474b0c44d9e6fb117c8ca2a3b3827ce5c237eaeab5ce41d4a094"
+    },
+    {
+      "path": "motion/textures/tire_normal.png",
+      "bytes": 811686,
+      "sha256": "4df6556791dbaa3a01d4796d3cf8c151cde5aed7369d16d9a83a85a770693d21"
+    },
+    {
+      "path": "motion/textures/tire_roughness.png",
+      "bytes": 212015,
+      "sha256": "80e73481a8a53c745ce690195bf2694bc4fd738609ec57787f94b6a7c4bf8852"
+    },
+    {
+      "path": "photo_finish/floor_placement.json",
+      "bytes": 185,
+      "sha256": "08f46d64065208ac0d49e7421627031ae4d94b5f18517326d8851f9fb3fb886c"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "articulated:project:sharpa90_laundry_washer_001",
+  "type": "articulated",
+  "source": "Washer number 3 of Sharpa-90 scanned scene 075 (humanoid-benchmark/task-scenes, scenes/075): the door's Gaussians cut from the scene's point cloud, colliders and interior authored by evaluation/runners/task_data/a4/tools/scene/build_washer.py",
+  "status": "built_not_fixture_or_robot_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/sharpa90_laundry_washer_001/sharpa90_laundry_washer_001.usda",
+    "visual_usd": "assets/articulated/project/sharpa90_laundry_washer_001/washer_visual.usdc",
+    "build_report": "assets/articulated/project/sharpa90_laundry_washer_001/build_report.json"
+  },
+  "joint_behaviors": [
+    {
+      "kind": "magnetic_door",
+      "joint": "hinge",
+      "closed_rad": 0.0,
+      "open_rad": -2.1817,
+      "engage_fraction": 0.03,
+      "hold_open_fraction": 0.0,
+      "stiffness_nm_per_rad": [
+        2.0,
+        20.0
+      ],
+      "decay_per_rad": 3.0,
+      "damping_nm_s_per_rad": 0.0,
+      "reference": "An estimate, not a measurement: a front loader's door is held shut by a latch that lets go under a firm pull at the handle. Modelled as the fridge's closing pull (magnetic_door) within 3 % of the travel (3.75 deg) of the closed stop: 20 N m/rad there, about 0.5 N m at 1.5 deg (1.1 N at the ring's far edge, 0.47 m from the hinge). The real latch force of this washer is not known"
+    }
+  ],
+  "dimensions_m": {
+    "cabinet_width": 0.59,
+    "cabinet_depth": 0.56,
+    "cabinet_height": 0.84,
+    "door_ring_radius": 0.235,
+    "door_centre_above_base": 0.44,
+    "mouth_half_side": 0.155,
+    "drum_radius": 0.235,
+    "drum_depth": 0.36
+  },
+  "placement_in_scene": {
+    "scene": "sharpa90_laundry_075",
+    "position_m": [
+      -6.022,
+      -1.3218,
+      0.2
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      -9.1
+    ]
+  },
+  "limitations": [
+    "Measured from the scan: the door's centre, the ring's radius and how far it stands before the panel, the cabinet's width and the plinth's top. A front loader's usual sizes, not measured: the cabinet's depth, the drum and its mouth.",
+    "The cabinet is the scene's static picture; only the door's Gaussians move. The panel under the ring, the gasket and the drum are plain meshes.",
+    "Colliders are primitives: the mouth is a square, the drum a box; the door's handle is the groove under the flange's rim at 3 o'clock, 30 deg to either side, 35 mm deep (deep enough for fingers: its real depth and extent are not in the scan; the scanned doors of this model carry a chrome crescent from about 12:30 to 3:30); round the rest of the rim the space under the flange is filled.",
+    "The hinge's damping and the closing pull are estimates."
+  ],
+  "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_data/a4/tools/scene/build_washer.py"
+}

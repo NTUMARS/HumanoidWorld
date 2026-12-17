@@ -1,0 +1,126 @@
+{
+  "id": "object:project:ceramic_studio_glaze_bottle_002",
+  "type": "object",
+  "source": "Procedural 500 mL wide-mouth HDPE studio glaze bottle (project-authored, variant 002 of ceramic_studio_glaze_bottle_001/build_usd.py): the 001 bottle with 40 mm more straight upper body",
+  "status": "registered_rigid_convex_proxy_screw_coupling_task_owned_robot_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_studio_glaze_bottle_002/glaze_bottle.usda",
+    "builder": "assets/objects/project/ceramic_studio_glaze_bottle_001/build_usd.py",
+    "build_report": "assets/objects/project/ceramic_studio_glaze_bottle_002/build_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre; local +Z is the bottle axis"
+  },
+  "geometry": {
+    "body_radius_m": 0.033,
+    "body_straight_z_m": [
+      0.004,
+      0.14
+    ],
+    "grip_waist_radius_m": 0.0305,
+    "grip_waist_z_m": [
+      0.02,
+      0.088
+    ],
+    "bulges_z_m": [
+      [
+        0.004,
+        0.014
+      ],
+      [
+        0.094,
+        0.14
+      ]
+    ],
+    "shoulder_z_m": [
+      0.14,
+      0.154
+    ],
+    "neck_radius_m": 0.028,
+    "support_ring_radius_m": 0.0295,
+    "support_ring_z_m": [
+      0.1545,
+      0.157
+    ],
+    "finish_radius_m": 0.0275,
+    "mouth_height_m": 0.174,
+    "collider_top_m": 0.1575,
+    "label_z_m": [
+      0.1,
+      0.134
+    ],
+    "volume_ml": 479.0,
+    "height_without_cap_m": 0.174,
+    "height_with_cap_m": 0.1785,
+    "visual_shell": {
+      "wall_m": 0.0014,
+      "bottom_wall_m": 0.0022,
+      "finish_bore_radius_m": 0.0253,
+      "thread": {
+        "starts": 2,
+        "span_deg": 200.0,
+        "lead_m": 0.0035,
+        "crest_radius_m": 0.028399999999999998
+      }
+    }
+  },
+  "appearance": {
+    "body": "deep teal satin HDPE (opaque), a hollow blow-moulded shell (visual): 1.4 mm wall, 2.2 mm base",
+    "finish": "open mouth with a rounded lip and a 25.3 mm bore, two-start external thread (2 x 200 deg, 3.5 mm lead), support ring",
+    "label": "cream band on the upper body above the fist, open 40 deg at -X (shows the bottle's turn)",
+    "note": "2026-11-05 night (owner: an unscrewed bottle shows an empty mouth): visual meshes only; colliders, mass and inertia unchanged (USD physics prims compared identical)"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.2,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.045
+    ],
+    "collision": "three convex hulls (foot and lower bulge, grip waist, upper body with the shoulder and support ring) ending 1 mm below the seated cap",
+    "friction": 1.0,
+    "torsional_friction_m": 0.01,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1,
+    "parameter_status": "Engineering choices: partly filled bottle (0.2 kg, centre of mass low); contact as the bulb glass (2026-11-03)"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "collision_approximation": "authored",
+    "placement": "add_instances",
+    "runtime_generation": false
+  },
+  "pairs_with": "object:project:ceramic_studio_glaze_bottle_cap_001",
+  "thread": {
+    "turns_to_seat": 0.15,
+    "lead_m": 0.0035,
+    "seat_height_m": 0.1585,
+    "mouth_height_m": 0.159025,
+    "note": "cap origin heights above the bottle origin; the unscrewed cap rests at mouth_height_m"
+  },
+  "limitations": [
+    "Procedural asset authored for the H2 + Sharpa bottle-cap task (2026-11-05); not a scanned product.",
+    "The thread is the task-owned virtual screw coupling (part = cap, receptacle = bottle), not geometry.",
+    "The finish under the cap has no collider (it never touches anything while capped)."
+  ],
+  "design": {
+    "owner_request": "2026-11-05: the left fist grips further below the cap; the cap comes off in half a turn",
+    "fist": "same fist as on 001 (evaluation/runners/task_data/h2_unscrew_bottle_cap/designs/fist_design.json: pinky 8 mm above the tabletop, index finger 100 mm up the bottle); the cap is 52 mm above the fist instead of 12 mm",
+    "thread_turns_note": "the task config screw coupling owns the thread; 0.15 turn (0.94 rad, two finger cycles) recorded for the bottle-cap task since 2026-11-05 late night (half a turn for its runs up to realtime 13); the visual thread (two 200 deg starts) is unchanged and hidden under the cap while it is on"
+  }
+}

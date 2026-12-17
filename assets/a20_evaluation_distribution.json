@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "eai-assets": {
+      "repo_id": "humanoid-benchmark/humanoid-benchmark-assets",
+      "repo_type": "dataset",
+      "revision": "bd87345383d75d99c29c0911301a5fd56353b920"
+    },
+    "act": {
+      "repo_id": "humanoid-benchmark/act",
+      "repo_type": "model",
+      "revision": "fcd1fa809738ce27954288aafbea5a84e6a31753"
+    },
+    "fm-dit": {
+      "repo_id": "humanoid-benchmark/fm-dit",
+      "repo_type": "model",
+      "revision": "8cd635ac4786de31355979786609d012ae45fb9e"
+    },
+    "a20-assets": {
+      "repo_id": "humanoid-benchmark/humanoid-benchmark-assets",
+      "repo_type": "dataset",
+      "revision": "183d0397d831696641bbc9f38f0ba7f361283b36"
+    }
+  },
+  "groups": {
+    "core": [
+      {
+        "path": "assets/bundles/user/steel_black_glass_table_v10/SteelBlackGlassTable_BaseHighlights_v10/SteelGlassTable.usd",
+        "size_bytes": 25812608,
+        "sha256": "5b2de2ceeb904660f82b642bfef4f3e46c347e5179608ce911b35da6b5e5058b",
+        "source": "eai-assets",
+        "remote_path": "assets/bundles/user/steel_black_glass_table_v10/SteelBlackGlassTable_BaseHighlights_v10/SteelGlassTable.usd"
+      },
+      {
+        "path": "assets/bundles/user/wire_basket_wood_handle_001/basket_newton.usdc",
+        "size_bytes": 164723,
+        "sha256": "8f680c203d520c95ba37ca13208caaee1e3114be55e5163e11eb2aa97ef3ff96",
+        "source": "a20-assets",
+        "remote_path": "deliveries/a20-evaluation/v1/basket_newton.usdc"
+      },
+      {
+        "path": "assets/bundles/user/wire_basket_wood_handle_001/basket_visual.usdc",
+        "size_bytes": 187090,
+        "sha256": "74d3e06c6e219c489df57bc7435442e6cf45ff84abdd8265a82b1c04e1347156",
+        "source": "a20-assets",
+        "remote_path": "deliveries/a20-evaluation/v1/basket_visual.usdc"
+      },
+      {
+        "path": "data/example_transfer_basket/20261109_current_model_01/episodes/000/attempt_15/episode/metadata.json",
+        "size_bytes": 51561,
+        "sha256": "759d79703fbdf960ccce462d5bea26902da1bfe5094d576f3077900e0d3761ab",
+        "source": "a20-assets",
+        "remote_path": "deliveries/a20-evaluation/v1/metadata.json"
+      },
+      {
+        "path": "data/example_transfer_basket/20261109_current_model_01/episodes/000/attempt_15/episode/frames.jsonl",
+        "size_bytes": 5227621,
+        "sha256": "fabe4df2aa1ce1f53b4729022823278bb9ced77a1b0b3e5f9f7f4f62cf9ca897",
+        "source": "a20-assets",
+        "remote_path": "deliveries/a20-evaluation/v1/frames.jsonl"
+      },
+      {
+        "path": "data/example_transfer_basket/20261109_current_model_01/episodes/000/attempt_15/episode/states.jsonl",
+        "size_bytes": 3411075,
+        "sha256": "c573396c717a3b99d80c0c844e7a0d90406041425594a91f7f0e6c3d8f60715e",
+        "source": "a20-assets",
+        "remote_path": "deliveries/a20-evaluation/v1/states.jsonl"
+      }
+    ],
+    "act": [
+      {
+        "path": "cache/policy_models/hf_a20/act/a20-basket-transfer/b512-trimv2/step-004000/config.json",
+        "size_bytes": 15200,
+        "sha256": "1dbec854e53d5c9098c3c51b4df35f33c1916abc0016f702be64d4e279382b65",
+        "source": "act",
+        "remote_path": "a20-basket-transfer/b512-trimv2/step-004000/config.json"
+      },
+      {
+        "path": "cache/policy_models/hf_a20/act/a20-basket-transfer/b512-trimv2/step-004000/protocol.json",
+        "size_bytes": 203,
+        "sha256": "63d34ce738d8866211aece1c1dbca648e4a8ffbb732a6b2bf5ffca45d5646a3a",
+        "source": "act",
+        "remote_path": "a20-basket-transfer/b512-trimv2/step-004000/protocol.json"
+      },
+      {
+        "path": "cache/policy_models/hf_a20/act/a20-basket-transfer/b512-trimv2/step-004000/model.pt",
+        "size_bytes": 336137451,
+        "sha256": "42235f4f164febb7136fafcd899c7fa2ac4a558fab9615a0565de74acf8b856c",
+        "source": "act",
+        "remote_path": "a20-basket-transfer/b512-trimv2/step-004000/model.pt"
+      }
+    ],
+    "fm-dit": [
+      {
+        "path": "cache/policy_models/hf_a20/fm-dit/a20-basket-transfer/b512-trimv2/step-004000/config.json",
+        "size_bytes": 15200,
+        "sha256": "636958d8eabe7dc28647a0100c346ef84f489b28da180a85d3386126b499a633",
+        "source": "fm-dit",
+        "remote_path": "a20-basket-transfer/b512-trimv2/step-004000/config.json"
+      },
+      {
+        "path": "cache/policy_models/hf_a20/fm-dit/a20-basket-transfer/b512-trimv2/step-004000/protocol.json",
+        "size_bytes": 205,
+        "sha256": "67840d199f99f3e23b7a7ab031268d5207abb1ceed99219610ee6c1127a1fe51",
+        "source": "fm-dit",
+        "remote_path": "a20-basket-transfer/b512-trimv2/step-004000/protocol.json"
+      },
+      {
+        "path": "cache/policy_models/hf_a20/fm-dit/a20-basket-transfer/b512-trimv2/step-004000/model.pt",
+        "size_bytes": 90311637,
+        "sha256": "4c4ae7d2d53b4f17346dc75adf8c5d47d2cd8e63d099c54022b868499f0b0a4c",
+        "source": "fm-dit",
+        "remote_path": "a20-basket-transfer/b512-trimv2/step-004000/model.pt"
+      }
+    ]
+  }
+}

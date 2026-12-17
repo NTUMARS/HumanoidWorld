@@ -1,0 +1,370 @@
+{
+ "_about": "a30 E placements (fixed; debug/tasks/a30/tools/generalization/kosmo_place.py match079 against the 079 occupancy, 2026-12-12). Read by a30_generalization.render_options and kosmo_scenes.py; nothing is placed again. Excluded (no sensible placement): 09_087_residential_interior, 14_047_fresh_produce_market, 20_051_tiered_screening_room, 23_035_beauty_treatment_room. scene_a30_sha256: kosmo_scenes.py output for the suite E scenes.",
+ "01_EAI_single_room_apartment": {
+  "environment": "Single Room Apartment",
+  "source_scene_id": "EAI",
+  "method": "match079",
+  "start_xy": [
+   -3.205,
+   3.89
+  ],
+  "heading_deg": 210.0,
+  "floor_z": -1.5406,
+  "score": 0.6525,
+  "match": 0.732,
+  "spurious": 0.158,
+  "support": 0.519,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "02_Kosmo_multi_room_residence": {
+  "environment": "Multi-room Residence",
+  "source_scene_id": "Kosmo",
+  "method": "match079",
+  "start_xy": [
+   0.371,
+   0.079
+  ],
+  "heading_deg": 40.0,
+  "floor_z": -1.5317,
+  "score": 0.6854,
+  "match": 0.793,
+  "spurious": 0.215,
+  "support": 0.63,
+  "path_cells": 1,
+  "path_floor_fraction": 0.937,
+  "scene_a30_sha256": "b580180115d887cfdc2db798725ee78580b7dd3554eab56065615595a348b3e5",
+  "splats": 3000000
+ },
+ "03_079_residential_interior": {
+  "environment": "Residential Interior",
+  "source_scene_id": "079",
+  "method": "match079",
+  "start_xy": [
+   3.862,
+   -0.945
+  ],
+  "heading_deg": 90.0,
+  "floor_z": -1.4723,
+  "score": 0.7691,
+  "match": 0.878,
+  "spurious": 0.218,
+  "support": 0.556,
+  "path_cells": 1,
+  "path_floor_fraction": 1.0
+ },
+ "04_085_residential_interior": {
+  "environment": "Residential Interior",
+  "source_scene_id": "085",
+  "method": "match079",
+  "start_xy": [
+   -2.773,
+   -0.106
+  ],
+  "heading_deg": 200.0,
+  "floor_z": -1.3979,
+  "score": 0.6457,
+  "match": 0.801,
+  "spurious": 0.31,
+  "support": 0.63,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "05_089_residential_interior": {
+  "environment": "Residential Interior",
+  "source_scene_id": "089",
+  "method": "match079",
+  "start_xy": [
+   1.932,
+   -2.183
+  ],
+  "heading_deg": 250.0,
+  "floor_z": -1.281,
+  "score": 0.6556,
+  "match": 0.801,
+  "spurious": 0.29,
+  "support": 0.519,
+  "path_cells": 1,
+  "path_floor_fraction": 1.0,
+  "scene_a30_sha256": "b5166fafa249db209be3a7e21fb95ded0cd2f1912fc5a39b2f7462b9f38d3aa6",
+  "splats": 3000001
+ },
+ "06_081_furnished_residential_interior": {
+  "environment": "Furnished Residential Interior",
+  "source_scene_id": "081",
+  "method": "match079",
+  "start_xy": [
+   0.76,
+   -0.78
+  ],
+  "heading_deg": 230.0,
+  "floor_z": -0.552,
+  "score": 0.5612,
+  "match": 0.711,
+  "spurious": 0.3,
+  "support": 0.519,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "07_082_furnished_residential_interior": {
+  "environment": "Furnished Residential Interior",
+  "source_scene_id": "082",
+  "method": "match079",
+  "start_xy": [
+   -1.687,
+   0.352
+  ],
+  "heading_deg": 350.0,
+  "floor_z": -1.4919,
+  "score": 0.6313,
+  "match": 0.768,
+  "spurious": 0.274,
+  "support": 0.519,
+  "path_cells": 1,
+  "path_floor_fraction": 1.0
+ },
+ "08_086_furnished_residential_interior": {
+  "environment": "Furnished Residential Interior",
+  "source_scene_id": "086",
+  "method": "match079",
+  "start_xy": [
+   3.439,
+   1.975
+  ],
+  "heading_deg": 200.0,
+  "floor_z": -1.3453,
+  "score": 0.5011,
+  "match": 0.593,
+  "spurious": 0.185,
+  "support": 0.556,
+  "path_cells": 0,
+  "path_floor_fraction": 0.98
+ },
+ "10_080_residential_interior": {
+  "environment": "Residential Interior",
+  "source_scene_id": "080",
+  "method": "match079",
+  "start_xy": [
+   0.583,
+   -0.396
+  ],
+  "heading_deg": 200.0,
+  "floor_z": -1.3744,
+  "score": 0.6037,
+  "match": 0.683,
+  "spurious": 0.158,
+  "support": 0.519,
+  "path_cells": 2,
+  "path_floor_fraction": 0.961
+ },
+ "11_002_industrial_equipment_room": {
+  "environment": "Industrial Equipment Room",
+  "source_scene_id": "002",
+  "method": "match079",
+  "start_xy": [
+   -2.318,
+   4.091
+  ],
+  "heading_deg": 180.0,
+  "floor_z": -1.4575,
+  "score": 0.6447,
+  "match": 0.813,
+  "spurious": 0.337,
+  "support": 0.556,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "12_003_open_plan_office": {
+  "environment": "Open-plan Office",
+  "source_scene_id": "003",
+  "method": "match079",
+  "start_xy": [
+   -4.237,
+   4.679
+  ],
+  "heading_deg": 170.0,
+  "floor_z": -1.1686,
+  "score": 0.5513,
+  "match": 0.659,
+  "spurious": 0.215,
+  "support": 0.519,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "13_008_office_break_area": {
+  "environment": "Office Break Area",
+  "source_scene_id": "008",
+  "method": "match079",
+  "start_xy": [
+   -4.369,
+   -0.356
+  ],
+  "heading_deg": 40.0,
+  "floor_z": -1.2527,
+  "score": 0.6278,
+  "match": 0.837,
+  "spurious": 0.419,
+  "support": 0.519,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "15_041_multi_level_commercial_space": {
+  "environment": "Multi-level Commercial Space",
+  "source_scene_id": "041",
+  "method": "match079",
+  "start_xy": [
+   -3.783,
+   -3.604
+  ],
+  "heading_deg": 40.0,
+  "floor_z": -3.8043,
+  "score": 0.604,
+  "match": 0.772,
+  "spurious": 0.337,
+  "support": 0.556,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "16_040_sofa_showroom": {
+  "environment": "Sofa Showroom",
+  "source_scene_id": "040",
+  "method": "match079",
+  "start_xy": [
+   -5.468,
+   -1.361
+  ],
+  "heading_deg": 160.0,
+  "floor_z": -1.3488,
+  "score": 0.6172,
+  "match": 0.72,
+  "spurious": 0.205,
+  "support": 0.704,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ },
+ "17_075_communal_laundry": {
+  "environment": "Communal Laundry",
+  "source_scene_id": "075",
+  "method": "match079",
+  "start_xy": [
+   -3.665,
+   -0.525
+  ],
+  "heading_deg": 40.0,
+  "floor_z": -1.2455,
+  "score": 0.5367,
+  "match": 0.642,
+  "spurious": 0.211,
+  "support": 0.778,
+  "path_cells": 1,
+  "path_floor_fraction": 0.995
+ },
+ "18_067_restaurant_dining_room": {
+  "environment": "Restaurant Dining Room",
+  "source_scene_id": "067",
+  "method": "match079",
+  "start_xy": [
+   2.567,
+   -0.47
+  ],
+  "heading_deg": 290.0,
+  "floor_z": -1.1257,
+  "score": 0.6204,
+  "match": 0.728,
+  "spurious": 0.215,
+  "support": 0.593,
+  "path_cells": 0,
+  "path_floor_fraction": 1.0
+ },
+ "19_058_hotel_guest_room": {
+  "environment": "Hotel Guest Room",
+  "source_scene_id": "058",
+  "method": "match079",
+  "start_xy": [
+   -0.637,
+   1.605
+  ],
+  "heading_deg": 310.0,
+  "floor_z": -1.2081,
+  "score": 0.7015,
+  "match": 0.764,
+  "spurious": 0.125,
+  "support": 0.519,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0,
+  "scene_a30_sha256": "b48f417bacfaa760f360efb0c96c294b9f9c3bcbe6668a64b8b978106aaa00b5",
+  "splats": 1178433
+ },
+ "21_029_reception_and_service_area": {
+  "environment": "Reception and Service Area",
+  "source_scene_id": "029",
+  "method": "match079",
+  "start_xy": [
+   -2.492,
+   -0.643
+  ],
+  "heading_deg": 270.0,
+  "floor_z": -1.3056,
+  "score": 0.6674,
+  "match": 0.837,
+  "spurious": 0.34,
+  "support": 0.556,
+  "path_cells": 2,
+  "path_floor_fraction": 0.995,
+  "scene_a30_sha256": "2a26e437e29f32addee2f2486a75fa825fbd128b64cbeca2365f38ca24f772ec",
+  "splats": 3000000
+ },
+ "22_045_medical_clinic_and_waiting_area": {
+  "environment": "Medical Clinic and Waiting Area",
+  "source_scene_id": "045",
+  "method": "match079",
+  "start_xy": [
+   -3.239,
+   -0.815
+  ],
+  "heading_deg": 190.0,
+  "floor_z": -1.2433,
+  "score": 0.5174,
+  "match": 0.715,
+  "spurious": 0.396,
+  "support": 0.593,
+  "path_cells": 0,
+  "path_floor_fraction": 1.0
+ },
+ "24_044_hair_salon": {
+  "environment": "Hair Salon",
+  "source_scene_id": "044",
+  "method": "match079",
+  "start_xy": [
+   -7.164,
+   -1.374
+  ],
+  "heading_deg": 120.0,
+  "floor_z": -1.5201,
+  "score": 0.6949,
+  "match": 0.878,
+  "spurious": 0.366,
+  "support": 0.667,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0,
+  "scene_a30_sha256": "fcc9b75d38ac163ce22ee52d4b357e3a252a610d7d1afdf228906a6a8ffdbbd3",
+  "splats": 2621788
+ },
+ "25_024_building_materials_showroom_and_storage": {
+  "environment": "Building Materials Showroom and Storage",
+  "source_scene_id": "024",
+  "method": "match079",
+  "start_xy": [
+   -5.18,
+   -16.777
+  ],
+  "heading_deg": 160.0,
+  "floor_z": -0.9765,
+  "score": 0.5665,
+  "match": 0.687,
+  "spurious": 0.241,
+  "support": 0.556,
+  "path_cells": 2,
+  "path_floor_fraction": 1.0
+ }
+}

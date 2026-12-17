@@ -1,0 +1,95 @@
+{
+  "name": "BlackLinen",
+  "source_archive": "clothes1.zip",
+  "source_ply_sha256": "d4f95e9a722e202c89584f7a5793a1713a2361758f18ffb4e26ae15deb22498c",
+  "source_point_count": 556711,
+  "selected_point_count": 12930,
+  "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2",
+  "fields": [
+    "x",
+    "y",
+    "z",
+    "nx",
+    "ny",
+    "nz",
+    "f_dc_0",
+    "f_dc_1",
+    "f_dc_2",
+    "opacity",
+    "scale_0",
+    "scale_1",
+    "scale_2",
+    "rot_0",
+    "rot_1",
+    "rot_2",
+    "rot_3"
+  ],
+  "sh_degree": 0,
+  "selection_box_source": [
+    [
+      -0.07,
+      0.23
+    ],
+    [
+      -1.06,
+      -0.72
+    ],
+    [
+      -0.49,
+      0.375
+    ]
+  ],
+  "top_attachment_selection": "cut at z=0.375 below hanger",
+  "separately_preserved_attachment_candidate_count": 5301,
+  "origin_source": [
+    0.10379531234502792,
+    -0.89183509349823,
+    -0.46335282921791077
+  ],
+  "scan_scale": 1.0,
+  "bounds_m": [
+    [
+      -0.12758956477046013,
+      -0.1125025749206543,
+      0.0
+    ],
+    [
+      0.08994143456220627,
+      0.11347174644470215,
+      0.8383519947528839
+    ]
+  ],
+  "dimensions_m": [
+    0.2175309993326664,
+    0.22597432136535645,
+    0.8383519947528839
+  ],
+  "proxy_vertices": 1272,
+  "proxy_triangles": 2496,
+  "source_proxy_vertices": 299,
+  "source_proxy_triangles": 539,
+  "proxy_area_m2": 0.32900543271463756,
+  "pins": 0,
+  "mass_kg": 0.25,
+  "physics_calibration": "not measured",
+  "limitations": [
+    "Linen is user-specified. Mass 0.25 kg and mechanical parameters are estimates, not measured calibration.",
+    "Source scan scale is unchanged. The source clamp hides the true neckline; no recovered opening is claimed.",
+    "Native upper gathered folds are draped over the branch with a smooth volume-preserving display binding.",
+    "No generated collar, visible mesh backing, extra strap, or synthetic Gaussian records.",
+    "Upper 25 mm has 12x body bending stiffness, smoothly falling to body stiffness by 100 mm; every particle is dynamic.",
+    "All original Gaussian records and original PLY files are retained byte-for-byte. A separate reversible display cleanup hides weak isolated scan noise and shortens exceptional needle splats.",
+    "The physical contact cage is inferred from the scan. The visible folds are transported scan data, not a reconstructed sewing pattern.",
+    "Startup is an offline gravity-relaxed pose with zero initial velocities. Black front display color repair is retained."
+  ],
+  "proxy_method": "Inferred continuous contact cage with a formed upper fold and graded stiffness; not recovered neckline topology",
+  "appearance_repaired_point_count": 1505,
+  "native_fold_display": "Original gathered fold volume transported continuously; no visible mesh backing",
+  "display_cleanup": {
+    "total_source_records": 12930,
+    "hidden_display_strays": 58,
+    "visible_records": 12872,
+    "method": "8-neighbor opacity/scale support plus local spacing; only weak unsupported points hidden. Upper needle long axes capped to 3x their second axis.",
+    "source_modified": false
+  }
+}

@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "kosmo_047_grocery"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Splats: humanoid-benchmark/kosmo_assets environments/14_047_fresh_produce_market/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+)
+
+def Xform "kosmo_047_grocery"
+{
+    matrix4d xformOp:transform = ((0.999965430, -0.000008773, 0.008315012, 0.000000000), (0.008315012, 0.002110042, -0.999963203, 0.000000000), (-0.000008773, 0.999997774, 0.002110042, 0.000000000), (0.000000000, 0.000000000, 1.452285901, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Gaussians" (
+        prepend references = @../../../external/kosmo_assets/environments/14_047_fresh_produce_market/gaussian.usdz@</World/Gaussians>
+    )
+    {
+    }
+}

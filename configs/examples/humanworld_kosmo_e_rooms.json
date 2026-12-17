@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "note": "A20 / B5 E rooms only from the 25 kosmo_assets environments. Main's E rooms 064 and 088 are not among them; their cases keep their seeds and task-frame starts in these two kosmo scans. Each placement maps the task frame onto the floor-normalized scan (room_xy = task_xy @ R(yaw) + translation, row vectors; z = local floor height above source_floor_z_m) so that the union of the A20 and B5 flat task rectangles ([-2.829, -5.670] to [-1.280, -2.672]) lies on the scan floor with no scan geometry 0.04-2.0 m above the floor within `search.margin_m` of it. Searched on 5 cm cells over 5-degree yaws in each scan's collisions.usdc (task-scenes 089 / 086 / 082 / 081 / 040 / 041 / 047 had no clear level placement). Rooms: evaluation/runners/basket_generalization_scenes.py --kosmo-room <id>; source layers: evaluation/runners/fetch_humanworld_collisions.py --room <id>.",
+  "task_rectangles_xy_m": {
+    "a20": [
+      [
+        -2.8288604763708793,
+        -5.670083953142166
+      ],
+      [
+        -1.279999976158142,
+        -3.3450900488162634
+      ]
+    ],
+    "b5": [
+      [
+        -2.520000023841858,
+        -5.670083953142166
+      ],
+      [
+        -1.279999976158142,
+        -2.6719807805187537
+      ]
+    ]
+  },
+  "rooms": {
+    "079": {
+      "replaces": "064",
+      "cases": "E001-E010",
+      "kosmo_environment": "03_079_residential_interior",
+      "source_collision_sha256": "adb492edb4ebf09aa9c8b53703b698517f41b1f81d2f8dea2b5fb2503f985ff4",
+      "source_scene_sha256": "9269fc144fcb6faf6a444d55f5e3d71486756d0fcf34abd797c81dc74b38c283",
+      "source_floor_z_m": -1.4732933441797893,
+      "placement": {
+        "yaw_deg": 275.0,
+        "translation_xy_m": [
+          9.298312867763366,
+          -2.7747984510230883
+        ],
+        "local_floor_z_m": -0.0022567113240559156
+      },
+      "search": {
+        "margin_m": 0.1,
+        "clearance_m": 0.11154246627703968,
+        "floor_cover": 1.0,
+        "local_floor_p1_p99_m": [
+          -0.02159663041432691,
+          0.013023296991984123
+        ]
+      },
+      "source_to_task_scan_row_vector": [
+        [
+          0.9992204276786556,
+          0.03886840999709406,
+          0.0069125692749911205,
+          -0.0
+        ],
+        [
+          -0.03887026745240202,
+          0.9992442565333716,
+          0.00013451114274039053,
+          0.0
+        ],
+        [
+          -0.0069021169116787505,
+          -0.00040309969807873064,
+          0.9999760988607533,
+          0.0
+        ],
+        [
+          6.668452233160017,
+          -0.6878899129958641,
+          -0.10277577711287074,
+          1.0
+        ]
+      ],
+      "source_collision_note": "HumanoidWorld_assets: cache/humanworld_scenes/usd/079/collisions.usdc, registered to the original task frame",
+      "original_task_scenes_revision": "31c65e90a3dbb7ca2103d762297a6809303f0efe",
+      "original_task_scenes_path": "scenes/079/079_usd.zip"
+    },
+    "002": {
+      "replaces": "088",
+      "cases": "E021-E030",
+      "kosmo_environment": "11_002_industrial_equipment_room",
+      "task_scenes_revision": "31c65e90a3dbb7ca2103d762297a6809303f0efe",
+      "task_scenes_path": "scenes/002/002_usd.zip",
+      "source_collision_sha256": "bab1ff2d596ffe66b165d7b4dfc0d294701716e168f961c126248bf13d43722c",
+      "source_scene_sha256": "9269fc144fcb6faf6a444d55f5e3d71486756d0fcf34abd797c81dc74b38c283",
+      "source_floor_z_m": -1.3848999738693237,
+      "placement": {
+        "yaw_deg": 220.0,
+        "translation_xy_m": [
+          -7.496243915691932,
+          -7.421270864915513
+        ],
+        "local_floor_z_m": -0.015940070152282715
+      },
+      "search": {
+        "margin_m": 0.4,
+        "clearance_m": 0.5463137350946015,
+        "floor_cover": 1.0,
+        "local_floor_p1_p99_m": [
+          -0.0282900333404541,
+          -0.0052100419998168945
+        ]
+      }
+    }
+  }
+}

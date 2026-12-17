@@ -1,0 +1,25 @@
+{
+  "id": "scene:project:a26_kosmo_home_v2",
+  "type": "scene",
+  "status": "derived_source_scene_pending_native_smoke",
+  "files": {
+    "visual_usd": "assets/scenes/project/a26_kosmo_home_v2/visual.usda",
+    "collision_usd": "assets/scenes/project/a26_kosmo_home_v2/collision.usda"
+  },
+  "source": {
+    "repo_id": "humanoid-benchmark/kosmo_assets",
+    "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+    "file": "environments/02_Kosmo_multi_room_residence/scene.usdc"
+  },
+  "source_to_scene": {
+    "translate_m": [
+      0.0,
+      0.0,
+      1.5316788355752713
+    ]
+  },
+  "limitations": [
+    "Source supplies object and floor collision; wall collision is not supplied.",
+    "All source bodyMode variants remain static; no object geometry, colour or scale is changed."
+  ]
+}

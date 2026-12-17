@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "g1_inspire_curobo",
+  "backend": "curobo",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "waist_mode": "locked_measured",
+  "execution_mode": "measured_mpc",
+  "python": ".venv_curobo/bin/python",
+  "source_directory": "upstream/SIMPLE/third_party/curobo",
+  "source_commit": "5810bc9cb69129a0e1a8aad47704bd6da35370c0",
+  "cuda_home": "/usr/local/cuda-12.4",
+  "startup_timeout_s": null,
+  "planning_timeout_s": null,
+  "interpolation_dt_s": 0.02,
+  "max_motion_duration_s": 30.0,
+  "max_attempts": 10,
+  "collision_activation_distance_m": 0.005,
+  "execution_limits": {
+    "base_translation_m": 0.035,
+    "base_rotation_rad": 0.12,
+    "joint_tracking_error_rad": 0.35,
+    "finger_state_error_rad": 0.08,
+    "final_joint_error_rad": 0.12,
+    "final_hand_position_m": 0.02,
+    "final_hand_rotation_rad": 0.10,
+    "settle_timeout_s": 2.0
+  }
+}

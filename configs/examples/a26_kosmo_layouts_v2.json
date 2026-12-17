@@ -1,0 +1,34 @@
+{
+  "schema": "a26_kosmo_layouts_v2",
+  "repo_id": "humanoid-benchmark/kosmo_assets",
+  "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+  "scenes": {
+    "a26_kosmo_home_v2": {
+      "source_environment": "02_Kosmo_multi_room_residence",
+      "target_origin_m": [
+        0.075,
+        0.0,
+        0.0
+      ],
+      "theta_deg": 0.0
+    },
+    "a26_kosmo_office003_v2": {
+      "source_environment": "12_003_open_plan_office",
+      "target_origin_m": [
+        -4.45,
+        -2.9,
+        0.0
+      ],
+      "theta_deg": 0.0
+    }
+  },
+  "distractors": [
+    "019",
+    "030",
+    "035",
+    "047"
+  ],
+  "training_switch": "articulated:project:a26_wall_switch_reference_v3",
+  "placement_rule": "Fixed before policy evaluation; preserve task assembly, robot and switch relative geometry; floor-normalize only the background.",
+  "placement_evidence": "debug/tasks/a26_turn_on_light/generalization/reference/kosmo_placement_search_refined.json"
+}

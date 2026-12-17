@@ -1,0 +1,34 @@
+# Environment of the GR00T N1.7 training (Python 3.12). Installed by training/install.py into .venvs/train-gr00t,
+# followed by the pinned flash-attn wheel and the Isaac-GR00T checkout itself (--no-deps).
+# torchcodec needs the FFmpeg 4-7 shared libraries of the system.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.9.0+cu128
+torchvision==0.24.0+cu128
+albumentations==1.4.18
+click==8.1.8
+cryptography>=46.0.7
+datasets==3.6.0
+deepspeed==0.17.6
+diffusers==0.35.1
+dm-tree
+einops==0.8.1
+gitpython==3.1.50
+gymnasium==1.2.2
+huggingface-hub[cli]
+jsonlines==4.0.0
+lmdb==1.7.5
+matplotlib==3.10.1
+msgpack==1.1.0
+msgpack-numpy==0.4.8
+numpy==1.26.4
+omegaconf==2.3.0
+opencv-python-headless>=4.5,<4.13
+pandas==2.2.3
+peft==0.17.1
+pyzmq==27.0.1
+scipy==1.15.3
+termcolor==3.2.0
+torchcodec==0.8.0
+transformers==4.57.3
+tyro==0.9.17
+wandb==0.23.0

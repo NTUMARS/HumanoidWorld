@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "office_break_bar_001",
+  "compiler": "gaussian_floor_v1",
+  "background_asset": "scene:project:office_break_bar_001",
+  "background_field": "visual_fixed_usd",
+  "collision_field": "collision_usd",
+  "light_intensity": 1000,
+  "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane (largest horizontal plane, either triangle winding: this scan's floor triangles face down) is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
+  "robot_initial_pose": {
+    "position": [
+      0.0,
+      1.5,
+      0.793
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      0.0
+    ],
+    "ground_height_m": 0
+  },
+  "instances": []
+}

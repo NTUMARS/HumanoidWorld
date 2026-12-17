@@ -1,0 +1,16 @@
+{
+  "pedal_mass_kg": 0.12,
+  "lid_mass_kg": 0.5,
+  "soft_close_seconds": 3.0,
+  "return_spring_Nm_rad": 0.2,
+  "return_preload_Nm": 0.08,
+  "opening_damping_Nms_rad": 0.25,
+  "default_pedal_lever_m": 0.15,
+  "mouse_hand": {
+    "stiffness_N_m": 9000.0,
+    "damping_Ns_m": 300.0,
+    "maximum_force_N": 120.0
+  },
+  "calibrated": false,
+  "notes": "Reference masses, spring, hand force and soft-close time are adjustable estimates. STEP pivots and user-specified 20/85 degree hard limits are authoritative."
+}

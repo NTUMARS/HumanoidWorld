@@ -1,0 +1,91 @@
+{
+ "method": "per-channel quantile mapping, 33 knots",
+ "step": 10,
+ "real": "wb-trash-bin-sonic-v11-first30",
+ "views": {
+  "ego_view": {
+   "real_videos": 30,
+   "sim_videos": 4,
+   "real_pixels": 91326182,
+   "sim_pixels": 17290973,
+   "real_mean": [
+    108.6,
+    113.7,
+    113.1
+   ],
+   "sim_mean": [
+    85.5,
+    85.8,
+    84.8
+   ],
+   "mapped_mean": [
+    108.5,
+    113.1,
+    112.8
+   ],
+   "real_std": [
+    75.5,
+    71.5,
+    71.1
+   ],
+   "sim_std": [
+    51.0,
+    49.1,
+    46.0
+   ],
+   "mapped_std": [
+    75.7,
+    71.8,
+    71.2
+   ],
+   "sim_videos_list": [
+    "evaluation/runners/task_data/b6/v3p13_s42/episode/raw_every5/ego_view.mp4",
+    "evaluation/runners/task_data/b6/v3p12_s42/episode/raw_every5/ego_view.mp4",
+    "evaluation/runners/task_data/b6/v3p13_s27/episode/raw_every5/ego_view.mp4",
+    "evaluation/runners/task_data/b6/v3p13_s13/episode/raw_every5/ego_view.mp4"
+   ]
+  },
+  "chest": {
+   "real_videos": 30,
+   "sim_videos": 4,
+   "real_pixels": 91326182,
+   "sim_pixels": 17290973,
+   "real_mean": [
+    99.8,
+    101.7,
+    97.4
+   ],
+   "sim_mean": [
+    124.0,
+    120.7,
+    112.3
+   ],
+   "mapped_mean": [
+    99.5,
+    101.3,
+    97.0
+   ],
+   "real_std": [
+    64.4,
+    62.3,
+    64.9
+   ],
+   "sim_std": [
+    61.1,
+    58.8,
+    56.2
+   ],
+   "mapped_std": [
+    63.8,
+    61.9,
+    64.3
+   ],
+   "sim_videos_list": [
+    "evaluation/runners/task_data/b6/v3p13_s42/episode/raw_every5/chest.mp4",
+    "evaluation/runners/task_data/b6/v3p12_s42/episode/raw_every5/chest.mp4",
+    "evaluation/runners/task_data/b6/v3p13_s27/episode/raw_every5/chest.mp4",
+    "evaluation/runners/task_data/b6/v3p13_s13/episode/raw_every5/chest.mp4"
+   ]
+  }
+ }
+}

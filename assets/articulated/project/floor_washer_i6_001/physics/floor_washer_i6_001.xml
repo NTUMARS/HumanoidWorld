@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- User-authored approximation; appearance based on the supplied i6 Stretch image. -->
+<mujoco model="floor_washer_i6_001">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <asset>
+    <mesh name="floorhead_visual" file="floorhead.obj"/>
+    <mesh name="yoke_visual" file="steering_yoke.obj"/>
+    <mesh name="main_body_visual" file="main_body.obj"/>
+    <mesh name="roller_visual" file="brush_roller.obj"/>
+  </asset>
+  <worldbody>
+    <body name="floorhead">
+      <joint name="root_free" type="free" damping="0.30"/>
+      <inertial pos="0 -0.012 0.052" mass="0.92" diaginertia="0.006 0.009 0.012"/>
+      <geom name="floorhead_visual_geom" type="mesh" mesh="floorhead_visual" group="1" contype="0" conaffinity="0"/>
+      <geom name="floorhead_collision" type="box" pos="0 -0.005 0.051" size="0.116 0.078 0.025"
+            contype="2" conaffinity="1" friction="0.9 0.02 0.002" rgba="0 0 0 0"/>
+      <geom name="front_bumper_collision" type="box" pos="0 0.098 0.078" size="0.118 0.008 0.010"
+            contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+
+      <!-- Wheel rollers are separate passive joints so push/pull rolls on the floor. -->
+      <body name="left_wheel" pos="-0.112 -0.061 0.036">
+        <joint name="left_wheel_spin" type="hinge" axis="1 0 0" damping="0.05" frictionloss="0.03"/>
+        <inertial pos="0 0 0" mass="0.08" diaginertia="0.00008 0.00008 0.00005"/>
+        <geom name="left_wheel_collision" type="cylinder" quat="0.7071068 0 0.7071068 0"
+              size="0.036 0.0105" contype="2" conaffinity="1" friction="1.1 0.025 0.003" rgba="0 0 0 0"/>
+      </body>
+      <body name="right_wheel" pos="0.112 -0.061 0.036">
+        <joint name="right_wheel_spin" type="hinge" axis="1 0 0" damping="0.05" frictionloss="0.03"/>
+        <inertial pos="0 0 0" mass="0.08" diaginertia="0.00008 0.00008 0.00005"/>
+        <geom name="right_wheel_collision" type="cylinder" quat="0.7071068 0 0.7071068 0"
+              size="0.036 0.0105" contype="2" conaffinity="1" friction="1.1 0.025 0.003" rgba="0 0 0 0"/>
+      </body>
+
+      <body name="steering_yoke" pos="0 0 0.105">
+        <joint name="steering_yaw" type="hinge" axis="0 0 1" limited="true" range="-0.62 0.62"
+               springref="0" stiffness="0.30" damping="0.08" frictionloss="0.004"/>
+        <inertial pos="0 -0.035 0.018" mass="0.22" diaginertia="0.0005 0.0007 0.0007"/>
+        <geom name="yoke_visual_geom" type="mesh" mesh="yoke_visual" group="1" contype="0" conaffinity="0"/>
+        <geom name="yoke_pivot_collision" type="box" pos="0 -0.074 0.007" size="0.046 0.032 0.018"
+              contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+        <geom name="yoke_arm_left_collision" type="capsule" fromto="-0.034 -0.078 0.010 -0.034 -0.022 0.070" size="0.012"
+              contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+        <geom name="yoke_arm_right_collision" type="capsule" fromto="0.034 -0.078 0.010 0.034 -0.022 0.070" size="0.012"
+              contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+
+        <!-- One-hand contact follows the narrow D-loop shown in the product reference. -->
+        <body name="main_body" pos="0 -0.035 0.040">
+          <joint name="handle_pitch" type="hinge" pos="0 0.035 0" axis="1 0 0" limited="true"
+                 range="0.524 0.785" springref="0.655" stiffness="4000.0" damping="100.0" frictionloss="0.008"/>
+          <inertial pos="0 -0.018 0.410" mass="2.95" diaginertia="0.115 0.115 0.018"/>
+          <geom name="main_body_visual_geom" type="mesh" mesh="main_body_visual" group="1" contype="0" conaffinity="0"/>
+          <geom name="motor_collision" type="box" pos="0 -0.019 0.161" size="0.065 0.040 0.108"
+                contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="fresh_tank_collision" type="box" pos="0 0 0.348" size="0.060 0.030 0.108"
+                contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="dirty_tank_collision" type="box" pos="0 -0.004 0.507" size="0.066 0.039 0.060"
+                contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="neck_collision" type="capsule" fromto="0 -0.014 0.551 0 -0.021 0.762" size="0.025"
+                contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="handle_stem_collision" type="capsule" fromto="0 -0.021 0.790 0 -0.021 0.922" size="0.020"
+                contype="2" conaffinity="1" friction="0.8 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="hand_grip_left_collision" type="capsule" fromto="-0.033 -0.021 0.789 -0.033 -0.021 0.892" size="0.018"
+                contype="2" conaffinity="1" friction="2.5 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="hand_grip_right_collision" type="capsule" fromto="0.033 -0.021 0.789 0.033 -0.021 0.892" size="0.018"
+                contype="2" conaffinity="1" friction="2.5 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="hand_grip_arch_left_collision" type="capsule" fromto="-0.033 -0.021 0.892 -0.023 -0.021 0.943" size="0.018"
+                contype="2" conaffinity="1" friction="2.0 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="hand_grip_arch_collision" type="capsule" fromto="-0.023 -0.021 0.943 0.023 -0.021 0.943" size="0.018"
+                contype="2" conaffinity="1" friction="2.0 0.02 0.002" rgba="0 0 0 0"/>
+          <geom name="hand_grip_arch_right_collision" type="capsule" fromto="0.023 -0.021 0.943 0.033 -0.021 0.892" size="0.018"
+                contype="2" conaffinity="1" friction="2.0 0.02 0.002" rgba="0 0 0 0"/>
+        </body>
+      </body>
+
+      <body name="brush_roller" pos="0 0.086 0.026">
+        <joint name="brush_spin" type="hinge" axis="1 0 0" damping="0.003" frictionloss="0.001"/>
+        <inertial pos="0 0 0" mass="0.25" diaginertia="0.00012 0.00012 0.00012"/>
+        <geom name="roller_visual_geom" type="mesh" mesh="roller_visual" group="1" contype="0" conaffinity="0"/>
+        <geom name="roller_collision" type="cylinder" quat="0.7071068 0 0.7071068 0" size="0.024 0.1075"
+              contype="2" conaffinity="1" friction="0.7 0.02 0.002" rgba="0 0 0 0"/>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="floorhead" body2="steering_yoke"/>
+    <exclude body1="floorhead" body2="main_body"/>
+    <exclude body1="steering_yoke" body2="main_body"/>
+    <exclude body1="floorhead" body2="brush_roller"/>
+    <exclude body1="floorhead" body2="left_wheel"/>
+    <exclude body1="floorhead" body2="right_wheel"/>
+  </contact>
+</mujoco>

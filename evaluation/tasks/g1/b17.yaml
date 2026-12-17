@@ -1,0 +1,22 @@
+# B17 tray carry to the booth table (office break bar)
+id: b17
+robot: g1
+task_config: configs/tasks/tray_carry_bar.yaml
+scene: office_break_bar_001
+assets: [runtime_g1, task:tray_carry_bar, scene:eai_room_fridge_001, rooms:a29_e]  # E: the eai room + kosmo 080/082/086/040 (rooms:a29_e holds their splats)
+runner: {kind: task_dr, suite: b17_tray}
+budget_s: 70
+reference_policy: ACT/b17c_b512_s11000
+categories:           # rollouts per category; seeds and per-seed configs are in evaluation/b17_tray/jobs/<cat>_350.json
+  plain: 50
+  A: 100
+  B: 50
+  C: 50
+  D: 50
+  E: 50   # evaluation/b17_tray/e_rooms.json: the eai room + kosmo 080 / 082 / 086 / 040, 10 each
+train:  # the expert data for training (evaluation/train.py --task b17); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/b17-tray-carry-bar
+  revision: 9c2b29b5
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act, steps: 11000, batch_size: 512, seed: 0}

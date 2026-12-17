@@ -1,0 +1,51 @@
+{
+  "id": "object:project:purrpingla_laundry_stand_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry from IKEA product specification and visual reference",
+  "source_revision": "ikea_sunlight_001_20261006_refined",
+  "status": "authored_rigid_visual_and_collision_load_unverified",
+  "files": {
+    "usd": "assets/objects/project/purrpingla_laundry_stand_001/purrpingla_laundry_stand_001.usdc",
+    "newton_usd": "assets/objects/project/purrpingla_laundry_stand_001/purrpingla_laundry_stand_001.usdc",
+    "glb": "assets/objects/project/purrpingla_laundry_stand_001/purrpingla_laundry_stand_001.glb",
+    "texture": "assets/objects/project/purrpingla_laundry_stand_001/textures/base_color.png",
+    "preview": "assets/objects/project/purrpingla_laundry_stand_001/preview.png",
+    "ovrtx_preview": "assets/objects/project/purrpingla_laundry_stand_001/ovrtx_preview.png",
+    "physics": "assets/objects/project/purrpingla_laundry_stand_001/physics/material.json",
+    "mesh_stats": "assets/objects/project/purrpingla_laundry_stand_001/mesh_stats.json",
+    "builder": "assets/objects/project/ikea_sunlight_001/build_blender.py",
+    "specification": "assets/objects/project/ikea_sunlight_001/specs.json",
+    "source_records": "assets/objects/project/ikea_sunlight_001/source_records.json",
+    "readme": "assets/objects/project/ikea_sunlight_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 1.2635,
+    "nominal_outer_size_m": [
+      0.205,
+      0.44,
+      0.57
+    ],
+    "static_friction_estimate": 0.65,
+    "dynamic_friction_estimate": 0.52,
+    "mass_evidence": "engineering proxy: IKEA packaged weight × 0.95; unpackaged product not weighed",
+    "friction_evidence": "material-pair engineering estimate, not an IKEA SKU measurement",
+    "geometry": "single rigid body, per-mesh convex-hull collision"
+  },
+  "appearance_reference_url": "https://www.ikea.com/sg/en/p/purrpingla-laundry-bag-with-stand-beige-20609407/",
+  "artwork_source_url": null,
+  "ikea_article_number": "206.094.07",
+  "order_row": 12,
+  "ordered_quantity": 1,
+  "limitations": [
+    "Nominal dimensions may include documented estimated secondary extents",
+    "Mass is inferred from packaged weight; friction and inertia are engineering estimates",
+    "Triangle budget limits silhouette detail; plush moduli remain uncalibrated estimates"
+  ]
+}

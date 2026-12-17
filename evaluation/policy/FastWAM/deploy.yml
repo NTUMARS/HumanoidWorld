@@ -1,0 +1,110 @@
+# G1 checkpoints of humanoid-benchmark/fastwam. Select a task explicitly; see README.md.
+policy_name: FastWAM
+env: fastwam
+action_space: sonic_dfx6
+config:
+  fastwam_src: upstream/FastWAM/src
+  vae_dir: checkpoints/FastWAM/Wan2.2-TI2V-5B
+checkpoints:
+  a3_v4_cont2k_s6000:
+    path: checkpoints/FastWAM/a3_v4_cont2k_s6000
+    task_id: a3
+    task_dir: a3-fridge-open-v4/b512-cont2k
+    global_step: 6000
+    instruction: Walk to the refrigerator, pull its upper door open with your right hand, release the handle and
+      pull your hand back.
+  a7_v4_cont2k_s6000:
+    path: checkpoints/FastWAM/a7_v4_cont2k_s6000
+    task_id: a7
+    task_dir: a7-cabinet-close-v4/b512-cont2k
+    global_step: 6000
+    instruction: Use the right hand to close the open cabinet door, then withdraw.
+  a9_cont2k_s6000:
+    path: checkpoints/FastWAM/a9_cont2k_s6000
+    task_id: a9
+    task_dir: a9-pedal-open/b512-cont2k
+    global_step: 6000
+    instruction: Walk to the pedal bin and step on its pedal with the left foot to open the lid.
+  a10_v3_cont2k_s6000:
+    path: checkpoints/FastWAM/a10_v3_cont2k_s6000
+    task_id: a10
+    task_dir: a10-trolley-push-v3/b512-cont2k
+    global_step: 6000
+    instruction: Walk naturally to the purple platform trolley with open hands, approach its handle slowly and
+      directly, grasp with both hands, then push straight until the platform is alongside the cardboard box
+      ahead and to the side, stop, open both hands and withdraw slightly from the handle.
+  a12_cmd_s15750:
+    path: checkpoints/FastWAM/a12_cmd_s15750
+    task_id: a12
+    task_dir: a12-parcel-through-bedroom-door/b512-nv2-cmd
+    global_step: 15750
+    instruction: Carry the parcel through the open door into the bedroom without touching the door or its frame.
+  a20_cont2k_s6000:
+    path: checkpoints/FastWAM/a20_cont2k_s6000
+    task_id: a20
+    task_dir: a20-basket-transfer/b512-cont2k
+    global_step: 6000
+    instruction: Grasp the basket handle with the right hand from the v10 round table, walk while raising it,
+      place and release it on the long desk, then withdraw the open right hand diagonally backward and upward
+      without an additional downward arm return.
+  a29_cont2k_s6000:
+    path: checkpoints/FastWAM/a29_cont2k_s6000
+    task_id: a29
+    task_dir: a29-drawer-close/b512-cont2k
+    global_step: 6000
+    instruction: Walk to the cabinet beside the worktop and close its pulled-out top drawer. Approach with both
+      hands open, raising the left hand on the way, stop square in front of the cabinet, lay the open hand on
+      the drawer front and push it home in one motion, then take the hand away and stand. Keep the pushing hand
+      visible in the head or torso camera.
+  b1_v2_cont2k_s6000:
+    path: checkpoints/FastWAM/b1_v2_cont2k_s6000
+    task_id: b1
+    task_dir: b1-riceball-microwave/b512-v2-cont2k
+    global_step: 6000
+    instruction: Pick up the rice ball with the left hand, put it into the microwave, and close the microwave
+      door.
+  b5_standing_cont2k_s6000:
+    path: checkpoints/FastWAM/b5_standing_cont2k_s6000
+    task_id: b5
+    task_dir: b5-chair-push-standing-start/b512-cont2k
+    global_step: 6000
+    instruction: Establish and verify a stable two-hand grasp around the chair back, straighten it by stepping
+      into position behind it, then walk forward to push it under the table.
+  b6_v6_500_cont2k_s6000:
+    path: checkpoints/FastWAM/b6_v6_500_cont2k_s6000
+    task_id: b6
+    task_dir: b6-pedal-bin/b512-cont2k
+    global_step: 6000
+    instruction: Pick up the chip barrel from the cart, walk to the pedal bin, step on its pedal and drop it in.
+  b7black_leaddrop_cont2k_s6000:
+    path: checkpoints/FastWAM/b7black_leaddrop_cont2k_s6000
+    task_id: b7a
+    task_dir: b7-black-clothes-hamper/b512-leaddrop-cont2k
+    global_step: 6000
+    instruction: Walk to the clothes stand, take the black garment off the hanger with the right hand and drop
+      it into the laundry hamper.
+  b7green_leaddrop_cont2k_s6000:
+    path: checkpoints/FastWAM/b7green_leaddrop_cont2k_s6000
+    task_id: b7b
+    task_dir: b7-green-clothes-hamper/b512-leaddrop-cont2k
+    global_step: 6000
+    instruction: Walk around the right side of the black side table to the clothes stand, take the green garment
+      off the hanger with the right hand and drop it into the laundry hamper.
+    config:  # the idle left hand (range below 0.01 in training) is held at its training value
+      fastwam_src: upstream/FastWAM/src
+      vae_dir: checkpoints/FastWAM/Wan2.2-TI2V-5B
+      state_mask_span: 0.01
+  b8_cmd_s6000:
+    path: checkpoints/FastWAM/b8_cmd_s6000
+    task_id: b8
+    task_dir: b8-table-wipe/b512-nv2-cmd
+    global_step: 6000
+    instruction: Approach the flat block with a naturally aligned wrist, stop before closing the hand, wipe
+      sideways at a top-view 45-degree heading, then set the block on the tabletop and release it.
+  c6_cont4k_s12000:
+    path: checkpoints/FastWAM/c6_cont4k_s12000
+    task_id: c6
+    task_dir: c6-bathroom-door-fetch/b512-cont4k
+    global_step: 12000
+    instruction: Open the bathroom door, take the tea bottle from the bathroom vanity and put it on the dining
+      table.

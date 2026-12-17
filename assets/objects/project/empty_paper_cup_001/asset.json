@@ -1,0 +1,42 @@
+{
+  "id": "object:project:empty_paper_cup_001",
+  "type": "object",
+  "source": "Project Blender model with source-based dimensions and hollow tetrahedral wall",
+  "source_url": "https://paper2paper.eu/assets/pdf/Paper2Paper_Cups_SW_DW.pdf",
+  "status": "local_two_cuboid_gpu_passed_not_robot_or_material_calibrated",
+  "files": {
+    "visual_usd": "assets/objects/project/empty_paper_cup_001/empty_paper_cup_001.usdc",
+    "visual_glb": "assets/objects/project/empty_paper_cup_001/empty_paper_cup_001.glb",
+    "deformable_tetrahedral": "assets/objects/project/empty_paper_cup_001/physics/empty_paper_cup_001_hollow_tetrahedral.npz",
+    "material": "assets/objects/project/empty_paper_cup_001/physics/material.json",
+    "build_script": "assets/objects/project/household_props_002/export_hollow_solid_visuals.py",
+    "legacy_deformable_surface": "assets/objects/project/empty_paper_cup_001/physics/empty_paper_cup_001_surface.npz",
+    "legacy_material": "assets/objects/project/empty_paper_cup_001/physics/material_surface_legacy.json"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "description": "Open 8 oz equivalent double-wall cup; 80 mm rim, 55 mm base, 93 mm high",
+  "physics": {
+    "material": "air-inclusive equivalent double-wall PE lined paperboard",
+    "mass_kg": 0.0124,
+    "young_pa": 800000000.0,
+    "poisson": 0.3,
+    "wall_thickness_m": 0.002,
+    "bottom_thickness_m": 0.0007,
+    "yield_strain_estimate": 0.015,
+    "material_volume_m3": 3.9334363324895865e-05,
+    "implied_density_kg_m3": 315.24598218554814,
+    "particle_count": 962,
+    "tetrahedron_count": 2760,
+    "surface_triangle_count": 1920,
+    "solver": "Newton 1.5.1 VBD tetrahedral solid",
+    "calibration": "Local two-cuboid GPU grip/lift/shake gate passed; physical force-displacement and G1 hand validation pending",
+    "rim_material_thickness_m": 0.003,
+    "wall_model": "air-inclusive equivalent double wall; not a literal solid-paper slab"
+  },
+  "validation_report": "debug/reports/household_hollow_solid_gpu_20261001.md",
+  "validation_result": "debug/outputs/household_thicker_solid_20261001_08/cup_symmetric_rim_full_target_015n_video_diagonal.json",
+  "physical_limits": "The tetrahedral asset passed an isolated two-cuboid GPU test. The catalog and visual-only test platform do not automatically bind it to the home scene; physical force-displacement, pad friction, yield/plasticity, and G1 hand behavior are not calibrated."
+}

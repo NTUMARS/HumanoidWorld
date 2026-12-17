@@ -1,0 +1,278 @@
+{
+  "id": "articulated:project:eai_ikea_tillreda_microwave_knobs_001",
+  "type": "articulated",
+  "source": "articulated:project:eai_ikea_tillreda_microwave_001 referenced unchanged (cabinet, door, door hinge, cam latch); its two welded package knobs replaced by revolute knobs. The team's IKEA TILLREDA microwave USD (revision glass_transmission_optics_fixed_20261023), kept unchanged in assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023 (13 files match its manifest.json SHA-256)",
+  "status": "registered_articulated_knobs_newton_probe_pending_robot_use_not_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/eai_ikea_tillreda_microwave_knobs_001/eai_ikea_tillreda_microwave_knobs_001.usda",
+    "builder": "assets/articulated/project/eai_ikea_tillreda_microwave_knobs_001/build_usd.py",
+    "build_report": "assets/articulated/project/eai_ikea_tillreda_microwave_knobs_001/build_report.json",
+    "readme": "assets/articulated/project/eai_ikea_tillreda_microwave_knobs_001/README.md",
+    "base_asset": "articulated:project:eai_ikea_tillreda_microwave_001",
+    "package_visual_usd": "assets/bundles/user/ikea_tillreda_microwave_001/teammate_package_20261023/asset/microwave_runtime_closed.usdc"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "center_x_package_y_floor_z_zero"
+  },
+  "geometry": {
+    "outer_size_m": [
+      0.44,
+      0.324,
+      0.255
+    ],
+    "frame": "package frame: door on -y with the front plane at y = -0.154, hinge on the left seen from the front (x = -0.210), controls on the right (+x)",
+    "cavity_m": {
+      "x": [
+        -0.215,
+        0.0914
+      ],
+      "y": [
+        -0.139,
+        0.1689
+      ],
+      "z": [
+        0.04,
+        0.245
+      ],
+      "volume_l": 19.4
+    },
+    "turntable_top_z_m": 0.054
+  },
+  "interaction": {
+    "root_mode": "fixed",
+    "bodies": [
+      "cabinet",
+      "door",
+      "power_knob",
+      "timer_knob"
+    ],
+    "door_joint": "door_hinge",
+    "door_range_deg": [
+      -105,
+      0
+    ],
+    "door_sign": "0 closed, -105 open (the package's hinge sign; its -90 deg is an inspection pose, 105 deg fits real episode 78)",
+    "hinge_damping_Nms_per_rad": 0.035,
+    "latch": "cam_latch joint behaviour (engine/joint_behaviors.py, declared below): the last 14 mm of travel at the 0.33 m latch radius resist closing with up to 12.7 N (static), then pull the door in; a door seated after the crest stays latched (hold 400 N m/rad, at most 20 N m). Closing it takes a slow push of about 13 N at the latch radius (a push applied at once at first contact overshoots and latches from about 8 N) or a swing reaching about 1 m/s there; a weaker close leaves the door ajar at about 2.4 deg. The package's release button and hinge Coulomb friction are not modelled.",
+    "knobs": {
+      "reference": "IKEA TILLREDA manual AA-2231537 (TILLREDA 204.933.60, 700 W, 20 l) section 3 Control panel; product photo pe783444 (knob pointers); printed marks of the package panel (build_report.json)",
+      "sign": "both joints about +y of the package frame (into the panel): positive = clockwise seen from the front",
+      "power_knob_joint": {
+        "angle_0": "Min, pointer at 9 o'clock",
+        "stops_deg": [
+          0,
+          45,
+          90,
+          135,
+          180
+        ],
+        "levels": [
+          "Min 115 W",
+          "230 W (defrost)",
+          "Med 390 W",
+          "540 W",
+          "Max 700 W"
+        ],
+        "limits_deg": [
+          0.0,
+          180.0
+        ],
+        "origin_m": [
+          0.17502,
+          -0.1542,
+          0.20493
+        ]
+      },
+      "timer_knob_joint": {
+        "angle_0": "0 min (off), pointer at 12 o'clock",
+        "scale_deg": [
+          0.0,
+          18.01,
+          35.9,
+          53.94,
+          71.92,
+          89.95,
+          179.91,
+          215.99,
+          252.07,
+          288.08
+        ],
+        "scale_min": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          15,
+          20,
+          30
+        ],
+        "limits_deg": [
+          0.0,
+          288.08
+        ],
+        "origin_m": [
+          0.17502,
+          -0.1542,
+          0.12991
+        ],
+        "note": "the manual: cooking starts once power and time are set; turning the timer to 0 switches the oven off"
+      }
+    },
+    "lamp": {
+      "material": "/microwave/cabinet/lamp_glow",
+      "liner": "/microwave/cabinet/lamp_liner",
+      "inset_m": 0.003,
+      "cavity_m": {
+        "x": [
+          -0.2125,
+          0.0914
+        ],
+        "y": [
+          -0.139,
+          0.148
+        ],
+        "z": [
+          0.04,
+          0.245
+        ]
+      },
+      "off_colour": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "on_emission": [
+        1.0,
+        0.55,
+        0.18
+      ],
+      "on_intensity": 1000.0,
+      "on_when": {
+        "joint": "power_knob_joint",
+        "body": "power_knob",
+        "above_deg": 85.0,
+        "door_joint": "door_hinge",
+        "door_closed_above_deg": -2.0
+      },
+      "note": "The TILLREDA has no indicator LED; its cavity lamp shows it is on. Task a8 rule (user 2026-12-09): lit once the power knob is turned past 85 deg (Med and beyond) with the door shut. Emissive liner; the renderer sets hb:lamp:attribute to hb:lamp:onValue while on_when holds (episode_render.author_state_lamps)."
+    }
+  },
+  "appearance": {
+    "whites": "White steel and ABS meshes rebound to worn copies: base colours lowered from the package photo fit (steel 0.78/0.775/0.75, ABS 0.82/0.81/0.785) to 0.668/0.636/0.578 and 0.703/0.665/0.604 to match the scanned whites of eai_room_fridge_001 under the scene lights; a CC0 smudge mask (ambientCG SurfaceImperfections015) darkens them by up to 22/26/34 % and raises roughness 0.35 -> 0.70; clearcoat 0.05",
+    "requested": "User, 2026-10-25: the package white looked spotless and too white"
+  },
+  "physics": {
+    "masses_kg": {
+      "cabinet": 10.0,
+      "door": 1.0,
+      "power_knob": 0.008,
+      "timer_knob": 0.008
+    },
+    "mass_evidence": "Cabinet estimate; door mass, centre of mass and inertia from the package (not measured)",
+    "collision": "cabinet: boxes for the floor, ceiling, left and back walls and the control section, a cylinder for the turntable; door: one slab; all purpose guide; knobs: one cylinder each (the proud part, 1 mm clear of the cabinet box)",
+    "friction": {
+      "static": 0.5,
+      "dynamic": 0.4,
+      "restitution": 0.0
+    },
+    "knobs": {
+      "power": {
+        "mass_kg": 0.008,
+        "inertia_axis_kg_m2": 1.26025e-06,
+        "armature": 0.0002,
+        "friction_nm": 0.006,
+        "damping_nm_s_per_rad": 0.01
+      },
+      "timer": {
+        "mass_kg": 0.008,
+        "inertia_axis_kg_m2": 1.2673599999999999e-06,
+        "armature": 0.0002,
+        "friction_nm": 0.005,
+        "damping_nm_s_per_rad": 0.01
+      }
+    },
+    "knob_evidence": "Knob size, depth and stops measured from the package geometry and printed marks; masses, armatures, Coulomb friction (newton:friction), damping, detent torque, mainspring and escapement are estimates, not measured"
+  },
+  "validation": {},
+  "runtime": {
+    "loader": "articulated_usd"
+  },
+  "limitations": [
+    "The open stop (105 deg) comes from replays of real episode 78, not a measurement; the latch force is the package's unmeasured reference model.",
+    "Hinge depth and masses are not measured (package asset_info.json: hinge_axis_calibrated false).",
+    "Colliders are boxes inside the visible shell; the front frame around the opening and the door hooks have no collider.",
+    "No release button: once latched the door opens only past the 20 N m hold limit (about 60 N at the latch radius).",
+    "Knob torques (detent 0.06 N m, friction 0.01/0.005 N m, mainspring 0.03 N m) are estimates, not measured on the real oven.",
+    "The timer bell, the oven light and the magnetron are not modelled: the knobs only turn.",
+    "Knob grooves follow IKEA's product photo; the package knobs (the eai lab unit) had a small dimple instead."
+  ],
+  "joint_behaviors": [
+    {
+      "kind": "cam_latch",
+      "joint": "door_hinge",
+      "closed_rad": 0.0,
+      "open_rad": -1.8326,
+      "latch_radius_m": 0.32985,
+      "contact_gap_m": 0.014,
+      "cam_max_deflection_m": 0.003,
+      "hooks": 2,
+      "spring_preload_n": 4.0,
+      "spring_stiffness_n_per_m": 3000.0,
+      "cam_damping_ns_per_m": 8.0,
+      "rebound_damping_nm_s_per_rad": 6.0,
+      "hold_stiffness_nm_per_rad": 400.0,
+      "hold_damping_nm_s_per_rad": 2.0,
+      "hold_torque_limit_nm": 20.0,
+      "reference": "Geometry, springs and cam damping from the package motion/parameters.json (two-hook cam/spring reference model after US4288118A and US4858969A; not measured). The rebound damping (the hooks' returned energy, so an unlatched door stays ajar), the hold (latched door) and its 20 N m limit (about 60 N at the latch radius) are project choices: no release button is modelled."
+    },
+    {
+      "kind": "rotary_detent",
+      "joint": "power_knob_joint",
+      "first_rad": 0.0,
+      "pitch_rad": 0.785398,
+      "positions": 5,
+      "detent_torque_nm": 0.018,
+      "reference": "Five click stops at the printed marks (Min, 230 W, Med, 540 W, Max); detent torque an estimate (0.07 -> 0.018 N m 2026-12-09: the G1 INSPIRE key pinch on the 35.5 mm knob slips at about 0.026 N m, A8 smokes v22-v28; rotary switch detents run about 0.02-0.1 N m)"
+    },
+    {
+      "kind": "spring_timer",
+      "joint": "timer_knob_joint",
+      "zero_rad": 0.0,
+      "end_rad": 5.027945,
+      "scale_rad": [
+        0.0,
+        0.314334,
+        0.626573,
+        0.941431,
+        1.255241,
+        1.569924,
+        3.140022,
+        3.769737,
+        4.399451,
+        5.027945
+      ],
+      "scale_min": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        15,
+        20,
+        30
+      ],
+      "spring_torque_nm": 0.03,
+      "escapement_stiffness_nm_per_rad": 4.0,
+      "slip_torque_nm": 0.1,
+      "reference": "Clockwork timer: printed scale 0-30 min; runs back one minute per minute; torques estimates"
+    }
+  ]
+}

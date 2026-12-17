@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "name": "a3_floor_14",
+ "category": "A3",
+ "note": "Textured floor overlay over the working area, render stage only (4 mm above the scan floor).",
+ "display": {
+  "overlay_layers": [
+   "assets/bundles/user/eai_room_fridge_001/a29_black_marble_look_v1.usdc",
+   "assets/bundles/user/eai_room_fridge_001/a29_marble_countertops_overlay_v1.usdc"
+  ],
+  "floor_overlay": {
+   "texture": "assets/materials/ambientcg_rubber/Rubber004/Rubber004_1K-JPG_Color.jpg",
+   "repeat_m": 0.5,
+   "roughness": 0.3,
+   "center_xy_m": [
+    -5.65,
+    -3.9
+   ],
+   "size_m": [
+    1.1,
+    1.8
+   ]
+  }
+ },
+ "image": {
+  "midtone_lift": {
+   "gain": 0.68,
+   "toe": 0.12
+  }
+ }
+}

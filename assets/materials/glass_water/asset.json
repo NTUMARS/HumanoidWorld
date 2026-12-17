@@ -1,0 +1,37 @@
+{
+  "id": "material:user:glass_water",
+  "type": "material",
+  "status": "ovrtx_rtpt_tested_h2_pour_water",
+  "source": "Provided glass + water package (2026-11-06): source bundle assets/bundles/tong_bottle_water_cup; source archive SHA256 3dc006f5f39abc63971bbf1ccec1f00626eac9dcb4e3a3ba9e25e46ce45ed637",
+  "license": "Package as provided by the owner; bundled MDL files are NVIDIA Omniverse core materials under BSD-3-Clause (materials/LICENSE.txt, keep the notice)",
+  "files": {
+    "manifest": "assets/materials/glass_water/manifest.json",
+    "readme": "assets/materials/glass_water/README.txt",
+    "glass_look_usd": "assets/materials/glass_water/glass_cup/Asset.usdc",
+    "water_look_usd": "assets/materials/glass_water/glass_bottle_water/Asset.usdc"
+  },
+  "looks": {
+    "glass": {
+      "usd": "assets/materials/glass_water/glass_cup/Asset.usdc",
+      "prim": "/Asset/Looks/Glass",
+      "mdl": "OmniGlass (bundled copy, identical to the OVRTX 0.4.1 library file)",
+      "parameters": {"glass_color": [0.99, 0.997, 1.0], "glass_ior": 1.5, "frosting_roughness": 0.025, "depth": 0.01, "thin_walled": false}
+    },
+    "water": {
+      "usd": "assets/materials/glass_water/glass_bottle_water/Asset.usdc",
+      "prim": "/Asset/Looks/Water",
+      "mdl": "OmniGlass (bundled copy, identical to the OVRTX 0.4.1 library file)",
+      "parameters": {"glass_color": [1.0, 0.78, 0.42], "glass_ior": 1.333, "frosting_roughness": 0.025, "depth": 0.02, "thin_walled": false}
+    }
+  },
+  "consumers": [
+    "object:project:ceramic_studio_glass_tumbler_001 (visual material references the glass look)",
+    "configs/examples/h2_sonic_sharpa_ceramic_studio_pour_water.json pour_liquids render.material (water look)"
+  ],
+  "limitations": [
+    "Closed (not thin-walled) volumes: glass holding water needs the opt-in RTPT transmission budget (splat_render.apply_transmission_budget, 8 bounces); at the default 3 the water and far wall render black.",
+    "Over Gaussian-splat surfaces, set primvars:doNotCastShadows on these meshes: their mesh shadows on the splats stay opaque and darken the glass interior.",
+    "The package's GPU PBF fluid runtime (runtime/), the glass bottle and the 152 mm glass cup are not used by the benchmark; manifest.json lists runtime/viewer.py, validate.py and water_surface.py, which the delivered folder does not contain.",
+    "MDL is read by RTX renderers (OVRTX/Isaac); other viewers show the bundled UsdPreviewSurface fallback."
+  ]
+}

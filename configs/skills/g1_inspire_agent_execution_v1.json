@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "g1_inspire_agent_execution_v1",
+  "extends": "g1_inspire_manipulation_v1",
+  "backend": "sonic_curobo",
+  "version": 1,
+  "skills": ["open_hand", "move_hand", "pick_object", "recover_hand", "release_object"],
+  "limits": {
+    "phase_timeout_s": null,
+    "cancel_settle_timeout_s": null
+  },
+  "execution_policy": {
+    "decision_owner": "agent",
+    "incidental_contact": "observation",
+    "grasp_candidates": "agent_selected",
+    "recovery": "same_episode"
+  },
+  "hand_measurements": {}
+}

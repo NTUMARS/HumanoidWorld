@@ -1,0 +1,24 @@
+# A8 microwave power knob (main d39f8f2b; scene hws_079_a8, runners evaluation/runners/a8_{policy,gen}_eval.py)
+id: a8
+robot: g1
+task_config: configs/tasks/a8.yaml
+scene: hws_079_a8
+assets: [runtime_g1, rooms:079, rooms:a8_e, objects:a8_microwave]
+prepare:  # the cleared 079 dining table (kosmo 03_079) and the E backgrounds (cache/kosmo_a8)
+- evaluation/runners/task_data/a8/tools/fetch_079_scene.py
+- evaluation/runners/task_data/a8/tools/generalization/kosmo_build_a8.py --downloads assets/external/kosmo_assets --keep-downloads --scenes 16_040_sofa_showroom 02_Kosmo_multi_room_residence 04_085_residential_interior 24_044_hair_salon 18_067_restaurant_dining_room
+runner:
+  kind: queue
+  plain: evaluation/runners/a8_policy_eval.py --policy {policy} --seed {seed} --task-text {task} --output {output}
+  generalization: evaluation/runners/a8_gen_eval.py --policy {policy} --seed {seed} --task-text {task} --output {output}
+seeds: {plain: 910000, generalization: 920000}
+pipeline: a8_generalization  # A..E interleaved in blocks (run.py seeds_for)
+budget_s: 30
+reference_policy: ACT/a8_s120
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data for training (evaluation/train.py --task a8); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/a8-microwave-knob
+  revision: 51760785e2d1c8f178c25143a405bf3c8e0918ca
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: act, steps: 4000, batch_size: 512, seed: 0}

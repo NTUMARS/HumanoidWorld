@@ -1,0 +1,29 @@
+# Collection profile (RoboTwin task_config/demo_randomized.yml), read by humanoid_newton.collect.loop.
+#   bash scripts/hb.sh collect <task> demo_randomized      -> data/<task>/demo_randomized/
+# Every key below is passed to the TaskEnv as part of its `run` dict (load_task(task_id, run=...)).
+schema_version: 1
+name: demo_randomized
+episode_num: 80            # accepted episodes to collect (hb collect --episodes overrides)
+seed_start: 0              # first seed of a fresh run; a resumed run continues after its last attempted seed
+max_attempts: 400          # attempts per invocation before the run stops incomplete (null: no cap)
+randomization:
+  # Levels enabled on every episode; each draws from its own seeded stream (runtime/task_randomization.py) within the
+  # ranges the task config declares. Only levels that need no scene rebuild are on by default:
+  #   L1 object poses   - free bodies placed at reset (SceneManager.set_free_body_pose); no rebuild
+  #   L3 robot start    - robot root placed at reset, SONIC re-seeded; no rebuild
+  #   L0 appearance     - visual only: no physics change, applied by the offline renderer (needs its support there)
+  #   L2 surface height - moves static support geometry and its colliders: needs a scene rebuild per episode, which
+  #                       the soft reset of one TaskEnv per process does not do (one process per level-L2 sample)
+  levels: [L1, L3]
+physics:                   # spec "Speed defaults"
+  cuda_graph: true         # outer CUDA graph for rigid scenes (off only where a solver replays its own graphs)
+render: false              # headless physics; images are rendered offline for accepted episodes (hb render)
+qa:
+  prop_tolerance_m: 0.005  # props must not move (0 cm), checked as < 0.5 cm against the first frame
+  min_pelvis_z_m: 0.6      # robot standing on every frame (same threshold as RewardManager.standing)
+render_views:              # offline render of accepted episodes: LeRobot video keys at the real camera format
+  views: [ego_view, chest]
+  size: [640, 480]
+  fps: 30
+export:
+  schema: lerobot_g1_inspire_v21.json   # configs/collect/; real G1 + INSPIRE LeRobot v2.1 schema

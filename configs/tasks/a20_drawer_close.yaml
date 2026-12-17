@@ -1,0 +1,56 @@
+# a20_drawer_close (benchmark A29): walk to the three-drawer cabinet beside the worktop in the eai lab room and push
+# its pulled-out top drawer shut. Local reconstruction for policy evaluation (evaluation/a29_drawer): the collection
+# task (server repo Humanoid_benchmark_a20_drawer_20261120 @ 28db084d, dirty) is not on this machine or on GitHub.
+# Every value below is from the expert dataset's metadata (HF humanoid-benchmark/a29-drawer-close-expert-v1 @
+# faddcdff: README.md, meta/acquisition.json, meta/sim_episodes.jsonl); what that metadata does not give is marked
+# "not in the dataset". The expert is not ported (play_expert raises); evaluation never calls it.
+schema_version: 2
+id: a20_drawer_close
+instruction: Walk to the cabinet beside the worktop and close its pulled-out top drawer. Approach with both hands
+  open, raising the left hand on the way, stop square in front of the cabinet, lay the open hand on the drawer front
+  and push it home in one motion, then take the hand away and stand. Keep the pushing hand visible in the head or
+  torso camera.
+scene: eai_room_fridge_001
+# Not in the dataset: the eai room's default collection profile (configs/tasks/_template.yaml).
+physics_profile: eai_fridge_pico_collection
+
+layout:
+  # The nominal start every dataset episode resolves to (start - sampled offset, all 150 identical): 1.5 m north of
+  # the cabinet front (y -4.81), facing it (south).
+  robot_start: {position_xy_m: [-5.45, -3.30], yaw_deg: -90.0}
+  # The drawer starts 150 mm out (acquisition.json drawer_initial_open_m). The field is named in degrees and the
+  # loader converts with np.radians (engine/scene_objects.py); the slide is prismatic (metres), so this is
+  # degrees(0.15) = 8.594366926962348, which the loader turns back into exactly 0.15 m.
+  fixed_object_initial_joint_deg:
+    lower_cabinets_side_1: {top_drawer_slide: 8.594366926962348}
+  # keep_articulated stays off: the dataset's articulation_joints list has no pedal bin (the scene's articulated prop).
+
+randomization:
+  # The only level of the dataset (README): the robot start +-0.20 m / +-10 deg, uniform, square in xy.
+  L3:
+    robot: {xy_m: [0.20, 0.20], yaw_deg: 10.0, xy_limit_m: 0.20}
+
+success:
+  # README: the drawer closed to within 10 mm and held 0.3 s, the other two drawers moved under 5 mm, the cabinet
+  # moved under 5 mm, the hand 80 mm clear at the end; the dataset checker also orders the events
+  # hand_on_drawer_front -> drawer_closed -> hand_clear_of_drawer and requires the robot standing.
+  drawer_initial_open_m: 0.15
+  closed_open_m: 0.010
+  closed_hold_s: 0.3
+  other_drawers_moved_m: 0.005
+  cabinet_moved_m: 0.005
+  hand_clearance_m: 0.08
+
+expert:
+  cabinet: lower_cabinets_side_1
+  drawer_joint: top_drawer_slide
+  other_drawer_joints: [middle_drawer_slide, bottom_drawer_slide]
+  drawer_body: top_drawer
+  # The front panel box in the drawer body's frame (assets/articulated/project/lower_cabinets_side_1, front_panel
+  # cube: centre x -0.010, full size 0.018 x 0.497 x 0.237 m).
+  front_panel_centre_local_m: [-0.010, 0.0, 0.0]
+  front_panel_half_size_m: [0.009, 0.2485, 0.1185]
+
+episode:
+  # Not in the dataset: about twice the screening limit (every published episode is under 14 s).
+  max_duration_s: 30.0

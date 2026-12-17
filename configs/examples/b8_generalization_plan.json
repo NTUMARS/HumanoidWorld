@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "task": "b8",
+  "scene": "eai_room_fridge_001",
+  "time_budget_sim_seconds": 60,
+  "models": ["GR00TBasket/b8_b512_step4000", "PsiZero/b8_b512_step4000"],
+  "runtime": {
+    "visual_presets": "configs/examples/basket_generalization_original60.json",
+    "postures": "configs/examples/b8_tabletop_posture_starts.json",
+    "room_sources": {
+      "079": "configs/examples/scene_079.json",
+      "003": "configs/examples/scene_003.json",
+      "002": "configs/examples/scene_002.json",
+      "080": "configs/examples/scene_080.json",
+      "085": "configs/examples/scene_085.json"
+    },
+    "distractors": [
+      {"name": "wipe_distractor_cube", "asset_id": "object:project:wood_cube_001", "loader": "rigid_usd", "position_m": [-2.39, -5.54, 0.75], "rotation_deg": [0.0, 0.0, 0.0]},
+      {"name": "wipe_distractor_brick", "asset_id": "object:project:wood_brick_001", "loader": "rigid_usd", "position_m": [-1.41, -5.54, 0.75], "rotation_deg": [0.0, 0.0, 0.0]}
+    ]
+  },
+  "seed_reference": {
+    "commit": "3173ffae",
+    "a20": "configs/examples/basket_generalization_300_unique_scene_lock.json",
+    "b5": "configs/examples/b5_policy_evaluation/generalization_20261129.json"
+  },
+  "groups": {
+    "A": {"seed_start": 200, "count": 100, "status": "proposed", "conditions": [
+      {"name": "lighting", "count": 20},
+      {"name": "color", "count": 20},
+      {"name": "overexposure", "count": 20},
+      {"name": "floor_texture", "count": 20},
+      {"name": "distractors", "count": 20}
+    ]},
+    "B": {"seed_start": 300, "count": 50, "status": "layout_prepared", "conditions": [
+      {"name": "robot_position", "count": 20, "move": "robot", "offset_xy_m": [[-0.113896, 0.113896], [-0.057514, 0.057514]]},
+      {"name": "tool_position", "count": 20, "move": "tool", "offset_xy_m": [[-0.194798, 0.194798], [-0.112757, 0.112757]]},
+      {"name": "stain_position", "count": 10, "move": "stain", "offset_xy_m": [[-0.220168, 0.220168], [-0.089134, 0.089134]]}
+    ]},
+    "C": {"seed_start": 350, "count": 50, "status": "proposed", "conditions": [
+      {"name": "tool_scale_uniform", "count": 50, "tool_scale_range": [0.5, 2.0]}
+    ]},
+    "D": {"seed_start": 400, "count": 50, "status": "posture_candidates_prepared", "conditions": [
+      {"name": "arm_posture", "count": 50, "tabletop_hand_sampling": {
+        "lateral_offset_m": [0.14, 0.32],
+        "depth_from_near_edge_m": [0.075, 0.185],
+        "height_above_surface_m": [0.09, 0.175],
+        "finger_yaw_offset_deg": [-22.0, 22.0],
+        "finger_pitch_deg": [2.0, 20.0],
+        "palm_roll_magnitude_deg": [10.0, 36.0]
+      }}
+    ]},
+    "E": {"seed_start": 450, "count": 50, "status": "proposed", "conditions": [
+      {"name": "humanworld_079", "count": 10, "room": "079"},
+      {"name": "humanworld_003", "count": 10, "room": "003"},
+      {"name": "humanworld_002", "count": 10, "room": "002"},
+      {"name": "humanworld_080", "count": 10, "room": "080"},
+      {"name": "humanworld_085", "count": 10, "room": "085"}
+    ]}
+  },
+  "spatial_reference": {
+    "world_xy_m": {
+      "robot": [-1.9, -4.71],
+      "tool": [-2.015, -5.075],
+      "stain": [-1.9, -5.06]
+    },
+    "robot_yaw_deg": -90.0,
+    "tool_yaw_deg": 8.0,
+    "stain_source_policy_episode": 121,
+    "stain_pattern_seed": 6847286799698583691,
+    "stain_color_rgb": [68, 37, 24],
+    "clean_set_down_table_xy_m": [0.20, -0.27],
+    "training_states_sha256": "4a1ea9dc4dcf8e5d16da1788b555cd982a64f190ff0e538652f4397b393cf9fd",
+    "training_xy_draw_half_range_m": {
+      "robot": [0.06, 0.03],
+      "tool": [0.03, 0.03],
+      "stain": [0.04, 0.02]
+    },
+    "training_yaw_draw_half_range_deg": {"robot": 5.0, "tool": 6.0},
+    "training_world_xy_bounds_m": {
+      "robot": [[-1.956948, -1.843052], [-4.738757, -4.681243]],
+      "tool": [[-2.117210, -1.922412], [-5.131900, -5.019143]],
+      "stain": [[-2.011335, -1.791167], [-5.102295, -5.013161]]
+    }
+  }
+}

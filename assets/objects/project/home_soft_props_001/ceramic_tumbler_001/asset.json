@@ -1,0 +1,25 @@
+{
+  "id": "object:project:soft_ceramic_tumbler_001",
+  "type": "object",
+  "source": "project-authored household ceramic tumbler profile",
+  "status": "low_mesh_deformable_surface_runtime_12_step_smoke_grasp_unverified",
+  "files": {
+    "newton_usd": "assets/objects/project/home_soft_props_001/ceramic_tumbler_001/visual.usda",
+    "deformable_surface": "assets/objects/project/home_soft_props_001/ceramic_tumbler_001/surface.npz"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero"
+  },
+  "physics": {
+    "mass_kg": 0.108,
+    "young_pa": 2000000000.0,
+    "thickness_m": 0.002,
+    "poisson": 0.23,
+    "sealed": false,
+    "particle_count": 130,
+    "triangle_count": 256,
+    "solver": "Newton VBD cloth shell via coupled MJWarp/VBD"
+  }
+}

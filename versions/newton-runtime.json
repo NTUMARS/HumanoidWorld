@@ -1,0 +1,68 @@
+{
+  "collected_at_utc": "2026-09-06T17:39:09.402559+00:00",
+  "expected_versions": {
+    "common": {
+      "mujoco": "3.11.0",
+      "mujoco-warp": "3.11.0",
+      "newton": "1.5.1",
+      "newton-usd-schemas": "0.4.1",
+      "python": "3.12",
+      "warp-lang": "1.16.0"
+    },
+    "profiles": {
+      "isaac_rtx": {
+        "isaacsim": "6.0.1.0"
+      },
+      "kitless": {
+        "ovrtx": "0.4.1.364340"
+      }
+    }
+  },
+  "images": {
+    "isaac_rtx": {
+      "image_id": "sha256:ed1905f82caa13557697af7fed9f7aa3b9b45f31295c2081fb1d0bf1b59b6fd6",
+      "immutable_reference": "sha256:ed1905f82caa13557697af7fed9f7aa3b9b45f31295c2081fb1d0bf1b59b6fd6",
+      "packages": {
+        "isaacsim": "6.0.1.0",
+        "mujoco": "3.11.0",
+        "mujoco-warp": "3.11.0",
+        "newton": "1.5.1",
+        "newton-usd-schemas": "0.4.1",
+        "python": "3.12",
+        "warp-lang": "1.16.0"
+      },
+      "probe_sha256": "4447319f43250560f37cf54b3292760002a5a5ee1d0f7618b56ab29a4ec7609f",
+      "profile": "isaac_rtx",
+      "tag": "simple-newton-isaac-rtx:n0"
+    },
+    "kitless": {
+      "image_id": "sha256:70c3dbc71005b4f81684849bef144fad215af4291cf4810d4afadba326baefb4",
+      "immutable_reference": "sha256:70c3dbc71005b4f81684849bef144fad215af4291cf4810d4afadba326baefb4",
+      "packages": {
+        "mujoco": "3.11.0",
+        "mujoco-warp": "3.11.0",
+        "newton": "1.5.1",
+        "newton-usd-schemas": "0.4.1",
+        "ovrtx": "0.4.1.364340",
+        "python": "3.12",
+        "warp-lang": "1.16.0"
+      },
+      "probe_sha256": "028a707a87f115e0b30c754d38ad6f64e0c671e82944279b8a8d6255afcf62c7",
+      "profile": "kitless",
+      "tag": "simple-newton-kitless:n0"
+    }
+  },
+  "physics": {
+    "backend": "newton_mjwarp",
+    "use_mujoco_contacts": true,
+    "use_mujoco_cpu": false
+  },
+  "schema_version": 1,
+  "source": {
+    "isaaclab_commit": "43b1d3d36ce4f669e2682bf16c5aba2f307dd4d7",
+    "isaaclab_uv_lock_sha256": "7ba2434430696074079d45bb0057f5e75ce4413f519ad5ea87fcf260f738d77e",
+    "newton_commit": "17c82b57c0cf369ee23baa776636fc633b82ccfa",
+    "simple_commit": "7089306435d75368a113ca713c0c4dacdc76529e"
+  },
+  "status": "pass"
+}

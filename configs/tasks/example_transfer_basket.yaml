@@ -1,0 +1,215 @@
+schema_version: 2
+id: example_transfer_basket
+instruction: Grasp the basket handle with the right hand from the v10 round table,
+  walk while raising it, place and release it on the long desk, then withdraw the
+  open right hand diagonally backward and upward without an additional downward arm
+  return.
+scene: eai_room_fridge_001
+layout:
+  keep_articulated: true
+  robot_start:
+    position_xy_m:
+    - -2.35
+    - -3.5
+    yaw_deg: -90.0
+  add_fixed_objects:
+  - name: basket_table
+    asset_id: object:project:eai_b3_desk_75cm_001
+    loader: rigid_usd
+    position_m:
+    - -1.9
+    - -5.275
+    - 0.0
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 180.0
+  - name: basket_source_table
+    asset_id: object:project:eai_black_side_table_001
+    adapter_usd: assets/objects/project/eai_black_side_table_001/steel_glass_table_newton.usda
+    loader: rigid_usd
+    position_m:
+    - -2.5
+    - -4.25
+    - 0.0
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+  add_instances:
+  - name: basket
+    asset_id: object:project:wire_basket_wood_handle_001
+    loader: rigid_usd
+    collision_approximation: authored
+    position_m:
+    - -2.5
+    - -4.25
+    - 0.571
+    rotation_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+randomization:
+  L1:
+    objects:
+      basket:
+        xy_m: [0.02, 0.02]
+        yaw_deg: 0.0
+  L3:
+    robot:
+      xy_m: [0.05, 0.05]
+      yaw_deg: 5.0
+expert:
+  hand: right
+  initial_idle_s: 0.2
+  initial_arm_raise_m: 0.0
+  initial_arm_raise_s: 1.5
+  initial_arm_wrist_posture:
+    pitch: 0.08
+    yaw: 0.0
+  object: basket
+  grasp_shape: Colliders/handle_top
+  grasp_reference_file: configs/examples/basket_handle_grasp_pose_reference.json
+  live_stage_repair: true
+  transit_planner: line
+  reach_time_scale: 1.0
+  reach_settle_s: 0.6
+  wrist_pitch_rad: 0.6
+  pregrasp_back_m: 0.15
+  grasp_min_command: 0.4
+  closure_ramp_s: 0.25
+  grasp_stop_calm_s: 0.12
+  closed_wrap_stable_s: 0.08
+  parallel_hand_preshape: true
+  record_hand_targets: true
+  approach_hand_command:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 0.0
+  source_clearance_m: 0.27
+  carry_body_relative: true
+  lift_while_walking: true
+  walking_lift_s: 1.2
+  carry_stand_settle_s: 0.0
+  carry_bottom_z_m: 0.81
+  carry_raise_forward_m: 0.08
+  carry_pose_mode: full_pose_posture
+  placement_reach_s: 0.8
+  carry_wrist_posture:
+    pitch: 0.1
+    yaw: 0.0
+  carry_low_bottom_z_m: 0.6
+  carry_tuck_back_m: 0.08
+  carry_tuck_distance_m: 0.25
+  carry_raise_start_fraction: 0.1
+  carry_raise_end_fraction: 0.7
+  walk_speed_mps: 0.35
+  pickup_stance_xy_m:
+  - -2.35
+  - -3.82
+  pickup_yaw_deg: -90.0
+  carry_curve:
+    control_xy_m:
+    - -1.75
+    - -3.8
+    lookahead_m: 0.22
+    yaw_rate_deg_s: 30.0
+    path_facing_weight: 0.25
+    final_heading_blend_m: 0.45
+    command_interval_s: 0.4
+  walk_radius_m: 0.06
+  yaw_tol_deg: 8.0
+  destination_yaw_deg: -90.0
+  destination_basket_bottom_m:
+  - -1.906957
+  - -5.145501
+  - 0.75
+  destination_basket_rotation_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  release_settle_s: 0.2
+  release_open_settle_s: 0.1
+  release_unhook_back_m: 0.13
+  release_unhook_direction: web_axis
+  release_unhook_backend: line
+  release_unhook_s: 1.1
+  release_hand_command:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 0.0
+  withdraw_m: 0.16
+  withdraw_up_m: 0.05
+  withdraw_s: 0.8
+  withdraw_reach_settle_s: 0.3
+  withdraw_wrist_posture:
+    pitch: 0.08
+    yaw: 0.0
+  withdraw_mode: joint_posture
+  return_arms_to_sides: false
+  carry_pose_hold:
+    residual_gain: 0.02
+    error_filter_s: 0.5
+  grasp_pose_hold:
+    residual_gain: 0.1
+    error_filter_s: 0.2
+  route:
+  - position_xy_m:
+    - -1.86
+    - -4.72
+  orient_planner: curobo
+  grasp_offset_world_m:
+  - 0.0
+  - 0.0
+  - -0.03
+  arm_return_s: 3.0
+  target_duration_s: 20.0
+  placement_hover: false
+  placement_support_stable_s: 0.1
+  placement_complete_path: true
+  placement_xy_mode: measured
+  placement_unload_before_exit: false
+  pickup_proof_s: 0.5
+  pickup_proof_wait_s: 1.5
+  stage_parameters:
+    stage_arm: {}
+    orient:
+      advance_on_pose: true
+      settle_s: 2.0
+      time_scale: 1.0
+    approach:
+      settle_s: 1.0
+      time_scale: 1.0
+      use_wrist_preference: false
+      fallback_curobo: true
+    close:
+      align_handle_center: true
+      align_s: 0.18
+      complete_centering: true
+    lower:
+      settle_s: 2.0
+    release:
+      wait_supported_s: 0.0
+      clearance_settle_s: 0.2
+  pregrasp_up_m: 0.0
+  pickup_walk_speed_mps: 0.25
+  grasp_center_in_hand_m:
+  - -0.045
+  - 0.103
+  - 0.015
+  release_unhook_up_m: 0.02
+  carry_walk_radius_m: 0.12
+  carry_level_basket: true
+success:
+  destination_table: basket_table
+episode:
+  max_duration_s: 180.0
+qa:
+  movable_objects:
+  - basket

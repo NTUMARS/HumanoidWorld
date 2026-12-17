@@ -1,0 +1,28 @@
+{
+  "id": "articulated:project:a26_room008_switch",
+  "type": "articulated",
+  "status": "scan_visual_with_assumed_passive_mechanics_unqualified",
+  "files": {
+    "newton_usd": "assets/objects/project/a26_room008_switch/switch.usda"
+  },
+  "joint_behaviors": [
+    {
+      "kind": "bistable_switch",
+      "joint": "rocker_hinge",
+      "detent_rad": 0.15,
+      "stiffness_nm_per_rad": 1.5,
+      "damping_nm_s_per_rad": 0.001
+    }
+  ],
+  "provenance": {
+    "source": "humanoid-benchmark/task-scenes scenes/008",
+    "source_image": "survey002/view_02.jpg",
+    "source_faces": 80,
+    "moving_faces": 15,
+    "source_colour_unchanged": true
+  },
+  "limitations": [
+    "Rocker travel +/-0.15 rad, 3 g mass and snap spring are explicit uncalibrated engineering assumptions.",
+    "The right gang is configured as the room light; the static scan has no electrical wiring metadata."
+  ]
+}

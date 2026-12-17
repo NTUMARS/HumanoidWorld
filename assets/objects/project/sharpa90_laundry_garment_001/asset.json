@@ -1,0 +1,38 @@
+{
+  "id": "object:project:sharpa90_laundry_garment_001",
+  "type": "object",
+  "source": "Derived by evaluation/runners/task_data/a4/tools/scene/build_garment.py from the EKRAR garment package (assets/bundles/user/ekrar_hanging_clothes_v7) through task b7's cloth prototype (evaluation/runners/eai_cloth_runtime.py load_cloths / add_cloths, the green v2 recipe).",
+  "status": "local derived physics file; not in assets/distribution.json",
+  "units": {
+    "length": "metre",
+    "mass": "kilogram"
+  },
+  "frame": "the EKRAR stand instance (object:project:eai_ekrar_hanging_clothes_001 placed at the origin, unrotated)",
+  "garments": {
+    "GreenLinen": {
+      "file": "GreenLinen.npz",
+      "sha256": "c809a673bf7b41200beb97e2b4b57f2f949958c6db54f8a9daeab0e173a106b5",
+      "vertices": 600,
+      "triangles": 1185,
+      "bending_edges": 1785,
+      "mass_kg": 0.29,
+      "top_vertices": 7,
+      "hook_bunch_vertices": 2,
+      "stand_capsules": 16,
+      "options": {
+        "coarse_vertices": 600,
+        "iterations": 12,
+        "relax_top_free": true,
+        "hand_hulls": true,
+        "depenetrate_faces": true,
+        "grip_pin": true,
+        "hold_closure": 0.25
+      }
+    }
+  },
+  "limitations": [
+    "The package's scan is 12-18 cm wide where the real shirt is 35-40 cm (b7 green v2 notes): lifted, the garment looks long and thin.",
+    "Material values are the package's (linen, assumed, not measured) with the owner's measured mass.",
+    "The hang is b7's coarse settle on the stand; the garment does not hang by contact (see the loader's hook rail)."
+  ]
+}

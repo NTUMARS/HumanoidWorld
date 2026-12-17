@@ -1,0 +1,5029 @@
+#usda 1.0
+(
+    defaultPrim = "refrigerator"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "refrigerator" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def Xform "cabinet" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float3 physics:diagonalInertia = (6.8787394, 6.9563956, 1.6549896)
+        float physics:mass = 35
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Xform "visual" (
+            prepend references = @../../../bundles/user/eai_panasonic_refrigerator_001/teammate_package_20261016/fridge.usdc@</root>
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (-0.312, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            over "___________________B3______________________"
+            {
+                over "_____________________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "____________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "____________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248_______"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248_______"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________020"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________020"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________015"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________015"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________004"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________004"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________006"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________006"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248______________004"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise", "xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                    over "Cube_005"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________008"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________008"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248_____________"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise", "xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+
+                over "_______________________________________________248________009"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________009"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________005"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________005"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________001"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________001"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________017"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________017"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________012"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________012"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________013"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________013"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248______________001"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise", "xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+
+                over "_______________________________________________248________014"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________014"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________002"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________002"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248______________003"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise", "xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+
+                over "_______________________________________________248________021"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________021"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________016"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________016"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248______________006"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248_____________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________010"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________010"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248______________005"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise", "xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                    over "Cube_006"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248______________002"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise", "xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+
+                over "_______________________________________________248________018"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________018"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________007"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________007"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248__________"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248__________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________003"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________003"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________019"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________019"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________248________011"
+                {
+                    custom double3 xformOp:translate:raise = (0, 0, 0.06)
+                    uniform token[] xformOpOrder = ["xformOp:translate:raise"]
+
+                    over "_______________________________________________248________011"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________007"
+                {
+                    over "_______________________________________________245________007"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________002"
+                {
+                    over "_______________________________________________245________002"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________02"
+                {
+                    over "Ag_Clean______________________02"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________24"
+                {
+                    over "Ag_Clean______________________24"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________03"
+                {
+                    over "Ag_Clean______________________03"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________001"
+                {
+                    over "_______________________________________________245________001"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________004"
+                {
+                    over "_______________________________________________245________004"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________06"
+                {
+                    over "Ag_Clean______________________06"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________23"
+                {
+                    over "Ag_Clean______________________23"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________005"
+                {
+                    over "_______________________________________________245________005"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________05"
+                {
+                    over "Ag_Clean______________________05"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________014"
+                {
+                    over "_______________________________________________245________014"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________19"
+                {
+                    over "Ag_Clean______________________19"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________27"
+                {
+                    over "Ag_Clean______________________27"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________010"
+                {
+                    over "_______________________________________________245________010"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________15"
+                {
+                    over "Ag_Clean______________________15"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________006"
+                {
+                    over "_______________________________________________245________006"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________28"
+                {
+                    over "Ag_Clean______________________28"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_____________________________________271_______7______"
+                {
+                    over "Cube_013"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________08"
+                {
+                    over "Ag_Clean______________________08"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________11"
+                {
+                    over "Ag_Clean______________________11"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________09"
+                {
+                    over "Ag_Clean______________________09"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________07"
+                {
+                    over "Ag_Clean______________________07"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245______________006"
+                {
+                    over "_______________________________________________245_____________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________30"
+                {
+                    over "Ag_Clean______________________30"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________10"
+                {
+                    over "Ag_Clean______________________10"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________015"
+                {
+                    over "_______________________________________________245________015"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________017"
+                {
+                    over "_______________________________________________245________017"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________20"
+                {
+                    over "Ag_Clean______________________20"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________31"
+                {
+                    over "Ag_Clean______________________31"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "________________________________________245___________________"
+                {
+                    over "________________________________________245___________________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________018"
+                {
+                    over "_______________________________________________245________018"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________011"
+                {
+                    over "_______________________________________________245________011"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________16"
+                {
+                    over "Ag_Clean______________________16"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________019"
+                {
+                    over "_______________________________________________245________019"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________009"
+                {
+                    over "_______________________________________________245________009"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________12"
+                {
+                    over "Ag_Clean______________________12"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________003"
+                {
+                    over "_______________________________________________245________003"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________14"
+                {
+                    over "Ag_Clean______________________14"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________021"
+                {
+                    over "_______________________________________________245________021"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________25"
+                {
+                    over "Ag_Clean______________________25"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "__________________________________245"
+                {
+                    over "Cube_047"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________016"
+                {
+                    over "_______________________________________________245________016"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________04"
+                {
+                    over "Ag_Clean______________________04"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________21"
+                {
+                    over "Ag_Clean______________________21"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________271"
+                {
+                    over "_______________________________________________271"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________012"
+                {
+                    over "_______________________________________________245________012"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________17"
+                {
+                    over "Ag_Clean______________________17"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________008"
+                {
+                    over "_______________________________________________245________008"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "___________________________________________"
+                {
+                    over "Cube_014"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "________________________________________245____________________001"
+                {
+                    over "________________________________________245___________________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245______________005"
+                {
+                    over "Cube_012"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________13"
+                {
+                    over "Ag_Clean______________________13"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________29"
+                {
+                    over "Ag_Clean______________________29"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________020"
+                {
+                    over "_______________________________________________245________020"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_____________Ag_Clean___________________________________267"
+                {
+                    over "Cube_016"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________26"
+                {
+                    over "Ag_Clean______________________26"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245_______"
+                {
+                    over "_______________________________________________245_______"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245__________"
+                {
+                    over "_______________________________________________245__________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "______________________________"
+                {
+                    over "______________________________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245______________004"
+                {
+                    over "Cube_011"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "________________________________________245____________________002"
+                {
+                    over "________________________________________245___________________"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "_______________________________________________245________013"
+                {
+                    over "_______________________________________________245________013"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________18"
+                {
+                    over "Ag_Clean______________________18"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________22"
+                {
+                    over "Ag_Clean______________________22"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+
+                over "Ag_Clean______________________01"
+                {
+                    over "Ag_Clean______________________01"
+                    {
+                        custom bool primvars:enableFastRefractionShadow = 1
+                    }
+                }
+            }
+        }
+
+        def "collision"
+        {
+            def Cube "wall_back" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.063, 0.52, 1.4449999)
+                double3 xformOp:translate = (-0.5135000008940697, 0, 0.7224999954963156)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_side_left" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.463, 0.056, 1.4449999)
+                double3 xformOp:translate = (-0.3135, -0.23199999999999998, 0.7224999954963156)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_side_right" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.463, 0.056, 1.4449999)
+                double3 xformOp:translate = (-0.3135, 0.23199999999999998, 0.7224999954963156)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_bottom" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.463, 0.52, 0.08508571)
+                double3 xformOp:translate = (-0.3135, 0, 0.0425428571547014)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_divider" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.463, 0.52, 0.13117144)
+                double3 xformOp:translate = (-0.3135, 0, 0.9365000016987324)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_top" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.463, 0.52, 0.07708567)
+                double3 xformOp:translate = (-0.3135, 0, 1.4064571596567144)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_007" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.022625444, 0.04500001, 0.15536116)
+                double3 xformOp:translate = (-0.4579999084472657, -0.04500007629394531, 0.600000012665987)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_017" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.245, 0.006, 0.007)
+                double3 xformOp:translate = (-0.3469998474121094, -0.18899989128112793, 0.2342499978840351)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_025" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.26, 0.003, 0.003)
+                double3 xformOp:translate = (-0.3469998474121094, -0.19391989707946777, 0.5860000140964985)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_028" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.004, 0.01, 0.011)
+                double3 xformOp:translate = (-0.47899981689453125, 0.017999887466430664, 1.0610000379383564)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_036" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011, 0.385, 0.07)
+                double3 xformOp:translate = (-0.20999976348876953, 0, 0.8149999864399433)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_037" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.26, 0.385, 0.005)
+                double3 xformOp:translate = (-0.3469998474121094, 0, 1.244999991208315)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_043" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.278, 0.009, 0.017)
+                double3 xformOp:translate = (-0.3469998474121094, -0.20199990272521973, 1.2399999959766865)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_055" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.278, 0.009, 0.017)
+                double3 xformOp:translate = (-0.3469998474121094, 0.20199990272521973, 0.5799999721348286)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_058" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.25446188, 0.35582566, 0.245)
+                double3 xformOp:translate = (-0.34457324174046516, 0, 0.1975000062957406)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_072" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.073724285, 0.075, 0.065643385)
+                double3 xformOp:translate = (-0.2923594788978647, -0.08469312925335257, 0.12082169376154099)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_073" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.019, 0.486, 0.031)
+                double3 xformOp:translate = (-0.05400010299682617, 0, 0.9250000007450581)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_078" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.26, 0.003, 0.003)
+                double3 xformOp:translate = (-0.3469998474121094, -0.19391989707946777, 1.2460000379383565)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_084" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.26, 0.388, 0.005)
+                double3 xformOp:translate = (-0.3440000648498535, 0, 0.3290000446140766)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_086" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.053, 0.051904503, 0.065186106)
+                double3 xformOp:translate = (-0.36905017186477235, 0.05422449575174959, 0.11959302765427646)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_090" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.26, 0.003, 0.003)
+                double3 xformOp:translate = (-0.3469998474121094, 0.19391989707946777, 0.5860000140964985)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_093" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0056000054, 0.38, 0.0053259134)
+                double3 xformOp:translate = (-0.20200000059604645, 0, 0.8490000255405903)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_098" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.26, 0.003, 0.003)
+                double3 xformOp:translate = (-0.3469998474121094, 0.19391989707946777, 1.2460000379383565)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_100" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.06782634, 0.069, 0.06039191)
+                double3 xformOp:translate = (-0.3354909318134636, -0.09971754845900449, 0.6191959649958206)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_104" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.13, 0.385, 0.004)
+                double3 xformOp:translate = (-0.2710001106262207, 0, 0.8509999997913837)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_105" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.23924264, 0.35624263, 0.00570634)
+                double3 xformOp:translate = (-0.3444999988079071, 0, 0.3199999965727329)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_107" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011, 0.393, 0.014)
+                double3 xformOp:translate = (-0.2170002098083496, 0, 0.5860000140964985)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_110" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007, 0.082, 0.193)
+                double3 xformOp:translate = (-0.46999999237060547, -0.04500007629394531, 0.5940000303089619)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_113" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011, 0.393, 0.014)
+                double3 xformOp:translate = (-0.2170002098083496, 0, 1.2460000379383565)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_115" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.278, 0.009, 0.017)
+                double3 xformOp:translate = (-0.3469998474121094, 0.20199990272521973, 1.2399999959766865)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_116" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.004, 0.06, 0.157)
+                double3 xformOp:translate = (-0.4630000228881836, -0.04500007629394531, 0.600000012665987)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_118" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.245, 0.006, 0.007)
+                double3 xformOp:translate = (-0.3469998474121094, 0.18899989128112793, 0.2342499978840351)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_123" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.008000001, 0.386, 0.0076084733)
+                double3 xformOp:translate = (-0.2130000005364418, 0, 0.3320000059902668)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_127" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.26, 0.385, 0.005)
+                double3 xformOp:translate = (-0.3469998474121094, 0, 0.5850000269711018)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_131" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006400004, 0.278, 0.0060867667)
+                double3 xformOp:translate = (-0.21000000190734863, 0, 0.3101999945938587)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_140" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.278, 0.009, 0.017)
+                double3 xformOp:translate = (-0.3469998474121094, -0.20199990272521973, 0.5799999721348286)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_142" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.052211665, 0.073, 0.1733174)
+                double3 xformOp:translate = (-0.27731169533597827, 0.08360698607289582, 0.6756586838662617)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Xform "upper_door" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float3 physics:diagonalInertia = (0.17043531, 0.09279474, 0.10316337)
+        float physics:mass = 4
+        double3 xformOp:translate = (-0.04800006103515625, 0.24850010871887207, 0.9549999721348286)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Xform "visual" (
+            prepend references = @../../../bundles/user/eai_panasonic_refrigerator_001/teammate_package_20261016/fridge.usdc@</root>
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (-0.24850010871887207, 0.26399993896484375, -0.9549999721348286)
+            uniform token[] xformOpOrder = ["xformOp:rotateZ", "xformOp:translate"]
+
+            over "___________________B3______________________"
+            {
+                over "_____________________________________________001"
+                {
+                    over "_________________________________________"
+                    {
+                        over "___________________________________1_________________________"
+                        {
+                            over "___________________________________1_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2_________________________"
+                        {
+                            over "___________________________________2_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________1_______________________002"
+                        {
+                            over "___________________________________1_______________________001"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2_______________________001"
+                        {
+                            over "___________________________________2______________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________1__________________________001"
+                        {
+                            over "___________________________________1_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2_______________________002"
+                        {
+                            over "___________________________________2_______________________001"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2__________________________001"
+                        {
+                            over "___________________________________2_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________1_______________________001"
+                        {
+                            over "___________________________________1______________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "____________2________________" (
+                            active = false
+                        )
+                        {
+                        }
+                    }
+                }
+
+                over "_______________________________________________245________007" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_3__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248_______" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________020" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________015" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________02" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________Ag_Clean_______________________264_267" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_4__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________24" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________03" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_6__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________06" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________23" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________05" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________014" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________19" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________27" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_3__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "___________________________________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "____________________________248" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________010" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________15" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________28" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________________________________271_______7______" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________08" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________11" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_1__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________008" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________09" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248_____________" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________07" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________009" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________30" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_3__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________10" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________015" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________017" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________20" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________31" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "____________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_________________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_5__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245___________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________018" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________011" (
+                    active = false
+                )
+                {
+                }
+
+                over "_________________________Ag_Clean_________________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________16" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________017" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________019" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_5__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________012" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________009" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________12" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_2__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________013" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________14" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________021" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________25" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________014" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_4__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_2__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "__________________________________245" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________016" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________04" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________21" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_4__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_6__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_2__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________271" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________012" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_5__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________17" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________021" (
+                    active = false
+                )
+                {
+                }
+
+                over "___________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_6__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________016" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________008" (
+                    active = false
+                )
+                {
+                }
+
+                over "___________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245____________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________13" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________29" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean________________________________264_267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________010" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_1__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________020" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean___________________________________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________26" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245_________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245_______" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________018" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_5__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245__________" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean____________________________1__________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________007" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_3__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_6__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248__________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_1__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245____________________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean____________________________2__________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________013" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_4__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________18" (
+                    active = false
+                )
+                {
+                }
+
+                over "____________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________019" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________22" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245_____________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_2__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "__________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________011" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________01" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________________________________248" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_1__________262" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+
+        def "collision"
+        {
+            def Cube "part_002" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.080000065, 0.49999997, 0.49)
+                double3 xformOp:translate = (0.008499857010825396, -0.2585001087188721, 0.24500000876311107)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_002_hinge_edge" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.050000064, 0.02, 0.49)
+                double3 xformOp:translate = (-0.006500142989174604, 0.0014998817443847567, 0.24500000876311107)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_007" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.018604938, 0.474, 0.467)
+                double3 xformOp:translate = (-0.05780258218707186, -0.24850010871887207, 0.24499999946874595)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_011" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.006000012, 0.12652417)
+                double3 xformOp:translate = (-0.10000015243375802, -0.4395001083612442, 0.30826206950123713)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_013" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006537724, 0.007564053, 0.24759604)
+                double3 xformOp:translate = (0.008273953318386429, -0.49799520522356033, 0.12779802084622777)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_015" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007446982, 0.008037567, 0.25047472)
+                double3 xformOp:translate = (0.008946347536501392, -0.49932700395584106, 0.1292373687989598)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_019" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011412743, 0.47498554, 0.46598554)
+                double3 xformOp:translate = (-0.055500145097687595, -0.24850010871887207, 0.24499999465305988)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_023" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006400013, 0.38818792, 0.06516001)
+                double3 xformOp:translate = (-0.14370012850939162, -0.24850010871887207, 0.09857998651281319)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_025" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0064000124, 0.38818792, 0.062250018)
+                double3 xformOp:translate = (-0.14370015294988586, -0.24850010871887207, 0.28212497991338537)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_027" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007033999, 0.0121500045, 0.24471965)
+                double3 xformOp:translate = (0.005590187323656098, -0.48714763671159744, 0.12635982746565794)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_029" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0042617265, 0.009421542, 0.23608357)
+                double3 xformOp:translate = (0.0022373372230555244, -0.4693577215075493, 0.12204178342960681)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_031" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.005359374, 0.01128529, 0.23896262)
+                double3 xformOp:translate = (0.0030562499025529044, -0.47466977685689926, 0.12348131021578335)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_035" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0068586315, 0.008695364, 0.2475966)
+                double3 xformOp:translate = (0.007891129448762718, -0.49637076258659363, 0.1277983039173144)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_037" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0058659525, 0.010378972, 0.24184063)
+                double3 xformOp:translate = (0.00482081634851339, -0.48516707867383957, 0.12492031558723948)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_039" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0066852765, 0.010720223, 0.24471912)
+                double3 xformOp:translate = (0.006024603669943784, -0.48971788585186005, 0.1263595593026024)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_043" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.019940555, 0.05524999, 0.2735)
+                double3 xformOp:translate = (0.028880566243020933, -0.4808751046657562, 0.14075000859172843)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_045" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.021200063, 0.49999997, 0.49)
+                double3 xformOp:translate = (0.027899856651707217, -0.2585001087188721, 0.24500001134637722)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_045_hinge_edge" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.001, 0.02, 0.49)
+                double3 xformOp:translate = (0.012899856651707217, 0.0014998817443847567, 0.24500001134637722)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_047" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0073750056, 0.004766077, 0.25047374)
+                double3 xformOp:translate = (0.008318373488309994, -0.5031664818525314, 0.12923687697702063)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_051" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0070298123, 0.009260997, 0.24759687)
+                double3 xformOp:translate = (0.007675928741428473, -0.49555853754282, 0.12779843799910945)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_053" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.00692591, 0.011673421, 0.24471949)
+                double3 xformOp:translate = (0.005711557281590923, -0.4880043864250183, 0.12635974552543272)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_055" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.052020267, 0.08499999, 0.2735)
+                double3 xformOp:translate = (0.011923912098570064, -0.46600010246038437, 0.14075000633381335)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_059" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0059616123, 0.01076822, 0.2418408)
+                double3 xformOp:translate = (0.004673800560841407, -0.48426664620637894, 0.12492039752404971)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_061" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0052213706, 0.010673955, 0.2389624)
+                double3 xformOp:translate = (0.003257827223262705, -0.4765542075037956, 0.12348119848391598)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_063" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.00950174, 0.0038643181, 0.25335315)
+                double3 xformOp:translate = (0.007064084816915839, -0.5049056857824326, 0.13067658230106804)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_065" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0041776523, 0.008965597, 0.23608337)
+                double3 xformOp:translate = (0.0022858246702706086, -0.47131984680891037, 0.12204168657851566)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_069" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007207453, 0.00982666, 0.24759714)
+                double3 xformOp:translate = (0.007446676239088429, -0.4947463274002075, 0.1277985720790334)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_071" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007649743, 0.009320617, 0.063907534)
+                double3 xformOp:translate = (-0.13857736997787937, -0.06016041338443756, 0.09795375099461712)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_073" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320617, 0.060997546)
+                double3 xformOp:translate = (-0.13857739441837358, -0.4368398040533066, 0.2814987443951893)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_075" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006424851, 0.009767041, 0.2447187)
+                double3 xformOp:translate = (0.0063957850760522905, -0.4914313778281212, 0.12635935073577154)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_077" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006059988, 0.011157438, 0.24184094)
+                double3 xformOp:translate = (0.004519041757285069, -0.4833662137389183, 0.12492047200924827)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_079" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0042189993, 0.009193569, 0.23608348)
+                double3 xformOp:translate = (0.00226438934988632, -0.4703387916088104, 0.12204173872972551)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_081" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.00932438, 0.3882618, 0.008598805)
+                double3 xformOp:translate = (-0.1425013975599144, -0.24850010871887207, 0.1296605902719825)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_083" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0073445174, 0.010392338, 0.24759735)
+                double3 xformOp:translate = (0.007304960608185612, -0.49393410980701447, 0.12779867636829118)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_085" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.0625000418915223, -0.44250011444091797, 0.31459998538525835)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_087" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.006000012, 0.12387435)
+                double3 xformOp:translate = (-0.10000012762309538, -0.4395001083612442, 0.1219371583091794)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_089" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0061610085, 0.011546671, 0.2418411)
+                double3 xformOp:translate = (0.004356860312809019, -0.48246578872203827, 0.12492054649345852)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_093" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320617, 0.060997546)
+                double3 xformOp:translate = (-0.13857739441837358, -0.06016041338443756, 0.2814987443951893)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_095" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0072211362, 0.005420387, 0.25047374)
+                double3 xformOp:translate = (0.00874405496013464, -0.5023985803127289, 0.12923687703370362)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_099" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250001706553587, -0.44250011444091797, 0.12815999438794545)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_101" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0066944114, 0.008129701, 0.24759634)
+                double3 xformOp:translate = (0.008090984754035052, -0.4971829727292061, 0.12779816983347603)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_103" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.00932438, 0.3882618, 0.008598776)
+                double3 xformOp:translate = (-0.14250142180666442, -0.24850010871887207, 0.3117505895901037)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_105" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0062533286, 0.0119359195, 0.24184123)
+                double3 xformOp:translate = (0.004227337557058036, -0.48156537115573883, 0.12492061353143685)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_107" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08400001, 0.405, 0.004500009)
+                double3 xformOp:translate = (-0.10000012153791293, -0.24850010871887207, 0.062249987177807276)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_109" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007170327, 0.006074697, 0.25047386)
+                double3 xformOp:translate = (0.008985787184948746, -0.5016307085752487, 0.12923693667053693)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_113" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.006000012, 0.12387435)
+                double3 xformOp:translate = (-0.10000012762309538, -0.05750010907649994, 0.1219371583091794)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_115" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.0625000418915223, -0.05450010299682617, 0.31459998538525835)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_117" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007205913, 0.006728977, 0.25047413)
+                double3 xformOp:translate = (0.009073654675878146, -0.500862792134285, 0.12923707079268798)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_119" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006327825, 0.012325138, 0.24184136)
+                double3 xformOp:translate = (0.004162723328144852, -0.4806649386882782, 0.12492068057805833)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_125" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.005430838, 0.011590928, 0.23896274)
+                double3 xformOp:translate = (0.0029480739915356546, -0.4737275540828705, 0.12348136980602364)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_131" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250001706553587, -0.05450010299682617, 0.12815999438794545)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_133" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.013358041, 0.053518787, 0.2739339)
+                double3 xformOp:translate = (0.024920545373964847, -0.4825150594115257, 0.14096695407024096)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_135" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0050909277, 0.01006265, 0.23896216)
+                double3 xformOp:translate = (0.003434567102231084, -0.478438638150692, 0.12348107929816082)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_137" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.005289439, 0.010979608, 0.23896252)
+                double3 xformOp:translate = (0.0031600495287910646, -0.47561199218034744, 0.12348125807554095)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_139" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0032336512, 0.41239592, 0.40839592)
+                double3 xformOp:translate = (-0.0665001450380826, -0.24850010871887207, 0.24499999132567613)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_141" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.008943452, 0.004604757, 0.25335294)
+                double3 xformOp:translate = (0.008019544478711532, -0.5041808784008026, 0.13067647812016686)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_145" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007320486, 0.007383272, 0.25047442)
+                double3 xformOp:translate = (0.009021412136035245, -0.500094898045063, 0.12923721979734343)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_147" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.006000012, 0.12652417)
+                double3 xformOp:translate = (-0.10000015243375802, -0.05750010907649994, 0.30826206950123713)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_149" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08400001, 0.405, 0.004500013)
+                double3 xformOp:translate = (-0.10000014617215405, -0.24850010871887207, 0.24724999514992685)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_151" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010312434, 0.0031238794, 0.25335348)
+                double3 xformOp:translate = (0.0057368737796158475, -0.5056305229663849, 0.13067674603711238)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_153" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0065530213, 0.010243624, 0.24471891)
+                double3 xformOp:translate = (0.0062152863791747615, -0.4905746281147003, 0.12635945501986506)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_155" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.005155191, 0.010368288, 0.23896228)
+                double3 xformOp:translate = (0.003349398584097135, -0.4774964153766632, 0.12348113889146473)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_163" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007649743, 0.009320602, 0.063907534)
+                double3 xformOp:translate = (-0.13857736997787937, -0.4368398115038872, 0.09795375099461712)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_165" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.007484514, 0.010957941, 0.24759759)
+                double3 xformOp:translate = (0.007157211869642438, -0.4931218698620796, 0.12779879555790674)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_167" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006821449, 0.011196822, 0.24471931)
+                double3 xformOp:translate = (0.005824325544227571, -0.4888611286878586, 0.12635965613348155)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "clip_handle_upper" (
+            prepend references = @handle/handle_righthand_2_shorter.usda@
+        )
+        {
+            float3 xformOp:rotateXYZ = (0, 0, 90)
+            double3 xformOp:translate = (0.0020000610351562503, -0.5025001087188721, -0.00299997213482861)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+    }
+
+    def Xform "lower_door" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float3 physics:diagonalInertia = (0.62548214, 0.48950613, 0.18045905)
+        float physics:mass = 7
+        double3 xformOp:translate = (-0.04800006103515625, 0.24850010871887207, 0.05000000074505806)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Xform "visual" (
+            prepend references = @../../../bundles/user/eai_panasonic_refrigerator_001/teammate_package_20261016/fridge.usdc@</root>
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (-0.24850010871887207, 0.26399993896484375, -0.05000000074505806)
+            uniform token[] xformOpOrder = ["xformOp:rotateZ", "xformOp:translate"]
+
+            over "___________________B3______________________"
+            {
+                over "____________________________________________"
+                {
+                    over "_________________________________________"
+                    {
+                        over "___________________________________3_______________________002"
+                        {
+                            over "___________________________________3_______________________001"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________1_______________________001"
+                        {
+                            over "___________________________________1______________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________3__________________________001"
+                        {
+                            over "___________________________________3_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________1_______________________002"
+                        {
+                            over "___________________________________1_______________________001"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________4_______________________002"
+                        {
+                            over "___________________________________4_______________________001"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2_______________________001"
+                        {
+                            over "___________________________________2______________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________4__________________________001"
+                        {
+                            over "___________________________________4_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2_________________________"
+                        {
+                            over "___________________________________2_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________3_______________________001"
+                        {
+                            over "___________________________________3______________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________1__________________________001"
+                        {
+                            over "___________________________________1_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________3_________________________"
+                        {
+                            over "___________________________________3_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2_______________________002"
+                        {
+                            over "___________________________________2_______________________001"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________4_______________________001"
+                        {
+                            over "___________________________________4______________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________2__________________________001"
+                        {
+                            over "___________________________________2_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________4_________________________"
+                        {
+                            over "___________________________________4_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+
+                        over "___________________________________1_________________________"
+                        {
+                            over "___________________________________1_________________________"
+                            {
+                                custom bool primvars:enableFastRefractionShadow = 1
+                            }
+                        }
+                    }
+                }
+
+                over "_______________________________________________245________007" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_3__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248_______" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________020" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________015" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________02" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________Ag_Clean_______________________264_267" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_4__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________24" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________03" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_6__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________06" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________23" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________05" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________014" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________19" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________27" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_3__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "___________________________________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "____________________________248" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________010" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________15" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________28" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________________________________271_______7______" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________08" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________11" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_1__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________008" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________09" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248_____________" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________07" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________009" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________30" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_3__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________10" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________015" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________017" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________20" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________31" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "____________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_________________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_5__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245___________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________018" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________011" (
+                    active = false
+                )
+                {
+                }
+
+                over "_________________________Ag_Clean_________________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________16" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________017" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________019" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_5__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________012" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________009" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________12" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_2__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________013" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________14" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________021" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________25" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________014" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_4__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_2__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "__________________________________245" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________016" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________04" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________21" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_4__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_6__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_2__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________271" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________012" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_5__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________17" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________021" (
+                    active = false
+                )
+                {
+                }
+
+                over "___________________________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_6__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________016" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________008" (
+                    active = false
+                )
+                {
+                }
+
+                over "___________________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245____________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________006" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________13" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________29" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean________________________________264_267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________010" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_1__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________005" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________020" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248______________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean___________________________________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________26" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245_________________001" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245_______" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________018" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_5__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245__________" (
+                    active = false
+                )
+                {
+                }
+
+                over "______________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean____________________________1__________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________007" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_3__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245______________004" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_6__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248__________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_1__________263" (
+                    active = false
+                )
+                {
+                }
+
+                over "________________________________________245____________________002" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________Ag_Clean____________________________2__________267" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245________013" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_2_4__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________003" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________18" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________019" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________22" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________245_____________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_2__________262" (
+                    active = false
+                )
+                {
+                }
+
+                over "__________________________________" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________________________________248________011" (
+                    active = false
+                )
+                {
+                }
+
+                over "Ag_Clean______________________01" (
+                    active = false
+                )
+                {
+                }
+
+                over "_____________________________________248" (
+                    active = false
+                )
+                {
+                }
+
+                over "_______________________1_1_1__________262" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+
+        def "collision"
+        {
+            def Cube "part_002" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.07959976, 0.49999997, 0.895)
+                double3 xformOp:translate = (0.008299651572133443, -0.2585001087188721, 0.44749999443133914)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_002_hinge_edge" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.049599763, 0.02, 0.895)
+                double3 xformOp:translate = (-0.0067003484278665565, 0.0014998817443847567, 0.44749999443133914)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_011" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250006876280825, -0.25350022315979004, 0.5163999145272548)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_013" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011065833, 0.018974528, 0.30771238)
+                double3 xformOp:translate = (0.0076002074453281054, -0.49056050926446915, 0.7371437430402245)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_015" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010588632, 0.024366334, 0.3006407)
+                double3 xformOp:translate = (0.005391511227544721, -0.476831890642643, 0.7406795796811622)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_017" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011471697, 0.024642393, 0.304177)
+                double3 xformOp:translate = (0.0061038875508910295, -0.48134977370500565, 0.7389114377910813)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_019" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250006876280825, -0.4435000419616699, 0.5163999145272548)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_021" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.006, 0.11330903)
+                double3 xformOp:translate = (-0.10000017938393403, -0.2565001086331904, 0.5106544530184709)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_025" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08400001, 0.207, 0.004500013)
+                double3 xformOp:translate = (-0.10000017400218018, -0.34850010997615755, 0.4562499409707035)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_027" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.0625000982173764, -0.05050015449523926, 0.7375999634507452)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_029" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.009627673, 0.01082705, 0.3112468)
+                double3 xformOp:translate = (0.00981641547549253, -0.4996267929673195, 0.7353765252223848)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_031" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320609, 0.05814752)
+                double3 xformOp:translate = (-0.13857742205865176, -0.2591604134067893, 0.4890737070721595)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_033" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011180027, 0.016581252, 0.31124818)
+                double3 xformOp:translate = (0.008769163729525353, -0.49483876675367355, 0.73537583962952)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_035" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011609451, 0.025321856, 0.3041771)
+                double3 xformOp:translate = (0.006028673939773022, -0.48059453815221786, 0.7389113781764212)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_037" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320617, 0.05958753)
+                double3 xformOp:translate = (-0.1385773686249871, -0.4408397972583771, 0.08779370254101795)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_039" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.01083679, 0.021244958, 0.30417645)
+                double3 xformOp:translate = (0.006409636095488697, -0.48512593656778336, 0.7389117060526955)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_043" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.0059999973, 0.11506919)
+                double3 xformOp:translate = (-0.1000001524700372, -0.053500108420848846, 0.3085345214398365)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_045" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.013896612, 0.0038853884, 0.31832016)
+                double3 xformOp:translate = (0.007528408769016309, -0.5060112774372101, 0.7318398535176481)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_047" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.00931953, 0.1905329, 0.008594991)
+                double3 xformOp:translate = (-0.14250543904335228, -0.34850010578520596, 0.5179024317678855)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_051" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.0625000982173764, -0.4465000629425049, 0.7375999634507452)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_053" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320617, 0.05958753)
+                double3 xformOp:translate = (-0.1385773686249871, -0.056160420179367065, 0.08779370254101795)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_055" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.018604992, 0.474, 0.872)
+                double3 xformOp:translate = (-0.05780260915156987, -0.24850010871887207, 0.4474999395674768)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_057" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.0059999973, 0.11506919)
+                double3 xformOp:translate = (-0.1000001524700372, -0.4435001090168953, 0.3085345214398365)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_059" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010412597, 0.023158088, 0.30064046)
+                double3 xformOp:translate = (0.0053943089205429895, -0.478417731821537, 0.7406796988908242)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_061" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010333025, 0.013293177, 0.3112474)
+                double3 xformOp:translate = (0.00932429810784735, -0.4975747913122177, 0.7353762271336316)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_063" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0112059815, 0.023283407, 0.3041768)
+                double3 xformOp:translate = (0.006241983130920531, -0.48286022990942, 0.7389115272164368)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_065" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320617, 0.060997546)
+                double3 xformOp:translate = (-0.1385774507442295, -0.056160420179367065, 0.7044987364691684)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_069" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010588978, 0.01411517, 0.31124765)
+                double3 xformOp:translate = (0.009133948812127868, -0.4968907758593559, 0.7353761078989955)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_071" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320602, 0.059107512)
+                double3 xformOp:translate = (-0.13857739509148087, -0.44083980470895767, 0.28655369421663146)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_073" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010143853, 0.009874433, 0.31478298)
+                double3 xformOp:translate = (0.010431369869590673, -0.5013405233621597, 0.7336084429239762)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_075" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.0059999973, 0.1159494)
+                double3 xformOp:translate = (-0.10000012603018987, -0.4435001090168953, 0.10997464118318541)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_077" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.009851507, 0.011649087, 0.311247)
+                double3 xformOp:translate = (0.009666783602731266, -0.4989427849650383, 0.735376435795493)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_079" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.00932444, 0.3962565, 0.008598805)
+                double3 xformOp:translate = (-0.14250143342902685, -0.24850010871887207, 0.7347505071582829)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_083" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010498994, 0.023762196, 0.30064058)
+                double3 xformOp:translate = (0.0053952514189964385, -0.4776248186826706, 0.740679639286305)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_085" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006400012, 0.39618412, 0.060360014)
+                double3 xformOp:translate = (-0.1437001536229951, -0.24850010871887207, 0.2871799446359888)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_089" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.009973637, 0.008101344, 0.31478268)
+                double3 xformOp:translate = (0.010386051713090039, -0.5026440620422363, 0.7336085919295536)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_091" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010780473, 0.014937237, 0.31124783)
+                double3 xformOp:translate = (0.009019209870947148, -0.49620678275823593, 0.7353760184767499)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_093" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0103048, 0.010760948, 0.31478322)
+                double3 xformOp:translate = (0.010373348473208005, -0.5006887391209602, 0.7336083237069606)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_097" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011756968, 0.021984756, 0.30771297)
+                double3 xformOp:translate = (0.007148007494553549, -0.4876856803894043, 0.7371434449567865)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_099" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250001542502509, -0.4465000629425049, 0.11583996763261262)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_101" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010328001, 0.006328255, 0.31478274)
+                double3 xformOp:translate = (0.009793756632670653, -0.5039475709199905, 0.7336085620483623)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_103" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.003233705, 0.41239592, 0.8133959)
+                double3 xformOp:translate = (-0.0665001720025846, -0.24850010871887207, 0.44749996122672936)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_105" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011401111, 0.02047965, 0.30771267)
+                double3 xformOp:translate = (0.007387183238888456, -0.4891230911016464, 0.7371435940002466)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_109" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08400001, 0.413, 0.004500009)
+                double3 xformOp:translate = (-0.10000012047264274, -0.24850010871887207, 0.05424994399564275)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_111" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011688086, 0.004555136, 0.3147831)
+                double3 xformOp:translate = (0.008156366749295485, -0.505251094698906, 0.7336083830163964)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_113" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08400001, 0.413, 0.0045000426)
+                double3 xformOp:translate = (-0.10000020249800405, -0.24850010871887207, 0.6702499425204222)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_115" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.0059999973, 0.1159494)
+                double3 xformOp:translate = (-0.10000012603018987, -0.053500108420848846, 0.10997464118318541)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_119" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.021200117, 0.49999997, 0.895)
+                double3 xformOp:translate = (0.02789982968720922, -0.2585001087188721, 0.44749995144510807)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_119_hinge_edge" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.001, 0.02, 0.895)
+                double3 xformOp:translate = (0.012899829687209222, 0.0014998817443847567, 0.44749995144510807)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_123" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010074587, 0.0072147846, 0.31478268)
+                double3 xformOp:translate = (0.01016953318433056, -0.5032958090305328, 0.7336085919007225)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_127" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250001542502509, -0.05050015449523926, 0.11583996763261262)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_129" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.0059999973, 0.11330897)
+                double3 xformOp:translate = (-0.10000017938393006, -0.4405001029372215, 0.5106544232161485)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_133" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250004185956068, -0.05050015449523926, 0.3143599574807478)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_135" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010342071, 0.01596427, 0.30771172)
+                double3 xformOp:translate = (0.00810490884359752, -0.4934353530406952, 0.7371440709329757)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_137" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320617, 0.05814752)
+                double3 xformOp:translate = (-0.13857742205865176, -0.4378398060798645, 0.4890737070721595)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_139" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010906365, 0.018222004, 0.3077122)
+                double3 xformOp:translate = (0.007696124357275874, -0.4912792295217514, 0.7371438324599637)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_141" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010000407, 0.008987904, 0.3147828)
+                double3 xformOp:translate = (0.010469352929461884, -0.5019922852516174, 0.7336085323360011)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_143" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.0059999973, 0.12652417)
+                double3 xformOp:translate = (-0.10000020875960602, -0.053500108420848846, 0.7312620019705716)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_145" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010955832, 0.021924451, 0.30417657)
+                double3 xformOp:translate = (0.0063592534068550866, -0.4843706861138344, 0.7389116464413419)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_147" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.009324447, 0.3962565, 0.008598843)
+                double3 xformOp:translate = (-0.14250134749062415, -0.24850010871887207, 0.11734052164579382)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_149" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011412797, 0.47498554, 0.8709855)
+                double3 xformOp:translate = (-0.05550017206218562, -0.24850010871887207, 0.4474999347517907)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_151" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0090000015, 0.013, 0.011000001)
+                double3 xformOp:translate = (-0.06250004185956068, -0.4465000629425049, 0.3143599574807478)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_153" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.052024275, 0.08499999, 0.33599997)
+                double3 xformOp:translate = (0.01192583504819085, -0.46600010246038437, 0.7229999488412073)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_157" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006400012, 0.19038278, 0.059399992)
+                double3 xformOp:translate = (-0.143700180590164, -0.3485001055523753, 0.4896999425903555)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_159" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08100002, 0.0059999973, 0.12652417)
+                double3 xformOp:translate = (-0.10000020875960602, -0.4435001090168953, 0.7312620019705716)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_163" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010544224, 0.016716868, 0.3077119)
+                double3 xformOp:translate = (0.007948914175006483, -0.4927166551351547, 0.7371439815052366)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_165" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320602, 0.059107512)
+                double3 xformOp:translate = (-0.13857739509148087, -0.05616041272878647, 0.28655369421663146)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_169" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011078925, 0.022603944, 0.3041767)
+                double3 xformOp:translate = (0.006303306065838149, -0.4836154654622078, 0.7389115868292473)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_171" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010086934, 0.0124711245, 0.31124723)
+                double3 xformOp:translate = (0.00950229154697338, -0.4982587769627571, 0.7353763165643)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_173" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0076497425, 0.009320617, 0.060997546)
+                double3 xformOp:translate = (-0.1385774507442295, -0.4408397972583771, 0.7044987364691684)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_177" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.013414554, 0.053524956, 0.3363065)
+                double3 xformOp:translate = (0.02491327063113641, -0.4825351610779762, 0.7228466772265492)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_179" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.009324447, 0.3962565, 0.008598865)
+                double3 xformOp:translate = (-0.14250137392515924, -0.24850010871887207, 0.3158605077686387)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_183" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.052211665, 0.073, 0.1733174)
+                double3 xformOp:translate = (-0.09981175639363069, -0.3248932084766647, 0.34345404474414154)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_185" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0107526295, 0.017469406, 0.30771208)
+                double3 xformOp:translate = (0.007784491968437751, -0.49199792742729187, 0.7371438920763753)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_187" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0064000124, 0.39618412, 0.06224996)
+                double3 xformOp:translate = (-0.14370020927573782, -0.24850010871887207, 0.7051249421850421)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_189" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010721908, 0.02056548, 0.30417633)
+                double3 xformOp:translate = (0.0064542548287080115, -0.48588116466999054, 0.7389117656632816)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_191" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010976207, 0.01575926, 0.311248)
+                double3 xformOp:translate = (0.00889909161057545, -0.49552278220653534, 0.735375929053788)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_199" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.019940563, 0.05524999, 0.33599997)
+                double3 xformOp:translate = (0.028880488711751445, -0.4808751046657562, 0.7229999510988561)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_203" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011576546, 0.021232203, 0.3077128)
+                double3 xformOp:translate = (0.007270721350940729, -0.48840438574552536, 0.7371435343800941)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_205" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.006400012, 0.39618412, 0.060840003)
+                double3 xformOp:translate = (-0.14370012715649935, -0.24850010871887207, 0.08841993805921404)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_207" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.010960582, 0.0054416656, 0.31478292)
+                double3 xformOp:translate = (0.009027101202484844, -0.5045993328094482, 0.7336084725393088)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_209" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.011336927, 0.023962885, 0.30417693)
+                double3 xformOp:translate = (0.0061754559654559615, -0.48210500180721283, 0.7389114676029336)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_211" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0112308115, 0.019727081, 0.30771255)
+                double3 xformOp:translate = (0.007497113761620405, -0.4898418039083481, 0.7371436536195295)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "part_213" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.08400001, 0.413, 0.004500013)
+                double3 xformOp:translate = (-0.10000014697109397, -0.24850010871887207, 0.25324993191079925)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "clip_handle_lower" (
+            prepend references = @handle/handle_righthand_2_shorter.usda@
+        )
+        {
+            float3 xformOp:rotateXYZ = (0, 0, 90)
+            double3 xformOp:translate = (0.0020000610351562503, -0.5025001087188721, 0.6569999992549419)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "upper_hinge" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        float drive:angular:physics:damping = 0.08
+        float drive:angular:physics:stiffness = 0
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </refrigerator/cabinet>
+        rel physics:body1 = </refrigerator/upper_door>
+        point3f physics:localPos0 = (-0.04800006, 0.24850011, 0.955)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = 0
+        float physics:upperLimit = 100
+    }
+
+    def PhysicsRevoluteJoint "lower_hinge" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        float drive:angular:physics:damping = 0.08
+        float drive:angular:physics:stiffness = 0
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </refrigerator/cabinet>
+        rel physics:body1 = </refrigerator/lower_door>
+        point3f physics:localPos0 = (-0.04800006, 0.24850011, 0.05)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = 0
+        float physics:upperLimit = 100
+    }
+}
+

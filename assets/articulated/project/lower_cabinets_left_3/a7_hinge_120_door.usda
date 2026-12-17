@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "lower_cabinets_left_3"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./lower_cabinets_left_3.usda@]
+)
+
+over "lower_cabinets_left_3"
+{
+    over "right_hinge"
+    {
+        float physics:upperLimit = 120
+    }
+}

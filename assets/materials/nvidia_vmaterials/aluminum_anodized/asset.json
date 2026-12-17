@@ -1,0 +1,14 @@
+{
+  "id": "material:nvidia_vmaterials:aluminum_anodized",
+  "type": "material",
+  "status": "ovrtx_preview_tested",
+  "source_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/NVIDIA/Materials/vMaterials_2/Metal/Aluminum_Anodized.mdl",
+  "license": "NVIDIA MDL Materials permissive license; see the header of Aluminum_Anodized.mdl (keep the notice; MDL use only)",
+  "files": {
+    "manifest": "assets/materials/nvidia_vmaterials/aluminum_anodized/manifest.json"
+  },
+  "limitations": [
+    "MDL is read by RTX renderers (OVRTX/Isaac); Newton warp uses the UsdPreviewSurface fallback",
+    "G1 STL meshes have no UVs, so smudge/scratch textures do not tile; the finish comes from the anodized BSDF"
+  ]
+}

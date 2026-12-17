@@ -1,0 +1,1007 @@
+{
+  "protocol": "8 seconds from relaxed native-fold pose on dynamic EKRAR; two 0.25 kg garments; gentle lateral impulse at 3 s; all cloth particles active; inferred contact cage does not prove a source neckline opening",
+  "startup_max_displacement_first_2s_m": 0.006363628897815943,
+  "startup_velocities_zero": true,
+  "calibration": "ESTIMATED_NOT_MEASURED",
+  "rack_source_usd_sha256": "5e2a38ea994fbc65ae1a1cf2187f1340bf4e44170eb55186701f3edf807447cb",
+  "rack_mass_kg": 2.5999999046325684,
+  "rack_original_rigid_collision_shapes": 28,
+  "cloth_contact": "Vertex contact on original 6503 triangles plus edge/face contact against 1 mm SDF of same mesh; same dynamic rack body",
+  "all_cloth_particles_active": true,
+  "gaussians": {
+    "BlackLinen": 12930,
+    "GreenLinen": 27168
+  },
+  "placements": [
+    {
+      "name": "BlackLinen",
+      "yaw_rad": -1.0438689817305637,
+      "tilt_rad": 0.0,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        -0.4985579953466868,
+        0.8668563463895809
+      ],
+      "offset_m": [
+        -0.05406396348286834,
+        -0.033220363873276586,
+        0.5083563528175612
+      ],
+      "target_m": [
+        -0.05544976520819395,
+        -0.03192331821021925,
+        1.3446815214271803
+      ],
+      "hook": {
+        "center": [
+          -0.07105023831580624,
+          -0.04099962547082792,
+          1.3514796766367825
+        ],
+        "axis": [
+          -0.8088805239863038,
+          -0.47060420040975914,
+          0.3524826016590516
+        ],
+        "start": [
+          -0.04472963536801586,
+          -0.025686379648683023,
+          1.3400100537083546
+        ],
+        "end": [
+          -0.09345749827791629,
+          -0.05403610038293862,
+          1.361243997884835
+        ],
+        "radius_m": 0.006303439892914948
+      }
+    },
+    {
+      "name": "GreenLinen",
+      "yaw_rad": 1.0494713176538673,
+      "tilt_rad": 0.0,
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.5009842464192068,
+        0.8654564026222116
+      ],
+      "offset_m": [
+        0.04684063444747398,
+        -0.03574909443805848,
+        0.4294734484865754
+      ],
+      "target_m": [
+        0.06431232391233231,
+        -0.03701409746195666,
+        1.34854625532175
+      ],
+      "hook": {
+        "center": [
+          0.07081183718878832,
+          -0.04074691450084323,
+          1.3513750336063441
+        ],
+        "axis": [
+          0.8113017103729989,
+          -0.465948867144936,
+          0.35310223441971794
+        ],
+        "start": [
+          0.0447592818887628,
+          -0.02578434450614093,
+          1.340036199518896
+        ],
+        "end": [
+          0.09364188694768658,
+          -0.053858726895680255,
+          1.3613113390260307
+        ],
+        "radius_m": 0.00628118725866717
+      }
+    }
+  ],
+  "samples": [
+    {
+      "time_s": 1.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.5885400772094727,
+          "max_edge_stretch_ratio": 1.0114666223526,
+          "p99_edge_stretch_ratio": 1.0041213035583496,
+          "max_speed_m_s": 0.09033869206905365,
+          "mean_z_m": 0.9938129782676697,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5290175676345825,
+          "max_edge_stretch_ratio": 1.0156112909317017,
+          "p99_edge_stretch_ratio": 1.0032453536987305,
+          "max_speed_m_s": 0.18882356584072113,
+          "mean_z_m": 0.9582637548446655,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.3719224469095515,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.06809727315117044,
+            -0.033799101618628834,
+            1.3375646807133155
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.3608505682538963,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05829511891150387,
+            -0.04117213816191729,
+            1.3344294465370548
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.09562734456940673,
+      "rack_translation_m": [
+        -0.004021448083221912,
+        -0.0003724611597135663,
+        -0.0008971691131591797
+      ],
+      "elapsed_s": 20.97
+    },
+    {
+      "time_s": 2.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.589350163936615,
+          "max_edge_stretch_ratio": 1.0114784240722656,
+          "p99_edge_stretch_ratio": 1.0040265321731567,
+          "max_speed_m_s": 0.09694022685289383,
+          "mean_z_m": 0.9942342638969421,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5285218358039856,
+          "max_edge_stretch_ratio": 1.0150800943374634,
+          "p99_edge_stretch_ratio": 1.0031623840332031,
+          "max_speed_m_s": 0.14885884523391724,
+          "mean_z_m": 0.9585193395614624,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.3717596591926573,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.06831872062188081,
+            -0.03381273637572443,
+            1.3375118077708519
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.360856734184635,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05821971554773293,
+            -0.04134839913876084,
+            1.3344778398475148
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.07517167939073811,
+      "rack_translation_m": [
+        -0.004042672924697399,
+        -0.00039059773553162813,
+        -0.0006487369537353516
+      ],
+      "elapsed_s": 41.72
+    },
+    {
+      "time_s": 3.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.5868778824806213,
+          "max_edge_stretch_ratio": 1.010956883430481,
+          "p99_edge_stretch_ratio": 1.0040719509124756,
+          "max_speed_m_s": 0.1194911003112793,
+          "mean_z_m": 0.994003176689148,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5290625095367432,
+          "max_edge_stretch_ratio": 1.0149725675582886,
+          "p99_edge_stretch_ratio": 1.0030614137649536,
+          "max_speed_m_s": 0.056855782866477966,
+          "mean_z_m": 0.9583913683891296,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.3715852561976931,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.06849887515800898,
+            -0.033814839684251884,
+            1.3375089699613634
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.360864679523693,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05834743345921064,
+            -0.04145873558138772,
+            1.3345175023944043
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.0863142695316163,
+      "rack_translation_m": [
+        -0.004075782373547554,
+        -0.0004201955161988735,
+        -0.0008335113525390625
+      ],
+      "elapsed_s": 62.34
+    },
+    {
+      "time_s": 4.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.5855205655097961,
+          "max_edge_stretch_ratio": 1.0115022659301758,
+          "p99_edge_stretch_ratio": 1.00441575050354,
+          "max_speed_m_s": 0.09365736693143845,
+          "mean_z_m": 0.9940629601478577,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5291990041732788,
+          "max_edge_stretch_ratio": 1.015221357345581,
+          "p99_edge_stretch_ratio": 1.0031557083129883,
+          "max_speed_m_s": 0.11662036180496216,
+          "mean_z_m": 0.9586246609687805,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.371823900997288,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.06825788240366071,
+            -0.03389338338296711,
+            1.3376077189378313
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.3608420310184297,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05837879036243043,
+            -0.04163811151561348,
+            1.3345380687880508
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.1028595204477993,
+      "rack_translation_m": [
+        -0.004105827305465937,
+        -0.0004060068167746067,
+        -0.0006452202796936035
+      ],
+      "elapsed_s": 82.88
+    },
+    {
+      "time_s": 5.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.5866702795028687,
+          "max_edge_stretch_ratio": 1.012341022491455,
+          "p99_edge_stretch_ratio": 1.0046241283416748,
+          "max_speed_m_s": 0.1376790553331375,
+          "mean_z_m": 0.9933830499649048,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5282199382781982,
+          "max_edge_stretch_ratio": 1.015906810760498,
+          "p99_edge_stretch_ratio": 1.0034195184707642,
+          "max_speed_m_s": 0.13417091965675354,
+          "mean_z_m": 0.9579117298126221,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.37170470281193,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.06829520466825979,
+            -0.033909304574000036,
+            1.337595050542042
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.3607625110840393,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05843584896474405,
+            -0.04179729076112516,
+            1.3345651596657897
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.12157587434264805,
+      "rack_translation_m": [
+        -0.004140350967645645,
+        -0.00044285482726991177,
+        -0.001162409782409668
+      ],
+      "elapsed_s": 103.43
+    },
+    {
+      "time_s": 6.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.5879287123680115,
+          "max_edge_stretch_ratio": 1.0109879970550537,
+          "p99_edge_stretch_ratio": 1.0040078163146973,
+          "max_speed_m_s": 0.09970483928918839,
+          "mean_z_m": 0.9941673278808594,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5279828310012817,
+          "max_edge_stretch_ratio": 1.0136833190917969,
+          "p99_edge_stretch_ratio": 1.002851963043213,
+          "max_speed_m_s": 0.13482530415058136,
+          "mean_z_m": 0.95871901512146,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.3716949445458926,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.06847876140097227,
+            -0.03402330369726852,
+            1.3375410332589845
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.3608535522871061,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05854913008430108,
+            -0.042018990793686456,
+            1.334738707421616
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.07552629220525978,
+      "rack_translation_m": [
+        -0.0041767931543290615,
+        -0.0004692060174420476,
+        -0.0008380413055419922
+      ],
+      "elapsed_s": 123.96
+    },
+    {
+      "time_s": 7.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.5876102447509766,
+          "max_edge_stretch_ratio": 1.0113786458969116,
+          "p99_edge_stretch_ratio": 1.0041718482971191,
+          "max_speed_m_s": 0.0481317974627018,
+          "mean_z_m": 0.9939090609550476,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5285090208053589,
+          "max_edge_stretch_ratio": 1.0149754285812378,
+          "p99_edge_stretch_ratio": 1.0031156539916992,
+          "max_speed_m_s": 0.045144129544496536,
+          "mean_z_m": 0.958405613899231,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.3717540675369497,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.0684643953833702,
+            -0.03401661119807991,
+            1.3375780786919285
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0000000000000002,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.360794698733848,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05856995713373933,
+            -0.041913833744238516,
+            1.3346898468648654
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.09916381392352104,
+      "rack_translation_m": [
+        -0.0042195688001811504,
+        -0.000505634699948132,
+        -0.0008589625358581543
+      ],
+      "elapsed_s": 144.46
+    },
+    {
+      "time_s": 8.0,
+      "garments": {
+        "BlackLinen": {
+          "min_z_m": 0.5876142382621765,
+          "max_edge_stretch_ratio": 1.0109957456588745,
+          "p99_edge_stretch_ratio": 1.004001498222351,
+          "max_speed_m_s": 0.09900890290737152,
+          "mean_z_m": 0.9939960837364197,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5283249020576477,
+          "max_edge_stretch_ratio": 1.0149894952774048,
+          "p99_edge_stretch_ratio": 1.0032269954681396,
+          "max_speed_m_s": 0.14670661091804504,
+          "mean_z_m": 0.9582841992378235,
+          "finite": true
+        }
+      },
+      "suspension": {
+        "BlackLinen": {
+          "fold_top_in_rack_frame_m": 1.3717060647347614,
+          "fold_proxy_center_in_rack_frame_m": [
+            -0.06851135820285688,
+            -0.03408498431012073,
+            1.3375467326799695
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "d1d82d03dec47c3e9aa7ab6ab20e6a52d94733111cf830c5e003636ff57899c2"
+        },
+        "GreenLinen": {
+          "fold_top_in_rack_frame_m": 1.3607633980531497,
+          "fold_proxy_center_in_rack_frame_m": [
+            0.05864428371563221,
+            -0.041870340678267386,
+            1.3347146835745942
+          ],
+          "proxy_wraps_support": true,
+          "proxy_axis_winding": -1.0,
+          "hanging": true,
+          "raw_records_sha256": "6e96f45cfa3a94d626a8b0c8b1e547ec58fcd606b5fff4cae0acef1b9e333f91"
+        }
+      },
+      "rack_tilt_deg": 0.0875821041188371,
+      "rack_translation_m": [
+        -0.0042584845796227455,
+        -0.0005410665180534124,
+        -0.0008962750434875488
+      ],
+      "elapsed_s": 164.94
+    }
+  ],
+  "maximum_edge_stretch_ratio": 1.0170087814331055,
+  "suspension_test_pass": true,
+  "rigid_soft_full_surface_contact": true,
+  "sdf_voxel_size_m": 0.001,
+  "surface_checks": {
+    "BlackLinen": {
+      "samples": 11256,
+      "method": "All physical vertices, triangle centroids and three edge midpoints; nearest oriented original visual triangle within 15 mm",
+      "minimum_near_surface_signed_distance_m": 0.001956870679561097,
+      "samples_more_than_3mm_inside": 0,
+      "speed_percentiles_m_s": {
+        "p50": 0.019322277046740055,
+        "p95": 0.04027362558990717,
+        "p99": 0.05794153954833746,
+        "maximum": 0.09900890290737152
+      },
+      "surface_sample_test_pass": true
+    },
+    "GreenLinen": {
+      "samples": 11256,
+      "method": "All physical vertices, triangle centroids and three edge midpoints; nearest oriented original visual triangle within 15 mm",
+      "minimum_near_surface_signed_distance_m": 0.0018469982150080427,
+      "samples_more_than_3mm_inside": 0,
+      "speed_percentiles_m_s": {
+        "p50": 0.025490546599030495,
+        "p95": 0.05898934192955494,
+        "p99": 0.08605289861559867,
+        "maximum": 0.14670661091804504
+      },
+      "surface_sample_test_pass": true
+    }
+  },
+  "combined_validation_pass": true,
+  "fold_contact_checks": {
+    "BlackLinen": {
+      "proxy_wrap_winding": -1.0,
+      "proxy_clearance_m": 0.0015730514432547773,
+      "axis_plane_intersection_fraction": 0.4132691292120226,
+      "physical_surface_min_signed_m": 0.001956870679561097,
+      "physical_samples_over_3mm_inside": 0,
+      "visible_fold_centers_inside_rod": 0,
+      "visible_fold_gaussians": 1542,
+      "raw_gaussians_retained": 12930,
+      "maximum_display_contact_correction_m": 0.007991171907021642,
+      "source_neckline_recovered": false,
+      "shaft_rays_checked": 65,
+      "cloth_intersections_inside_shaft": 0
+    },
+    "GreenLinen": {
+      "proxy_wrap_winding": -1.0,
+      "proxy_clearance_m": 0.0017178951738444723,
+      "axis_plane_intersection_fraction": 0.31741289251141086,
+      "physical_surface_min_signed_m": 0.0018469982150080427,
+      "physical_samples_over_3mm_inside": 0,
+      "visible_fold_centers_inside_rod": 0,
+      "visible_fold_gaussians": 1444,
+      "raw_gaussians_retained": 27168,
+      "maximum_display_contact_correction_m": 0.009307537947845633,
+      "source_neckline_recovered": false,
+      "shaft_rays_checked": 65,
+      "cloth_intersections_inside_shaft": 0
+    }
+  },
+  "fold_contact_pass": true,
+  "free_drop_checks": {
+    "BlackLinen": {
+      "initial_height_m": 0.7819510698318481,
+      "final_height_m": 0.1877749115228653,
+      "initial_horizontal_span_m": 0.31512582302093506,
+      "final_horizontal_span_m": 0.7082663178443909,
+      "metrics": {
+        "min_z_m": 0.001911683939397335,
+        "max_edge_stretch_ratio": 1.0353039503097534,
+        "p99_edge_stretch_ratio": 1.0149269104003906,
+        "max_speed_m_s": 1.1962053775787354,
+        "mean_z_m": 0.058735787868499756,
+        "finite": true
+      },
+      "pass": true
+    },
+    "GreenLinen": {
+      "initial_height_m": 0.8406924605369568,
+      "final_height_m": 0.1766422986984253,
+      "initial_horizontal_span_m": 0.3203522264957428,
+      "final_horizontal_span_m": 0.8431181907653809,
+      "metrics": {
+        "min_z_m": 0.0019742180593311787,
+        "max_edge_stretch_ratio": 1.0195032358169556,
+        "p99_edge_stretch_ratio": 1.004096269607544,
+        "max_speed_m_s": 0.5161353349685669,
+        "mean_z_m": 0.07408744096755981,
+        "finite": true
+      },
+      "pass": true
+    }
+  },
+  "extended_hang_check": {
+    "protocol": "Continue the post-push 8 s state for another 8 s. Rebuild solver contacts; retain saved velocities; all particles dynamic.",
+    "samples": [
+      {
+        "total_time_s": 9.000000000000002,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5869879126548767,
+            "max_edge_stretch_ratio": 1.0119057893753052,
+            "p99_edge_stretch_ratio": 1.0044089555740356,
+            "max_speed_m_s": 0.13479557633399963,
+            "mean_z_m": 0.9934118390083313,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.527984082698822,
+            "max_edge_stretch_ratio": 1.015641689300537,
+            "p99_edge_stretch_ratio": 1.0033096075057983,
+            "max_speed_m_s": 0.18612471222877502,
+            "mean_z_m": 0.9577446579933167,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              -0.06844891345791596,
+              -0.03403154704621834,
+              1.3375544696530097
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              0.05855292778600163,
+              -0.04202290960907401,
+              1.3346861911144972
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.09795369752862984
+      },
+      {
+        "total_time_s": 9.999999999999998,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5876369476318359,
+            "max_edge_stretch_ratio": 1.0114634037017822,
+            "p99_edge_stretch_ratio": 1.0042368173599243,
+            "max_speed_m_s": 0.15673789381980896,
+            "mean_z_m": 0.9936902523040771,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.5282397270202637,
+            "max_edge_stretch_ratio": 1.0150777101516724,
+            "p99_edge_stretch_ratio": 1.003097414970398,
+            "max_speed_m_s": 0.15172599256038666,
+            "mean_z_m": 0.9581224918365479,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              -0.06853535582160504,
+              -0.034112085902399066,
+              1.337559042689729
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -1.0,
+            "proxy_center_m": [
+              0.05866308695101268,
+              -0.04207032909817674,
+              1.3347410876527472
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.10244474170135928
+      },
+      {
+        "total_time_s": 10.999999999999995,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5870791077613831,
+            "max_edge_stretch_ratio": 1.01205313205719,
+            "p99_edge_stretch_ratio": 1.0044224262237549,
+            "max_speed_m_s": 0.060992345213890076,
+            "mean_z_m": 0.9933457374572754,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.528283417224884,
+            "max_edge_stretch_ratio": 1.0151097774505615,
+            "p99_edge_stretch_ratio": 1.003148078918457,
+            "max_speed_m_s": 0.1334957331418991,
+            "mean_z_m": 0.9578239321708679,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              -0.06873297509383693,
+              -0.03401182488382569,
+              1.3375319546877094
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              0.05879865747985046,
+              -0.04196699405962412,
+              1.3346800906184464
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.08869644719569378
+      },
+      {
+        "total_time_s": 11.999999999999991,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5886357426643372,
+            "max_edge_stretch_ratio": 1.0098164081573486,
+            "p99_edge_stretch_ratio": 1.0038765668869019,
+            "max_speed_m_s": 0.24926148355007172,
+            "mean_z_m": 0.9942120909690857,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.5267314910888672,
+            "max_edge_stretch_ratio": 1.013806939125061,
+            "p99_edge_stretch_ratio": 1.0029481649398804,
+            "max_speed_m_s": 0.1948767453432083,
+            "mean_z_m": 0.9586225748062134,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0,
+            "proxy_center_m": [
+              -0.06871990555807216,
+              -0.034149647413760045,
+              1.3376540844574192
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              0.05878126219597388,
+              -0.042076760275961266,
+              1.3348426879593163
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.10175014440337198
+      },
+      {
+        "total_time_s": 12.999999999999988,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5883942246437073,
+            "max_edge_stretch_ratio": 1.011240005493164,
+            "p99_edge_stretch_ratio": 1.0042060613632202,
+            "max_speed_m_s": 0.14081346988677979,
+            "mean_z_m": 0.9940927624702454,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.5269559025764465,
+            "max_edge_stretch_ratio": 1.0142463445663452,
+            "p99_edge_stretch_ratio": 1.0029244422912598,
+            "max_speed_m_s": 0.14581523835659027,
+            "mean_z_m": 0.958736777305603,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              -0.06887150807338609,
+              -0.03403792523524245,
+              1.3376302455657292
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -1.0,
+            "proxy_center_m": [
+              0.05884248670188095,
+              -0.04216060097645271,
+              1.3347969299908267
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.11757930806684927
+      },
+      {
+        "total_time_s": 13.999999999999984,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5866944789886475,
+            "max_edge_stretch_ratio": 1.0112895965576172,
+            "p99_edge_stretch_ratio": 1.0043375492095947,
+            "max_speed_m_s": 0.10106783360242844,
+            "mean_z_m": 0.9936770796775818,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.527851939201355,
+            "max_edge_stretch_ratio": 1.014767050743103,
+            "p99_edge_stretch_ratio": 1.0030555725097656,
+            "max_speed_m_s": 0.14208528399467468,
+            "mean_z_m": 0.9582546353340149,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0000000000000002,
+            "proxy_center_m": [
+              -0.06885230706280057,
+              -0.03407509730783989,
+              1.3376696303010844
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -1.0,
+            "proxy_center_m": [
+              0.05890208940579891,
+              -0.04205772145496501,
+              1.3347277839949028
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.09257190680069238
+      },
+      {
+        "total_time_s": 14.99999999999998,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5866305232048035,
+            "max_edge_stretch_ratio": 1.0100526809692383,
+            "p99_edge_stretch_ratio": 1.0038186311721802,
+            "max_speed_m_s": 0.15891267359256744,
+            "mean_z_m": 0.9941889643669128,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.526861846446991,
+            "max_edge_stretch_ratio": 1.0139392614364624,
+            "p99_edge_stretch_ratio": 1.0029929876327515,
+            "max_speed_m_s": 0.15471704304218292,
+            "mean_z_m": 0.9585829377174377,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0,
+            "proxy_center_m": [
+              -0.06902825921759397,
+              -0.03408413705402699,
+              1.3376435026857612
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -0.9999999999999999,
+            "proxy_center_m": [
+              0.058878368056747565,
+              -0.04212945898353205,
+              1.334820960673058
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.10300558345155315
+      },
+      {
+        "total_time_s": 15.999999999999977,
+        "garments": {
+          "BlackLinen": {
+            "min_z_m": 0.5857651233673096,
+            "max_edge_stretch_ratio": 1.0113017559051514,
+            "p99_edge_stretch_ratio": 1.004150390625,
+            "max_speed_m_s": 0.2096746861934662,
+            "mean_z_m": 0.9939106702804565,
+            "finite": true
+          },
+          "GreenLinen": {
+            "min_z_m": 0.5275275707244873,
+            "max_edge_stretch_ratio": 1.0141888856887817,
+            "p99_edge_stretch_ratio": 1.0029298067092896,
+            "max_speed_m_s": 0.1467275321483612,
+            "mean_z_m": 0.9583377242088318,
+            "finite": true
+          }
+        },
+        "support": {
+          "BlackLinen": {
+            "held": true,
+            "proxy_winding": -1.0,
+            "proxy_center_m": [
+              -0.06897065557913534,
+              -0.03415620480334548,
+              1.3376002339385842
+            ]
+          },
+          "GreenLinen": {
+            "held": true,
+            "proxy_winding": -1.0,
+            "proxy_center_m": [
+              0.0589783656577526,
+              -0.04225057231554868,
+              1.3347725554946226
+            ]
+          }
+        },
+        "rack_tilt_deg": 0.08068602427278498
+      }
+    ],
+    "final_contact": {
+      "BlackLinen": {
+        "proxy_wrap_winding": -1.0,
+        "proxy_clearance_m": 0.0015626260512592843,
+        "axis_plane_intersection_fraction": 0.4199419188137286,
+        "physical_surface_min_signed_m": 0.0018845319222462117,
+        "physical_samples_over_3mm_inside": 0,
+        "visible_fold_centers_inside_rod": 0,
+        "visible_fold_gaussians": 1542,
+        "raw_gaussians_retained": 12930,
+        "maximum_display_contact_correction_m": 0.008060206759705977,
+        "source_neckline_recovered": false,
+        "shaft_rays_checked": 65,
+        "cloth_intersections_inside_shaft": 0
+      },
+      "GreenLinen": {
+        "proxy_wrap_winding": -1.0,
+        "proxy_clearance_m": 0.0017021851782414391,
+        "axis_plane_intersection_fraction": 0.32276247916151884,
+        "physical_surface_min_signed_m": 0.0018536805178418438,
+        "physical_samples_over_3mm_inside": 0,
+        "visible_fold_centers_inside_rod": 0,
+        "visible_fold_gaussians": 1444,
+        "raw_gaussians_retained": 27168,
+        "maximum_display_contact_correction_m": 0.009370505309802678,
+        "source_neckline_recovered": false,
+        "shaft_rays_checked": 65,
+        "cloth_intersections_inside_shaft": 0
+      }
+    },
+    "passed": true
+  }
+}

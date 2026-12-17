@@ -1,0 +1,33 @@
+# Default policy checkpoints of the evaluation tasks: <Policy>/<name> (evaluation/policy/<Policy>/deploy.yml) -> one
+# folder of a Hugging Face repository. Each is installed at checkpoints/<Policy>/<name>/ in the checkout.
+# Regenerate the pinned lock after editing: python evaluation/hb_eval/build_lock.py  (writes checkpoints.lock.json)
+# files: the files of each folder that are installed (the rest are training-time copies of code and logs).
+files: [model.pt, config.json, protocol.json, SHA256SUMS]
+checkpoints:
+  # ACT (evaluation/baselines, environment `baselines`)
+  ACT/b17c_b512_s11000: {repo: humanoid-benchmark/kosmo_assets, type: dataset, folder: checkpoints/ACT/b17c_b512_s11000}
+  ACT/a29v2t_b512_s8000: {repo: humanoid-benchmark/kosmo_assets, type: dataset, folder: checkpoints/ACT/a29v2t_b512_s8000}
+  ACT/a5v2t_b512_s8000: {repo: humanoid-benchmark/kosmo_assets, type: dataset, folder: checkpoints/ACT/a5v2t_b512_s8000}
+  # A1 / A8 / A30: the reference recipes (batch 512, 4000 steps, seed 0), retrained at Humanoid_benchmark 4a259c3;
+  # not uploaded yet, so the lock lists them under missing until they are
+  ACT/a1_b512_s4000: {repo: humanoid-benchmark/kosmo_assets, type: dataset, folder: checkpoints/ACT/a1_b512_s4000}
+  ACT/a8_s120: {repo: humanoid-benchmark/kosmo_assets, type: dataset, folder: checkpoints/ACT/a8_s120}
+  ACT/a30c13_s150: {repo: humanoid-benchmark/kosmo_assets, type: dataset, folder: checkpoints/ACT/a30c13_s150}
+  ACT/a20_b512_s4000: {repo: humanoid-benchmark/act, folder: a20-basket-transfer/b512-trimv2/step-004000}
+  # B5: the checkpoint its protocol locks (configs/examples/b5_policy_evaluation/inputs.json, model.pt sha256 74d0eaf1),
+  # main results/baselines_preflight_20261117/.../b5_chair_push_standing_start_v1/act step-004000. HF act
+  # b5-chair-push-standing-start/b512/step-004000 is another run (model.pt d7f772ef) and fails that check.
+  ACT/b5_b512_s4000: {repo: humanoid-benchmark/act, folder: b5-chair-push-standing-start/b512/step-004000}
+  ACT/b1v2_b512_s4000: {repo: humanoid-benchmark/act, folder: b1-riceball-microwave/b512-v2/step-004000}
+  ACT/b7black_leaddrop_b512_s4000: {repo: humanoid-benchmark/act, folder: b7-black-clothes-hamper/b512-leaddrop/step-004000}
+  ACT/b7green_leaddrop_b512_s4000: {repo: humanoid-benchmark/act, folder: b7-green-clothes-hamper/b512-leaddrop/step-004000}
+  # FLASH
+  FLASH/b6v6_b512_s14000: {repo: humanoid-benchmark/flash, folder: b6-pedal-bin/b512-v6-500/step-014000}
+  FLASH/b8_b512_s12000: {repo: humanoid-benchmark/flash, folder: b8-table-wipe/b512/step-012000}
+  FLASH/a7_v4_trim3f_s12000: {repo: humanoid-benchmark/flash, folder: a7-cabinet-close-v4/b512-trim3f/step-012000}
+  FLASH/a3_v4_trim3f_s12000: {repo: humanoid-benchmark/flash, folder: a3-fridge-open-v4/b512-trim3f/step-012000}
+  FLASH/c6_b512_s12000: {repo: humanoid-benchmark/flash, folder: c6-bathroom-door-fetch/b512/step-012000}
+  # ODE-MLP
+  ODEMLP/a10v3_b512_s5000: {repo: humanoid-benchmark/ode, folder: a10-trolley-push-v3/b512/step-005000}
+  ODEMLP_H2/a17_trim3f_s5000: {repo: humanoid-benchmark/ode, folder: a17-unscrew-bottle/b512-trim3f/step-005000}
+  ODEMLP_H2/a18_trim3f_s5000: {repo: humanoid-benchmark/ode, folder: a18-pour-water/b512-trim3f/step-005000}

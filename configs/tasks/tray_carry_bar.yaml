@@ -1,0 +1,163 @@
+# tray_carry_bar: tray_carry (configs/tasks/tray_carry.yaml, the eai expert) in the office break bar scene: the tray with
+# two mugs from the bar island to a booth table. Same expert and values except the layout, the island height (carry
+# height +4.5 cm), the booth table (a scanned, turned table: success.table_* oriented form) and the exit (turn, walk
+# forward). Status and evidence: evaluation/runners/task_data/tray_carry/README.md.
+schema_version: 2
+id: tray_carry_bar
+instruction: Carry the tray with the two mugs from the bar island to the booth table.
+scene: office_break_bar_001
+# The sole-outline G1 and hard foot contact (b6's walking profile).
+physics_profile: office_bar_sole_outline  # the eai sole-outline profile without its eai-object overrides
+
+layout:
+  robot_start: {position_xy_m: [-0.039, 1.395], yaw_deg: -147.9}
+  add_instances:
+    - name: tray_001
+      asset_id: object:project:serving_tray_oak_001
+      position_m: [-1.312, 0.600, 0.861]
+      rotation_deg: [0.0, 0.0, -57.9]
+      collision_approximation: authored
+    - name: mug_a_001
+      asset_id: object:project:gso_mug_white_001
+      position_m: [-1.3593, 0.6762, 0.872]
+      rotation_deg: [0.0, 0.0, 32.1]
+      collision_approximation: authored
+    - name: mug_b_001
+      asset_id: object:project:gso_mug_yellow_001
+      position_m: [-1.2612, 0.5194, 0.872]
+      rotation_deg: [0.0, 0.0, -147.9]
+      collision_approximation: authored
+
+randomization:
+  L1:
+    objects:
+      tray_001: {xy_m: [0.05, 0.05], yaw_deg: 15.0, with_instances: [mug_a_001, mug_b_001]}
+      mug_a_001: {xy_m: [0.01, 0.01], yaw_deg: 30.0}
+      mug_b_001: {xy_m: [0.01, 0.01], yaw_deg: 30.0}
+  L3:
+    robot: {xy_m: [0.20, 0.20], yaw_deg: 20.0, xy_limit_m: 0.20}
+
+success:
+  radius_m: 0.05
+  yaw_tol_deg: 6.0
+  # The tray on the desk top (z 0.75), fully over it with this margin, level, at rest and released.
+  # booth table B (scanned): top 0.751 m in the collision, 1.32 x 0.68 m, long axis 33.4 deg, open end to the south-west
+  table_top_z_m: 0.751
+  table_centre_xy_m: [1.878, 0.928]
+  table_size_xy_m: [1.32, 0.68]
+  table_yaw_deg: 33.4
+  table_margin_m: 0.02
+  rest_z_tol_m: 0.012  # the tray's bottom this close to the table top
+  tray_tilt_max_deg: 5.0
+  mug_tilt_max_deg: 10.0  # each mug upright (final)
+  mug_tipped_deg: 25.0  # during the expert: a mug this tilted has tipped (the held tray tilts up to ~10 deg)
+  rest_speed_mps: 0.02  # tray and mugs, over the last rest_window_s
+  rest_window_s: 0.5
+  release_clearance_m: 0.02  # every hand link this far from the tray over the last rest_window_s
+  drop_z_m: 0.5  # tray or a mug below this: dropped, the expert fails
+
+expert:
+  tray: tray_001
+  mugs: [mug_a_001, mug_b_001]
+  # Tray geometry in its own frame (asset serving_tray_oak_001): the lips' underside, the end boards' outer faces.
+  lip_under_z_m: 0.140
+  lip_top_z_m: 0.156
+  end_face_x_m: 0.200
+  lip_tip_x_m: 0.270
+  lip_half_width_m: 0.065
+  speed_mps: 0.4
+  slow_from_m: 0.0
+  slow_speed_mps: 0.25
+  carry_speed_mps: 0.3
+  counter_reach_m: 0.45  # SONIC stops ~5 cm past it (0.31-0.36 m realized at 0.40; close in the wrists flex 40-60 deg)
+  stance_side_aim_m: -0.02  # bar_c9-c11: with the via point SONIC stopped +0.04 m left on average (5 walks), -0.06 aimed at -0.04 (2). b41: 0.04 -> 0 (with place_side_m: 15/16, 13 pass, wrists 25-44 deg). The walk aimed this far to the robot's left (SONIC stops ~4 cm right of its goal, b18)
+  # After the walk, one short correction (SONIC's slow walk) only when the pelvis is this far off its stance
+  stance_side_tol_m: 0.035
+  stance_depth_tol_m: 0.08
+  counter_coast_s: 0.41  # SONIC coasts 0.41 s x the approach speed after the counter stop (production 2: 145 walks), not 0.5
+  correct_speed_mps: 0.25
+  correct_timeout_s: 3.0  # the stance correction walks at most this long (a 4-5 cm step stalled 10.8 s, bar_c9 9137)
+  raise_above_m: 0.02
+  raise_out_m: 0.07
+  raise_reach_m: 0.40  # the raised hands this far ahead of the pelvis during the walk (0.45 pushed the tray; natural arms only from 0.38)
+  raise_track_m: 0.06  # once raised, the hands follow the tray's ends up to this far against the pelvis's sideways offset (bar_c9-c11 nudges)
+  face_goal_within_m: 0.9  # face the counter for the last 0.9 m: walking in 21-32 deg off at 0.7 m, the raised hands swept into the tray's end (16 of 59 production-2 episodes)
+  counter_via_back_m: 0.35  # through a point this far back on the tray's axis: from 0.4 m off-axis the pelvis was still 0.24 m aside 0.6 m out and the right hand came over the tray (bar_c8 9025); at 0.6 the point lay beside the closer starts and the walk swung 70 deg out (bar_c12 9137)
+  counter_max_walks: 1  # no re-walks: for SONIC's 5-10 cm stop errors they shuffled in place up to 11 s (bar_c12 9137)
+  raise_from_to_m: [0.9, 1.7]
+  # Hand placement relative to the lip (hand frame of the measured hand: the palm's top edge under the lip).
+  palm_gap_m: 0.03  # the palm's face this far outside the end board at the grasp: the thumb stands 1.5 cm in front of
+  splay_deg: 10.0
+  # and this much further out before the approach (the palms 3 cm outside the lip tips): the hands span ~620 of the head
+  # camera's 640 px; at 0.065 three of 16 approaches stopped short of the lips (b31)
+  ready_out_m: 0.08
+  under_m: 0.02  # the hand's top edge this far below the lip's underside before the lift
+  lift_m: 0.05  # the tray raised this far off the counter before anything else moves
+  view_turn_s: 0.4  # the waist turned to centre the tray in the head camera before the orient (hands in view)
+  orient_s: 1.2
+  approach_s: 0.6
+  raise_min_s: 1.5  # the walk's arm raise takes at least this long
+  orient_settle_s: 0.2
+  converge_tol_m: 0.015
+  orient_converge_s: 1.0
+  approach_converge_s: 0.8
+  stance_corrections: 1
+  approach_retries: 0
+  approach_retry_s: 1.6
+  approach_closed_loop: true
+  lift_s: 0.8
+  # INSPIRE (pinky ring middle index thumb_bend thumb_rotation), 1 open: the thumb stays beside the index (rotation
+  # command 1 = 0 rad) and bends over the lip; the fingers curl a little against the end board.
+  hold_cmd: [1.0, 1.0, 1.0, 1.0, 0.2, 1.0]  # straight fingers (the lip lies on the index; curled they gave under it),
+  close_s: 0.4
+  # Carry: the hands' top edges at this height (m) and this far in front of the pelvis, the tray level.
+  carry_z_m: 1.03
+  carry_reach_m: 0.38
+  # Out of the kitchen aisle backwards (facing the counter) to the open floor north of the bar's end, then a slow turn
+  # in place towards the desk, then the walk to it (facing it).
+  level_s: 0.6  # closed-loop levelling of the held tray before walking off
+  carry_drop_m: 0.09  # bar: lowered during the step back and the turn to eai's carry height (1.03 - 0.09 = 1.0 - 0.06). eai 0.06:  # lowered by this while backing out, once clear of the counter
+  back_off_xy_m: [-5.82, -3.05]  # out of the aisle: the turn clear of the stools (they end at y -3.54) and the walk
+  back_off_radius_m: 0.12
+  back_speed_mps: 0.35  # 0.25 (and the carry at 0.25) tipped more mugs and ran out of time (b24: 5/16)
+  turn_rate_deg_s: 40.0
+  carry_s: 1.2
+  # The place: the tray's goal centre on the desk (0.17 m in from its front edge, mid-length) and the robot facing the
+  # desk (east), the pelvis table_reach_m behind that centre.
+  # the tray's goal 0.20 m in from the booth table's open end on its axis; the robot faces along the table (33.4 deg)
+  place_centre_xy_m: [1.494, 0.675]
+  place_yaw_deg: 33.4
+  exit_turn_to_table: true
+  counter_step_back_m: 0.45
+  turn_lower_from: 0.0  # then lowered from the turn's start
+  step_back_lower_share: 0.5  # half of carry_drop_m already during the step, once the tray clears the island
+  table_via_back_m: 0.7  # the walk's last 0.7 m along the table's axis (no spin at the stance)
+  # the tray's goal this far to the robot's right of its pelvis: the head camera sees the hands ~35 px left of centre
+  # (production 4's release: the left hand left the image's left edge, 86 % visibility)
+  place_side_m: 0.035
+  table_reach_m: 0.40
+  # The place (no squat: the hands' top edges come down from 1.0 to about 0.89 m): over the goal with the tray's
+  # bottom place_above_m over the table (place_s), down until it rests (lower_s at most), level all the way.
+  # no squat: SONIC's mode-4 squat lowered the pelvis only 1-2 cm and made it creep back 3-14 cm (pulling the tray
+  # off the goal or lifting it as the arms reached after it), against <1.5 cm standing (batches b12-b20)
+  place_pelvis_z_m: 0.0  # 0: no squat
+  place_margin_across_m: 0.30  # booth table: lip tip 0.27 + success margin 0.02 + 1 cm (the tray centre within +-4 cm across)
+  place_margin_m: 0.23  # the tray settles 2-3 cm towards the robot in the release (batch b3)
+  place_above_m: 0.025
+  place_s: 1.2
+  lower_s: 1.4
+  lower_extra_m: 0.04  # the hands at most this far under the touch-down height (their bottoms ~2 cm over the desk)
+  release_down_m: 0.012
+  release_roll_rad: 0.15  # each shoulder rolled out this far first (the hands ~5 cm off the end boards)
+  release_swing_rad: 0.45  # the upper arms swung back this far (the fingers slide out from under the lips)
+  release_down_steps: 3
+  release_s: 0.6
+  retract_s: 1.0
+  step_back_m: 0.35  # from the table before the arms go down (at 0.25 the arms could come down onto the desk's edge)
+
+episode:
+  max_duration_s: 70.0
+
+qa:
+  movable_objects: [tray_001, mug_a_001, mug_b_001]
+  min_pelvis_z_m: 0.6

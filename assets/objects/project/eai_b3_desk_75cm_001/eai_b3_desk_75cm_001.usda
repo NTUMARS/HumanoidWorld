@@ -1,0 +1,197 @@
+#usda 1.0
+(
+    defaultPrim = "Desk"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Desk" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    point3f physics:centerOfMass = (0, 0, 0.45)
+    float3 physics:diagonalInertia = (2.8125, 5.00625, 5.00625)
+    float physics:mass = 30
+
+    def Xform "visual" (
+        prepend references = @../../../bundles/user/b3_desk_75cm_001/teammate_package_20261016/desk_75cm.usdc@</root>
+    )
+    {
+        over "_materials"
+        {
+            over "A1____________________________photo_maple_veneer"
+            {
+                over "____________________________________"
+                {
+                    asset inputs:file = @./textures/desk_wood_scan_matched.png@
+                }
+
+                over "Principled_BSDF"
+                {
+                    float inputs:roughness = 0.8
+                    float inputs:specular = 0.3
+                }
+            }
+
+            over "A2______________________laminated_edge"
+            {
+                over "Principled_BSDF"
+                {
+                    color3f inputs:diffuseColor = (0.265, 0.164, 0.084)
+                }
+            }
+
+            over "A3___________________"
+            {
+                over "____________________________________"
+                {
+                    asset inputs:file = @./textures/desk_wood_scan_matched.png@
+                }
+
+                over "Principled_BSDF"
+                {
+                    float inputs:roughness = 0.8
+                    float inputs:specular = 0.3
+                }
+            }
+        }
+
+        over "_02______________96____40____1_8_cm"
+        {
+            over "Cube_002"
+            {
+                token visibility = "invisible"
+            }
+        }
+    }
+
+    def Material "PhysicsMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.4
+        float physics:restitution = 0
+        float physics:staticFriction = 0.5
+    }
+
+    def "collision"
+    {
+        def Cube "top" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (1.2, 0.75, 0.025)
+            double3 xformOp:translate = (0, 0, 0.7375)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "column_left" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.11, 0.155, 0.63)
+            double3 xformOp:translate = (-0.46499999999999997, 0.0025000000000000022, 0.35500000000000004)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "column_right" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.11, 0.155, 0.63)
+            double3 xformOp:translate = (0.46499999999999997, 0.0025000000000000022, 0.35500000000000004)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "foot_left" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.09, 0.68, 0.04)
+            double3 xformOp:translate = (-0.46499999999999997, 0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "foot_right" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.09, 0.68, 0.04)
+            double3 xformOp:translate = (0.46499999999999997, 0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "frame_left" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.15, 0.64, 0.055)
+            double3 xformOp:translate = (-0.465, 0, 0.6975)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "frame_right" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.15, 0.64, 0.055)
+            double3 xformOp:translate = (0.465, 0, 0.6975)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "rail_front" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.84, 0.03, 0.04)
+            double3 xformOp:translate = (0, -0.265, 0.7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "rail_back" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            rel material:binding:physics = </Desk/PhysicsMaterial>
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.84, 0.03, 0.04)
+            double3 xformOp:translate = (0, 0.265, 0.7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

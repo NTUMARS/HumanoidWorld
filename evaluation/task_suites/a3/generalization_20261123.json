@@ -1,0 +1,5909 @@
+{
+  "schema_version": 1,
+  "task": "a3_fridge_open",
+  "models": [
+    "GR00T",
+    "Psi0",
+    "FastWAM",
+    "ACT",
+    "FM-DiT"
+  ],
+  "master_seed": 42,
+  "inference_seed": 42,
+  "rng_contract": {
+    "scene": "SHA256(a3:42:case_id), first 32bits masked to 31bits; independent Python Random per case",
+    "model": "fixed 42 at episode reset and each inference call; no additional frame offset; same requested and effective seed",
+    "image_noise": "separate case_seed/frame RNG, never consumes policy RNG"
+  },
+  "gpu_allowlist": [
+    0,
+    1
+  ],
+  "per_model_cases": 300,
+  "total_jobs": 1500,
+  "counts": {
+    "A": 100,
+    "B": 50,
+    "C": 50,
+    "D": 50,
+    "E": 50
+  },
+  "success": {
+    "upper_door_deg_gt": 50,
+    "effective_handle_contact": true,
+    "no_fall": true,
+    "hold_seconds": 0
+  },
+  "cases": [
+    {
+      "case_id": "A01_r01",
+      "category": "A",
+      "slot": 1,
+      "repeat": 1,
+      "scene_seed": 693548793,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04670334987007246,
+        "y_m": -0.04200409165576924,
+        "yaw_deg": -18.054445025023682
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r02",
+      "category": "A",
+      "slot": 1,
+      "repeat": 2,
+      "scene_seed": 756558116,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.014953748803836417,
+        "y_m": 0.09014595783217491,
+        "yaw_deg": 6.6760796252622185
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r03",
+      "category": "A",
+      "slot": 1,
+      "repeat": 3,
+      "scene_seed": 505980833,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08807966110784768,
+        "y_m": -0.06576576996648936,
+        "yaw_deg": -1.3945413799005095
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r04",
+      "category": "A",
+      "slot": 1,
+      "repeat": 4,
+      "scene_seed": 1524418956,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.045053685000090965,
+        "y_m": 0.04964675316931216,
+        "yaw_deg": -1.1987792019222354
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r05",
+      "category": "A",
+      "slot": 1,
+      "repeat": 5,
+      "scene_seed": 1992647515,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.023020637928573534,
+        "y_m": 0.014118233340128336,
+        "yaw_deg": 8.49299322344486
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r06",
+      "category": "A",
+      "slot": 1,
+      "repeat": 6,
+      "scene_seed": 296673587,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0733785397405399,
+        "y_m": 0.008523375791090831,
+        "yaw_deg": 19.6628712170167
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r07",
+      "category": "A",
+      "slot": 1,
+      "repeat": 7,
+      "scene_seed": 906759159,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0803747142420409,
+        "y_m": -0.034100934567689076,
+        "yaw_deg": 12.426331845911527
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r08",
+      "category": "A",
+      "slot": 1,
+      "repeat": 8,
+      "scene_seed": 184805703,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.02900222784063558,
+        "y_m": -0.05751564402469822,
+        "yaw_deg": 10.113019300880968
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r09",
+      "category": "A",
+      "slot": 1,
+      "repeat": 9,
+      "scene_seed": 1822369564,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.016875503946688797,
+        "y_m": 0.09272330189395206,
+        "yaw_deg": 3.58014481649289
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A01_r10",
+      "category": "A",
+      "slot": 1,
+      "repeat": 10,
+      "scene_seed": 1375385437,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04675375140266567,
+        "y_m": 0.013502880484388594,
+        "yaw_deg": -2.5551745191510307
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r01",
+      "category": "A",
+      "slot": 2,
+      "repeat": 1,
+      "scene_seed": 1846002278,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.019068489635718902,
+        "y_m": 0.06029833238887758,
+        "yaw_deg": 18.880921577044838
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r02",
+      "category": "A",
+      "slot": 2,
+      "repeat": 2,
+      "scene_seed": 1751108184,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08531116481680853,
+        "y_m": 0.09486125050770286,
+        "yaw_deg": 19.01841922871637
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r03",
+      "category": "A",
+      "slot": 2,
+      "repeat": 3,
+      "scene_seed": 1969684386,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03442846753709142,
+        "y_m": -0.029256027712880092,
+        "yaw_deg": -16.637585954468243
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r04",
+      "category": "A",
+      "slot": 2,
+      "repeat": 4,
+      "scene_seed": 629717824,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03413080769052208,
+        "y_m": -0.05960556813229843,
+        "yaw_deg": 13.409736321701324
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r05",
+      "category": "A",
+      "slot": 2,
+      "repeat": 5,
+      "scene_seed": 1210782287,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.029426783010262955,
+        "y_m": 0.09548174908639287,
+        "yaw_deg": -9.845064793303582
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r06",
+      "category": "A",
+      "slot": 2,
+      "repeat": 6,
+      "scene_seed": 329250944,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09351215487297959,
+        "y_m": 0.028378815682676806,
+        "yaw_deg": 4.813709958178638
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r07",
+      "category": "A",
+      "slot": 2,
+      "repeat": 7,
+      "scene_seed": 669043889,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08521479838442003,
+        "y_m": 0.0732824064902739,
+        "yaw_deg": -0.2717399672828158
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r08",
+      "category": "A",
+      "slot": 2,
+      "repeat": 8,
+      "scene_seed": 1408510154,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03496176229969253,
+        "y_m": 0.04376624565451129,
+        "yaw_deg": -19.751525716986524
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r09",
+      "category": "A",
+      "slot": 2,
+      "repeat": 9,
+      "scene_seed": 937533661,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0013061833055757754,
+        "y_m": -0.005532738585065727,
+        "yaw_deg": 2.3713581276321385
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A02_r10",
+      "category": "A",
+      "slot": 2,
+      "repeat": 10,
+      "scene_seed": 1366570732,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0741954021216332,
+        "y_m": 0.08257199065806431,
+        "yaw_deg": -17.269024277506215
+      },
+      "variant": {
+        "kind": "lighting"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r01",
+      "category": "A",
+      "slot": 3,
+      "repeat": 1,
+      "scene_seed": 682766215,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.014835171441201236,
+        "y_m": -0.043878556708938546,
+        "yaw_deg": 1.4043896917196506
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r02",
+      "category": "A",
+      "slot": 3,
+      "repeat": 2,
+      "scene_seed": 508365472,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.053351362630988344,
+        "y_m": -0.042641850858855725,
+        "yaw_deg": 1.4660987039635067
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r03",
+      "category": "A",
+      "slot": 3,
+      "repeat": 3,
+      "scene_seed": 1486878259,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04299508423037386,
+        "y_m": 0.03022863731816053,
+        "yaw_deg": 8.315876497958588
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r04",
+      "category": "A",
+      "slot": 3,
+      "repeat": 4,
+      "scene_seed": 202849340,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.07603684892696523,
+        "y_m": -0.034543009398289054,
+        "yaw_deg": 6.598182119334005
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r05",
+      "category": "A",
+      "slot": 3,
+      "repeat": 5,
+      "scene_seed": 1317958910,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.018022521789438042,
+        "y_m": -0.04266763827961487,
+        "yaw_deg": -6.026355803633049
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r06",
+      "category": "A",
+      "slot": 3,
+      "repeat": 6,
+      "scene_seed": 838487108,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09713121253119515,
+        "y_m": 0.053322630019129263,
+        "yaw_deg": 16.399068069659208
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r07",
+      "category": "A",
+      "slot": 3,
+      "repeat": 7,
+      "scene_seed": 1346168234,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08440625614084948,
+        "y_m": -0.026647588834438435,
+        "yaw_deg": 13.49048976617405
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r08",
+      "category": "A",
+      "slot": 3,
+      "repeat": 8,
+      "scene_seed": 1612786502,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04467701268228744,
+        "y_m": -0.06456108007043285,
+        "yaw_deg": 12.568662728641492
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r09",
+      "category": "A",
+      "slot": 3,
+      "repeat": 9,
+      "scene_seed": 810333535,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.037826711181042194,
+        "y_m": 0.08688269077699151,
+        "yaw_deg": -19.08941338145781
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A03_r10",
+      "category": "A",
+      "slot": 3,
+      "repeat": 10,
+      "scene_seed": 2060720405,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.005536703798925499,
+        "y_m": -0.04257157962277256,
+        "yaw_deg": 1.2384605000195457
+      },
+      "variant": {
+        "kind": "color"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r01",
+      "category": "A",
+      "slot": 4,
+      "repeat": 1,
+      "scene_seed": 2005041739,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0628765629704285,
+        "y_m": -0.0007996125058840342,
+        "yaw_deg": 15.955125253317185
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r02",
+      "category": "A",
+      "slot": 4,
+      "repeat": 2,
+      "scene_seed": 892582710,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05137985234272949,
+        "y_m": 0.06063493906591086,
+        "yaw_deg": 10.168468656248024
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r03",
+      "category": "A",
+      "slot": 4,
+      "repeat": 3,
+      "scene_seed": 392584285,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0434602427085383,
+        "y_m": 0.06788799979327895,
+        "yaw_deg": -6.159724823776923
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r04",
+      "category": "A",
+      "slot": 4,
+      "repeat": 4,
+      "scene_seed": 587535088,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0745523323725443,
+        "y_m": -0.047164706828825745,
+        "yaw_deg": 13.279090106057396
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r05",
+      "category": "A",
+      "slot": 4,
+      "repeat": 5,
+      "scene_seed": 337499949,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07361457987962944,
+        "y_m": -0.09228380812190529,
+        "yaw_deg": 11.15428700563524
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r06",
+      "category": "A",
+      "slot": 4,
+      "repeat": 6,
+      "scene_seed": 2005825552,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.018569810901444078,
+        "y_m": -0.07436700859612351,
+        "yaw_deg": -3.265837489752151
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r07",
+      "category": "A",
+      "slot": 4,
+      "repeat": 7,
+      "scene_seed": 544793699,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.008972961838300847,
+        "y_m": -0.0862139645726803,
+        "yaw_deg": 2.6905120628364934
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r08",
+      "category": "A",
+      "slot": 4,
+      "repeat": 8,
+      "scene_seed": 1805189359,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07611450906294187,
+        "y_m": -0.08260109519692915,
+        "yaw_deg": -1.2634853548640592
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r09",
+      "category": "A",
+      "slot": 4,
+      "repeat": 9,
+      "scene_seed": 687525295,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.01766165894426952,
+        "y_m": -0.051139970796900094,
+        "yaw_deg": -14.077003222117405
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A04_r10",
+      "category": "A",
+      "slot": 4,
+      "repeat": 10,
+      "scene_seed": 2025545931,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.007450457173925937,
+        "y_m": 0.07725869542693611,
+        "yaw_deg": 6.87929255044779
+      },
+      "variant": {
+        "kind": "kettle_foodbox"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r01",
+      "category": "A",
+      "slot": 5,
+      "repeat": 1,
+      "scene_seed": 1416301797,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.008614709247336344,
+        "y_m": 0.06354746816284612,
+        "yaw_deg": 17.547769277681248
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r02",
+      "category": "A",
+      "slot": 5,
+      "repeat": 2,
+      "scene_seed": 34549779,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07618877908956709,
+        "y_m": 0.08989334841892763,
+        "yaw_deg": 4.723031186340361
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r03",
+      "category": "A",
+      "slot": 5,
+      "repeat": 3,
+      "scene_seed": 1837456128,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03242203939792261,
+        "y_m": -0.06416467041104551,
+        "yaw_deg": -0.09937646420680935
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r04",
+      "category": "A",
+      "slot": 5,
+      "repeat": 4,
+      "scene_seed": 1681891418,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.014179092001763066,
+        "y_m": 0.09587838183037098,
+        "yaw_deg": -14.35444446079246
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r05",
+      "category": "A",
+      "slot": 5,
+      "repeat": 5,
+      "scene_seed": 1411978063,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.040587879070943966,
+        "y_m": 0.06570150374231262,
+        "yaw_deg": 8.575245171020146
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r06",
+      "category": "A",
+      "slot": 5,
+      "repeat": 6,
+      "scene_seed": 865694217,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.011763990896303284,
+        "y_m": 0.027125221060846527,
+        "yaw_deg": -19.409680637386366
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r07",
+      "category": "A",
+      "slot": 5,
+      "repeat": 7,
+      "scene_seed": 1887825279,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.004467980668639654,
+        "y_m": -0.021001518944875897,
+        "yaw_deg": 19.827124528886465
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r08",
+      "category": "A",
+      "slot": 5,
+      "repeat": 8,
+      "scene_seed": 2096199288,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08513004807663369,
+        "y_m": -0.05040052670316453,
+        "yaw_deg": -15.274886243619243
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r09",
+      "category": "A",
+      "slot": 5,
+      "repeat": 9,
+      "scene_seed": 435544713,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.036303181305078536,
+        "y_m": -0.04527097557570912,
+        "yaw_deg": 18.287866853538787
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A05_r10",
+      "category": "A",
+      "slot": 5,
+      "repeat": 10,
+      "scene_seed": 1996688188,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0396615920611902,
+        "y_m": -0.09187952356684632,
+        "yaw_deg": -14.92049942535511
+      },
+      "variant": {
+        "kind": "silver_brushed_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r01",
+      "category": "A",
+      "slot": 6,
+      "repeat": 1,
+      "scene_seed": 864524818,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.022076303298182845,
+        "y_m": 0.08783314275516332,
+        "yaw_deg": 9.002889692108717
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r02",
+      "category": "A",
+      "slot": 6,
+      "repeat": 2,
+      "scene_seed": 1183222429,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05878549687650656,
+        "y_m": -0.08628738790036848,
+        "yaw_deg": 2.7815230141373526
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r03",
+      "category": "A",
+      "slot": 6,
+      "repeat": 3,
+      "scene_seed": 2093296566,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.01785442124346906,
+        "y_m": 0.08968910621827653,
+        "yaw_deg": -6.846262336312536
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r04",
+      "category": "A",
+      "slot": 6,
+      "repeat": 4,
+      "scene_seed": 1321730111,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03540304833600083,
+        "y_m": -0.045357862258785464,
+        "yaw_deg": 17.54816993090693
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r05",
+      "category": "A",
+      "slot": 6,
+      "repeat": 5,
+      "scene_seed": 304440286,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0012904384357059762,
+        "y_m": 0.0973416497495376,
+        "yaw_deg": 10.39747844556938
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r06",
+      "category": "A",
+      "slot": 6,
+      "repeat": 6,
+      "scene_seed": 1780629737,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.034474958817269405,
+        "y_m": -0.03190448963676307,
+        "yaw_deg": -8.235151796815522
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r07",
+      "category": "A",
+      "slot": 6,
+      "repeat": 7,
+      "scene_seed": 809398828,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09784317947830233,
+        "y_m": 0.09657677454634248,
+        "yaw_deg": -12.929280528319754
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r08",
+      "category": "A",
+      "slot": 6,
+      "repeat": 8,
+      "scene_seed": 337585397,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09786647930924405,
+        "y_m": 0.052886140123906106,
+        "yaw_deg": -19.9261419358753
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r09",
+      "category": "A",
+      "slot": 6,
+      "repeat": 9,
+      "scene_seed": 1281475304,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.023771404485229186,
+        "y_m": -0.006896910224268929,
+        "yaw_deg": 13.416017960160282
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A06_r10",
+      "category": "A",
+      "slot": 6,
+      "repeat": 10,
+      "scene_seed": 113849463,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08001733573864978,
+        "y_m": -0.00413753790072538,
+        "yaw_deg": 15.126558037838514
+      },
+      "variant": {
+        "kind": "darkgray_coated_metal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r01",
+      "category": "A",
+      "slot": 7,
+      "repeat": 1,
+      "scene_seed": 817696353,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.022637470040473825,
+        "y_m": 0.0959191581433344,
+        "yaw_deg": 9.38321914690173
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r02",
+      "category": "A",
+      "slot": 7,
+      "repeat": 2,
+      "scene_seed": 1418457606,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.040141988409577,
+        "y_m": -0.07567555229488337,
+        "yaw_deg": -4.871457499666558
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r03",
+      "category": "A",
+      "slot": 7,
+      "repeat": 3,
+      "scene_seed": 1351401258,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04665925225275552,
+        "y_m": -0.04640874877216927,
+        "yaw_deg": -13.640472339564301
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r04",
+      "category": "A",
+      "slot": 7,
+      "repeat": 4,
+      "scene_seed": 2024340577,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0005301752741592447,
+        "y_m": -0.03742666123960181,
+        "yaw_deg": 17.84781876301328
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r05",
+      "category": "A",
+      "slot": 7,
+      "repeat": 5,
+      "scene_seed": 988191450,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0560832616000619,
+        "y_m": 0.04498864600009084,
+        "yaw_deg": -0.620563634845972
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r06",
+      "category": "A",
+      "slot": 7,
+      "repeat": 6,
+      "scene_seed": 499582901,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.06992623133771979,
+        "y_m": -0.09204123809380549,
+        "yaw_deg": 11.644495508671081
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r07",
+      "category": "A",
+      "slot": 7,
+      "repeat": 7,
+      "scene_seed": 1450841951,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04206262477173556,
+        "y_m": 0.0325706237814562,
+        "yaw_deg": -10.47500094086876
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r08",
+      "category": "A",
+      "slot": 7,
+      "repeat": 8,
+      "scene_seed": 626833171,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.054525997270240656,
+        "y_m": 0.0771795968564934,
+        "yaw_deg": -3.0819336070351753
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r09",
+      "category": "A",
+      "slot": 7,
+      "repeat": 9,
+      "scene_seed": 932476750,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.011385042884866595,
+        "y_m": -0.06061309218750739,
+        "yaw_deg": 8.153525560686063
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A07_r10",
+      "category": "A",
+      "slot": 7,
+      "repeat": 10,
+      "scene_seed": 184003485,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08221160725053578,
+        "y_m": -0.057476788604278385,
+        "yaw_deg": -5.2584791472950485
+      },
+      "variant": {
+        "kind": "overexposure"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r01",
+      "category": "A",
+      "slot": 8,
+      "repeat": 1,
+      "scene_seed": 621702534,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.00955283129051672,
+        "y_m": 0.06279159036544382,
+        "yaw_deg": -0.14847782355957406
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r02",
+      "category": "A",
+      "slot": 8,
+      "repeat": 2,
+      "scene_seed": 1447583662,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.019924944732540403,
+        "y_m": 0.03591761892588902,
+        "yaw_deg": 15.580719896165107
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r03",
+      "category": "A",
+      "slot": 8,
+      "repeat": 3,
+      "scene_seed": 1471185529,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09333668084043922,
+        "y_m": 0.008774049154232563,
+        "yaw_deg": 15.572770164006585
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r04",
+      "category": "A",
+      "slot": 8,
+      "repeat": 4,
+      "scene_seed": 399995060,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08594762578636775,
+        "y_m": 0.034111087307778315,
+        "yaw_deg": 14.09451888943316
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r05",
+      "category": "A",
+      "slot": 8,
+      "repeat": 5,
+      "scene_seed": 1631664754,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09772889604446099,
+        "y_m": 0.06646794741414352,
+        "yaw_deg": 13.352805778017725
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r06",
+      "category": "A",
+      "slot": 8,
+      "repeat": 6,
+      "scene_seed": 713174183,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0290737822504456,
+        "y_m": -0.03754355551186561,
+        "yaw_deg": 19.656955267721244
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r07",
+      "category": "A",
+      "slot": 8,
+      "repeat": 7,
+      "scene_seed": 1646122514,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.021762368057615084,
+        "y_m": -0.08892540929012945,
+        "yaw_deg": -4.453884440105295
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r08",
+      "category": "A",
+      "slot": 8,
+      "repeat": 8,
+      "scene_seed": 914913269,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03252588658310143,
+        "y_m": -0.003189554380798182,
+        "yaw_deg": -12.964518180070401
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r09",
+      "category": "A",
+      "slot": 8,
+      "repeat": 9,
+      "scene_seed": 1582099076,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0237830380854986,
+        "y_m": -0.09838144003913259,
+        "yaw_deg": -12.629032029354107
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A08_r10",
+      "category": "A",
+      "slot": 8,
+      "repeat": 10,
+      "scene_seed": 1002681240,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.06612832135122401,
+        "y_m": -0.02584558710078981,
+        "yaw_deg": -4.800053797539698
+      },
+      "variant": {
+        "kind": "noise_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r01",
+      "category": "A",
+      "slot": 9,
+      "repeat": 1,
+      "scene_seed": 1683110481,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.015834094269326054,
+        "y_m": -0.06261154191346532,
+        "yaw_deg": 5.184487288147565
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r02",
+      "category": "A",
+      "slot": 9,
+      "repeat": 2,
+      "scene_seed": 997486907,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0946056523393215,
+        "y_m": -0.004953157892896923,
+        "yaw_deg": -5.958419362165014
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r03",
+      "category": "A",
+      "slot": 9,
+      "repeat": 3,
+      "scene_seed": 502070197,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05192745744394134,
+        "y_m": -0.04230001727373289,
+        "yaw_deg": 11.434176354895293
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r04",
+      "category": "A",
+      "slot": 9,
+      "repeat": 4,
+      "scene_seed": 800516380,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0250504798943261,
+        "y_m": -0.045405882260458365,
+        "yaw_deg": -18.567899514701566
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r05",
+      "category": "A",
+      "slot": 9,
+      "repeat": 5,
+      "scene_seed": 2092618275,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05510470096506157,
+        "y_m": 0.08706135877094989,
+        "yaw_deg": -1.6682807588969304
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r06",
+      "category": "A",
+      "slot": 9,
+      "repeat": 6,
+      "scene_seed": 1583762709,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09029476778494981,
+        "y_m": -0.01800103414159815,
+        "yaw_deg": 13.758575946545541
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r07",
+      "category": "A",
+      "slot": 9,
+      "repeat": 7,
+      "scene_seed": 604044965,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07142887642751675,
+        "y_m": -0.014048546563666053,
+        "yaw_deg": -9.168456803176209
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r08",
+      "category": "A",
+      "slot": 9,
+      "repeat": 8,
+      "scene_seed": 754944117,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.057016510414236415,
+        "y_m": -0.09775731742307754,
+        "yaw_deg": 4.5087829900395775
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r09",
+      "category": "A",
+      "slot": 9,
+      "repeat": 9,
+      "scene_seed": 495721267,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07118503971488313,
+        "y_m": 0.058340859988824184,
+        "yaw_deg": 2.269328067769635
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A09_r10",
+      "category": "A",
+      "slot": 9,
+      "repeat": 10,
+      "scene_seed": 402599593,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07808755470117312,
+        "y_m": 0.08352438071640553,
+        "yaw_deg": 13.213596265892399
+      },
+      "variant": {
+        "kind": "blur_3"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r01",
+      "category": "A",
+      "slot": 10,
+      "repeat": 1,
+      "scene_seed": 1485845892,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03235141050945696,
+        "y_m": -0.07160078278507297,
+        "yaw_deg": -14.519780391246627
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r02",
+      "category": "A",
+      "slot": 10,
+      "repeat": 2,
+      "scene_seed": 960399927,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.01895889460738079,
+        "y_m": 0.08542637202449488,
+        "yaw_deg": -14.450046902734531
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r03",
+      "category": "A",
+      "slot": 10,
+      "repeat": 3,
+      "scene_seed": 1608122685,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06331140789097967,
+        "y_m": -0.06460653388533541,
+        "yaw_deg": 9.48614273885266
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r04",
+      "category": "A",
+      "slot": 10,
+      "repeat": 4,
+      "scene_seed": 592012039,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0482798079976736,
+        "y_m": -0.02495035597295217,
+        "yaw_deg": -15.705159378108116
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r05",
+      "category": "A",
+      "slot": 10,
+      "repeat": 5,
+      "scene_seed": 167614635,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.024785688292957353,
+        "y_m": -0.05899890262413472,
+        "yaw_deg": 11.226494734629696
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r06",
+      "category": "A",
+      "slot": 10,
+      "repeat": 6,
+      "scene_seed": 1710931254,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.02368007874229891,
+        "y_m": -0.04691205665012315,
+        "yaw_deg": -12.858645407002104
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r07",
+      "category": "A",
+      "slot": 10,
+      "repeat": 7,
+      "scene_seed": 1151532620,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07438929725894655,
+        "y_m": 0.088439324263337,
+        "yaw_deg": -15.573148310051547
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r08",
+      "category": "A",
+      "slot": 10,
+      "repeat": 8,
+      "scene_seed": 1967642051,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.006812673855428275,
+        "y_m": -0.09349280513594874,
+        "yaw_deg": -3.7693124754504055
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r09",
+      "category": "A",
+      "slot": 10,
+      "repeat": 9,
+      "scene_seed": 577861841,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03739282196858176,
+        "y_m": -0.08218495804411147,
+        "yaw_deg": -19.88001253215721
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "A10_r10",
+      "category": "A",
+      "slot": 10,
+      "repeat": 10,
+      "scene_seed": 629265929,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09818188139477396,
+        "y_m": -0.002838866415174432,
+        "yaw_deg": -10.061712263150685
+      },
+      "variant": {
+        "kind": "head_pitch_plus5"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B01_r01",
+      "category": "B",
+      "slot": 1,
+      "repeat": 1,
+      "scene_seed": 2110628558,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.1618808431901688,
+        "y_m": -0.06434464054930086,
+        "yaw_deg": 5.938458964536469
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B01_r02",
+      "category": "B",
+      "slot": 1,
+      "repeat": 2,
+      "scene_seed": 2035387892,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.20587505055586758,
+        "y_m": 0.08035749088920388,
+        "yaw_deg": 13.734514836907323
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B01_r03",
+      "category": "B",
+      "slot": 1,
+      "repeat": 3,
+      "scene_seed": 493342170,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.23053746560189642,
+        "y_m": -0.0463225203739766,
+        "yaw_deg": 1.5606709207510718
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B01_r04",
+      "category": "B",
+      "slot": 1,
+      "repeat": 4,
+      "scene_seed": 702189722,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.20482686542418055,
+        "y_m": -0.02478265034726876,
+        "yaw_deg": 19.881088560894888
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B01_r05",
+      "category": "B",
+      "slot": 1,
+      "repeat": 5,
+      "scene_seed": 489780992,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.2177505318725041,
+        "y_m": 0.05202671250461907,
+        "yaw_deg": -17.19177455733233
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B02_r01",
+      "category": "B",
+      "slot": 2,
+      "repeat": 1,
+      "scene_seed": 796809418,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.1511201949382606,
+        "y_m": -0.05709448029101072,
+        "yaw_deg": -0.4526724490514482
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B02_r02",
+      "category": "B",
+      "slot": 2,
+      "repeat": 2,
+      "scene_seed": 1348081159,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.21526020567035253,
+        "y_m": 0.03579421775773925,
+        "yaw_deg": 11.522603150427734
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B02_r03",
+      "category": "B",
+      "slot": 2,
+      "repeat": 3,
+      "scene_seed": 942890559,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.17699898331330455,
+        "y_m": 0.0841007043965942,
+        "yaw_deg": -7.793924535155439
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B02_r04",
+      "category": "B",
+      "slot": 2,
+      "repeat": 4,
+      "scene_seed": 1940558444,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.16168103722842478,
+        "y_m": -0.061577665319277976,
+        "yaw_deg": -6.922304262463811
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B02_r05",
+      "category": "B",
+      "slot": 2,
+      "repeat": 5,
+      "scene_seed": 594305804,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.18733040903750742,
+        "y_m": 0.0452739296743814,
+        "yaw_deg": 6.03233835535681
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B03_r01",
+      "category": "B",
+      "slot": 3,
+      "repeat": 1,
+      "scene_seed": 1310770079,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04689276628429376,
+        "y_m": 0.20281039875953166,
+        "yaw_deg": 12.437988038215273
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B03_r02",
+      "category": "B",
+      "slot": 3,
+      "repeat": 2,
+      "scene_seed": 1518040095,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.071319256144284,
+        "y_m": 0.2276639588975922,
+        "yaw_deg": -8.362413219783846
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B03_r03",
+      "category": "B",
+      "slot": 3,
+      "repeat": 3,
+      "scene_seed": 1278282995,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.059724996265034025,
+        "y_m": 0.2377656432368775,
+        "yaw_deg": 19.059825556991726
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B03_r04",
+      "category": "B",
+      "slot": 3,
+      "repeat": 4,
+      "scene_seed": 973069993,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0880895893460046,
+        "y_m": 0.24126745813488226,
+        "yaw_deg": 12.081945392398062
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B03_r05",
+      "category": "B",
+      "slot": 3,
+      "repeat": 5,
+      "scene_seed": 731459369,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.025476539366094356,
+        "y_m": 0.16710391542189507,
+        "yaw_deg": -3.0800565021152266
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B04_r01",
+      "category": "B",
+      "slot": 4,
+      "repeat": 1,
+      "scene_seed": 564351847,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0785254226257821,
+        "y_m": -0.24573114004986146,
+        "yaw_deg": -9.321089472926886
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B04_r02",
+      "category": "B",
+      "slot": 4,
+      "repeat": 2,
+      "scene_seed": 762704089,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04577424846731243,
+        "y_m": -0.15705030391739666,
+        "yaw_deg": -10.226528129372682
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B04_r03",
+      "category": "B",
+      "slot": 4,
+      "repeat": 3,
+      "scene_seed": 322223051,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0463233061032458,
+        "y_m": -0.22578240321992776,
+        "yaw_deg": -15.540237044037815
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B04_r04",
+      "category": "B",
+      "slot": 4,
+      "repeat": 4,
+      "scene_seed": 1556690447,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03911563132773285,
+        "y_m": -0.2399981959210835,
+        "yaw_deg": -2.159183502379296
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B04_r05",
+      "category": "B",
+      "slot": 4,
+      "repeat": 5,
+      "scene_seed": 1334911867,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.017832267084988487,
+        "y_m": -0.21322222651384082,
+        "yaw_deg": -15.158654927446037
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B05_r01",
+      "category": "B",
+      "slot": 5,
+      "repeat": 1,
+      "scene_seed": 1982465395,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09313156046357735,
+        "y_m": 0.03999286834697255,
+        "yaw_deg": 21.69557945339693
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B05_r02",
+      "category": "B",
+      "slot": 5,
+      "repeat": 2,
+      "scene_seed": 697840371,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.06988193475804633,
+        "y_m": 0.08084184745717846,
+        "yaw_deg": 26.781372542739902
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B05_r03",
+      "category": "B",
+      "slot": 5,
+      "repeat": 3,
+      "scene_seed": 1740857264,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04028723206511589,
+        "y_m": 0.02802065989961655,
+        "yaw_deg": 24.280453105909867
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B05_r04",
+      "category": "B",
+      "slot": 5,
+      "repeat": 4,
+      "scene_seed": 3695936,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.02828298711119774,
+        "y_m": -0.08257089687890709,
+        "yaw_deg": 27.90570109833267
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B05_r05",
+      "category": "B",
+      "slot": 5,
+      "repeat": 5,
+      "scene_seed": 1878003968,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.01265373123145215,
+        "y_m": 0.051806652306651435,
+        "yaw_deg": 24.754777368836315
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B06_r01",
+      "category": "B",
+      "slot": 6,
+      "repeat": 1,
+      "scene_seed": 92527643,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.024586918359046667,
+        "y_m": -0.04602163074737889,
+        "yaw_deg": -25.339837180282153
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B06_r02",
+      "category": "B",
+      "slot": 6,
+      "repeat": 2,
+      "scene_seed": 1844389436,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.015712953201842697,
+        "y_m": 0.048677801536777254,
+        "yaw_deg": -29.770606421209823
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B06_r03",
+      "category": "B",
+      "slot": 6,
+      "repeat": 3,
+      "scene_seed": 1060023740,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.011829677997849508,
+        "y_m": -0.07605913860783182,
+        "yaw_deg": -29.981083093659176
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B06_r04",
+      "category": "B",
+      "slot": 6,
+      "repeat": 4,
+      "scene_seed": 2107208331,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.018703063774644882,
+        "y_m": 0.06849539101923799,
+        "yaw_deg": -24.832787781985303
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B06_r05",
+      "category": "B",
+      "slot": 6,
+      "repeat": 5,
+      "scene_seed": 2067008186,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.058216591762643335,
+        "y_m": 0.058860268356369594,
+        "yaw_deg": -22.00181197981749
+      },
+      "variant": {
+        "kind": "normal"
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B07_r01",
+      "category": "B",
+      "slot": 7,
+      "repeat": 1,
+      "scene_seed": 224800665,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.042577297471817155,
+        "y_m": -0.052301645642523154,
+        "yaw_deg": 7.005771055129408
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": 0.07591663620278459
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B07_r02",
+      "category": "B",
+      "slot": 7,
+      "repeat": 2,
+      "scene_seed": 1982198529,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.020475121478217922,
+        "y_m": -0.004609364305264221,
+        "yaw_deg": 0.8559562853907501
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": 0.08125232175794375
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B07_r03",
+      "category": "B",
+      "slot": 7,
+      "repeat": 3,
+      "scene_seed": 2107228570,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04727202522894647,
+        "y_m": -0.03197938109932141,
+        "yaw_deg": 8.075862763538435
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": 0.06817663617650514
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B07_r04",
+      "category": "B",
+      "slot": 7,
+      "repeat": 4,
+      "scene_seed": 1193130672,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09619422826325297,
+        "y_m": -0.08311602777207393,
+        "yaw_deg": -1.254712950398865
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": 0.07535312609824646
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B07_r05",
+      "category": "B",
+      "slot": 7,
+      "repeat": 5,
+      "scene_seed": 1489594704,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05693066365185659,
+        "y_m": 0.03558832573049059,
+        "yaw_deg": 10.858070613985053
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": 0.056045210545259766
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B08_r01",
+      "category": "B",
+      "slot": 8,
+      "repeat": 1,
+      "scene_seed": 1448794675,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05101694022811503,
+        "y_m": 0.05340393503675239,
+        "yaw_deg": 7.59762771672424
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": -0.07325207714773986
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B08_r02",
+      "category": "B",
+      "slot": 8,
+      "repeat": 2,
+      "scene_seed": 999316011,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.02253167785066204,
+        "y_m": -0.009231517501305103,
+        "yaw_deg": 18.494662724445405
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": -0.05168844660218535
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B08_r03",
+      "category": "B",
+      "slot": 8,
+      "repeat": 3,
+      "scene_seed": 1353339078,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.006817823457477765,
+        "y_m": 0.09007517915371227,
+        "yaw_deg": -18.664191434775308
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": -0.09976502323516956
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B08_r04",
+      "category": "B",
+      "slot": 8,
+      "repeat": 4,
+      "scene_seed": 1298096714,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05543140444291057,
+        "y_m": 0.05339060905550569,
+        "yaw_deg": 7.097712134732696
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": -0.07273604768414635
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B08_r05",
+      "category": "B",
+      "slot": 8,
+      "repeat": 5,
+      "scene_seed": 308736601,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.06107700462416515,
+        "y_m": 0.056518425585510235,
+        "yaw_deg": -0.31005249529587786
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "y_m": -0.06406110788933814
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B09_r01",
+      "category": "B",
+      "slot": 9,
+      "repeat": 1,
+      "scene_seed": 746907299,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.030229473900585446,
+        "y_m": 0.07709912584882117,
+        "yaw_deg": 0.9165484882960264
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": 7.535334684994547
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B09_r02",
+      "category": "B",
+      "slot": 9,
+      "repeat": 2,
+      "scene_seed": 219914751,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03169423023063872,
+        "y_m": -0.05714176885621574,
+        "yaw_deg": 15.397004693019511
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": 8.113419728168436
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B09_r03",
+      "category": "B",
+      "slot": 9,
+      "repeat": 3,
+      "scene_seed": 425756040,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03144250658368836,
+        "y_m": -0.058841905099087516,
+        "yaw_deg": -18.268545692887663
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": 9.36283916971487
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B09_r04",
+      "category": "B",
+      "slot": 9,
+      "repeat": 4,
+      "scene_seed": 737588238,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09062755415475274,
+        "y_m": -0.015812778995129714,
+        "yaw_deg": -7.35157546421236
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": 9.302983412097793
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B09_r05",
+      "category": "B",
+      "slot": 9,
+      "repeat": 5,
+      "scene_seed": 1002061046,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08772021221094295,
+        "y_m": -0.05804033750016509,
+        "yaw_deg": -4.208231659329545
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": 9.268680934074766
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B10_r01",
+      "category": "B",
+      "slot": 10,
+      "repeat": 1,
+      "scene_seed": 276039071,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.037540558094993084,
+        "y_m": 0.056048519586284457,
+        "yaw_deg": -13.133370033259325
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": -7.855794938183838
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B10_r02",
+      "category": "B",
+      "slot": 10,
+      "repeat": 2,
+      "scene_seed": 1785544388,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04802351900686044,
+        "y_m": -0.030075425252378538,
+        "yaw_deg": 2.521474312581084
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": -9.779280243615018
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B10_r03",
+      "category": "B",
+      "slot": 10,
+      "repeat": 3,
+      "scene_seed": 1684954791,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.033238741708847,
+        "y_m": -0.03222866093809351,
+        "yaw_deg": 10.27399553111519
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": -5.378517839630639
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B10_r04",
+      "category": "B",
+      "slot": 10,
+      "repeat": 4,
+      "scene_seed": 620488233,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07067166180487747,
+        "y_m": -0.042517075046819966,
+        "yaw_deg": 7.1998074241498955
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": -9.526448518942944
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "B10_r05",
+      "category": "B",
+      "slot": 10,
+      "repeat": 5,
+      "scene_seed": 1930643986,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.004003274846091975,
+        "y_m": -0.043424579649642775,
+        "yaw_deg": -15.789645219613115
+      },
+      "variant": {
+        "kind": "whole_fridge_transform",
+        "yaw_deg": -5.90138597505303
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C01_r01",
+      "category": "C",
+      "slot": 1,
+      "repeat": 1,
+      "scene_seed": 2135816284,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.010616771579564283,
+        "y_m": -0.004995223836870261,
+        "yaw_deg": -0.2955607477086666
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C01_r02",
+      "category": "C",
+      "slot": 1,
+      "repeat": 2,
+      "scene_seed": 1757896513,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09466652313614457,
+        "y_m": 0.0910027290927449,
+        "yaw_deg": -2.447301930496412
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C01_r03",
+      "category": "C",
+      "slot": 1,
+      "repeat": 3,
+      "scene_seed": 1455412396,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.043635953357601814,
+        "y_m": 0.06501552041069378,
+        "yaw_deg": 13.945940471598462
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C01_r04",
+      "category": "C",
+      "slot": 1,
+      "repeat": 4,
+      "scene_seed": 114600670,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08037893115088954,
+        "y_m": 0.01134208096434712,
+        "yaw_deg": 11.61039167063722
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C01_r05",
+      "category": "C",
+      "slot": 1,
+      "repeat": 5,
+      "scene_seed": 1891237334,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08630374646700344,
+        "y_m": 0.013901722586609266,
+        "yaw_deg": 12.067378235209702
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C02_r01",
+      "category": "C",
+      "slot": 2,
+      "repeat": 1,
+      "scene_seed": 427907850,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04881368829736474,
+        "y_m": 0.09417626300761359,
+        "yaw_deg": -5.648929850968489
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C02_r02",
+      "category": "C",
+      "slot": 2,
+      "repeat": 2,
+      "scene_seed": 1931182857,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0027958681074090608,
+        "y_m": 0.04103836355225082,
+        "yaw_deg": 9.246132932209008
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C02_r03",
+      "category": "C",
+      "slot": 2,
+      "repeat": 3,
+      "scene_seed": 1866776521,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.005984812156634975,
+        "y_m": 0.05375886273181793,
+        "yaw_deg": 10.123823583552472
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C02_r04",
+      "category": "C",
+      "slot": 2,
+      "repeat": 4,
+      "scene_seed": 761838280,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09259497674490227,
+        "y_m": 0.055706021371501796,
+        "yaw_deg": 11.238897711100403
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C02_r05",
+      "category": "C",
+      "slot": 2,
+      "repeat": 5,
+      "scene_seed": 1468501705,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0024861513197873275,
+        "y_m": 0.03980792186295276,
+        "yaw_deg": 14.648543414519402
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C03_r01",
+      "category": "C",
+      "slot": 3,
+      "repeat": 1,
+      "scene_seed": 1940673827,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.013145401793473316,
+        "y_m": -0.08118239088094717,
+        "yaw_deg": 7.698651115509001
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C03_r02",
+      "category": "C",
+      "slot": 3,
+      "repeat": 2,
+      "scene_seed": 1909316628,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.06777217240792208,
+        "y_m": -0.06822268076776128,
+        "yaw_deg": -18.293498508123246
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C03_r03",
+      "category": "C",
+      "slot": 3,
+      "repeat": 3,
+      "scene_seed": 956388287,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.07849357830344064,
+        "y_m": 0.07596336547068025,
+        "yaw_deg": -17.67505579785521
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C03_r04",
+      "category": "C",
+      "slot": 3,
+      "repeat": 4,
+      "scene_seed": 1519151158,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09155371967524206,
+        "y_m": 0.00607278248265955,
+        "yaw_deg": -6.272254617604066
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C03_r05",
+      "category": "C",
+      "slot": 3,
+      "repeat": 5,
+      "scene_seed": 280459972,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05547094593168154,
+        "y_m": 0.0507976807954337,
+        "yaw_deg": -11.240383771542412
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C04_r01",
+      "category": "C",
+      "slot": 4,
+      "repeat": 1,
+      "scene_seed": 1724262249,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.07236503592711069,
+        "y_m": 0.07850905110515044,
+        "yaw_deg": 10.80828980551442
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C04_r02",
+      "category": "C",
+      "slot": 4,
+      "repeat": 2,
+      "scene_seed": 1831708949,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.013694229374671213,
+        "y_m": 0.050988035223303946,
+        "yaw_deg": 6.903639724176578
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C04_r03",
+      "category": "C",
+      "slot": 4,
+      "repeat": 3,
+      "scene_seed": 2025897439,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04366234998528848,
+        "y_m": 0.07298329569003256,
+        "yaw_deg": -16.968731901729303
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C04_r04",
+      "category": "C",
+      "slot": 4,
+      "repeat": 4,
+      "scene_seed": 1530364152,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09107746475012787,
+        "y_m": 0.06919054772167296,
+        "yaw_deg": 10.89115206294434
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C04_r05",
+      "category": "C",
+      "slot": 4,
+      "repeat": 5,
+      "scene_seed": 1238858389,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.07610949823934464,
+        "y_m": 0.09523903656275598,
+        "yaw_deg": 6.666332327630201
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C05_r01",
+      "category": "C",
+      "slot": 5,
+      "repeat": 1,
+      "scene_seed": 1325576076,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.06426456555748797,
+        "y_m": 0.09118806444903732,
+        "yaw_deg": -14.530145047297044
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C05_r02",
+      "category": "C",
+      "slot": 5,
+      "repeat": 2,
+      "scene_seed": 1241597501,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06077559512026784,
+        "y_m": -0.025786723620626867,
+        "yaw_deg": -18.916968219565597
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C05_r03",
+      "category": "C",
+      "slot": 5,
+      "repeat": 3,
+      "scene_seed": 977495792,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05852557973662294,
+        "y_m": 0.06505468400270406,
+        "yaw_deg": 12.460775574966611
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C05_r04",
+      "category": "C",
+      "slot": 5,
+      "repeat": 4,
+      "scene_seed": 322213420,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.024127868156917406,
+        "y_m": 0.02507175575292972,
+        "yaw_deg": -6.442847861375345
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C05_r05",
+      "category": "C",
+      "slot": 5,
+      "repeat": 5,
+      "scene_seed": 1845025967,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.049755767475194196,
+        "y_m": -0.06524291873551039,
+        "yaw_deg": -4.763866678539937
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.1,
+        "height": 1.0,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C06_r01",
+      "category": "C",
+      "slot": 6,
+      "repeat": 1,
+      "scene_seed": 35424220,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05798994541983907,
+        "y_m": -0.059580347239855815,
+        "yaw_deg": -9.831135764571673
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C06_r02",
+      "category": "C",
+      "slot": 6,
+      "repeat": 2,
+      "scene_seed": 1442315482,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03320677258196622,
+        "y_m": -0.097655022138871,
+        "yaw_deg": -7.811977259168064
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C06_r03",
+      "category": "C",
+      "slot": 6,
+      "repeat": 3,
+      "scene_seed": 1935974738,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05441055995267799,
+        "y_m": 0.08441727551655717,
+        "yaw_deg": -4.522067625800039
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C06_r04",
+      "category": "C",
+      "slot": 6,
+      "repeat": 4,
+      "scene_seed": 2061755981,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09692018121360675,
+        "y_m": 0.023247733065761417,
+        "yaw_deg": -18.308416257642865
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C06_r05",
+      "category": "C",
+      "slot": 6,
+      "repeat": 5,
+      "scene_seed": 2120123460,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0701885140531461,
+        "y_m": -0.03031071277504259,
+        "yaw_deg": -8.410679396693812
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C07_r01",
+      "category": "C",
+      "slot": 7,
+      "repeat": 1,
+      "scene_seed": 1172090399,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.018154684554460676,
+        "y_m": -0.05087287339887121,
+        "yaw_deg": 8.43312475448824
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C07_r02",
+      "category": "C",
+      "slot": 7,
+      "repeat": 2,
+      "scene_seed": 1816353863,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.021782064599835976,
+        "y_m": 0.06823924621620195,
+        "yaw_deg": 0.8425439188421002
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C07_r03",
+      "category": "C",
+      "slot": 7,
+      "repeat": 3,
+      "scene_seed": 737733700,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0416670349658109,
+        "y_m": 0.0047194678158718195,
+        "yaw_deg": -3.159162116403227
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C07_r04",
+      "category": "C",
+      "slot": 7,
+      "repeat": 4,
+      "scene_seed": 902217946,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.028418264931810946,
+        "y_m": -0.024998886302879247,
+        "yaw_deg": 3.1720340706959647
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C07_r05",
+      "category": "C",
+      "slot": 7,
+      "repeat": 5,
+      "scene_seed": 982903999,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.045552358351864025,
+        "y_m": 0.032473565047564296,
+        "yaw_deg": 0.6721453837423574
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C08_r01",
+      "category": "C",
+      "slot": 8,
+      "repeat": 1,
+      "scene_seed": 10224763,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03210519313671563,
+        "y_m": 0.03886484794186354,
+        "yaw_deg": 12.353027660163086
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C08_r02",
+      "category": "C",
+      "slot": 8,
+      "repeat": 2,
+      "scene_seed": 606199114,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06796583493163802,
+        "y_m": 0.07353229567019423,
+        "yaw_deg": -12.833286558250808
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C08_r03",
+      "category": "C",
+      "slot": 8,
+      "repeat": 3,
+      "scene_seed": 178505106,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.035154546565641404,
+        "y_m": -0.0025398179480495414,
+        "yaw_deg": 0.6805051091723122
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C08_r04",
+      "category": "C",
+      "slot": 8,
+      "repeat": 4,
+      "scene_seed": 1432393667,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05280589710059297,
+        "y_m": 0.08150851301222084,
+        "yaw_deg": -12.510774524094153
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C08_r05",
+      "category": "C",
+      "slot": 8,
+      "repeat": 5,
+      "scene_seed": 1226255050,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.005922585042559311,
+        "y_m": -0.0657506721877888,
+        "yaw_deg": -3.2971359433383576
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C09_r01",
+      "category": "C",
+      "slot": 9,
+      "repeat": 1,
+      "scene_seed": 2100293751,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.023215505599224168,
+        "y_m": 0.06649115365743727,
+        "yaw_deg": -10.95788862923268
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C09_r02",
+      "category": "C",
+      "slot": 9,
+      "repeat": 2,
+      "scene_seed": 61706353,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.00788053311387256,
+        "y_m": -0.0882919275476271,
+        "yaw_deg": -9.16253117312234
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C09_r03",
+      "category": "C",
+      "slot": 9,
+      "repeat": 3,
+      "scene_seed": 1946821599,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09973916101372726,
+        "y_m": 0.032693551590129016,
+        "yaw_deg": 3.6246370539006065
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C09_r04",
+      "category": "C",
+      "slot": 9,
+      "repeat": 4,
+      "scene_seed": 1219093135,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03354150766001776,
+        "y_m": -0.09993173309402624,
+        "yaw_deg": -16.029544404190894
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C09_r05",
+      "category": "C",
+      "slot": 9,
+      "repeat": 5,
+      "scene_seed": 1005333855,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.019064347008037677,
+        "y_m": -0.02846221278216217,
+        "yaw_deg": -11.525063179751726
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C10_r01",
+      "category": "C",
+      "slot": 10,
+      "repeat": 1,
+      "scene_seed": 1942369840,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09382554840702689,
+        "y_m": 0.08746941262252098,
+        "yaw_deg": 13.699428109736033
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C10_r02",
+      "category": "C",
+      "slot": 10,
+      "repeat": 2,
+      "scene_seed": 624838811,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.018325387866540005,
+        "y_m": 0.012241078597793179,
+        "yaw_deg": -2.4716855071716957
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C10_r03",
+      "category": "C",
+      "slot": 10,
+      "repeat": 3,
+      "scene_seed": 1685241606,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.022180979937675344,
+        "y_m": 0.007490856502224169,
+        "yaw_deg": -8.923230456001608
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C10_r04",
+      "category": "C",
+      "slot": 10,
+      "repeat": 4,
+      "scene_seed": 823410284,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08269102865637207,
+        "y_m": -0.09808983701039034,
+        "yaw_deg": 10.112658800870701
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "C10_r05",
+      "category": "C",
+      "slot": 10,
+      "repeat": 5,
+      "scene_seed": 444275645,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.07831168394413351,
+        "y_m": -0.09647989037216075,
+        "yaw_deg": -2.8299194242692707
+      },
+      "variant": {
+        "kind": "whole_fridge_scale",
+        "width": 1.0,
+        "height": 0.9,
+        "grounded": true,
+        "update_collision_mass_inertia": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D01_r01",
+      "category": "D",
+      "slot": 1,
+      "repeat": 1,
+      "scene_seed": 1180408854,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0650261668496119,
+        "y_m": -0.03346968976846852,
+        "yaw_deg": -9.019528129923312
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D01_r02",
+      "category": "D",
+      "slot": 1,
+      "repeat": 2,
+      "scene_seed": 671413132,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06993470952567898,
+        "y_m": -0.08253993050587854,
+        "yaw_deg": 5.66387814313417
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D01_r03",
+      "category": "D",
+      "slot": 1,
+      "repeat": 3,
+      "scene_seed": 2100023772,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07821763179384753,
+        "y_m": -0.0451661126459354,
+        "yaw_deg": -5.868569419548466
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D01_r04",
+      "category": "D",
+      "slot": 1,
+      "repeat": 4,
+      "scene_seed": 39761235,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04814710808323635,
+        "y_m": 0.002373159869900429,
+        "yaw_deg": 12.321906079991791
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D01_r05",
+      "category": "D",
+      "slot": 1,
+      "repeat": 5,
+      "scene_seed": 577369047,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.014295779821362722,
+        "y_m": -0.0786533164346268,
+        "yaw_deg": -11.11623709267915
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D02_r01",
+      "category": "D",
+      "slot": 2,
+      "repeat": 1,
+      "scene_seed": 91582932,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09592097655484103,
+        "y_m": 0.0633095410703397,
+        "yaw_deg": 11.922576956136478
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D02_r02",
+      "category": "D",
+      "slot": 2,
+      "repeat": 2,
+      "scene_seed": 1082524601,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.037293434443717535,
+        "y_m": -0.026152002465248514,
+        "yaw_deg": -0.39735358581997815
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D02_r03",
+      "category": "D",
+      "slot": 2,
+      "repeat": 3,
+      "scene_seed": 75894692,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03459637732636983,
+        "y_m": 0.049943786516125466,
+        "yaw_deg": 7.128138515509722
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D02_r04",
+      "category": "D",
+      "slot": 2,
+      "repeat": 4,
+      "scene_seed": 1941038245,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.01913471932057495,
+        "y_m": 0.05783746598114725,
+        "yaw_deg": -0.16418442963582436
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D02_r05",
+      "category": "D",
+      "slot": 2,
+      "repeat": 5,
+      "scene_seed": 1386105980,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09578550698653665,
+        "y_m": -0.02417752862828633,
+        "yaw_deg": -9.503026619446526
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D03_r01",
+      "category": "D",
+      "slot": 3,
+      "repeat": 1,
+      "scene_seed": 76790179,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09278066668433535,
+        "y_m": -0.07268638379473852,
+        "yaw_deg": 14.826181146592049
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D03_r02",
+      "category": "D",
+      "slot": 3,
+      "repeat": 2,
+      "scene_seed": 1113721852,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0508631874270257,
+        "y_m": -0.041716635762495874,
+        "yaw_deg": -9.041842273814007
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D03_r03",
+      "category": "D",
+      "slot": 3,
+      "repeat": 3,
+      "scene_seed": 636747307,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.02911344958692208,
+        "y_m": 0.07025334205229392,
+        "yaw_deg": 3.160631821235466
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D03_r04",
+      "category": "D",
+      "slot": 3,
+      "repeat": 4,
+      "scene_seed": 138488701,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08590084136055663,
+        "y_m": -0.009318774475177954,
+        "yaw_deg": 18.224544226701987
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D03_r05",
+      "category": "D",
+      "slot": 3,
+      "repeat": 5,
+      "scene_seed": 1517146578,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.026345461877747986,
+        "y_m": 0.03813206850823797,
+        "yaw_deg": -3.310684636789251
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D04_r01",
+      "category": "D",
+      "slot": 4,
+      "repeat": 1,
+      "scene_seed": 1840900877,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05434599411609978,
+        "y_m": 0.07764144439678097,
+        "yaw_deg": 18.085717578144042
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D04_r02",
+      "category": "D",
+      "slot": 4,
+      "repeat": 2,
+      "scene_seed": 884050534,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06914576779705658,
+        "y_m": -0.0981090952805228,
+        "yaw_deg": 4.777333063732165
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D04_r03",
+      "category": "D",
+      "slot": 4,
+      "repeat": 3,
+      "scene_seed": 608716377,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03668677939946782,
+        "y_m": -0.016171970053684342,
+        "yaw_deg": -16.54474033906795
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D04_r04",
+      "category": "D",
+      "slot": 4,
+      "repeat": 4,
+      "scene_seed": 126116512,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.004353822128482454,
+        "y_m": -0.045447093827316515,
+        "yaw_deg": -10.703158655167213
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D04_r05",
+      "category": "D",
+      "slot": 4,
+      "repeat": 5,
+      "scene_seed": 589263581,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.015419363283429785,
+        "y_m": 0.09016164242069044,
+        "yaw_deg": 19.826408004022944
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -5,
+        "right_elbow_deg": 0,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D05_r01",
+      "category": "D",
+      "slot": 5,
+      "repeat": 1,
+      "scene_seed": 1068851159,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0816041990353312,
+        "y_m": 0.022168774470381528,
+        "yaw_deg": -15.404560410061897
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D05_r02",
+      "category": "D",
+      "slot": 5,
+      "repeat": 2,
+      "scene_seed": 862102903,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06070666770034422,
+        "y_m": 0.08545988014751127,
+        "yaw_deg": -0.09381507740512518
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D05_r03",
+      "category": "D",
+      "slot": 5,
+      "repeat": 3,
+      "scene_seed": 1639052988,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06261560975537714,
+        "y_m": 0.005314154755800632,
+        "yaw_deg": -8.420551169409883
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D05_r04",
+      "category": "D",
+      "slot": 5,
+      "repeat": 4,
+      "scene_seed": 65762350,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.013399379746553544,
+        "y_m": -0.016025156373029925,
+        "yaw_deg": -15.629587454824208
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D05_r05",
+      "category": "D",
+      "slot": 5,
+      "repeat": 5,
+      "scene_seed": 759872966,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0491206734894603,
+        "y_m": -0.07215837525661405,
+        "yaw_deg": -0.3287952778131924
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D06_r01",
+      "category": "D",
+      "slot": 6,
+      "repeat": 1,
+      "scene_seed": 287014273,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06941492477281228,
+        "y_m": 0.013250179914131952,
+        "yaw_deg": 6.251345994321824
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D06_r02",
+      "category": "D",
+      "slot": 6,
+      "repeat": 2,
+      "scene_seed": 492266479,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0742677585953206,
+        "y_m": 0.03666714650380615,
+        "yaw_deg": 11.250585744880244
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D06_r03",
+      "category": "D",
+      "slot": 6,
+      "repeat": 3,
+      "scene_seed": 669520822,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07688445297345584,
+        "y_m": 0.08247415750332951,
+        "yaw_deg": -1.3196281613195104
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D06_r04",
+      "category": "D",
+      "slot": 6,
+      "repeat": 4,
+      "scene_seed": 350728987,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03375534776823799,
+        "y_m": 0.015005204788063525,
+        "yaw_deg": 10.999243491649779
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D06_r05",
+      "category": "D",
+      "slot": 6,
+      "repeat": 5,
+      "scene_seed": 1162815369,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.041331816745343086,
+        "y_m": -0.01181785280793661,
+        "yaw_deg": 1.4179111246099154
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": 5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D07_r01",
+      "category": "D",
+      "slot": 7,
+      "repeat": 1,
+      "scene_seed": 251843311,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08372831386270974,
+        "y_m": -0.047390960419621236,
+        "yaw_deg": -4.46308284331395
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D07_r02",
+      "category": "D",
+      "slot": 7,
+      "repeat": 2,
+      "scene_seed": 627276549,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.008175288741450792,
+        "y_m": 0.09543603176306353,
+        "yaw_deg": 11.752611739695276
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D07_r03",
+      "category": "D",
+      "slot": 7,
+      "repeat": 3,
+      "scene_seed": 584246550,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03828560606262443,
+        "y_m": 0.01418001361223191,
+        "yaw_deg": -2.5027969587428167
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D07_r04",
+      "category": "D",
+      "slot": 7,
+      "repeat": 4,
+      "scene_seed": 241731687,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0677869957492317,
+        "y_m": -0.026461679440574634,
+        "yaw_deg": -13.066498370547635
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D07_r05",
+      "category": "D",
+      "slot": 7,
+      "repeat": 5,
+      "scene_seed": 1962725692,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06515557154399407,
+        "y_m": -0.07844961222796949,
+        "yaw_deg": 7.492000274413407
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D08_r01",
+      "category": "D",
+      "slot": 8,
+      "repeat": 1,
+      "scene_seed": 1789191895,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05944094061494315,
+        "y_m": -0.07547031061509837,
+        "yaw_deg": -11.807416905326932
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D08_r02",
+      "category": "D",
+      "slot": 8,
+      "repeat": 2,
+      "scene_seed": 2040199913,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09905638468123462,
+        "y_m": 0.026397236778554378,
+        "yaw_deg": -11.58880190922416
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D08_r03",
+      "category": "D",
+      "slot": 8,
+      "repeat": 3,
+      "scene_seed": 1198800443,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.056566304610115116,
+        "y_m": -0.09251961158323688,
+        "yaw_deg": -2.564285438132039
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D08_r04",
+      "category": "D",
+      "slot": 8,
+      "repeat": 4,
+      "scene_seed": 308399066,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.031461265977720906,
+        "y_m": 0.009789458570387183,
+        "yaw_deg": -9.931436962669506
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D08_r05",
+      "category": "D",
+      "slot": 8,
+      "repeat": 5,
+      "scene_seed": 1555008495,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08041230131235885,
+        "y_m": 0.0721145896428041,
+        "yaw_deg": -6.041181200758491
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": 0,
+        "right_elbow_deg": -5,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D09_r01",
+      "category": "D",
+      "slot": 9,
+      "repeat": 1,
+      "scene_seed": 1105674088,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08597812064374905,
+        "y_m": -0.0842714490946775,
+        "yaw_deg": 5.14050315509515
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D09_r02",
+      "category": "D",
+      "slot": 9,
+      "repeat": 2,
+      "scene_seed": 1305401167,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.006468633296274784,
+        "y_m": 0.09757390634172233,
+        "yaw_deg": -7.203531296774287
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D09_r03",
+      "category": "D",
+      "slot": 9,
+      "repeat": 3,
+      "scene_seed": 1222697187,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03825281512688168,
+        "y_m": -0.059484438654572515,
+        "yaw_deg": 19.1979506026981
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D09_r04",
+      "category": "D",
+      "slot": 9,
+      "repeat": 4,
+      "scene_seed": 518434473,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08601376428509096,
+        "y_m": -0.02936199159543569,
+        "yaw_deg": 1.3747040426455968
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D09_r05",
+      "category": "D",
+      "slot": 9,
+      "repeat": 5,
+      "scene_seed": 64646192,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08759929564795704,
+        "y_m": 0.008068806695457481,
+        "yaw_deg": 7.655248266160697
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D10_r01",
+      "category": "D",
+      "slot": 10,
+      "repeat": 1,
+      "scene_seed": 1446062063,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09792336045915292,
+        "y_m": -0.010162673250529511,
+        "yaw_deg": 6.145439879722311
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D10_r02",
+      "category": "D",
+      "slot": 10,
+      "repeat": 2,
+      "scene_seed": 449908575,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06443295216657863,
+        "y_m": -0.03345630939931754,
+        "yaw_deg": -6.939171117757343
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D10_r03",
+      "category": "D",
+      "slot": 10,
+      "repeat": 3,
+      "scene_seed": 988106465,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08866962234225523,
+        "y_m": -0.09264311874001803,
+        "yaw_deg": 18.98884014576712
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D10_r04",
+      "category": "D",
+      "slot": 10,
+      "repeat": 4,
+      "scene_seed": 1294018356,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04924606291932437,
+        "y_m": -0.09346734067054503,
+        "yaw_deg": 5.80767248762999
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "D10_r05",
+      "category": "D",
+      "slot": 10,
+      "repeat": 5,
+      "scene_seed": 598225377,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.023754984250115768,
+        "y_m": -0.02346020977611632,
+        "yaw_deg": -13.011576001069676
+      },
+      "variant": {
+        "kind": "initial_arm_offset",
+        "right_shoulder_pitch_deg": -3,
+        "right_elbow_deg": 3,
+        "verify_first_observation": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E01_r01",
+      "category": "E",
+      "slot": 1,
+      "repeat": 1,
+      "scene_seed": 1731987443,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.026027417321349486,
+        "y_m": 0.06912843588610645,
+        "yaw_deg": -5.137365220778008
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E01_r02",
+      "category": "E",
+      "slot": 1,
+      "repeat": 2,
+      "scene_seed": 1181421674,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.021297723817893036,
+        "y_m": -0.08262489370118574,
+        "yaw_deg": 12.588067531892293
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E01_r03",
+      "category": "E",
+      "slot": 1,
+      "repeat": 3,
+      "scene_seed": 1384284353,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04114690467701705,
+        "y_m": 0.09018756330638472,
+        "yaw_deg": -12.655881828059709
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E01_r04",
+      "category": "E",
+      "slot": 1,
+      "repeat": 4,
+      "scene_seed": 1118981355,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.039615272372446844,
+        "y_m": -0.020581856461119846,
+        "yaw_deg": -12.877542236083093
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E01_r05",
+      "category": "E",
+      "slot": 1,
+      "repeat": 5,
+      "scene_seed": 1163603674,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04629762894260425,
+        "y_m": -0.08266467581843095,
+        "yaw_deg": -12.840072536766174
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E02_r01",
+      "category": "E",
+      "slot": 2,
+      "repeat": 1,
+      "scene_seed": 536860768,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0931839130977058,
+        "y_m": -0.04223272224750674,
+        "yaw_deg": 19.736755069791016
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E02_r02",
+      "category": "E",
+      "slot": 2,
+      "repeat": 2,
+      "scene_seed": 1223408988,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06238382496001671,
+        "y_m": 0.010587501014224926,
+        "yaw_deg": 4.408825580715352
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E02_r03",
+      "category": "E",
+      "slot": 2,
+      "repeat": 3,
+      "scene_seed": 314435983,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06706354280468324,
+        "y_m": -0.044066954793272585,
+        "yaw_deg": 6.8178789205451835
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E02_r04",
+      "category": "E",
+      "slot": 2,
+      "repeat": 4,
+      "scene_seed": 1051485025,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08648249158243582,
+        "y_m": -0.05371794228400835,
+        "yaw_deg": -14.716660927904975
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E02_r05",
+      "category": "E",
+      "slot": 2,
+      "repeat": 5,
+      "scene_seed": 251739551,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.002803632721365773,
+        "y_m": 0.013464758264404256,
+        "yaw_deg": -15.762663235219367
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E03_r01",
+      "category": "E",
+      "slot": 3,
+      "repeat": 1,
+      "scene_seed": 1680336447,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08694226018980684,
+        "y_m": 0.08545103208857072,
+        "yaw_deg": -7.687893423636618
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E03_r02",
+      "category": "E",
+      "slot": 3,
+      "repeat": 2,
+      "scene_seed": 1188973660,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.03374029771899248,
+        "y_m": -0.036156602088437656,
+        "yaw_deg": -4.148561706040166
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E03_r03",
+      "category": "E",
+      "slot": 3,
+      "repeat": 3,
+      "scene_seed": 1595850069,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09472946610263763,
+        "y_m": 0.006361370387174742,
+        "yaw_deg": -3.650592937699898
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E03_r04",
+      "category": "E",
+      "slot": 3,
+      "repeat": 4,
+      "scene_seed": 1897489865,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09793260663239162,
+        "y_m": -0.09266388267891519,
+        "yaw_deg": 10.813875666181808
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E03_r05",
+      "category": "E",
+      "slot": 3,
+      "repeat": 5,
+      "scene_seed": 1793615804,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.015484760207924636,
+        "y_m": -0.02846661423052506,
+        "yaw_deg": 16.83725359293428
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E04_r01",
+      "category": "E",
+      "slot": 4,
+      "repeat": 1,
+      "scene_seed": 1583159848,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.020055453945786228,
+        "y_m": -0.02163173436107506,
+        "yaw_deg": -1.7569041052899408
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E04_r02",
+      "category": "E",
+      "slot": 4,
+      "repeat": 2,
+      "scene_seed": 1931892524,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.009169492404543705,
+        "y_m": 0.039163424415796205,
+        "yaw_deg": 12.81797142227689
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E04_r03",
+      "category": "E",
+      "slot": 4,
+      "repeat": 3,
+      "scene_seed": 778396494,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.07738120995865122,
+        "y_m": -0.088627470557964,
+        "yaw_deg": 4.605915426741774
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E04_r04",
+      "category": "E",
+      "slot": 4,
+      "repeat": 4,
+      "scene_seed": 1207714812,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.032438505122405856,
+        "y_m": 0.006109172776602306,
+        "yaw_deg": -19.730271107868912
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E04_r05",
+      "category": "E",
+      "slot": 4,
+      "repeat": 5,
+      "scene_seed": 1472804904,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0792440874639937,
+        "y_m": 0.051994081463655334,
+        "yaw_deg": 12.974912402298038
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E05_r01",
+      "category": "E",
+      "slot": 5,
+      "repeat": 1,
+      "scene_seed": 798505025,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.04001229835717929,
+        "y_m": 0.06403778578222435,
+        "yaw_deg": 8.888595745648114
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E05_r02",
+      "category": "E",
+      "slot": 5,
+      "repeat": 2,
+      "scene_seed": 1729501165,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.08897751367507364,
+        "y_m": -0.06600846992272738,
+        "yaw_deg": -18.37282566426922
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E05_r03",
+      "category": "E",
+      "slot": 5,
+      "repeat": 3,
+      "scene_seed": 1109216360,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.08918971790612894,
+        "y_m": 0.04173034021021796,
+        "yaw_deg": 12.604063864357556
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E05_r04",
+      "category": "E",
+      "slot": 5,
+      "repeat": 4,
+      "scene_seed": 1922716300,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.03500802938313799,
+        "y_m": -0.0011686408276288807,
+        "yaw_deg": 8.647121428830154
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E05_r05",
+      "category": "E",
+      "slot": 5,
+      "repeat": 5,
+      "scene_seed": 1333813858,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05401312674793038,
+        "y_m": 0.08341921802767202,
+        "yaw_deg": 16.542309856041406
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "household_kitchen",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E06_r01",
+      "category": "E",
+      "slot": 6,
+      "repeat": 1,
+      "scene_seed": 625928192,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.04249135614299864,
+        "y_m": -0.031204806165613594,
+        "yaw_deg": 18.295727985033082
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E06_r02",
+      "category": "E",
+      "slot": 6,
+      "repeat": 2,
+      "scene_seed": 1851131076,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0014833775963732226,
+        "y_m": 0.03742596364031664,
+        "yaw_deg": 14.525457893543532
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E06_r03",
+      "category": "E",
+      "slot": 6,
+      "repeat": 3,
+      "scene_seed": 825423553,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.011142786753855854,
+        "y_m": -0.09972720015149483,
+        "yaw_deg": 1.8294688787507596
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E06_r04",
+      "category": "E",
+      "slot": 6,
+      "repeat": 4,
+      "scene_seed": 1272431331,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09737256550016979,
+        "y_m": -0.07123236353164442,
+        "yaw_deg": -12.071401296807185
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E06_r05",
+      "category": "E",
+      "slot": 6,
+      "repeat": 5,
+      "scene_seed": 1865322911,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07899294608528046,
+        "y_m": -0.06458693525087607,
+        "yaw_deg": 8.977750203028478
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E07_r01",
+      "category": "E",
+      "slot": 7,
+      "repeat": 1,
+      "scene_seed": 192642003,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07279630497381695,
+        "y_m": -0.0799017873759008,
+        "yaw_deg": -13.267461424237519
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E07_r02",
+      "category": "E",
+      "slot": 7,
+      "repeat": 2,
+      "scene_seed": 759641329,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.090208268205964,
+        "y_m": 0.009600985337020737,
+        "yaw_deg": 10.377518357275854
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E07_r03",
+      "category": "E",
+      "slot": 7,
+      "repeat": 3,
+      "scene_seed": 1676769474,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.009678512527953625,
+        "y_m": -0.06005080477859701,
+        "yaw_deg": 10.109177818218122
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E07_r04",
+      "category": "E",
+      "slot": 7,
+      "repeat": 4,
+      "scene_seed": 1608287409,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.062303663317866145,
+        "y_m": -0.05806330081761033,
+        "yaw_deg": 0.14547188520185728
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E07_r05",
+      "category": "E",
+      "slot": 7,
+      "repeat": 5,
+      "scene_seed": 408865010,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.05796046152475853,
+        "y_m": 0.0504746469426165,
+        "yaw_deg": 4.256041809264492
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E08_r01",
+      "category": "E",
+      "slot": 8,
+      "repeat": 1,
+      "scene_seed": 1913750691,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09431529942662942,
+        "y_m": -0.0009138821422216559,
+        "yaw_deg": -14.516070651631136
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E08_r02",
+      "category": "E",
+      "slot": 8,
+      "repeat": 2,
+      "scene_seed": 1401957630,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.001279721466164535,
+        "y_m": -0.018520809780676342,
+        "yaw_deg": 3.2134244997849173
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E08_r03",
+      "category": "E",
+      "slot": 8,
+      "repeat": 3,
+      "scene_seed": 1756805921,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.05796468500880697,
+        "y_m": -0.038996760640550465,
+        "yaw_deg": 19.068223405065282
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E08_r04",
+      "category": "E",
+      "slot": 8,
+      "repeat": 4,
+      "scene_seed": 1958300265,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.031987269401784826,
+        "y_m": 0.045649489565243034,
+        "yaw_deg": -13.742237964285433
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E08_r05",
+      "category": "E",
+      "slot": 8,
+      "repeat": 5,
+      "scene_seed": 1798979690,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.09877467275935789,
+        "y_m": 0.08444237259768342,
+        "yaw_deg": -9.919473490284698
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E09_r01",
+      "category": "E",
+      "slot": 9,
+      "repeat": 1,
+      "scene_seed": 2114792902,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0589957022455114,
+        "y_m": 0.02824051584981052,
+        "yaw_deg": 2.5251368783896346
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E09_r02",
+      "category": "E",
+      "slot": 9,
+      "repeat": 2,
+      "scene_seed": 1238162480,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0028599998505741964,
+        "y_m": -0.05420359777435688,
+        "yaw_deg": -1.1095354962760986
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E09_r03",
+      "category": "E",
+      "slot": 9,
+      "repeat": 3,
+      "scene_seed": 2002562285,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.06465036033314878,
+        "y_m": 0.008420383552778549,
+        "yaw_deg": -18.330466547759393
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E09_r04",
+      "category": "E",
+      "slot": 9,
+      "repeat": 4,
+      "scene_seed": 139170977,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.07529977202514822,
+        "y_m": -0.0746405311471584,
+        "yaw_deg": -7.943482189038097
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E09_r05",
+      "category": "E",
+      "slot": 9,
+      "repeat": 5,
+      "scene_seed": 1207586695,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0025701762855758065,
+        "y_m": 0.0183971512058404,
+        "yaw_deg": 19.69013513672816
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E10_r01",
+      "category": "E",
+      "slot": 10,
+      "repeat": 1,
+      "scene_seed": 2067913215,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.026958685610814964,
+        "y_m": -0.016390645190864195,
+        "yaw_deg": 15.599768721967223
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E10_r02",
+      "category": "E",
+      "slot": 10,
+      "repeat": 2,
+      "scene_seed": 1952327427,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.09431232646406645,
+        "y_m": 0.036936372100849824,
+        "yaw_deg": -15.566640293700429
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E10_r03",
+      "category": "E",
+      "slot": 10,
+      "repeat": 3,
+      "scene_seed": 829806647,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.0732604055572271,
+        "y_m": 0.046527125990608986,
+        "yaw_deg": -12.976352342340185
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E10_r04",
+      "category": "E",
+      "slot": 10,
+      "repeat": 4,
+      "scene_seed": 59005183,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": 0.07754922490596608,
+        "y_m": 0.04079483306671977,
+        "yaw_deg": -14.571921588645305
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    },
+    {
+      "case_id": "E10_r05",
+      "category": "E",
+      "slot": 10,
+      "repeat": 5,
+      "scene_seed": 949172928,
+      "inference_seed": 42,
+      "robot_offset": {
+        "x_m": -0.0057142221878261346,
+        "y_m": 0.00656349481340926,
+        "yaw_deg": 1.946676764333482
+      },
+      "variant": {
+        "kind": "scene_transfer",
+        "scene": "lab_pantry",
+        "preserve_fridge_robot_relative_transform": true
+      },
+      "upper_door_initial_deg": 0,
+      "duration_s": 30
+    }
+  ]
+}

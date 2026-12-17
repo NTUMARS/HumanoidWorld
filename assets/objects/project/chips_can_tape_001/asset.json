@@ -1,0 +1,31 @@
+{
+  "id": "object:project:chips_can_tape_001",
+  "type": "object",
+  "source": "Original package beige_tape_chips_can_fixed_clear_lid_3mm_hollow_silver.zip (HollowTapeCan); immutable package retained with per-file hashes",
+  "source_sha256": "faa7110e14b715d4287aceee53bd6dcbfd6eafbc3becb3d855b3d4a508ce48d4",
+  "license": "Geometry derived from YCB 001_chips_can (CC BY 4.0, Calli et al. 2017); tape, liner, lid and paper texture authored by the project team; see the package ATTRIBUTION.txt",
+  "license_status": "Attribution required for the YCB-derived geometry; preserve ATTRIBUTION.txt",
+  "status": "registered_source_package_hollow_composite_not_task_qualified",
+  "files": {
+    "newton_usd": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/TapeWrappedCan_Hollow.usdc",
+    "visual_usd": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/TapeWrappedCan_Hollow.usdc",
+    "physics_parameters": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/asset.json",
+    "source_archive": "assets/bundles/user/chips_can_tape_001/chips_can_original.zip",
+    "source_provenance": "assets/bundles/user/chips_can_tape_001/provenance.json",
+    "source_readme": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/README.md",
+    "attribution": "assets/bundles/user/chips_can_tape_001/teammate_package_20261026/ATTRIBUTION.txt",
+    "readme": "assets/objects/project/chips_can_tape_001/README.md"
+  },
+  "units": {"length": "metre", "mass": "kilogram", "up_axis": "Z",
+            "origin": "height midpoint (the project's prop convention is the bottom: use the rigid variant)"},
+  "geometry": {"outer_radius_m": 0.0418, "height_m": 0.24096, "wall_thickness_m": 0.0032, "fixed_lid": true,
+               "visual_triangle_count": 285788},
+  "physics": {"body_type": "rigid", "mass_kg": 0.1, "center_of_mass_local_m": [0.0, 0.0, -0.02], "friction": 0.45,
+              "collision": "192 oriented wall boxes plus bottom and fixed-lid discs (hollow cavity kept open)",
+              "parameter_status": "Source assumptions: 100 g, lowered centre of mass and inertia are not measurements"},
+  "runtime": {"loader": "rigid_usd", "runtime_generation": false},
+  "limitations": [
+    "Rigid; no crushing of the paper tube, foil or tape.",
+    "The source README reports MuJoCo midphase dropping inner-wall contacts of the composite collider; tasks use the convex rigid variant object:project:chips_can_tape_rigid_001."
+  ]
+}

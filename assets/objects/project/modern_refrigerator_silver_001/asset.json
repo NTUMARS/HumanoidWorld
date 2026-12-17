@@ -1,0 +1,59 @@
+{
+  "id": "object:project:modern_refrigerator_silver_001",
+  "type": "object",
+  "source": "Project-authored from user-provided modern refrigerator appearance references",
+  "source_revision": "modern_refrigerator_silver_001_v1_20260918",
+  "status": "static_layout_and_cpu_joint_fixture_validated",
+  "files": {
+    "usd": "assets/objects/project/modern_refrigerator_silver_001/modern_refrigerator_silver_001.usda",
+    "readme": "assets/objects/project/modern_refrigerator_silver_001/README.md"
+  },
+  "sha256": "bac099c3df90363ea84c9440f815781ffcb3b8c1c8142772ad2fcc4196c46f00",
+  "units": {
+    "length": "metre",
+    "up_axis": "Z"
+  },
+  "collision_convex_hulls": 21,
+  "collision_triangles": 252,
+  "interaction_frames": [
+    {
+      "body": "main_door",
+      "joint": "main_door/hinge",
+      "hinge_local_m": [
+        0.3,
+        0.326,
+        0.91
+      ],
+      "handle_local_m": [
+        -0.235,
+        0.425,
+        0.98
+      ],
+      "handle_collision_suffixes": [
+        "handle_grip_collision"
+      ],
+      "opening_sign": -1
+    }
+  ],
+  "joint_behaviors": [
+    {
+      "kind": "magnetic_door",
+      "joint": "main_door/hinge",
+      "closed_rad": 0.0,
+      "open_rad": -1.6581,
+      "engage_fraction": 0.3,
+      "hold_open_fraction": 0.4,
+      "stiffness_nm_per_rad": [
+        2.0,
+        20.0
+      ],
+      "decay_per_rad": 3.0,
+      "damping_nm_s_per_rad": 1.0,
+      "reference": "Magnetic-door law: closing drive with stiffness max*exp(-3|q|) within 30% of the travel; hold-open over the last 40% before the open stop (free hinge in between); N m per rad on this 5 kg door (about 0.6 kg m^2 about the hinge)"
+    }
+  ],
+  "validation": {
+    "report": "debug/reports/fridge_workspace_20260918.md",
+    "robot_opening": false
+  }
+}

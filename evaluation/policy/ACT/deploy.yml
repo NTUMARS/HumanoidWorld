@@ -1,0 +1,28 @@
+# ACT (evaluation/baselines act). Checkpoints: evaluation/assets/checkpoints.yaml (installed at checkpoints/ACT/<name>/
+# by `evaluation/run.py --task <id> --fetch`); interpreter: environment `baselines` (evaluation/policy/envs.yaml).
+policy_name: ACT
+env: baselines
+action_space: sonic_dfx6
+config: {execution_steps: null}
+default_checkpoint: b17c_b512_s11000
+checkpoints:
+  a12_step5000: cache/a12/checkpoint  # A12 parcel, HF act a12-parcel-through-bedroom-door/b64/step-005000 (evaluation/task_suites/parcel/assets.py)
+  a2_reference50: artifacts/a2/checkpoint  # A2 cup to tray; machine path from evaluation.collection_install
+  a11_grasp: cache/a11/checkpoint  # A11 cabinet to window table (evaluation/task_suites/a11/assets.py)
+  asset_probe:
+    path: cache/a12/checkpoint
+    config: {check_task: false}
+  b17c_b512_s11000: checkpoints/ACT/b17c_b512_s11000          # B17 tray carry, 11000 steps
+  a29v2t_b512_s8000: checkpoints/ACT/a29v2t_b512_s8000        # A29 drawer close, 8000 steps
+  a5v2t_b512_s8000: checkpoints/ACT/a5v2t_b512_s8000          # A5 box to trolley, 8000 steps
+  a1_b512_s4000: checkpoints/ACT/a1_b512_s4000                # A1 bread microwave, a1-bread-microwave@25fbd889 eps 0:100, 4000 steps
+  a8_s120: checkpoints/ACT/a8_s120                            # A8 microwave knob, a8-microwave-knob-trim-expert-v1@51760785 eps 0:120, 4000 steps
+  a30c13_s150: checkpoints/ACT/a30c13_s150                    # A30 umbrella stand, a30-umbrella-stand@d54c3ab8 eps 0:150, 4000 steps
+  a20_b512_s4000: checkpoints/ACT/a20_b512_s4000              # HF act a20-basket-transfer/b512-trimv2/step-004000
+  b5_b512_s4000: checkpoints/ACT/b5_b512_s4000                # main baselines_preflight_20261117 b5 act step-004000 (model.pt sha256 74d0eaf1)
+  b1v2_b512_s4000: checkpoints/ACT/b1v2_b512_s4000            # HF act b1-riceball-microwave/b512-v2/step-004000
+  interface_check:  # B1's published model with the task-text check off: drives any G1 task's pipeline end to end
+    path: checkpoints/ACT/b1v2_b512_s4000          # (a test of the evaluation, not a policy for that task)
+    config: {check_task: false}
+  b7black_leaddrop_b512_s4000: checkpoints/ACT/b7black_leaddrop_b512_s4000  # HF act b7-black-clothes-hamper/b512-leaddrop/step-004000
+  b7green_leaddrop_b512_s4000: checkpoints/ACT/b7green_leaddrop_b512_s4000  # HF act b7-green-clothes-hamper/b512-leaddrop/step-004000

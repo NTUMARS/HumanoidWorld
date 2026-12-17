@@ -1,0 +1,69 @@
+{
+  "id": "object:project:ceramic_studio_glass_tumbler_001",
+  "type": "object",
+  "source": "Procedural clear glass tumbler (project-authored, ceramic_studio_pitcher_001/build_usd.py)",
+  "status": "registered_rigid_convex_proxy_liquid_task_owned",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_studio_glass_tumbler_001/glass_tumbler.usda",
+    "builder": "assets/objects/project/ceramic_studio_pitcher_001/build_usd.py",
+    "build_report": "assets/objects/project/ceramic_studio_glass_tumbler_001/build_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre; local +Z is the axis"
+  },
+  "geometry": {
+    "outer_radius_m": 0.034,
+    "inner_radius_m": 0.0315,
+    "floor_height_m": 0.006,
+    "rim_height_m": 0.095,
+    "capacity_ml": 277.4
+  },
+  "appearance": {
+    "glass": "one closed solid glass body (2026-11-06): 2.5 mm wall with a fully rounded rim, 0.8 mm cavity-floor fillet, 6 mm heavy base with a 1.6 mm recessed bottom (foot ring 0.3 mm above the tabletop); material references the glass look of material:user:glass_water (OmniGlass, IOR 1.5, not thin-walled); enableFastRefractionShadow and doNotCastShadows set",
+    "render_requirement": "holding the refractive task liquid it needs the opt-in RTPT transmission budget (humanoid_newton.rendering.splat_render.apply_transmission_budget, 8 bounces)",
+    "history": "until 2026-11-05: one thin-walled OmniGlass sheet (faint aqua tint), milky under RTPT"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.22,
+    "center_of_mass_m": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "collision": "one convex prism",
+    "friction": 1.0,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1,
+    "parameter_status": "Engineering choices: heavy-base tumbler, empty mass (the liquid's weight acts through the task pour coupling)"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "collision_approximation": "authored",
+    "placement": "add_instances",
+    "runtime_generation": false
+  },
+  "pairs_with": "object:project:ceramic_studio_pitcher_001",
+  "limitations": [
+    "Procedural asset authored for the H2 + Sharpa pour-water task (2026-11-05).",
+    "The visual glass body is display only: the collider stays one convex prism (the liquid is the task pour coupling, not geometry).",
+    "Casts no shadow: its mesh shadow on the Gaussian-splat table stays opaque under the RTPT profile."
+  ],
+  "depends_on": [
+    "material:user:glass_water"
+  ]
+}

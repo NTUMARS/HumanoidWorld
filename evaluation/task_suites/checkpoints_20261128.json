@@ -1,0 +1,2114 @@
+[
+  {
+    "repo": "humanoid-benchmark/act",
+    "revision": "b6292b929b9783698782f914ae7ad1fe52987290",
+    "task": "a3",
+    "prefix": "a3-fridge-open-v4/b512-trim3f/step-004000",
+    "files": [
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/SHA256SUMS",
+        "size": 3189,
+        "sha256": null,
+        "oid": "b32b92978d1479b534d95d3f40ef0002d0f9f422"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/config.json",
+        "size": 17734,
+        "sha256": null,
+        "oid": "5d19b42d08c65686262f378d24d98ec5f2c0dee2"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/model.pt",
+        "size": 336140011,
+        "sha256": "483b89196e5ef42b066664b2a23a4b1ebbc4aff862c8baa1a5d906cf91ef9cb7",
+        "oid": "ea02e135c25373ef7885a7b0a37faa9970121635"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/protocol.json",
+        "size": 8027,
+        "sha256": null,
+        "oid": "037d9a75f8bd77a2cf0c706ed1cb40bac041f45a"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_commit.txt",
+        "size": 312,
+        "sha256": null,
+        "oid": "a5d2dd2bf6d76a23ef460e495bb1fdfd8874e3b1"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/train.py",
+        "size": 60225,
+        "sha256": null,
+        "oid": "030ed98d4bbdaf002248913780223756d6c0b198"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/policy/ACT/model.py",
+        "size": 3747,
+        "sha256": null,
+        "oid": "f64592c6a3a25eb0707ce69476dde2048c905719"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/inloop-mse.jsonl",
+        "size": 28494,
+        "sha256": null,
+        "oid": "abcdb73c8f281b06d491b0294c9643d2e837389c"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/run.json",
+        "size": 18259,
+        "sha256": null,
+        "oid": "c868ca9241c026fdce6af24efa762bb0a0dec3a1"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/train.log",
+        "size": 26107,
+        "sha256": null,
+        "oid": "3313baa0c2567baf829f380908acaabaeb6ff3fc"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_records/train_log.jsonl",
+        "size": 21510,
+        "sha256": null,
+        "oid": "c31b16d2c973c64e320dfb245614dcd2739d3f07"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/act",
+    "revision": "b6292b929b9783698782f914ae7ad1fe52987290",
+    "task": "a7",
+    "prefix": "a7-cabinet-close-v4/b512-trim3f/step-004000",
+    "files": [
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/SHA256SUMS",
+        "size": 3189,
+        "sha256": null,
+        "oid": "d5d8ef81ea542706d372f206ccf0f838167297e1"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/config.json",
+        "size": 18410,
+        "sha256": null,
+        "oid": "57316b3177bc350e47dc34e35caa01671fb3b642"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/model.pt",
+        "size": 336140651,
+        "sha256": "18367f4bfad10616dcbfe6518abe77c0f5e1c181e86cf47a22f5ff0070eb3053",
+        "oid": "64b893d247e8a841a63778d3781b932f2686a1e5"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/protocol.json",
+        "size": 7981,
+        "sha256": null,
+        "oid": "7d7eb0944e80c0dca737a5b632ab3b1363b8a956"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_commit.txt",
+        "size": 312,
+        "sha256": null,
+        "oid": "a5d2dd2bf6d76a23ef460e495bb1fdfd8874e3b1"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/baselines/train.py",
+        "size": 60225,
+        "sha256": null,
+        "oid": "030ed98d4bbdaf002248913780223756d6c0b198"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/code_d2096858/evaluation/policy/ACT/model.py",
+        "size": 3747,
+        "sha256": null,
+        "oid": "f64592c6a3a25eb0707ce69476dde2048c905719"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/inloop-mse.jsonl",
+        "size": 26201,
+        "sha256": null,
+        "oid": "73beeb622f79756f9d083eb373a9390f0fbf90a3"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/run.json",
+        "size": 18936,
+        "sha256": null,
+        "oid": "bbc1cd297f26455c01476ca1ce2c1870e4573689"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/train.log",
+        "size": 25814,
+        "sha256": null,
+        "oid": "89df54cf175a8fffa417dd8c677527249368003f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_records/train_log.jsonl",
+        "size": 21515,
+        "sha256": null,
+        "oid": "63748f1a94c52426722e985e1d143bf924ec9ec3"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/fm-dit",
+    "revision": "cdee017b7d3c969af41768cff5f76880806dfc12",
+    "task": "a3",
+    "prefix": "a3-fridge-open-v4/b512-trim3f/step-030000",
+    "files": [
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/SHA256SUMS",
+        "size": 3323,
+        "sha256": null,
+        "oid": "0834b2924beeb76ac59a268fe124d341aa162b54"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/config.json",
+        "size": 17692,
+        "sha256": null,
+        "oid": "78d937dfdd3a3fa7eade455eef613551bd5e1088"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/model.pt",
+        "size": 90314133,
+        "sha256": "ae03a6df12c7856c023106c3f5770276dd60f947f33570c688af30745e49d491",
+        "oid": "30d7dfae0559983ac63e3d06098ff302d3c0679b"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/protocol.json",
+        "size": 10296,
+        "sha256": null,
+        "oid": "f92589d73f8599081db645e246193395ca9496f5"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_commit.txt",
+        "size": 312,
+        "sha256": null,
+        "oid": "a5d2dd2bf6d76a23ef460e495bb1fdfd8874e3b1"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/train.py",
+        "size": 60225,
+        "sha256": null,
+        "oid": "030ed98d4bbdaf002248913780223756d6c0b198"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/policy/FMDiT/deploy.yml",
+        "size": 2410,
+        "sha256": null,
+        "oid": "b9f7b03a3d356d66e7e8c095259d7965553a5950"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/policy/FMDiT/model.py",
+        "size": 563,
+        "sha256": null,
+        "oid": "a7ab37eaf3206dd2c34df9ed8236a99c3323c695"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/inloop-mse.jsonl",
+        "size": 213990,
+        "sha256": null,
+        "oid": "40e5061a562b5ae0813c3c53ecd80b05356067b9"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/run.json",
+        "size": 18192,
+        "sha256": null,
+        "oid": "7e4826544a0e6e1e67514e3500abd69a0245d6b7"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/train.log",
+        "size": 146614,
+        "sha256": null,
+        "oid": "0ee5a21a5f7a31b9cae9fd02784377f07d1641c3"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-030000/training_records/train_log.jsonl",
+        "size": 130253,
+        "sha256": null,
+        "oid": "292e3af14caaa1a6d32451ae568174ac4f10b2fb"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/fm-dit",
+    "revision": "cdee017b7d3c969af41768cff5f76880806dfc12",
+    "task": "a7",
+    "prefix": "a7-cabinet-close-v4/b512-trim3f/step-030000",
+    "files": [
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/SHA256SUMS",
+        "size": 3323,
+        "sha256": null,
+        "oid": "f61d41d6c3891051128bc539ec4a6aa257a33b7f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/config.json",
+        "size": 18371,
+        "sha256": null,
+        "oid": "0ab9b02e6089942691101d4c92bdc56d935c8535"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/model.pt",
+        "size": 90314773,
+        "sha256": "6c9d0567f9eaa36c85766220eaf3501d21cc4510b20d6edb0c8e6d1f4f69b09d",
+        "oid": "cca468849d40399ca0473760ac56d50a27fa5a48"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/protocol.json",
+        "size": 10261,
+        "sha256": null,
+        "oid": "feec75e6f2073866d25ba5e96315cf1123514d30"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_commit.txt",
+        "size": 312,
+        "sha256": null,
+        "oid": "a5d2dd2bf6d76a23ef460e495bb1fdfd8874e3b1"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/baselines/train.py",
+        "size": 60225,
+        "sha256": null,
+        "oid": "030ed98d4bbdaf002248913780223756d6c0b198"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/policy/FMDiT/deploy.yml",
+        "size": 2410,
+        "sha256": null,
+        "oid": "b9f7b03a3d356d66e7e8c095259d7965553a5950"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/code_d2096858/evaluation/policy/FMDiT/model.py",
+        "size": 563,
+        "sha256": null,
+        "oid": "a7ab37eaf3206dd2c34df9ed8236a99c3323c695"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/inloop-mse.jsonl",
+        "size": 196793,
+        "sha256": null,
+        "oid": "2ba2e94a29a3c175dffe6993dad57248a074824b"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/run.json",
+        "size": 18870,
+        "sha256": null,
+        "oid": "64cea3551a9059dce034129b1aff22a79c329511"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/train.log",
+        "size": 146270,
+        "sha256": null,
+        "oid": "64d4d25b7465094426b279e105d71099ea428c65"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-030000/training_records/train_log.jsonl",
+        "size": 130236,
+        "sha256": null,
+        "oid": "13f77d536ab594e2d91b2a65f010aef129e49f28"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/groot",
+    "revision": "a6d8e58c0b49646e96521c50ddc6362a1ccf3ed4",
+    "task": "a3",
+    "prefix": "a3-fridge-open-v4/b512-trim3f/step-004000",
+    "files": [
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/cache_cosmos_reason2.py",
+        "size": 2542,
+        "sha256": null,
+        "oid": "826cb7f46b28667e179029621897596d6b64a309"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/check_reason2_offline.py",
+        "size": 1283,
+        "sha256": null,
+        "oid": "cb9eb0dbf989cde78f98f4af796a2ea7703d2546"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/g1_feedback76_h16.py",
+        "size": 1474,
+        "sha256": null,
+        "oid": "d6096896d1e7efa24cbad10577f4e88f7fd9c244"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/g1_joint47_h40.py",
+        "size": 1409,
+        "sha256": null,
+        "oid": "15506ec05fc80a8d124b914d4df48c3b66315791"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/groot_chain.py",
+        "size": 6325,
+        "sha256": null,
+        "oid": "46a13d9e18b1f46795c177c70c979d55f48c1dfb"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/h2_body31_hand44_h16.py",
+        "size": 1395,
+        "sha256": null,
+        "oid": "9fee7a858e5abfefa7e39e1dc84874457290636f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/h2_body31_hand44_h32.py",
+        "size": 1463,
+        "sha256": null,
+        "oid": "efa6b27b6f22235e12fed08c5250e7f450d02c37"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/h2_body31_hand44_planner7_h16.py",
+        "size": 1531,
+        "sha256": null,
+        "oid": "4feae1f64c5305de174fba6beb4476ecd261ee0a"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/h2w3_body31_hand44_h16.py",
+        "size": 1563,
+        "sha256": null,
+        "oid": "a8c59757895e3262e1049d35daad4f38e8a2e36f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/hb_inloop_eval.py",
+        "size": 16620,
+        "sha256": null,
+        "oid": "b2c47cdad208700ff06561e0611b730e06ccbf32"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/hb_j47.py",
+        "size": 1579,
+        "sha256": null,
+        "oid": "f36f5d22179965028288544ee3473b910c83a2d2"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/hb_launch.py",
+        "size": 5705,
+        "sha256": null,
+        "oid": "fd7a05c172d1a2acc3c0ef19d93b473eb395d7dc"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/hb_launch_v.py",
+        "size": 4184,
+        "sha256": null,
+        "oid": "e3576573e780cf20efc8fcddd09be3a8e5116ea6"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/hb_offline_fix.py",
+        "size": 1138,
+        "sha256": null,
+        "oid": "bc4ab4262d0baa31ce8e005f7e66d900ccce33d0"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/prepare_groot_data.py",
+        "size": 17999,
+        "sha256": null,
+        "oid": "6be8cb3fb0fdcf8715e7e1ea957e9b00b9248cf0"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/prepare_groot_j47.py",
+        "size": 7913,
+        "sha256": null,
+        "oid": "3ada97164b2daa89a940939cad57e77eccedd097"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/upload_groot_j47.py",
+        "size": 4426,
+        "sha256": null,
+        "oid": "88d503b7505a404192b612049d19cb957e56bf3c"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/verify_groot_cpu.py",
+        "size": 2806,
+        "sha256": null,
+        "oid": "e86557cb260b1e3ceeedbd9ac2f6b44ef1c51f08"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/code/hb_groot/verify_j47_cpu.py",
+        "size": 3249,
+        "sha256": null,
+        "oid": "85e12573c3925ee2205a5b6b0755172d00d5ba3b"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/config.json",
+        "size": 2219,
+        "sha256": null,
+        "oid": "5ce3f83712a43c199984d898b5d9ed3ed54d31a6"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/dataset_meta/hb-dataset-receipt.json",
+        "size": 769,
+        "sha256": null,
+        "oid": "e2c5cf8ae6ddf80e6d8bab13902a50074c8ac782"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/dataset_meta/modality.json",
+        "size": 1537,
+        "sha256": null,
+        "oid": "2d4d827cbc11be8b2744959d47bec2c82f3e0061"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/embodiment_id.json",
+        "size": 2226,
+        "sha256": null,
+        "oid": "799a3c9a8b4fdb5cc2848809282fb6b58b070034"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/experiment_cfg/conf.yaml",
+        "size": 5799,
+        "sha256": null,
+        "oid": "5c4f6a0af33f766fded86b16b4472636a576062f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/experiment_cfg/config.yaml",
+        "size": 5766,
+        "sha256": null,
+        "oid": "51f09e089055bd2a0b8db1bbd3e5d7d3adba187e"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/experiment_cfg/dataset_statistics.json",
+        "size": 20796,
+        "sha256": null,
+        "oid": "732195ad9f79a0e10b38e67c16e1dbf9fa53d559"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/experiment_cfg/final_model_config.json",
+        "size": 1584,
+        "sha256": null,
+        "oid": "72e7162480dc7f45982ebade728e6831f1cfa836"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/experiment_cfg/final_processor_config.json",
+        "size": 2548329,
+        "sha256": null,
+        "oid": "91173e4a7beb113634e51caf6bd5a2cbc798b64e"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/model-00001-of-00002.safetensors",
+        "size": 4990519232,
+        "sha256": "9c8205d86e54f88fc0c2c372adf8a06d16d6f8519d0cc24df91ff2d8a605009c",
+        "oid": "ef121b15657ee463cc1251ce3851d6d99bcc4261"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/model-00002-of-00002.safetensors",
+        "size": 1919980184,
+        "sha256": "6c9f84c0a3ffc1a84ce00579fd979b317ddede2976d6adca0fbf2030b85137ff",
+        "oid": "5a896ac7c7e65c0f07a5c4b023029a25b3c01f75"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/model.safetensors.index.json",
+        "size": 104985,
+        "sha256": null,
+        "oid": "4761851d9515098ac203474f61221a26cd3a98b6"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/processor_config.json",
+        "size": 26945,
+        "sha256": null,
+        "oid": "debfcf588fc4b343d95c3a82125c4801daa211ad"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/protocol.json",
+        "size": 5154,
+        "sha256": null,
+        "oid": "0a5ec10a5afea5f61c68f9de721843094b017d2f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/statistics.json",
+        "size": 4313889,
+        "sha256": null,
+        "oid": "5f94497fa5bf1814bcc5d8e92b1a51f4af312f9d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/train.log",
+        "size": 391522,
+        "sha256": null,
+        "oid": "be2014f73e69f950372538af6fab87008f089f9d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/trainer_state.json",
+        "size": 56168,
+        "sha256": null,
+        "oid": "b79b398cd556f34ff4046b25a439cf99acf060a8"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_args.bin",
+        "size": 8017,
+        "sha256": "9ff094cd8a4d8ed30a0128f4f9c5426b501e4351dc8b2ee3904a66ca0ba0276b",
+        "oid": "988dda140f7474f1e445d3300faa0cc6ec315988"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_plan.json",
+        "size": 638,
+        "sha256": null,
+        "oid": "14a0e70d163ada5cba135f9750d48ab2033d6433"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/wandb_config.json",
+        "size": 58,
+        "sha256": null,
+        "oid": "4354a944d3a8d6ea69d05ea25889d32478d99ea1"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/groot",
+    "revision": "a6d8e58c0b49646e96521c50ddc6362a1ccf3ed4",
+    "task": "a7",
+    "prefix": "a7-cabinet-close-v4/b512-trim3f/step-004000",
+    "files": [
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/cache_cosmos_reason2.py",
+        "size": 2542,
+        "sha256": null,
+        "oid": "826cb7f46b28667e179029621897596d6b64a309"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/check_reason2_offline.py",
+        "size": 1283,
+        "sha256": null,
+        "oid": "cb9eb0dbf989cde78f98f4af796a2ea7703d2546"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/g1_feedback76_h16.py",
+        "size": 1474,
+        "sha256": null,
+        "oid": "d6096896d1e7efa24cbad10577f4e88f7fd9c244"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/g1_joint47_h40.py",
+        "size": 1409,
+        "sha256": null,
+        "oid": "15506ec05fc80a8d124b914d4df48c3b66315791"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/groot_chain.py",
+        "size": 6325,
+        "sha256": null,
+        "oid": "46a13d9e18b1f46795c177c70c979d55f48c1dfb"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/h2_body31_hand44_h16.py",
+        "size": 1395,
+        "sha256": null,
+        "oid": "9fee7a858e5abfefa7e39e1dc84874457290636f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/h2_body31_hand44_h32.py",
+        "size": 1463,
+        "sha256": null,
+        "oid": "efa6b27b6f22235e12fed08c5250e7f450d02c37"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/h2_body31_hand44_planner7_h16.py",
+        "size": 1531,
+        "sha256": null,
+        "oid": "4feae1f64c5305de174fba6beb4476ecd261ee0a"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/h2w3_body31_hand44_h16.py",
+        "size": 1563,
+        "sha256": null,
+        "oid": "a8c59757895e3262e1049d35daad4f38e8a2e36f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/hb_inloop_eval.py",
+        "size": 16620,
+        "sha256": null,
+        "oid": "b2c47cdad208700ff06561e0611b730e06ccbf32"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/hb_j47.py",
+        "size": 1579,
+        "sha256": null,
+        "oid": "f36f5d22179965028288544ee3473b910c83a2d2"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/hb_launch.py",
+        "size": 5705,
+        "sha256": null,
+        "oid": "fd7a05c172d1a2acc3c0ef19d93b473eb395d7dc"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/hb_launch_v.py",
+        "size": 4184,
+        "sha256": null,
+        "oid": "e3576573e780cf20efc8fcddd09be3a8e5116ea6"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/hb_offline_fix.py",
+        "size": 1138,
+        "sha256": null,
+        "oid": "bc4ab4262d0baa31ce8e005f7e66d900ccce33d0"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/prepare_groot_data.py",
+        "size": 17999,
+        "sha256": null,
+        "oid": "6be8cb3fb0fdcf8715e7e1ea957e9b00b9248cf0"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/prepare_groot_j47.py",
+        "size": 7913,
+        "sha256": null,
+        "oid": "3ada97164b2daa89a940939cad57e77eccedd097"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/upload_groot_j47.py",
+        "size": 4426,
+        "sha256": null,
+        "oid": "88d503b7505a404192b612049d19cb957e56bf3c"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/verify_groot_cpu.py",
+        "size": 2806,
+        "sha256": null,
+        "oid": "e86557cb260b1e3ceeedbd9ac2f6b44ef1c51f08"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/code/hb_groot/verify_j47_cpu.py",
+        "size": 3249,
+        "sha256": null,
+        "oid": "85e12573c3925ee2205a5b6b0755172d00d5ba3b"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/config.json",
+        "size": 2219,
+        "sha256": null,
+        "oid": "5ce3f83712a43c199984d898b5d9ed3ed54d31a6"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/dataset_meta/hb-dataset-receipt.json",
+        "size": 771,
+        "sha256": null,
+        "oid": "1d4f064480b659c93359c56d980733ebb402a387"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/dataset_meta/modality.json",
+        "size": 1537,
+        "sha256": null,
+        "oid": "2d4d827cbc11be8b2744959d47bec2c82f3e0061"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/embodiment_id.json",
+        "size": 2226,
+        "sha256": null,
+        "oid": "799a3c9a8b4fdb5cc2848809282fb6b58b070034"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/experiment_cfg/conf.yaml",
+        "size": 5799,
+        "sha256": null,
+        "oid": "a791ee28bb20de0383f981129d91503bcf17100a"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/experiment_cfg/config.yaml",
+        "size": 5766,
+        "sha256": null,
+        "oid": "f12340e16add14e764fc35e07df4ac5632dbb7c8"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/experiment_cfg/dataset_statistics.json",
+        "size": 22875,
+        "sha256": null,
+        "oid": "a4e4acbc380f1198b521b74b5f35436239fc9dcb"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/experiment_cfg/final_model_config.json",
+        "size": 1584,
+        "sha256": null,
+        "oid": "72e7162480dc7f45982ebade728e6831f1cfa836"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/experiment_cfg/final_processor_config.json",
+        "size": 2548329,
+        "sha256": null,
+        "oid": "91173e4a7beb113634e51caf6bd5a2cbc798b64e"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/model-00001-of-00002.safetensors",
+        "size": 4990519232,
+        "sha256": "50222113ff61dd3343cd9dd017a7166f2674e16c93fe364df5cbc728192e527b",
+        "oid": "1109c19665e2f5dcc4e12aca2e8697cf84014d62"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/model-00002-of-00002.safetensors",
+        "size": 1919980184,
+        "sha256": "48bc60fbe81cb4c1acc3d05f386f058e43768310d92c46eb26461c68a34c060f",
+        "oid": "f9766575752441f0eb712fad9af8cfbc3738a304"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/model.safetensors.index.json",
+        "size": 104985,
+        "sha256": null,
+        "oid": "4761851d9515098ac203474f61221a26cd3a98b6"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/processor_config.json",
+        "size": 26945,
+        "sha256": null,
+        "oid": "debfcf588fc4b343d95c3a82125c4801daa211ad"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/protocol.json",
+        "size": 5160,
+        "sha256": null,
+        "oid": "42d2c8285caef8074bda9a9ee344883fda89e63f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/statistics.json",
+        "size": 4315968,
+        "sha256": null,
+        "oid": "688ca8db8cf6d334602bd8282deaea126a067ac9"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/train.log",
+        "size": 401074,
+        "sha256": null,
+        "oid": "0b441dc510aa5e44d829c58fe926a660e29440ff"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/trainer_state.json",
+        "size": 56206,
+        "sha256": null,
+        "oid": "fa9fb3818880bb87bac21f06e710649e66ff9339"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_args.bin",
+        "size": 8017,
+        "sha256": "69cfbbd6ade3a8b71886854882019398ead683d700b932864813ebbd361eea56",
+        "oid": "f7176a14bb26add10da6dcdb8c0462f923f5e418"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_plan.json",
+        "size": 638,
+        "sha256": null,
+        "oid": "ecb4aa46c862f1f663d2f86456adedc68be551d6"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/wandb_config.json",
+        "size": 58,
+        "sha256": null,
+        "oid": "4354a944d3a8d6ea69d05ea25889d32478d99ea1"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/psi0",
+    "revision": "25c8f1bdd558a36c12310800ce36e0d66156ea1d",
+    "task": "a3",
+    "prefix": "a3-fridge-open-v4/b512-trim3f/step-004000",
+    "files": [
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/argv.txt",
+        "size": 3990,
+        "sha256": null,
+        "oid": "7ca9efdb07b828e7acb307f351cc91bb0a64e604"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/clip_pooled_cache.pt",
+        "size": 3424,
+        "sha256": "318fb7c1b683b05564505b619f84c2a509e2152b06e6a01d958bfc9be8ec0889",
+        "oid": "2134731438d546616a52ae70ddfc1092a54c754a"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/dataset_statistics.json",
+        "size": 18034,
+        "sha256": null,
+        "oid": "0982a416da33f6d2d6f507fb628fe835ff647a49"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/envs.txt",
+        "size": 925,
+        "sha256": null,
+        "oid": "1c686481c8f0ef4fb82b4b77546d34f1bc94b340"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/hb_init_report.json",
+        "size": 2789,
+        "sha256": null,
+        "oid": "0e1c1038e71717752b02fe5f796c6bc79deccea8"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/hb_metrics.jsonl",
+        "size": 244510,
+        "sha256": null,
+        "oid": "8c1baf61b8f06662873ce2621d332a050f5aa2b4"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/model.safetensors",
+        "size": 11220430392,
+        "sha256": "e4f6c499d44ade02c07025ee686ff8d45487491ddf08fde5ae5b040f12b96470",
+        "oid": "2409c80abda48af743f5caf02c35868492d811a6"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/protocol.json",
+        "size": 3291,
+        "sha256": null,
+        "oid": "b7ac80f7c72ce72655597c3f42f197bebcaf021a"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/run_config.json",
+        "size": 16623,
+        "sha256": null,
+        "oid": "2d9d6e3735f38fb9a6c4fd6ada6a2536c288ad19"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/train.log",
+        "size": 563665,
+        "sha256": null,
+        "oid": "c31a9bd0fc60c0d9c5d4a217736132569330ab05"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/train_args.txt",
+        "size": 3816,
+        "sha256": null,
+        "oid": "eab85cef646d231601138705e7c3a47d452dd929"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-004000/training_plan.json",
+        "size": 423,
+        "sha256": null,
+        "oid": "33ed76337c92bdd5c87c36a66a8cecf3d4d7c697"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/psi0",
+    "revision": "25c8f1bdd558a36c12310800ce36e0d66156ea1d",
+    "task": "a7",
+    "prefix": "a7-cabinet-close-v4/b512-trim3f/step-004000",
+    "files": [
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/argv.txt",
+        "size": 3990,
+        "sha256": null,
+        "oid": "426a536c6bcbc2476b7fef674f7387f6407d3f53"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/clip_pooled_cache.pt",
+        "size": 3424,
+        "sha256": "8904a7ef81b9f7f75eade9aa60975bc9fc2e383aa02fa7de19385ab2d6dc8113",
+        "oid": "b8e0709d85a2c232ea4f3c6e421a1978169ea8eb"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/dataset_statistics.json",
+        "size": 20113,
+        "sha256": null,
+        "oid": "ce6ed3925417de229e889db4529b1634d5456c43"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/envs.txt",
+        "size": 925,
+        "sha256": null,
+        "oid": "ab6ac136d6d733c9a70532a9d97acf137351de08"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/hb_init_report.json",
+        "size": 2789,
+        "sha256": null,
+        "oid": "0e1c1038e71717752b02fe5f796c6bc79deccea8"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/hb_metrics.jsonl",
+        "size": 244537,
+        "sha256": null,
+        "oid": "69deb18893ed7cc69b3ca81d737a728bee927ff9"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/model.safetensors",
+        "size": 11220430392,
+        "sha256": "1ee4bdb35cb098a59c8c74b57af740a36d6d0817e5264d96188689837fc0ec80",
+        "oid": "7990f89ce459c1572d491306456c0b30017a8507"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/protocol.json",
+        "size": 3297,
+        "sha256": null,
+        "oid": "09debf4d2a3a41a680bafcd23971c22e2c449e15"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/run_config.json",
+        "size": 17676,
+        "sha256": null,
+        "oid": "8323fba8ce00e8503e8f92f222e972376ffaf7e1"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/train.log",
+        "size": 565564,
+        "sha256": null,
+        "oid": "3bf8448253e9cd297a617246fac0e7469f2af0a5"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/train_args.txt",
+        "size": 3816,
+        "sha256": null,
+        "oid": "d24c9ab2c23bcb2b496288ecbe2fa8179063697f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-004000/training_plan.json",
+        "size": 423,
+        "sha256": null,
+        "oid": "040449fb0e572b54b531500a60f980fe82ae83ff"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/flash",
+    "revision": "bff8a5120790c7a8a9ef65b3fc520cac4fe13f8d",
+    "task": "a3",
+    "prefix": "a3-fridge-open-v4/b512-trim3f/step-012000",
+    "files": [
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/SHA256SUMS",
+        "size": 3288,
+        "sha256": null,
+        "oid": "95d46aebd88d3f4af9afe5a41b4ba0cb0a0d1363"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/config.json",
+        "size": 18115,
+        "sha256": null,
+        "oid": "1144d41ae090712bff1067a5cbcdd0ccece85127"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/model.pt",
+        "size": 170778877,
+        "sha256": "046d78e07522cf371ace5b5b8083b3dbf9bd0ed3259326d0bcc9b06a5dd875c3",
+        "oid": "b1d534fe7a8c95ed0753ec75fc14b6d837ee71d9"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/protocol.json",
+        "size": 8793,
+        "sha256": null,
+        "oid": "cce025fa9a59eda7b9ef7522320bc6e16019920b"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/train.py",
+        "size": 60284,
+        "sha256": null,
+        "oid": "ac2513d6579b8cc06bfebda4e8798fb0d2323f10"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/policy/FLASH/model.py",
+        "size": 647,
+        "sha256": null,
+        "oid": "f8bc3951a3476dc44babc46615e3b48b2ce3e078"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/code_commit.txt",
+        "size": 163,
+        "sha256": null,
+        "oid": "1b494fd1d96a960a67ee41a2c1befdeca2ef9384"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/inloop-mse.jsonl",
+        "size": 85315,
+        "sha256": null,
+        "oid": "d4f2fffd3827ba018f82746effee35299d7f91e4"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/run.json",
+        "size": 18721,
+        "sha256": null,
+        "oid": "a86a3a9a30cf02e6d276ecf21c640622cac55834"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/small_pool.sh",
+        "size": 6227,
+        "sha256": null,
+        "oid": "aa6b8f04e33b40563e6b0d032b75baa939178d8c"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/train.log",
+        "size": 67415,
+        "sha256": null,
+        "oid": "2deb48324ab4993ffbbedb13ede7b3ed2c04787f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-012000/training_records/train_log.jsonl",
+        "size": 61476,
+        "sha256": null,
+        "oid": "e23a2bcdd1d0b52d95f7eb1f53628a2b3c4397a0"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/flash",
+    "revision": "bff8a5120790c7a8a9ef65b3fc520cac4fe13f8d",
+    "task": "a7",
+    "prefix": "a7-cabinet-close-v4/b512-trim3f/step-012000",
+    "files": [
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/SHA256SUMS",
+        "size": 3288,
+        "sha256": null,
+        "oid": "c0b902bd0e9327ff68a7fe2b74badd6083cca4a7"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/config.json",
+        "size": 18789,
+        "sha256": null,
+        "oid": "51486e9571c7a2264e87308b3d70876e53696398"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/model.pt",
+        "size": 170779517,
+        "sha256": "08f984939216d303e6ce796d9cae84d52d6f85c0320032a772b9616f8935a155",
+        "oid": "93230672cd6e9ab18eba904856143e59937690ae"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/protocol.json",
+        "size": 8749,
+        "sha256": null,
+        "oid": "f86e41e208cc666bb2352e49851acff568c1c14b"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/baselines/train.py",
+        "size": 60284,
+        "sha256": null,
+        "oid": "ac2513d6579b8cc06bfebda4e8798fb0d2323f10"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_36ded31d/evaluation/policy/FLASH/model.py",
+        "size": 647,
+        "sha256": null,
+        "oid": "f8bc3951a3476dc44babc46615e3b48b2ce3e078"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/code_commit.txt",
+        "size": 163,
+        "sha256": null,
+        "oid": "1b494fd1d96a960a67ee41a2c1befdeca2ef9384"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/inloop-mse.jsonl",
+        "size": 78090,
+        "sha256": null,
+        "oid": "17925205659658b326cbeec9312f69d9cd67b95e"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/run.json",
+        "size": 19398,
+        "sha256": null,
+        "oid": "e20a4c6c9cf6fe992a8f17d6c771568c14f75274"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/small_pool.sh",
+        "size": 6227,
+        "sha256": null,
+        "oid": "aa6b8f04e33b40563e6b0d032b75baa939178d8c"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/train.log",
+        "size": 69458,
+        "sha256": null,
+        "oid": "b9f73c6d49b6b8f1f320a1278c7199cd52be1655"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-012000/training_records/train_log.jsonl",
+        "size": 61739,
+        "sha256": null,
+        "oid": "58b032419d225c0399fa985a7a8e56282dd1f86c"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/ode",
+    "revision": "53ab4cfd2085fbd8920930c7de30f18edd1d6a54",
+    "task": "a3",
+    "prefix": "a3-fridge-open-v4/b512-trim3f/step-005000",
+    "files": [
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/SHA256SUMS",
+        "size": 3418,
+        "sha256": null,
+        "oid": "9101678dd8ebbdfce4eb31bec883bc470e877ce9"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/config.json",
+        "size": 22225,
+        "sha256": null,
+        "oid": "c5505c2a65819a8763042e0db29bc9f216d964e6"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/model.pt",
+        "size": 105997229,
+        "sha256": "ae096162723de422a2d84c091947564b1e2d8c62ff36c906bf6e798c1898528d",
+        "oid": "7ab3208e3510e9bfb0505fdf8643cdaf62dd5940"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/protocol.json",
+        "size": 9248,
+        "sha256": null,
+        "oid": "9aa6aea4b9351129764be6cd677593e45b45d002"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_commit.txt",
+        "size": 312,
+        "sha256": null,
+        "oid": "a5d2dd2bf6d76a23ef460e495bb1fdfd8874e3b1"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/train.py",
+        "size": 60225,
+        "sha256": null,
+        "oid": "030ed98d4bbdaf002248913780223756d6c0b198"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/policy/ODEMLP/deploy.yml",
+        "size": 3320,
+        "sha256": null,
+        "oid": "1e204d2728447fa854bc3d0884e57dcf6222fcbf"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/policy/ODEMLP/model.py",
+        "size": 607,
+        "sha256": null,
+        "oid": "1009415c2c2d1c7890637a66c50e8b5cce825316"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/inloop-mse.jsonl",
+        "size": 35387,
+        "sha256": null,
+        "oid": "f69e392d796390ea6195aeefdd71bc6abd1bf41e"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/launch.sh",
+        "size": 1547,
+        "sha256": null,
+        "oid": "d8a9955af03813f6ff43a3514df625d7e38c5b60"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/run.json",
+        "size": 22816,
+        "sha256": null,
+        "oid": "7378b5a9599096f6ba6b25942fa2b586612ac39d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/train.log",
+        "size": 30839,
+        "sha256": null,
+        "oid": "e394f5861936b61117d6d695a66c4bf680dc389d"
+      },
+      {
+        "path": "a3-fridge-open-v4/b512-trim3f/step-005000/training_records/train_log.jsonl",
+        "size": 26752,
+        "sha256": null,
+        "oid": "04cdce90f86cce2cbf3fce607c017215fa79b339"
+      }
+    ]
+  },
+  {
+    "repo": "humanoid-benchmark/ode",
+    "revision": "53ab4cfd2085fbd8920930c7de30f18edd1d6a54",
+    "task": "a7",
+    "prefix": "a7-cabinet-close-v4/b512-trim3f/step-005000",
+    "files": [
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/SHA256SUMS",
+        "size": 3418,
+        "sha256": null,
+        "oid": "7390de60ebc2c550b7c0f9dd879d2913cb6f0687"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/config.json",
+        "size": 23865,
+        "sha256": null,
+        "oid": "4155b4df52673da6676c0d8c5a753ddf0d66db99"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/model.pt",
+        "size": 105998893,
+        "sha256": "934c7527c64db7ac99520262dfedbf11bfa25a9c7b7b5e604a4d192c7d80b76f",
+        "oid": "579542223946dd92aa2a2986726cf2e0b327c7a0"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/protocol.json",
+        "size": 9204,
+        "sha256": null,
+        "oid": "af7f439e8076b4cc62394f74ab6f514e3fa3fc76"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_commit.txt",
+        "size": 312,
+        "sha256": null,
+        "oid": "a5d2dd2bf6d76a23ef460e495bb1fdfd8874e3b1"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/augmentation/hb_aug_v2.py",
+        "size": 7475,
+        "sha256": null,
+        "oid": "75542085518d31cc73146060a3c34099eee6ae8d"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/__init__.py",
+        "size": 1060,
+        "sha256": null,
+        "oid": "a5ea962ac6fdc6a5d762bb8d8444027c8ddfab03"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/act_nets.py",
+        "size": 22435,
+        "sha256": null,
+        "oid": "d36b8233cbb2c87b6a603e4100a3c88c8cd407a0"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/adapters.py",
+        "size": 3479,
+        "sha256": null,
+        "oid": "24403bc9b0ac9d0b4521a2a9afa113f044d86384"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/check_flash_adapter.py",
+        "size": 6003,
+        "sha256": null,
+        "oid": "40fb93269bf5c44b045b536449ddefa30057df75"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/check_flash_parity.py",
+        "size": 7900,
+        "sha256": null,
+        "oid": "521df8078c26ba5c3d466c342d1cc75949935f16"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/data.py",
+        "size": 21493,
+        "sha256": null,
+        "oid": "7ac0447ca6ce250c480b62d068fe41f1b04c2068"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/flash.py",
+        "size": 24032,
+        "sha256": null,
+        "oid": "9dd5d70aa06a5dd1034624e46f10dd9ebea0c36e"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/fm_dit_v2.py",
+        "size": 6013,
+        "sha256": null,
+        "oid": "f7bf142ade2502cc67f1121a89f6c5a0ed2637d9"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/inloop.py",
+        "size": 6993,
+        "sha256": null,
+        "oid": "5274e48ac14fc2e125ad0e58705a0b2b5877d0ba"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/nets.py",
+        "size": 10478,
+        "sha256": null,
+        "oid": "6ea6ae8923406133301332e6b19b24b430b551f4"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/ode_nets.py",
+        "size": 9148,
+        "sha256": null,
+        "oid": "b580e6f0b838f6b9711f91657d123aac10f2d98f"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/policies.py",
+        "size": 25760,
+        "sha256": null,
+        "oid": "5b67f1be2dcf53cb2535cb4f73103e4171505f01"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/requirements.lock.txt",
+        "size": 1481,
+        "sha256": null,
+        "oid": "c214cc7a3f486ecd4819c6ce21498b184ec23896"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/requirements.txt",
+        "size": 850,
+        "sha256": null,
+        "oid": "5ca29aae9553746435ea8d902bdc99696e33ea91"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/runtime.py",
+        "size": 11034,
+        "sha256": null,
+        "oid": "49eb0a4b59e4f4e251f99ac175616e62c23b3ad3"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/baselines/train.py",
+        "size": 60225,
+        "sha256": null,
+        "oid": "030ed98d4bbdaf002248913780223756d6c0b198"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/policy/ODEMLP/deploy.yml",
+        "size": 3320,
+        "sha256": null,
+        "oid": "1e204d2728447fa854bc3d0884e57dcf6222fcbf"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/code_d2096858/evaluation/policy/ODEMLP/model.py",
+        "size": 607,
+        "sha256": null,
+        "oid": "1009415c2c2d1c7890637a66c50e8b5cce825316"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/inloop-mse.jsonl",
+        "size": 32532,
+        "sha256": null,
+        "oid": "5b8e338b792cd38ab5157d05c5e18181669ef744"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/launch.sh",
+        "size": 1549,
+        "sha256": null,
+        "oid": "95f5facfef5af8f16e945088a35f2977fdecc462"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/pip_freeze_hb-baselines.txt",
+        "size": 1185,
+        "sha256": null,
+        "oid": "912d51eecc6c4d6b411185e675a8a2cac72eefa2"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/run.json",
+        "size": 24458,
+        "sha256": null,
+        "oid": "c4c467c791ceec57f96909ba63c84abea193931d"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/train.log",
+        "size": 30824,
+        "sha256": null,
+        "oid": "81acbe1fae3f760c82daa371b15230c3299c0537"
+      },
+      {
+        "path": "a7-cabinet-close-v4/b512-trim3f/step-005000/training_records/train_log.jsonl",
+        "size": 26739,
+        "sha256": null,
+        "oid": "429de86304eed3b75709e975ac496af8fcbc1414"
+      }
+    ]
+  }
+]

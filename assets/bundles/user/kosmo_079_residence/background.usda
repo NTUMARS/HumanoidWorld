@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "kosmo_079_residence"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Splats: humanoid-benchmark/kosmo_assets environments/03_079_residential_interior/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+)
+
+def Xform "kosmo_079_residence"
+{
+    matrix4d xformOp:transform = ((0.999980016, -0.000030948, 0.006321932, 0.000000000), (0.006321932, 0.009790349, -0.999932089, 0.000000000), (-0.000030948, 0.999952073, 0.009790349, 0.000000000), (0.000000000, 0.000000000, 1.458977845, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Gaussians" (
+        prepend references = @../../../external/kosmo_assets/environments/03_079_residential_interior/gaussian.usdz@</World/Gaussians>
+    )
+    {
+    }
+}

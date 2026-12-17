@@ -1,0 +1,97 @@
+{
+  "id": "object:project:ceramic_studio_pitcher_001",
+  "type": "object",
+  "source": "Procedural studio water pitcher with a loop handle and a spout (project-authored, build_usd.py in this folder)",
+  "status": "registered_rigid_convex_proxy_liquid_task_owned_robot_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/ceramic_studio_pitcher_001/pitcher.usda",
+    "builder": "assets/objects/project/ceramic_studio_pitcher_001/build_usd.py",
+    "build_report": "assets/objects/project/ceramic_studio_pitcher_001/build_report.json"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "bottom centre; local +Z is the axis, spout at +X, handle at -X"
+  },
+  "geometry": {
+    "outer_radius_m": 0.037,
+    "height_m": 0.135,
+    "cavity": {
+      "inner_radius_m": 0.0345,
+      "floor_height_m": 0.005,
+      "rim_height_m": 0.135,
+      "capacity_ml": 486.1
+    },
+    "spout": {
+      "point_m": [
+        0.049,
+        0.0,
+        0.135
+      ],
+      "width_m": 0.022,
+      "half_angle_deg": 38.0
+    },
+    "handle": {
+      "bar_axis_x_m": -0.084,
+      "bar_radius_m": 0.013,
+      "bar_z_m": [
+        0.032,
+        0.108
+      ],
+      "gap_to_body_m": 0.034,
+      "opening_height_m": 0.082,
+      "arms_z_m": [
+        0.016,
+        0.124
+      ]
+    }
+  },
+  "appearance": {
+    "body": "cream satin glaze, a hollow shell (visual) with a 2.5 mm wall, the rim flaring into a spout at +X",
+    "band": "cobalt band under the rim, open over the spout and the handle joint",
+    "handle": "D-shaped loop, 26 mm bar 34 mm off the body, 82 mm opening"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.18,
+    "center_of_mass_m": [
+      -0.011,
+      0.0,
+      0.058
+    ],
+    "collision": "seven convex hulls: body prism, spout flare, handle top arm, top corner, bar, bottom corner, bottom arm",
+    "friction": 1.0,
+    "torsional_friction_m": 0.01,
+    "condim": 4,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "priority": 1,
+    "parameter_status": "Engineering choices: empty-container mass (the liquid's weight acts through the task pour coupling); contact as the glaze bottle (2026-11-03 contact model)"
+  },
+  "runtime": {
+    "loader": "rigid_usd",
+    "collision_approximation": "authored",
+    "placement": "add_instances",
+    "runtime_generation": false
+  },
+  "pairs_with": "object:project:ceramic_studio_glass_tumbler_001",
+  "liquid": {
+    "owner": "task-owned pour coupling (humanoid_newton.engine.pour_coupling, config block pour_liquids)",
+    "note": "the cavity numbers in geometry.cavity and geometry.spout are the coupling's source parameters"
+  },
+  "limitations": [
+    "Procedural asset authored for the H2 + Sharpa pour-water task (2026-11-05); not a scanned product.",
+    "The liquid is a virtual coupling state drawn by the renderer, not geometry or fluid physics.",
+    "The cavity has no collider (the body is one solid prism)."
+  ]
+}

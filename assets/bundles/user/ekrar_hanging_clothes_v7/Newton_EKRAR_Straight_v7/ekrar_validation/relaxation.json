@@ -1,0 +1,68 @@
+{
+  "protocol": "Start from collision-checked prior placement; 2 s at 20/s air damping, then 2 s at runtime 5/s damping. All particles active throughout. Delivered initial velocities are zero.",
+  "samples": [
+    {
+      "time_s": 1.0000000000000013,
+      "metrics": {
+        "BlackLinen": {
+          "min_z_m": 0.5868713855743408,
+          "max_edge_stretch_ratio": 1.0156910419464111,
+          "p99_edge_stretch_ratio": 1.004400372505188,
+          "max_speed_m_s": 0.1513523906469345,
+          "mean_z_m": 0.9942293763160706,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5284509062767029,
+          "max_edge_stretch_ratio": 1.014636516571045,
+          "p99_edge_stretch_ratio": 1.0032188892364502,
+          "max_speed_m_s": 0.19342058897018433,
+          "mean_z_m": 0.958473265171051,
+          "finite": true
+        }
+      },
+      "elapsed_s": 20.956591399997706
+    },
+    {
+      "time_s": 1.9999999999999978,
+      "metrics": {
+        "BlackLinen": {
+          "min_z_m": 0.5859324932098389,
+          "max_edge_stretch_ratio": 1.0139979124069214,
+          "p99_edge_stretch_ratio": 1.004239797592163,
+          "max_speed_m_s": 0.08512689918279648,
+          "mean_z_m": 0.9937500357627869,
+          "finite": true
+        },
+        "GreenLinen": {
+          "min_z_m": 0.5278948545455933,
+          "max_edge_stretch_ratio": 1.0153404474258423,
+          "p99_edge_stretch_ratio": 1.003334879875183,
+          "max_speed_m_s": 0.055210381746292114,
+          "mean_z_m": 0.9578666687011719,
+          "finite": true
+        }
+      },
+      "elapsed_s": 41.896516599997994
+    }
+  ],
+  "final_metrics": {
+    "BlackLinen": {
+      "min_z_m": 0.5894894599914551,
+      "max_edge_stretch_ratio": 1.0100877285003662,
+      "p99_edge_stretch_ratio": 1.0036940574645996,
+      "max_speed_m_s": 0.15543124079704285,
+      "mean_z_m": 0.9944767951965332,
+      "finite": true
+    },
+    "GreenLinen": {
+      "min_z_m": 0.5277377963066101,
+      "max_edge_stretch_ratio": 1.0138781070709229,
+      "p99_edge_stretch_ratio": 1.0029057264328003,
+      "max_speed_m_s": 0.24759091436862946,
+      "mean_z_m": 0.9588009715080261,
+      "finite": true
+    }
+  },
+  "top_bending_multiplier": 12.0
+}

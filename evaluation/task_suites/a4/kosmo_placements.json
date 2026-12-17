@@ -1,0 +1,942 @@
+{
+ "source": "hf://datasets/humanoid-benchmark/kosmo_assets",
+ "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
+ "excluded": [
+  "17_075_communal_laundry"
+ ],
+ "tool": "evaluation/runners/task_data/a4/tools/generalization/place_kosmo.py",
+ "wall_frame": {
+  "origin_xy_m": [
+   -5.3,
+   -0.45
+  ],
+  "wall_deg": -9.1
+ },
+ "wall_box_uv_m": [
+  [
+   -2.8,
+   -2.35
+  ],
+  [
+   0.0,
+   0.7
+  ]
+ ],
+ "view_box_uv_m": [
+  [
+   -5.5,
+   -2.35
+  ],
+  [
+   -1.6,
+   2.3
+  ]
+ ],
+ "footprint_uv_m": [
+  [
+   -2.35,
+   0.3
+  ],
+  [
+   -0.7,
+   1.0
+  ]
+ ],
+ "nominal_start": [
+  -5.521,
+  -0.567,
+  165.0
+ ],
+ "scenes": {
+  "02_Kosmo_multi_room_residence": {
+   "start_xy": [
+    -0.3,
+    -1.1
+   ],
+   "heading_deg": 67.5,
+   "yaw_deg": 97.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 0.993,
+   "wall_behind_rack": 0.0,
+   "view_surface": 0.742,
+   "translate_xy_m": [
+    -6.6507,
+    -0.4131
+   ],
+   "usd": "environments/02_Kosmo_multi_room_residence/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.4832,
+   "gaussian_sha256": "e8491ec88489046fb520789cc3fd5fb14c23dbab95dea3478c0b18cb67f9ae4d",
+   "gaussian_bytes": 419411156,
+   "mesh_triangles": 9927758
+  },
+  "03_079_residential_interior": {
+   "start_xy": [
+    5.7,
+    -1.3
+   ],
+   "heading_deg": 180.0,
+   "yaw_deg": -15.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.0,
+   "view_surface": 0.591,
+   "translate_xy_m": [
+    -10.6903,
+    2.164
+   ],
+   "usd": "environments/03_079_residential_interior/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.4698,
+   "gaussian_sha256": null,
+   "gaussian_bytes": null,
+   "mesh_triangles": 7166540
+  },
+  "04_085_residential_interior": {
+   "start_xy": [
+    -3.1,
+    0.5
+   ],
+   "heading_deg": 0.0,
+   "yaw_deg": 165.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.179,
+   "view_surface": 0.278,
+   "translate_xy_m": [
+    -8.386,
+    0.7183
+   ],
+   "usd": "environments/04_085_residential_interior/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.4087,
+   "gaussian_sha256": "4215dac8e2396f47452540242463fdeba00dc1fa960f1f8a013f144e3af0d270",
+   "gaussian_bytes": 182189449,
+   "mesh_triangles": 4064590
+  },
+  "06_081_furnished_residential_interior": {
+   "start_xy": [
+    -2.3,
+    1.1
+   ],
+   "heading_deg": 135.0,
+   "yaw_deg": 30.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.179,
+   "view_surface": 0.323,
+   "translate_xy_m": [
+    -2.9791,
+    -0.3696
+   ],
+   "usd": "environments/06_081_furnished_residential_interior/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -0.535,
+   "gaussian_sha256": null,
+   "gaussian_bytes": null,
+   "mesh_triangles": 3280691
+  },
+  "07_082_furnished_residential_interior": {
+   "start_xy": [
+    -7.9,
+    1.7
+   ],
+   "heading_deg": 337.5,
+   "yaw_deg": -172.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.0,
+   "view_surface": 0.765,
+   "translate_xy_m": [
+    -13.5753,
+    0.0873
+   ],
+   "usd": "environments/07_082_furnished_residential_interior/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.5205,
+   "gaussian_sha256": null,
+   "gaussian_bytes": null,
+   "mesh_triangles": 4078569
+  },
+  "09_087_residential_interior": {
+   "start_xy": [
+    -2.9,
+    -0.1
+   ],
+   "heading_deg": 180.0,
+   "yaw_deg": -15.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.0,
+   "view_surface": 0.529,
+   "translate_xy_m": [
+    -2.6939,
+    -1.221
+   ],
+   "usd": "environments/09_087_residential_interior/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.396,
+   "gaussian_sha256": null,
+   "gaussian_bytes": null,
+   "mesh_triangles": 3386184
+  },
+  "10_080_residential_interior": {
+   "start_xy": [
+    -3.3,
+    -0.9
+   ],
+   "heading_deg": 337.5,
+   "yaw_deg": -172.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.25,
+   "view_surface": 0.706,
+   "translate_xy_m": [
+    -8.6753,
+    -1.89
+   ],
+   "usd": "environments/10_080_residential_interior/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.3212,
+   "gaussian_sha256": "33ec54d66e5fa3fa495b2cd96fb2fb73570f09923bdbefb20fed5670459db49c",
+   "gaussian_bytes": 210756244,
+   "mesh_triangles": 4354201
+  },
+  "11_002_industrial_equipment_room": {
+   "start_xy": [
+    -9.9,
+    -0.3
+   ],
+   "heading_deg": 22.5,
+   "yaw_deg": 142.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 0.988,
+   "wall_behind_rack": 0.464,
+   "view_surface": 0.529,
+   "translate_xy_m": [
+    -13.5578,
+    5.2217
+   ],
+   "usd": "environments/11_002_industrial_equipment_room/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.371,
+   "gaussian_sha256": "8464ca75ee3b160f5521f7545b79e986c7900f57fa08f03aeb043071b3a4e0dd",
+   "gaussian_bytes": 307188028,
+   "mesh_triangles": 7369498
+  },
+  "12_003_open_plan_office": {
+   "start_xy": [
+    -6.7,
+    2.3
+   ],
+   "heading_deg": 112.5,
+   "yaw_deg": 52.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 0.999,
+   "wall_behind_rack": 0.464,
+   "view_surface": 0.126,
+   "translate_xy_m": [
+    0.3824,
+    3.3483
+   ],
+   "usd": "environments/12_003_open_plan_office/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.1554,
+   "gaussian_sha256": "9d73c7c9eb27ab53d618a50a2ba223ce004b8a0dae072bdf89a28bb172d591ce",
+   "gaussian_bytes": 152071622,
+   "mesh_triangles": 3974728
+  },
+  "13_008_office_break_area": {
+   "start_xy": [
+    -2.7,
+    -5.3
+   ],
+   "heading_deg": 202.5,
+   "yaw_deg": -37.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 0.999,
+   "wall_behind_rack": 0.464,
+   "view_surface": 0.409,
+   "translate_xy_m": [
+    -0.1525,
+    1.9941
+   ],
+   "usd": "environments/13_008_office_break_area/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.2017,
+   "gaussian_sha256": "aa0836aa6a7f1666b7115b01576dbf1852fd3504bfacd08dcb18971fe45ed22c",
+   "gaussian_bytes": 99929320,
+   "mesh_triangles": 3104299
+  },
+  "14_047_fresh_produce_market": {
+   "start_xy": [
+    0.7,
+    1.7
+   ],
+   "heading_deg": 315.0,
+   "yaw_deg": -150.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 0.989,
+   "wall_behind_rack": 0.0,
+   "view_surface": 0.457,
+   "translate_xy_m": [
+    -5.7648,
+    1.2552
+   ],
+   "usd": "environments/14_047_fresh_produce_market/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.3547,
+   "gaussian_sha256": "eee5a26b3f676f3cf42bd60bffacc2c4c8e464af316aa0b0d78ef23d09ce5ee5",
+   "gaussian_bytes": 377798123,
+   "mesh_triangles": 7913757
+  },
+  "15_041_multi_level_commercial_space": {
+   "start_xy": [
+    -1.3,
+    -2.7
+   ],
+   "heading_deg": 112.5,
+   "yaw_deg": 52.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.143,
+   "view_surface": 0.835,
+   "translate_xy_m": [
+    -6.8717,
+    2.108
+   ],
+   "usd": "environments/15_041_multi_level_commercial_space/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -3.7765,
+   "gaussian_sha256": "8e1acd6b60fcbf0b4593e99a028f4f64cb582318dd31b80a3fb3ed79d4ec1ef1",
+   "gaussian_bytes": 367134149,
+   "mesh_triangles": 4625539
+  },
+  "16_040_sofa_showroom": {
+   "start_xy": [
+    1.9,
+    2.5
+   ],
+   "heading_deg": 292.5,
+   "yaw_deg": -127.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 0.987,
+   "wall_behind_rack": 0.179,
+   "view_surface": 0.817,
+   "translate_xy_m": [
+    -6.3477,
+    2.4623
+   ],
+   "usd": "environments/16_040_sofa_showroom/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.3179,
+   "gaussian_sha256": null,
+   "gaussian_bytes": null,
+   "mesh_triangles": 5879567
+  },
+  "20_051_tiered_screening_room": {
+   "start_xy": [
+    -5.9,
+    -6.9
+   ],
+   "heading_deg": 270.0,
+   "yaw_deg": -105.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.5,
+   "view_surface": 0.053,
+   "translate_xy_m": [
+    -0.3831,
+    -8.0518
+   ],
+   "usd": "environments/20_051_tiered_screening_room/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.8211,
+   "gaussian_sha256": "1f1fc8f5146f180e3b05ccdef7d6d545bb46ce1ec6545b443c483417ee811e7d",
+   "gaussian_bytes": 173848215,
+   "mesh_triangles": 5125750
+  },
+  "21_029_reception_and_service_area": {
+   "start_xy": [
+    -8.5,
+    6.7
+   ],
+   "heading_deg": 202.5,
+   "yaw_deg": -37.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.25,
+   "view_surface": 0.159,
+   "translate_xy_m": [
+    -2.8562,
+    -11.0569
+   ],
+   "usd": "environments/21_029_reception_and_service_area/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.2339,
+   "gaussian_sha256": null,
+   "gaussian_bytes": null,
+   "mesh_triangles": 9980363
+  },
+  "23_035_beauty_treatment_room": {
+   "start_xy": [
+    -1.1,
+    0.7
+   ],
+   "heading_deg": 270.0,
+   "yaw_deg": -105.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.107,
+   "view_surface": 0.297,
+   "translate_xy_m": [
+    -6.4818,
+    -1.4483
+   ],
+   "usd": "environments/23_035_beauty_treatment_room/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.502,
+   "gaussian_sha256": "d1f15411af8fab52797b679fbffd0043715c8a400b94d0ba4ef649ddfe331451",
+   "gaussian_bytes": 259520490,
+   "mesh_triangles": 5846186
+  },
+  "24_044_hair_salon": {
+   "start_xy": [
+    -4.9,
+    -1.7
+   ],
+   "heading_deg": 292.5,
+   "yaw_deg": -127.5,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.536,
+   "view_surface": 0.164,
+   "translate_xy_m": [
+    -7.1552,
+    -5.4893
+   ],
+   "usd": "environments/24_044_hair_salon/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -1.5088,
+   "gaussian_sha256": "c0921816f283d0b538ef3e09d3e1371a96d4bdb4031e09f50c834154ff1983bd",
+   "gaussian_bytes": 237953516,
+   "mesh_triangles": 4731317
+  },
+  "25_024_building_materials_showroom_and_storage": {
+   "start_xy": [
+    -4.1,
+    -17.7
+   ],
+   "heading_deg": 180.0,
+   "yaw_deg": -15.0,
+   "footprint_obstacle_points": 0,
+   "footprint_floor": 1.0,
+   "wall_behind_rack": 0.786,
+   "view_surface": 0.704,
+   "translate_xy_m": [
+    3.0204,
+    15.4687
+   ],
+   "usd": "environments/25_024_building_materials_showroom_and_storage/gaussian.usdz",
+   "prim": "/World/Gaussians",
+   "capture_to_z_up": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "floor_z": -0.9829,
+   "gaussian_sha256": "22ac3c8370d20181c245fc2634ddfacb1a66d347d1ea8fdd3bfa131a6872a1f0",
+   "gaussian_bytes": 1006036602,
+   "mesh_triangles": 7456123
+  }
+ },
+ "unplaced": {
+  "01_EAI_single_room_apartment": {
+   "footprint_obstacle_points": 143,
+   "footprint_floor": 0.995
+  },
+  "05_089_residential_interior": {
+   "footprint_obstacle_points": 160,
+   "footprint_floor": 0.991
+  },
+  "08_086_furnished_residential_interior": {
+   "footprint_obstacle_points": 52,
+   "footprint_floor": 0.966
+  },
+  "18_067_restaurant_dining_room": {
+   "footprint_obstacle_points": 36,
+   "footprint_floor": 0.999
+  },
+  "19_058_hotel_guest_room": {
+   "footprint_obstacle_points": 204,
+   "footprint_floor": 0.954
+  },
+  "22_045_medical_clinic_and_waiting_area": {
+   "footprint_obstacle_points": 42,
+   "footprint_floor": 1.0
+  }
+ }
+}

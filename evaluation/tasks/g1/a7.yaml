@@ -1,0 +1,21 @@
+# A7 lower cabinet door close (main e8d9affd: shared initial scene on the Hub + reference evaluation/task_suites/reference/a7)
+id: a7
+robot: g1
+task_config: configs/tasks/a7.yaml
+scene: eai_room_fridge_001
+assets: [runtime_g1, scene:eai_room_fridge_001, look:a3a7_carpet, task:a7, rooms:a3a7_e]
+prepare:
+- -m evaluation.task_suites.a7.door_geometry  # A7 A/C: the width, height and 120-degree hinge cabinets from the 100-degree baseline (verifies them if present)
+- -m evaluation.task_suites.prepare --task A7
+- -B -m infra.assets.build_eval_kosmo_rooms --task A7 --source assets/external/kosmo_assets
+runner: {kind: task_suites, task: A7, input: null}  # run_suite takes the configuration's initial_state
+budget_s: 30
+reference_policy: FLASH/a7_v4_trim3f_s12000  # = main register_checkpoint a7_v4_trim3f_final (flash a7-cabinet-close-v4/b512-trim3f/step-012000)
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data for training (evaluation/train.py --task a7); baseline: the default policy's recipe
+  dataset: humanoid-benchmark/a7-cabinet-close
+  revision: d3ec80573b17db87d29261c95672cd5a4b36b09f
+  episodes: '0:100'
+  contract: g1_sonic_cmd
+  baseline: {policy: flash, steps: 12000, batch_size: 512}
+  note: "pause-trimmed (trim3f) release, 100 episodes; baseline FLASH step 12000"

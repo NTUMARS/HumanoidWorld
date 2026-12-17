@@ -1,0 +1,15 @@
+# Environment of the FM-DiT / DP / ACT baselines (training and the policy server), Python 3.12, CUDA 12.8 wheels:
+#   uv venv <env> --python 3.12
+#   uv pip install --python <env>/bin/python -r evaluation/baselines/requirements.txt \
+#       --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match
+# The full pinned set of the training environment (the A800 / NAS env, Python 3.12.12): requirements.lock.txt.
+# Each run records its versions in config.json training.environment.
+torch==2.9.0+cu128
+torchvision==0.24.0+cu128
+diffusers==0.35.1
+av==15.1.0
+pyarrow==23.0.1
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
+pytest==8.4.2
+pillow==13.0.0  # the JPEG effect of the augmentation depends on it (pin every version that changes the numerics)

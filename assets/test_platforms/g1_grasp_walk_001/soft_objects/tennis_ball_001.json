@@ -1,0 +1,24 @@
+{
+  "id": "soft_object:project:tennis_ball_001",
+  "visual_asset_id": "object:project:tennis_ball_001",
+  "mesh": "tennis_ball_1000mesh.obj",
+  "simulation_mesh": "tennis_ball_1000mesh.npz",
+  "surface_vertex_count": 1000,
+  "surface_triangle_count": 1996,
+  "tetrahedron_count": 1996,
+  "simulation_particle_count": 1001,
+  "diameter_m": 0.067,
+  "mass_kg": 0.0577,
+  "up_axis": "Z",
+  "model": "homogeneous isotropic hyperelastic effective rubber proxy",
+  "calibration_status": "initial engineering estimate; grasp and deformation trials required",
+  "trial_materials": [
+    {"k_mu_pa": 1000000, "k_lambda_pa": 10000000, "k_damp": 120},
+    {"k_mu_pa": 5000000, "k_lambda_pa": 50000000, "k_damp": 240},
+    {"k_mu_pa": 20000000, "k_lambda_pa": 200000000, "k_damp": 480}
+  ],
+  "limitations": [
+    "The real tennis ball is a thin pressurized rubber shell with a felt cover; this volume mesh homogenizes those layers and does not model internal air pressure or felt pile.",
+    "The material values are effective starting points, not experimentally calibrated manufacturer data."
+  ]
+}

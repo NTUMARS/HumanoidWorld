@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "a12_scan_081",
+  "scene_id": "task_scan_081",
+  "robot_asset": "robot:g1",
+  "hand": "inspire",
+  "controller": "sonic",
+  "control_clock": "simulation",
+  "policy_asset": "model:sonic:v1.1",
+  "planner_asset": "model:planner:v2",
+  "robot_spawn_translation_m": [
+    0.0,
+    0.0,
+    8.0
+  ],
+  "third_camera_offset_m": [
+    -0.9,
+    -0.5,
+    0.6
+  ],
+  "physics": {
+    "dt_s": 0.005,
+    "num_substeps": 2,
+    "cuda_graph": true,
+    "use_mujoco_contacts": false,
+    "nconmax": 4096,
+    "njmax": 4096,
+    "enable_multiccd": true,
+    "contact_overrides": [
+      {
+        "body": "ankle_roll_link$",
+        "solref": [
+          0.005,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "solmix": 1000.0,
+        "gap": 0.01,
+        "reason": "Preserve the registered sole-outline profile for walking on a rigid floor, including its 2.5 ms contact substep."
+      }
+    ],
+    "collision_decimation": 1
+  },
+  "cameras": {
+    "renderer": "newton_warp",
+    "fps": 30,
+    "samples_per_pixel": 1,
+    "left_view": "chest",
+    "enable_head_camera": true,
+    "head_profile": "d455_nominal_rgb",
+    "width": 640,
+    "height": 400
+  },
+  "objective": {
+    "kind": "manual_collection",
+    "success_evaluator": null,
+    "notes": "A12 is evaluated by its TaskEnv."
+  },
+  "robot_mjcf_field": "inspire_controller_mjcf_sole_outline",
+  "notes": "The import pose is above the scan collision tiles during MuJoCo model construction. SONIC then seeds the scene-authored robot pose before the first simulated period. This avoids evaluating convex proxies for the scan at import. The live Newton solver still uses the scene triangles."
+}

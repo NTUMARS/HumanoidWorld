@@ -1,0 +1,127 @@
+{
+  "id": "object:project:wire_basket_wood_handle_001",
+  "type": "object",
+  "source": "Supplied basket STL and SolidWorks 2026 STEP AP203, with a reference photograph, received 2026-11-04.",
+  "license": "CC-BY-4.0",
+  "status": "prepared_local_cpu_import_and_contacts_checked_robot_unvalidated",
+  "files": {
+    "source_stl": "assets/bundles/user/wire_basket_wood_handle_001/source/basket.stl",
+    "source_step": "assets/bundles/user/wire_basket_wood_handle_001/source/basket.step",
+    "reference_photo": "assets/bundles/user/wire_basket_wood_handle_001/source/reference.jpg",
+    "visual_usd": "assets/bundles/user/wire_basket_wood_handle_001/basket_visual.usdc",
+    "visual_glb": "assets/bundles/user/wire_basket_wood_handle_001/basket.glb",
+    "newton_usd": "assets/bundles/user/wire_basket_wood_handle_001/basket_newton.usdc",
+    "build_report": "assets/bundles/user/wire_basket_wood_handle_001/build_report.json",
+    "build_script": "infra/assets/prepare_wire_basket.py"
+  },
+  "source_sha256": {
+    "source_stl": "36b0cb9d39e30bc69d541622881cf40977825800c87f3459f0f49f9cea0f5dd0",
+    "source_step": "ff0b2d6fd6add03f621cf7c48f49f10dc12bc032e916028cabe7450ce5460ef9",
+    "reference_photo": "d272317251da0c12602270c5501c072ea4010469a0b9d26185873719cbe7346a"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "CAD basket bottom plane at z=0; basket wire grid centered at x=y=0",
+    "axes": "Handle arch lies in XZ; handle band width is along Y",
+    "source_evidence": "STL spans 0.278 x 0.255 x 0.311; corresponding STEP LENGTH_UNIT is SI_UNIT(.MILLI.,.METRE.) and spans millimetres."
+  },
+  "dimensions_m": [
+    0.278,
+    0.255,
+    0.311
+  ],
+  "basket_body_dimensions_m": [
+    0.255,
+    0.255,
+    0.185
+  ],
+  "materials": {
+    "wire": {
+      "description": "White coated metal, appearance approximated from the supplied photo",
+      "diffuse_color_linear": [
+        0.82,
+        0.85,
+        0.81
+      ],
+      "roughness": 0.38,
+      "estimated_density_kg_m3": 7850.0
+    },
+    "handle": {
+      "description": "Pale unfinished wood, uniform approximate colour; source CAD has no grain texture",
+      "diffuse_color_linear": [
+        0.7,
+        0.54,
+        0.32
+      ],
+      "roughness": 0.62,
+      "estimated_density_kg_m3": 650.0
+    }
+  },
+  "physics": {
+    "body_type": "single_free_rigid_body",
+    "handle": "Fixed in source upright pose; no hinge or flexible wood model",
+    "estimated_friction": 0.6,
+    "parameter_status": "Mass/inertia derived from source closed-solid volumes and assumed steel/wood densities; friction is an unmeasured engineering assumption.",
+    "collision": "Local convex hulls of clipped source wire/handle surfaces. Basket cavity, bottom grating and handle opening remain open. Local hulls round off tiny source recesses and bolt holes."
+  },
+  "build": {
+    "stl_scale_to_m": 1.0,
+    "translation_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collision": {
+      "side_wire_bands_z_m": [
+        [
+          0.0023,
+          0.159
+        ],
+        [
+          0.1627,
+          0.1813
+        ]
+      ],
+      "side_wire_count": 40,
+      "floor_z_m": [
+        0.0,
+        0.0023
+      ],
+      "floor_wire_centers_m": [
+        -0.09,
+        -0.07,
+        -0.05,
+        -0.03,
+        -0.01,
+        0.01,
+        0.03,
+        0.05,
+        0.07,
+        0.09
+      ],
+      "floor_wire_radius_m": 0.00115,
+      "rim_bands_z_m": [
+        [
+          0.159,
+          0.1627
+        ],
+        [
+          0.1813,
+          0.185
+        ]
+      ],
+      "rim_sectors": 32,
+      "handle_shoulder_z_m": 0.261,
+      "handle_top_half_straight_m": 0.0875,
+      "handle_corner_sectors": 8
+    }
+  },
+  "limitations": [
+    "Handle is fixed upright; source pin/bolt holes are not articulated.",
+    "Appearance is a photo-guided material approximation, without a measured wood-grain texture.",
+    "Wire and handle colliders are local convex approximations, not exact CAD contact surfaces.",
+    "Used by example_transfer_basket. Binary payloads are installed separately."
+  ]
+}

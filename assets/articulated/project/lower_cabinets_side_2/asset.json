@@ -1,0 +1,52 @@
+{
+  "id": "articulated:project:eai_lower_cabinets_side_2",
+  "type": "articulated",
+  "source": "User-provided EAI scan scan; lidar-placed fronts with albedo textures from straight-on scan photos (scene lighting divided out), laminate carcass, drawer boxes and shelf; the scanned counter stays in the room layer",
+  "status": "integrated_fixture_validated_robot_opening_not_validated",
+  "files": {
+    "newton_usd": "assets/articulated/project/lower_cabinets_side_2/lower_cabinets_side_2.usda",
+    "left_door_front_texture": "assets/articulated/project/lower_cabinets_side_2/lower_cabinets_side_2_left_door_front.png",
+    "right_door_front_texture": "assets/articulated/project/lower_cabinets_side_2/lower_cabinets_side_2_right_door_front.png"
+  },
+  "body_names": [
+    "cabinet",
+    "left_door",
+    "right_door"
+  ],
+  "joint_names": [
+    "left_door_hinge",
+    "right_door_hinge"
+  ],
+  "source_asset": "scene:project:eai_room_fridge_001",
+  "authoring_config": "configs/scenes/eai_room_fridge_001.json",
+  "validation_document": "debug/reports/eai_side_cabinets_2026-10-17.md",
+  "geometry": {
+    "outer_width_m": 0.9900000000000002,
+    "outer_depth_m": 0.61,
+    "outer_height_m": 0.7849999999999999,
+    "front_face_x_local_m": {
+      "left_door": 0.0073,
+      "right_door": 0.0065
+    }
+  },
+  "placement": {
+    "scene": "eai_room_fridge_001",
+    "position_m": [
+      -5.995,
+      -5.1191,
+      0.035
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      90.14
+    ]
+  },
+  "evidence": {
+    "build_report": "debug/outputs/eai_side_cabinets_register_20261018_184630/build_report.json"
+  },
+  "limitations": [
+    "Front textures are straight-on photos of the closed scan; insides, drawer travel and shelf height are photo estimates",
+    "No handle or robot/PICO opening validation"
+  ]
+}

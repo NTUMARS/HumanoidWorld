@@ -1,0 +1,14 @@
+<mujoco model="wood_cube_001">
+  <compiler angle="radian" autolimits="true" />
+  <asset>
+    <mesh name="visual_mesh" file="../wood_cube_001.obj" />
+  </asset>
+  <worldbody>
+    <body name="wood_cube_001" pos="0 0 0">
+      <freejoint />
+      <inertial pos="0 0 0.025" mass="0.075" diaginertia="3.125e-05 3.125e-05 3.125e-05" />
+      <geom name="visual" type="mesh" mesh="visual_mesh" contype="0" conaffinity="0" density="0" rgba="0.88 0.37 0.22 1" />
+      <geom name="collision" type="box" size="0.025 0.025 0.025" pos="0 0 0.025" density="0" friction="0.8 0.04 0.01" />
+    </body>
+  </worldbody>
+</mujoco>

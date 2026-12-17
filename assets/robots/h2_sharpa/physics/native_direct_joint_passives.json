@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "native_direct_joint_subset",
+  "source_example": "configs/examples/trace_h2_sonic.json",
+  "source_mjcf": "upstream/SONIC_unitree_h2/assets/robots/h2/H2_loop.xml",
+  "source_mjcf_sha256": "399284179c4b7067b82cc5dc910b832936f35c0d7981dc8954897251f731e458",
+  "source_sim_config": "upstream/SONIC_unitree_h2/config/sim/h2.yaml",
+  "source_sim_config_sha256": "4b02147ccd75771f7cdd99d68e53b90ad032204214f76fe9115eca5b168cd66e",
+  "selection": "Native body logical joints excluding every output coordinate in MUJOCO_CLOSED_LOOP_TRANSMISSIONS",
+  "fields": ["armature", "damping", "frictionloss"],
+  "closed_loop_outputs": "Preserve the combined URDF values. Motor-side and auxiliary passive contributions require a pose-dependent closed-chain projection, which this profile does not implement.",
+  "scope": "Exact native passive-field mapping for the 23 direct scalar body/head joints only; not complete plant equivalence or hardware calibration."
+}

@@ -1,0 +1,76 @@
+# b1, rice ball into the microwave. The G1 picks the scanned 296 g rice roll up from the desk with the left hand,
+# puts it into the pre-opened microwave, lets go, withdraws and closes the door.
+#
+# This configuration is the one the simulated expert dataset v2 was recorded with (200 episodes,
+# hf://datasets/humanoid-benchmark/b1-riceball-microwave-expert-v2-30hz and -50hz): the layout, the randomization and
+# the physics below equal every v2 episode's recorded task_config (meta/sim_episodes.jsonl), and
+# env/seed.resolve_episode(b1, seed, [L1, L3]) reproduces each episode's recorded robot start and rice pose. The
+# scripted expert is not part of this task (play_expert raises). The task serves the closed-loop evaluation
+# (evaluation/runners/b1_policy_eval.py) and the dataset replay check.
+# Field reference: configs/tasks/_template.yaml. Check without a GPU: bash scripts/hb.sh check b1
+schema_version: 2
+id: b1
+instruction: Pick up the rice ball with the left hand, put it into the microwave, and close the microwave door.
+scene: eai_room_fridge_001
+# eai_fridge_pico_collection plus the rice ball's contact override (condim 6) the v2 dataset was recorded with.
+physics_profile: eai_fridge_pico_collection_b1
+
+layout:
+  keep_articulated: true  # the eai pedal bin stays where the scene has it (the v2 layout kept it)
+  robot_start: {position_xy_m: [-2.594, -4.601], yaw_deg: -90.0}
+  add_instances:
+    # The scanned large rice roll (296 g), lying on the desk's right end; collides as its authored
+    # 50-plane support envelope.
+    - name: rice_ball
+      asset_id: object:project:rice_roll_scan_big_1101_002
+      loader: rigid_usd
+      position_m: [-2.3535499972123053, -5.095008437782526, 0.7790322535783052]
+      rotation_deg: [-90.0, 0.0, -90.0]
+      collision_approximation: authored
+  add_fixed_objects:
+    # The 75 cm desk between the bed and the drawer cabinet.
+    - name: b3_desk
+      asset_id: object:project:eai_b3_desk_75cm_001
+      loader: rigid_usd
+      position_m: [-1.9, -5.275, 0.0]
+      rotation_deg: [0.0, 0.0, 180.0]
+    # The IKEA TILLREDA microwave on the desk's left end, door open at its stop (-105 deg) at the start. The adapter
+    # adds the visible roof's collision (v771) over the registered asset; the door's cam latch is the asset's own.
+    - name: microwave
+      asset_id: articulated:project:eai_ikea_tillreda_microwave_001
+      loader: articulated_usd
+      position_m: [-1.6, -5.104, 0.75]
+      rotation_deg: [0.0, 0.0, 180.0]
+      initial_joint_deg: {door_hinge: -105.0}
+      adapter_usd: assets/articulated/project/eai_ikea_tillreda_microwave_001/b1_roof_collision_v771.usda
+
+# The v2 dataset's randomization (rice yaw +-20 deg).
+randomization:
+  L1:
+    objects:
+      rice_ball: {xy_m: [0.05, 0.05], yaw_deg: 20.0}
+  L3:
+    robot: {xy_m: [0.15, 0.15], yaw_deg: 20.0}
+
+success:
+  closed_deg: 2.0  # the door (expert.door_joint) within this of closed (0 deg)
+  # The cooking cavity in the microwave's own frame (the fixed object's layout pose above), metres: the rice ball's
+  # centre must lie inside, touched by neither hand.
+  cavity_x_m: [-0.215, 0.0914]
+  cavity_y_m: [-0.139, 0.1689]
+  cavity_z_m: [0.04, 0.245]
+  final_hold_s: 2.0  # the v2 recordings end 2 s after the door closed
+
+expert:
+  hand: left
+  object: rice_ball
+  door_joint: microwave/physics/door_hinge
+
+episode:
+  # The evaluation budget is 60 policy seconds, judged at every frame and ended at the first success
+  # (evaluation/runners/b1_policy_eval.py); the limit adds the start alignment before the first action. Every v2 episode
+  # closed the door by 34 s (record end = door closed + 2 s).
+  max_duration_s: 70.0
+
+qa:
+  movable_objects: [rice_ball]

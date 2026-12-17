@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "name": "a2_distractor_13",
+ "category": "A2",
+ "note": "Registered objects added to the render stage only (no collision), off the working path.",
+ "display": {
+  "overlay_layers": [
+   "assets/bundles/user/eai_room_fridge_001/a29_black_marble_look_v1.usdc",
+   "assets/bundles/user/eai_room_fridge_001/a29_marble_countertops_overlay_v1.usdc"
+  ],
+  "distractors": [
+   {
+    "name": "fridge_silver_0",
+    "asset_id": "object:project:modern_refrigerator_silver_001",
+    "position_xy_m": [
+     -6.501,
+     -4.989
+    ],
+    "yaw_deg": -106.1
+   },
+   {
+    "name": "tote_half_1",
+    "asset_id": "object:project:plastic_tote_blue_lid_half_001",
+    "position_xy_m": [
+     -6.71,
+     -3.426
+    ],
+    "yaw_deg": -27.6
+   },
+   {
+    "name": "tote_2",
+    "asset_id": "object:project:plastic_tote_blue_lid_001",
+    "position_xy_m": [
+     -6.418,
+     -3.997
+    ],
+    "yaw_deg": 143.4
+   }
+  ]
+ },
+ "image": {
+  "midtone_lift": {
+   "gain": 0.68,
+   "toe": 0.12
+  }
+ }
+}

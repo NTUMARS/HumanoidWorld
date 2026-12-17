@@ -1,0 +1,637 @@
+#usda 1.0
+(
+    defaultPrim = "washer"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """Washer number 3 of Sharpa-90 scene 075 (the public laundry room) as a Newton articulation; built by
+evaluation/runners/task_data/a4/tools/scene/build_washer.py. Frame origin at the cabinet's base in the middle of the front panel; +x the
+door's hinge side (the left of a person facing it), +y out of the panel, +z up. The door opens by negative angles.
+Units: SI, USD angular drive values per degree."""
+)
+
+def Xform "washer" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def Scope "physics_materials"
+    {
+        def Material "painted_steel" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.4
+            float physics:restitution = 0
+            float physics:staticFriction = 0.5
+        }
+        def Material "door_ring" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.5
+            float physics:restitution = 0
+            float physics:staticFriction = 0.6
+        }
+    }
+
+    def Xform "cabinet" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0, -0.280, 0.420)
+        float3 physics:diagonalInertia = (5.096, 5.268, 3.308)
+        float physics:mass = 60.0
+
+        def Xform "collision"
+        {
+            def Cube "side_left" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0200, 0.5600, 0.8400)
+                double3 xformOp:translate = (0.2850, -0.2800, 0.4200)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "side_right" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0200, 0.5600, 0.8400)
+                double3 xformOp:translate = (-0.2850, -0.2800, 0.4200)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "top" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.5900, 0.5600, 0.0200)
+                double3 xformOp:translate = (0.0000, -0.2800, 0.8300)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "bottom" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.5900, 0.5600, 0.0200)
+                double3 xformOp:translate = (0.0000, -0.2800, 0.0100)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "back" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.5900, 0.0200, 0.8400)
+                double3 xformOp:translate = (0.0000, -0.5500, 0.4200)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "front_above" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.5900, 0.0400, 0.2450)
+                double3 xformOp:translate = (0.0000, -0.0200, 0.7175)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "front_below" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.5900, 0.0400, 0.2850)
+                double3 xformOp:translate = (0.0000, -0.0200, 0.1425)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "front_left" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.1400, 0.0400, 0.3100)
+                double3 xformOp:translate = (0.2250, -0.0200, 0.4400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "front_right" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.1400, 0.0400, 0.3100)
+                double3 xformOp:translate = (-0.2250, -0.0200, 0.4400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "drum_floor" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.4700, 0.3600, 0.0200)
+                double3 xformOp:translate = (0.0000, -0.2200, 0.1950)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "drum_ceiling" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.4700, 0.3600, 0.0200)
+                double3 xformOp:translate = (0.0000, -0.2200, 0.6850)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "drum_left" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0200, 0.3600, 0.5100)
+                double3 xformOp:translate = (0.2450, -0.2200, 0.4400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "drum_right" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.0200, 0.3600, 0.5100)
+                double3 xformOp:translate = (-0.2450, -0.2200, 0.4400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "drum_back" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/painted_steel>
+                uniform token purpose = "guide"
+                double size = 1
+                float3 xformOp:scale = (0.5100, 0.0200, 0.5100)
+                double3 xformOp:translate = (0.0000, -0.4100, 0.4400)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "visual" (
+            prepend references = @./washer_visual.usdc@</washer_visual/Cabinet>
+        )
+        {
+        }
+    }
+
+    # The door: its frame on the hinge axis at the height of the door's centre. A 2.5 kg disc (glass bowl and
+    # ring: an estimate). Colliders: the hub against the panel and the ring's flange before it; at the handle (3
+    # o'clock, 30 deg to either side) the flange's rim stands 3.5 cm clear of the panel, the groove the
+    # fingers take; round the rest of the rim the space under the flange is filled.
+    def Xform "door" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.2550, 0.008, 0)
+        float3 physics:diagonalInertia = (0.03452, 0.06903, 0.03452)
+        float physics:mass = 2.5
+        double3 xformOp:translate = (0.2550, 0.0300, 0.4400)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Xform "collision"
+        {
+            def Cylinder "hub" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Y"
+                double height = 0.0330
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double radius = 0.2000
+                double3 xformOp:translate = (-0.2550, -0.0115, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cylinder "flange" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Y"
+                double height = 0.0100
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double radius = 0.2350
+                double3 xformOp:translate = (-0.2550, 0.0100, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+            def Cube "fill_00" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.30070580, 0, 0.95371695, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.4332, -0.0115, -0.1248)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_01" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.38268343, 0, 0.92387953, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.4088, -0.0115, -0.1538)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_02" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.46174861, 0, 0.88701083, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.3798, -0.0115, -0.1782)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_03" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.53729961, 0, 0.84339145, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.3469, -0.0115, -0.1971)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_04" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.60876143, 0, 0.79335334, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.3113, -0.0115, -0.2101)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_05" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.67559021, 0, 0.73727734, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.2740, -0.0115, -0.2167)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_06" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.73727734, 0, 0.67559021, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.2360, -0.0115, -0.2167)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_07" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.79335334, 0, 0.60876143, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1987, -0.0115, -0.2101)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_08" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.84339145, 0, 0.53729961, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1631, -0.0115, -0.1971)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_09" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.88701083, 0, 0.46174861, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1302, -0.0115, -0.1782)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_10" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.92387953, 0, 0.38268343, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1012, -0.0115, -0.1538)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_11" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.95371695, 0, 0.30070580, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0768, -0.0115, -0.1248)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_12" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.97629601, 0, 0.21643961, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0579, -0.0115, -0.0919)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_13" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.99144486, 0, 0.13052619, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0449, -0.0115, -0.0563)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_14" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.99904822, 0, 0.04361939, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0383, -0.0115, -0.0190)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_15" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.99904822, 0, -0.04361939, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0383, -0.0115, 0.0190)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_16" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.99144486, 0, -0.13052619, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0449, -0.0115, 0.0563)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_17" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.97629601, 0, -0.21643961, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0579, -0.0115, 0.0919)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_18" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.95371695, 0, -0.30070580, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.0768, -0.0115, 0.1248)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_19" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.92387953, 0, -0.38268343, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1012, -0.0115, 0.1538)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_20" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.88701083, 0, -0.46174861, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1302, -0.0115, 0.1782)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_21" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.84339145, 0, -0.53729961, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1631, -0.0115, 0.1971)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_22" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.79335334, 0, -0.60876143, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.1987, -0.0115, 0.2101)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_23" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.73727734, 0, -0.67559021, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.2360, -0.0115, 0.2167)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_24" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.67559021, 0, -0.73727734, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.2740, -0.0115, 0.2167)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_25" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.60876143, 0, -0.79335334, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.3113, -0.0115, 0.2101)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_26" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.53729961, 0, -0.84339145, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.3469, -0.0115, 0.1971)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_27" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.46174861, 0, -0.88701083, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.3798, -0.0115, 0.1782)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_28" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.38268343, 0, -0.92387953, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.4088, -0.0115, 0.1538)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+            def Cube "fill_29" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </washer/physics_materials/door_ring>
+                uniform token purpose = "guide"
+                double size = 1
+                quatd xformOp:orient = (0.30070580, 0, -0.95371695, 0)
+                float3 xformOp:scale = (0.0350, 0.0330, 0.0411)
+                double3 xformOp:translate = (-0.4332, -0.0115, 0.1248)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "visual" (
+            prepend references = @./washer_visual.usdc@</washer_visual/Door>
+        )
+        {
+        }
+    }
+
+    # Hinge: closed at 0, opens to -125 deg. Passive damping 0.6 N m s/rad (an estimate: a
+    # washer door stays about where it is left); the pull that holds it shut near 0 is the asset's joint behaviour.
+    def PhysicsRevoluteJoint "hinge" (
+        prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+    )
+    {
+        float drive:angular:physics:damping = 0.0104720
+        float drive:angular:physics:stiffness = 0
+        float drive:angular:physics:targetPosition = 0
+        custom float newton:limitDamping = 0.349066
+        custom float newton:limitStiffness = 34.906585
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </washer/cabinet>
+        rel physics:body1 = </washer/door>
+        point3f physics:localPos0 = (0.2550, 0.0300, 0.4400)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -125.0
+        float physics:upperLimit = 0
+    }
+}

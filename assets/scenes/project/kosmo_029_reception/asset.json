@@ -1,0 +1,71 @@
+{
+  "id": "scene:project:kosmo_029_reception",
+  "type": "scene",
+  "source": "HF humanoid-benchmark/kosmo_assets@621c7f35 capture KS-IN-CE-M-R1-F1_01_202610241520",
+  "status": "built_not_robot_validated",
+  "files": {
+    "visual_usd": "assets/bundles/user/kosmo_029_reception/background.usda",
+    "collision_usd": "assets/scenes/project/kosmo_029_reception/collision.usda",
+    "collision_halfspace_usd": "assets/scenes/project/kosmo_029_reception/collision_halfspace.usda",
+    "source_collision_mesh_ply": "assets/bundles/user/kosmo_029_reception/derived/collision_mesh_source.ply",
+    "source_scene_usd": "assets/bundles/user/kosmo_029_reception/029/scene.usd",
+    "preview_image": "assets/bundles/user/kosmo_029_reception/029/cover_image.png"
+  },
+  "source_splats": 7545646,
+  "source_collision_triangles": 9980363,
+  "source_validation": {
+    "passed": true,
+    "gaussian_points": 7545646,
+    "collision_faces": 9980363,
+    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling",
+    "ordered_triangle_sha256": [
+      "ffc5aa14caf4f2be2714f07f7bbf67adb8079a3844f88e861e1bad1ad998fdab"
+    ]
+  },
+  "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
+  "floor_fit": {
+    "plane_zup_source": [
+      0.004429228612986699,
+      -0.00028529589716497217,
+      -1.2251645224685115
+    ],
+    "tilt_deg": 0.25430033938915464,
+    "floor_area_m2": 76.8093361042105,
+    "floor_triangles": 401025,
+    "floor_residual_mm_p5_p50_p95": [
+      -18.7,
+      0.0,
+      17.6
+    ],
+    "floor_bounds_xy_m": [
+      -10.51,
+      -3.08,
+      7.04,
+      12.23
+    ]
+  },
+  "collision_floor": {
+    "bounds_xy_m": [
+      -7.36,
+      -3.18,
+      2.34,
+      3.87
+    ],
+    "top_z_m": 0.0,
+    "thickness_m": 0.1,
+    "friction": 0.7,
+    "restitution": 0.0,
+    "contact_gap": 0.0,
+    "contact_margin": 0.0,
+    "height_source": "source collision mesh: upward triangles within 25 mm of the fitted floor plane, levelled; median at z = 0"
+  },
+  "limitations": [
+    "Walls and equipment collide as 2.5D floor-standing boxes from the source collision triangles (gs_scan_collision.py, 5 cm cells): overhangs (pipes, platforms) are solid down to the floor and nothing above 2.2 m collides.",
+    "Splat colour is SH degree 0 (view-independent); the scan has no metric survey beyond the source.",
+    "No robot has walked or manipulated in this scene; static H2 display only.",
+    "Payloads are git-ignored and not in the pinned HF asset delivery; reinstall by unzipping the task-scenes <id>_usd.zip into the bundle and re-running this script and gs_scan_collision.py."
+  ],
+  "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_scene_build.py --id kosmo_029_reception --unzipped assets/bundles/user/kosmo_029_reception/029 --spawn -3.41 0.47 --spawn-yaw 0.0 --source ... --license ...; then evaluation/runners/gs_scan_collision.py kosmo_029_reception assets/bundles/user/kosmo_029_reception/derived/collision_mesh_source.ply --spawn -3.41 0.47 --halfspace",
+  "built_at": "2026-12-10T06:30:16+00:00",
+  "validation_document": "assets/GAUSSIAN_SCENES.md"
+}

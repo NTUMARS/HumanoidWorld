@@ -1,0 +1,18 @@
+{
+  "method": "Display-only zero-opacity mask on low dark neutral/blue splats; conservative heuristic reviewed from front and back.",
+  "rule": {
+    "local_z_below_m": 0.055,
+    "mean_rgb_below": 0.36,
+    "red_minus_blue_below": 0.08
+  },
+  "total_point_records": 40200,
+  "display_masked_points": 242,
+  "remaining_nonzero_opacity_points": 39958,
+  "deleted_point_records": 0,
+  "modified_source_float32_values": 0,
+  "raw_record_sha256": "ded63554b9bf749e465145c55be0ca6740c183e28b9481646c4d9ce9687935a9",
+  "physics_changed": false,
+  "default_variant": "cleanBottom",
+  "restore_variant": "original",
+  "note": "The scan contains baked illumination. This removes a visible bottom remnant; it is not intrinsic albedo recovery or a new physically simulated shadow."
+}

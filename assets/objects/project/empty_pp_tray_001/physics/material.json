@@ -1,0 +1,205 @@
+{
+  "representation": "single_rigid_body_compound_box_collision",
+  "material": "polypropylene",
+  "mass_kg": 0.3,
+  "dimensions_m": [
+    0.37,
+    0.29,
+    0.022
+  ],
+  "material_volume_m3": 0.00033438607527955174,
+  "implied_density_kg_m3": 897.1665454346313,
+  "center_of_mass_m": [
+    -8.443662479527277e-18,
+    -3.3774649918109105e-18,
+    0.009320388397856068
+  ],
+  "diagonal_inertia_kg_m2": [
+    0.002254460150523918,
+    0.003638538943785136,
+    0.005878032078164357
+  ],
+  "surface_vertex_count": 1072,
+  "surface_triangle_count": 2134,
+  "web_thickness_m": 0.0026,
+  "perimeter_wall_thickness_m": 0.002,
+  "grip_lip_thickness_m": 0.003,
+  "underside_rib_depth_m": 0.006,
+  "collision_boxes_m": [
+    {
+      "name": "collision_00",
+      "origin_m": [
+        -0.1725,
+        -0.1325,
+        0.006
+      ],
+      "size_m": [
+        0.345,
+        0.265,
+        0.0026
+      ]
+    },
+    {
+      "name": "collision_01",
+      "origin_m": [
+        -0.1745,
+        -0.1345,
+        0.006
+      ],
+      "size_m": [
+        0.002,
+        0.269,
+        0.015
+      ]
+    },
+    {
+      "name": "collision_02",
+      "origin_m": [
+        0.1725,
+        -0.1345,
+        0.006
+      ],
+      "size_m": [
+        0.002,
+        0.269,
+        0.015
+      ]
+    },
+    {
+      "name": "collision_03",
+      "origin_m": [
+        -0.1745,
+        -0.1345,
+        0.006
+      ],
+      "size_m": [
+        0.349,
+        0.002,
+        0.015
+      ]
+    },
+    {
+      "name": "collision_04",
+      "origin_m": [
+        -0.1745,
+        0.1325,
+        0.006
+      ],
+      "size_m": [
+        0.349,
+        0.002,
+        0.015
+      ]
+    },
+    {
+      "name": "collision_05",
+      "origin_m": [
+        -0.185,
+        -0.145,
+        0.019
+      ],
+      "size_m": [
+        0.0105,
+        0.29,
+        0.003
+      ]
+    },
+    {
+      "name": "collision_06",
+      "origin_m": [
+        0.1745,
+        -0.145,
+        0.019
+      ],
+      "size_m": [
+        0.0105,
+        0.29,
+        0.003
+      ]
+    },
+    {
+      "name": "collision_07",
+      "origin_m": [
+        -0.1745,
+        -0.145,
+        0.019
+      ],
+      "size_m": [
+        0.349,
+        0.0105,
+        0.003
+      ]
+    },
+    {
+      "name": "collision_08",
+      "origin_m": [
+        -0.1745,
+        0.1345,
+        0.019
+      ],
+      "size_m": [
+        0.349,
+        0.0105,
+        0.003
+      ]
+    },
+    {
+      "name": "collision_09",
+      "origin_m": [
+        -0.16,
+        -0.07,
+        0.0
+      ],
+      "size_m": [
+        0.32,
+        0.003,
+        0.006
+      ]
+    },
+    {
+      "name": "collision_10",
+      "origin_m": [
+        -0.16,
+        0.067,
+        0.0
+      ],
+      "size_m": [
+        0.32,
+        0.003,
+        0.006
+      ]
+    },
+    {
+      "name": "collision_11",
+      "origin_m": [
+        -0.105,
+        -0.115,
+        0.0
+      ],
+      "size_m": [
+        0.003,
+        0.23,
+        0.006
+      ]
+    },
+    {
+      "name": "collision_12",
+      "origin_m": [
+        0.102,
+        -0.115,
+        0.0
+      ],
+      "size_m": [
+        0.003,
+        0.23,
+        0.006
+      ]
+    }
+  ],
+  "contact_friction_coefficient": 0.8,
+  "contact_margin_m": 0.0002,
+  "solver": "Newton 1.5.1 SolverVBD CUDA hard rigid contacts",
+  "validation": "Isolated two-hand four-box rim pinch, 80 mm lift and 8 mm lateral shake passed; G1 grasp and measured PP friction unverified",
+  "geometry_basis": "IKEA outer dimensions, mass and PP; wall, lip and ribs are project engineering hypotheses",
+  "geometry_reference": "https://eprints.usm.my/58201/1/Optimization%20Of%20Injection%20Molding%20Parameters%20Fo%20Production%20Of%20Polypropylene%20Plastic%20Tray%20Using%20Taguchi%20Method.pdf"
+}

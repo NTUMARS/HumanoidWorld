@@ -1,0 +1,23 @@
+schema_version: 1
+name: eai_door_pull_100
+episode_num: 100
+seed_start: 10000
+randomization:
+  levels: [L3]
+arm_control: reference_pd
+physics:
+  cuda_graph: true
+render: false
+qa:
+  prop_tolerance_m: 0.0
+  min_pelvis_z_m: 0.6
+render_views:
+  views: [ego_view, chest]
+  size: [640, 480]
+  source_size: [640, 400]
+  preprocessing: letterbox_preserve_native_fov
+  fps: 30
+export:
+  format: lerobot_v21_with_hybrid_action_sidecar
+  schema: lerobot_g1_inspire_v21.json
+  legacy_sonic_only_qualified: false

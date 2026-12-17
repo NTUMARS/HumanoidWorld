@@ -1,0 +1,103 @@
+{
+  "id": "object:project:workshop_claw_hammer_001",
+  "type": "object",
+  "source": "Project-authored claw hammer for the hammer-and-nail task (A15 prototype): ash handle with a black rubber grip sleeve, forged-steel head with a round striking face and a claw",
+  "status": "built_rigid_convex_proxy_robot_grasp_not_validated",
+  "files": {
+    "newton_usd": "assets/objects/project/workshop_claw_hammer_001/hammer.usda",
+    "builder": "assets/objects/project/workshop_claw_hammer_001/build_usd.py"
+  },
+  "units": "SI, metres, kilograms",
+  "geometry": {
+    "frame": "Pour-pitcher-equivalent: the grip section of the handle is the pitcher handle bar (ceramic_studio_pitcher_001 geometry.handle), so pour_water grasping.handle_fist.pitcher_in_palm is the hammer frame in the right palm frame. The butt ends just past the index finger (z 0.118, where the pitcher handle ends); the head is beyond the pinky (z -0.12, choked up), its axis along local +X, striking face at +X, claw at -X. With rotation_deg (0, 90, 0) the handle lies along world +X, the head at its -X end, the face down.",
+    "handle": {
+      "bar_axis_x_m": -0.084,
+      "radius_m": 0.013,
+      "z_m": [
+        -0.12,
+        0.118
+      ],
+      "grip_z_m": [
+        0.032,
+        0.108
+      ],
+      "sleeve_z_m": [
+        -0.02,
+        0.118
+      ]
+    },
+    "head": {
+      "centre_m": [
+        -0.084,
+        0.0,
+        -0.12
+      ],
+      "x_m": [
+        -0.156,
+        -0.024
+      ],
+      "half_width_y_m": 0.013,
+      "height_z_m": [
+        -0.135,
+        -0.105
+      ]
+    },
+    "face": {
+      "centre_m": [
+        -0.024,
+        0.0,
+        -0.12
+      ],
+      "normal_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "radius_m": 0.016
+    },
+    "resting_on_face": {
+      "rotation_deg": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "origin_below_table_m": 0.024,
+      "bar_axis_above_table_m": 0.06,
+      "handle_support": "object:project:workshop_hammer_rest_001 under local z -0.08..-0.04"
+    }
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 0.57,
+    "center_of_mass_m": [
+      -0.08874,
+      0.0,
+      -0.17995
+    ],
+    "diagonal_inertia_kg_m2": [
+      0.0037994,
+      0.0042148,
+      0.0004763
+    ],
+    "collision": "three convex hulls: handle cylinder, head block with claw, face cylinder",
+    "friction": "grip 1.0 / steel 0.5 / pine 0.8",
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.99,
+      0.999,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "condim": 4,
+    "priority": 1,
+    "note": "contact model of the pour-water pitcher and the glaze bottle"
+  },
+  "limitations": [
+    "Procedural geometry; the claw is a block, the handle a plain cylinder.",
+    "Mass 0.40 kg (head 0.30 kg, its centre 0.19 m from the grip centre): a short, choked-up hammer so that the overhand fist holds its moment; engineering choice, not a measured tool."
+  ]
+}

@@ -1,0 +1,1230 @@
+{
+  "schema_version": 1,
+  "scene_id": "eai_room_fridge_001",
+  "source_asset": "scene:project:eai_room_fridge_001",
+  "source_field": "visual_usd",
+  "source_file": "assets/bundles/user/eai_room_fridge_001/room_without_fridge_cabinets_glass_doors_lower_or_side_doors_sofa_north50.usdc",
+  "source_sha256": "dd53b12e4cf8f622523e9fe8d0e3f542e7055cbe537b5d5dfe50a8b09c37974a",
+  "method": "One native emitter per directly visible indoor circular downlight (27). XY at measured bright-core centre; Z follows each fixture, with 15 mm downward offset to keep the emitter below the opaque scanned aperture. Ceiling equipment and two exterior/reflection candidates excluded. This is scan alignment, not surveyed or photometric calibration.",
+  "excluded": [
+    {
+      "name": "downlight_11",
+      "scan_center_m": [
+        -3.27615000991835,
+        -3.979300670953398,
+        2.561097000723424
+      ],
+      "reason": "Bright edge of square ceiling-mounted equipment with a blue indicator, not a circular room downlight. Verified in original ceiling render."
+    },
+    {
+      "name": "downlight_00",
+      "scan_center_m": [
+        -6.511880683207009,
+        -0.41166535107997493,
+        2.618326882826514
+      ],
+      "reason": "Outside the indoor ceiling footprint, behind the glass partition. Not a directly visible indoor ceiling downlight; treated as an exterior/reflection candidate and omitted after dedicated underside-camera review."
+    },
+    {
+      "name": "downlight_04",
+      "scan_center_m": [
+        -5.9188128530504684,
+        -1.4677746015008528,
+        2.61838717839009
+      ],
+      "reason": "Outside the indoor ceiling footprint, behind the glass partition. Not a directly visible indoor ceiling downlight; treated as an exterior/reflection candidate and omitted after dedicated underside-camera review."
+    }
+  ],
+  "area_lights": [
+    {
+      "name": "downlight_01",
+      "position_m": [
+        -5.96823,
+        -5.152063,
+        2.628068
+      ],
+      "target_m": [
+        -5.96823,
+        -5.152063,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_02",
+      "position_m": [
+        -5.944804,
+        -3.957636,
+        2.615032
+      ],
+      "target_m": [
+        -5.944804,
+        -3.957636,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_03",
+      "position_m": [
+        -5.940242,
+        -2.765851,
+        2.616652
+      ],
+      "target_m": [
+        -5.940242,
+        -2.765851,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_05",
+      "position_m": [
+        -4.253887,
+        -3.972582,
+        2.615105
+      ],
+      "target_m": [
+        -4.253887,
+        -3.972582,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_06",
+      "position_m": [
+        -4.248081,
+        -5.175866,
+        2.625873
+      ],
+      "target_m": [
+        -4.248081,
+        -5.175866,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_07",
+      "position_m": [
+        -4.243795,
+        -2.792943,
+        2.608943
+      ],
+      "target_m": [
+        -4.243795,
+        -2.792943,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_08",
+      "position_m": [
+        -4.234858,
+        -1.599196,
+        2.607151
+      ],
+      "target_m": [
+        -4.234858,
+        -1.599196,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_09",
+      "position_m": [
+        -4.214762,
+        -0.413139,
+        2.599692
+      ],
+      "target_m": [
+        -4.214762,
+        -0.413139,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_10",
+      "position_m": [
+        -4.206059,
+        0.648837,
+        2.606708
+      ],
+      "target_m": [
+        -4.206059,
+        0.648837,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_12",
+      "position_m": [
+        -2.964258,
+        -5.186426,
+        2.618356
+      ],
+      "target_m": [
+        -2.964258,
+        -5.186426,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_13",
+      "position_m": [
+        -2.963781,
+        -3.994361,
+        2.607809
+      ],
+      "target_m": [
+        -2.963781,
+        -3.994361,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_14",
+      "position_m": [
+        -2.943714,
+        -2.809785,
+        2.604436
+      ],
+      "target_m": [
+        -2.943714,
+        -2.809785,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_15",
+      "position_m": [
+        -2.940313,
+        -1.616541,
+        2.603321
+      ],
+      "target_m": [
+        -2.940313,
+        -1.616541,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_16",
+      "position_m": [
+        -2.920448,
+        -0.420017,
+        2.60166
+      ],
+      "target_m": [
+        -2.920448,
+        -0.420017,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_17",
+      "position_m": [
+        -2.914583,
+        0.620938,
+        2.607201
+      ],
+      "target_m": [
+        -2.914583,
+        0.620938,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_18",
+      "position_m": [
+        -1.570687,
+        -5.206156,
+        2.624622
+      ],
+      "target_m": [
+        -1.570687,
+        -5.206156,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_19",
+      "position_m": [
+        -1.572552,
+        -4.001385,
+        2.612536
+      ],
+      "target_m": [
+        -1.572552,
+        -4.001385,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_20",
+      "position_m": [
+        -1.557207,
+        -2.81903,
+        2.609498
+      ],
+      "target_m": [
+        -1.557207,
+        -2.81903,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_21",
+      "position_m": [
+        -1.547361,
+        -1.626928,
+        2.611678
+      ],
+      "target_m": [
+        -1.547361,
+        -1.626928,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_22",
+      "position_m": [
+        -1.52888,
+        -0.440558,
+        2.604139
+      ],
+      "target_m": [
+        -1.52888,
+        -0.440558,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_23",
+      "position_m": [
+        -1.517493,
+        0.610408,
+        2.606478
+      ],
+      "target_m": [
+        -1.517493,
+        0.610408,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_24",
+      "position_m": [
+        -0.188045,
+        -5.211998,
+        2.619043
+      ],
+      "target_m": [
+        -0.188045,
+        -5.211998,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_25",
+      "position_m": [
+        -0.174279,
+        -4.02733,
+        2.612995
+      ],
+      "target_m": [
+        -0.174279,
+        -4.02733,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_26",
+      "position_m": [
+        -0.168667,
+        -2.833204,
+        2.610941
+      ],
+      "target_m": [
+        -0.168667,
+        -2.833204,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_27",
+      "position_m": [
+        -0.156641,
+        -1.635444,
+        2.605375
+      ],
+      "target_m": [
+        -0.156641,
+        -1.635444,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_28",
+      "position_m": [
+        -0.15024,
+        -0.449644,
+        2.600574
+      ],
+      "target_m": [
+        -0.15024,
+        -0.449644,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    },
+    {
+      "name": "downlight_29",
+      "position_m": [
+        -0.133031,
+        0.591088,
+        2.602801
+      ],
+      "target_m": [
+        -0.133031,
+        0.591088,
+        0.0
+      ],
+      "width_m": 0.12,
+      "height_m": 0.12,
+      "intensity": 400000,
+      "temperature_k": 6500
+    }
+  ],
+  "fixtures": [
+    {
+      "light_name": "downlight_01",
+      "scan_center_m": [
+        -5.968230291304138,
+        -5.15206260625795,
+        2.643068442184107
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -6.051653082638691,
+          -5.205571893237159,
+          2.6099106207022693
+        ],
+        [
+          -5.884990977340757,
+          -5.091512713119545,
+          2.7172862709728407
+        ]
+      ],
+      "bright_core_splats": 112,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_02",
+      "scan_center_m": [
+        -5.944804218966562,
+        -3.9576359471681783,
+        2.630032493483773
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -6.011872603315959,
+          -4.071829358903263,
+          2.5931696037032435
+        ],
+        [
+          -5.88601204661467,
+          -3.8785879383999533,
+          2.7184892849866085
+        ]
+      ],
+      "bright_core_splats": 164,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_03",
+      "scan_center_m": [
+        -5.940242104958496,
+        -2.7658513399649642,
+        2.6316524307412674
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -5.998806046591873,
+          -2.830172003861856,
+          2.5991281455802406
+        ],
+        [
+          -5.877169340698021,
+          -2.679303456009602,
+          2.7230077070551815
+        ]
+      ],
+      "bright_core_splats": 141,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_05",
+      "scan_center_m": [
+        -4.2538868872201965,
+        -3.9725818660730248,
+        2.630105026140878
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -4.307530910502663,
+          -4.0485843325012345,
+          2.597575809874324
+        ],
+        [
+          -4.196988302834203,
+          -3.8823547934270595,
+          2.8023134523848903
+        ]
+      ],
+      "bright_core_splats": 165,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_06",
+      "scan_center_m": [
+        -4.248081233684993,
+        -5.175866307577815,
+        2.640872915896144
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -4.307211516922791,
+          -5.28906193169638,
+          2.6095285092248126
+        ],
+        [
+          -4.191361999331263,
+          -5.102295888882116,
+          2.740730904480832
+        ]
+      ],
+      "bright_core_splats": 105,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_07",
+      "scan_center_m": [
+        -4.243795032242001,
+        -2.7929434138778766,
+        2.6239433956745524
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -4.292324933167552,
+          -2.855726796651412,
+          2.59674907795808
+        ],
+        [
+          -4.184559502367876,
+          -2.6863556797289694,
+          2.7933335536072117
+        ]
+      ],
+      "bright_core_splats": 170,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_08",
+      "scan_center_m": [
+        -4.234858277081023,
+        -1.5991959548780328,
+        2.622151102663249
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -4.327484131454578,
+          -1.6560570714825225,
+          2.5851246132368715
+        ],
+        [
+          -4.161749008897031,
+          -1.5171280718367917,
+          2.7501166366446164
+        ]
+      ],
+      "bright_core_splats": 158,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_09",
+      "scan_center_m": [
+        -4.214762442427816,
+        -0.4131391312067018,
+        2.61469177792538
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -4.272337004117062,
+          -0.4674517215222398,
+          2.5940147662844257
+        ],
+        [
+          -4.159597091976903,
+          -0.35851918904541735,
+          2.674476291467255
+        ]
+      ],
+      "bright_core_splats": 131,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_10",
+      "scan_center_m": [
+        -4.206059383685907,
+        0.6488368253643696,
+        2.6217075680041764
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -4.268746206860654,
+          0.5867525788796834,
+          2.5912163058740854
+        ],
+        [
+          -4.146431892770666,
+          0.706505158268188,
+          2.6895900436093134
+        ]
+      ],
+      "bright_core_splats": 75,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_12",
+      "scan_center_m": [
+        -2.9642584485969903,
+        -5.186426282614275,
+        2.6333560358184593
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -3.027521741322615,
+          -5.265794948390779,
+          2.5917886550621816
+        ],
+        [
+          -2.8616980592273698,
+          -5.123533567392184,
+          2.749475828742681
+        ]
+      ],
+      "bright_core_splats": 117,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_13",
+      "scan_center_m": [
+        -2.9637811342980966,
+        -3.9943605247225284,
+        2.6228093747852874
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -3.0105059130455714,
+          -4.0470064219552375,
+          2.599756801287727
+        ],
+        [
+          -2.912844209146642,
+          -3.9389648021227646,
+          2.6912004388302906
+        ]
+      ],
+      "bright_core_splats": 136,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_14",
+      "scan_center_m": [
+        -2.9437136537629995,
+        -2.8097851365856528,
+        2.6194359367581526
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -2.9898561390173732,
+          -2.852332861849359,
+          2.5885276336926575
+        ],
+        [
+          -2.777434882477775,
+          -2.7601585401557998,
+          2.760816714843076
+        ]
+      ],
+      "bright_core_splats": 148,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_15",
+      "scan_center_m": [
+        -2.940313274626897,
+        -1.6165408842315452,
+        2.61832069874457
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -2.9879282937312057,
+          -1.6661793938095022,
+          2.5871610183999807
+        ],
+        [
+          -2.8993315132283963,
+          -1.565640411573755,
+          2.682290512542785
+        ]
+      ],
+      "bright_core_splats": 166,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_16",
+      "scan_center_m": [
+        -2.920447586502532,
+        -0.42001712195454133,
+        2.616660377492783
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -2.972146883531165,
+          -0.4755396715881004,
+          2.5943405252296037
+        ],
+        [
+          -2.866535182692129,
+          -0.37005387649179877,
+          2.6823695851186398
+        ]
+      ],
+      "bright_core_splats": 140,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_17",
+      "scan_center_m": [
+        -2.9145830960078074,
+        0.6209377871387082,
+        2.622201399952306
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -2.9940661826318538,
+          0.5674750011890268,
+          2.5867749127415953
+        ],
+        [
+          -2.8525555024356986,
+          0.7384634056683813,
+          2.7642306469572415
+        ]
+      ],
+      "bright_core_splats": 104,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_18",
+      "scan_center_m": [
+        -1.5706870967700144,
+        -5.206156235414963,
+        2.639621882565948
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -1.6227442183448064,
+          -5.261980195507102,
+          2.6071216907530785
+        ],
+        [
+          -1.511945577544217,
+          -5.142153309629538,
+          2.7405316543593288
+        ]
+      ],
+      "bright_core_splats": 136,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_19",
+      "scan_center_m": [
+        -1.5725521873691393,
+        -4.001384800343344,
+        2.6275364700765946
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -1.6331880473486053,
+          -4.054199983680814,
+          2.598835556145901
+        ],
+        [
+          -1.5163233270903016,
+          -3.9513923561391144,
+          2.695670560669667
+        ]
+      ],
+      "bright_core_splats": 163,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_20",
+      "scan_center_m": [
+        -1.5572073987202717,
+        -2.8190300116101055,
+        2.624498121413458
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -1.606420128758041,
+          -2.8715104865910797,
+          2.5974748916785733
+        ],
+        [
+          -1.5043135654552284,
+          -2.77127219747216,
+          2.6895783337226913
+        ]
+      ],
+      "bright_core_splats": 150,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_21",
+      "scan_center_m": [
+        -1.547361467483087,
+        -1.626928314562111,
+        2.6266779349145017
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -1.605337619006474,
+          -1.6819142770456292,
+          2.5985249968668898
+        ],
+        [
+          -1.491546702655682,
+          -1.5211727616688042,
+          2.7224735704619722
+        ]
+      ],
+      "bright_core_splats": 140,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_22",
+      "scan_center_m": [
+        -1.5288804605617534,
+        -0.4405582100146305,
+        2.6191394105247676
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -1.5760004774187286,
+          -0.48963431482822223,
+          2.591309129031986
+        ],
+        [
+          -1.4799939835253046,
+          -0.3234319203332375,
+          2.697949665435684
+        ]
+      ],
+      "bright_core_splats": 141,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_23",
+      "scan_center_m": [
+        -1.517492743653838,
+        0.6104084497030631,
+        2.6214776147142578
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -1.5714886155432448,
+          0.5518480085786324,
+          2.5937180067592647
+        ],
+        [
+          -1.4475750625735038,
+          0.6807475939948462,
+          2.701970459050285
+        ]
+      ],
+      "bright_core_splats": 106,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_24",
+      "scan_center_m": [
+        -0.18804479896764068,
+        -5.211998229462786,
+        2.634042908459502
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -0.24696514970690728,
+          -5.27283458405509,
+          2.601257249805028
+        ],
+        [
+          -0.11553146898578444,
+          -5.153362437267028,
+          2.702485267657208
+        ]
+      ],
+      "bright_core_splats": 91,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_25",
+      "scan_center_m": [
+        -0.17427924983688792,
+        -4.027329975140638,
+        2.6279945041203376
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -0.22595975236810054,
+          -4.090404208487167,
+          2.6050761058325556
+        ],
+        [
+          -0.10435770278455017,
+          -3.9718168559818365,
+          2.697206842821671
+        ]
+      ],
+      "bright_core_splats": 141,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_26",
+      "scan_center_m": [
+        -0.1686665566819203,
+        -2.8332037456436256,
+        2.625941325298818
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -0.22459708857821928,
+          -2.889711625548704,
+          2.597723998483752
+        ],
+        [
+          -0.11498159354944247,
+          -2.771559426683923,
+          2.6799663190236465
+        ]
+      ],
+      "bright_core_splats": 136,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_27",
+      "scan_center_m": [
+        -0.15664142551892618,
+        -1.6354437078016903,
+        2.620375068694425
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -0.2072903704571194,
+          -1.6980063413372102,
+          2.593765288368467
+        ],
+        [
+          -0.09770392512240801,
+          -1.5919919318514602,
+          2.6761898005450915
+        ]
+      ],
+      "bright_core_splats": 161,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_28",
+      "scan_center_m": [
+        -0.15023982796388177,
+        -0.4496436011868745,
+        2.6155737959314007
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -0.20894933135257937,
+          -0.5349516511538925,
+          2.590576562048496
+        ],
+        [
+          -0.08558019425146676,
+          -0.3838288788246851,
+          2.764009018917654
+        ]
+      ],
+      "bright_core_splats": 134,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    },
+    {
+      "light_name": "downlight_29",
+      "scan_center_m": [
+        -0.1330313568814964,
+        0.5910882165831242,
+        2.6178013617202187
+      ],
+      "emitter_offset_from_scan_center_m": [
+        0.0,
+        0.0,
+        -0.015
+      ],
+      "bright_core_bounds_m": [
+        [
+          -0.21386050161507283,
+          0.5337950306551811,
+          2.591145506454236
+        ],
+        [
+          -0.08538535426825739,
+          0.6476377540372701,
+          2.7574980254927057
+        ]
+      ],
+      "bright_core_splats": 87,
+      "review": "Circular ceiling downlight; source ceiling render and point patch inspected."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "object:project:eai_beige_hamper_001",
+  "type": "object",
+  "source": "User-provided BeigeHamper Newton package from the scan",
+  "status": "registered_rigid_reference_cpu_scene_build_passed",
+  "files": {
+    "newton_usd": "assets/bundles/user/beige_hamper_001/BeigeHamper_Newton/BeigeHamper.usd",
+    "deformable_usd": "assets/bundles/user/beige_hamper_001/BeigeHamper_Newton/BeigeHamper_Deformable.usd",
+    "source_readme": "assets/bundles/user/beige_hamper_001/BeigeHamper_Newton/README.txt"
+  },
+  "units": {
+    "length": "metre",
+    "mass": "kilogram",
+    "up_axis": "Z",
+    "origin": "hamper_floor_contact"
+  },
+  "physics": {
+    "body_type": "rigid_reference",
+    "mass_kg": 1.0,
+    "mass_evidence": "Package assumption, not measured",
+    "collision_shapes": 315,
+    "nominal_outer_size_m": [0.483, 0.449, 0.619]
+  },
+  "limitations": [
+    "The registered room scene loads the movable rigid reference, not the package-specific deformable hamper solver.",
+    "The source package was validated under Newton 1.6; this project's runtime is Newton 1.5.1.",
+    "Scene placement and robot interaction require separate verification.",
+    "The scan splats alone do not hide the bag's contents (capture alpha is view coverage); eai_room_fridge_001 displays the hamper through BeigeHamper_lined.usda (instance adapter_usd), which adds the package's display-only opaque interior layers to this rigid reference.",
+    "BeigeHamper_lined.usda also sublayers BeigeHamper_rigid_walls.usda (evaluation/runners/eai_hamper_rigid_walls.py, 2026-10-31): the package's 7-height median wall panels left 4.4 % of the opaque scan splats more than 2 cm outside every collider (the bag bulges between those heights); 1056 panels on the scan's outer surface (90th percentile radius per direction and 2.5 cm band, 1.5 cm thick) and a base replace them. Wire frames, mass and visuals are unchanged; cloth inside the bag still meets eai_cloth_runtime.bag_walls."
+  ]
+}

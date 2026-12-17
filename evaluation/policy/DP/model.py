@@ -1,0 +1,11 @@
+"""DP baseline of the Humanoid Benchmark: a checkpoint of evaluation/baselines/train.py --policy dp, served by the shared
+adapter evaluation/baselines/adapters.py (current ego_view + chest frames and state44 -> a chunk of action76).
+Train one with evaluation/train.py --policy dp; it is then evaluated as --policy DP/<name>.
+"""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # evaluation/: the baselines package
+from baselines.adapters import make_model  # noqa: E402
+
+Model = make_model('dp')

@@ -1,0 +1,138 @@
+{
+  "asset_id": "object:project:big_box_scan_20261106",
+  "output": {
+    "path": "assets/objects/project/big_box_scan_20261106/big_box_scan_20261106.usdc",
+    "size_bytes": 2925618,
+    "sha256": "1d7a9fd2b33a9c59f542767e092100e2940d325ae54b14edab6b8b451e874c73"
+  },
+  "source": {
+    "path": "assets/bundles/user/big_box_scan_20261106/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+    "size_bytes": 44934558,
+    "sha256": "b493091fabbd4a4fca00721433693544bab671432a1e104aef3c35a2b3066957"
+  },
+  "source_splats": 660789,
+  "near_floor_flat_splats_rejected": 58328,
+  "visual_splats_by_part": {
+    "BigBox": 52200
+  },
+  "visual_splats": 52200,
+  "visual_face_completion": [
+    {
+      "source": "minus_x",
+      "target": "plus_x",
+      "copied_splats": 4550,
+      "replaced_partial_splats": 5971,
+      "visual_only": true,
+      "authorization": "copy an existing face onto the missing face"
+    },
+    {
+      "source": "plus_y",
+      "target": "minus_y",
+      "copied_splats": 9439,
+      "replaced_partial_splats": 5613,
+      "visual_only": true,
+      "authorization": "copy an existing face onto the missing face"
+    },
+    {
+      "source": "top",
+      "target": "bottom",
+      "copied_splats": 12829,
+      "replaced_partial_splats": 251,
+      "visual_only": true,
+      "authorization": "copy an existing face onto the missing face"
+    },
+    {
+      "surface_cleanup": {
+        "outside_floaters_removed": 2358,
+        "dark_behind_surface_removed": 861,
+        "top_paper_rgb": [
+          0.895,
+          0.753,
+          0.544
+        ],
+        "face_gains": {
+          "minus_x": [
+            1.281,
+            1.278,
+            1.221
+          ],
+          "plus_x": [
+            1.329,
+            1.336,
+            1.278
+          ],
+          "minus_y": [
+            1.241,
+            1.216,
+            1.155
+          ],
+          "plus_y": [
+            1.223,
+            1.193,
+            1.129
+          ],
+          "bottom": [
+            0.845,
+            0.846,
+            0.845
+          ]
+        },
+        "visual_only": true,
+        "authorization": "restore the carton colour, clean the stray splats around it"
+      }
+    }
+  ],
+  "body_masses_kg": {
+    "BigBox": 1.0
+  },
+  "total_mass_kg": 1.0,
+  "collision_shapes": 1,
+  "scan_frame": {
+    "floor_origin_scan_m": [
+      0.076,
+      -0.604,
+      -1.0831688469044547
+    ],
+    "level_quat_xyzw": [
+      0.0027185093788820273,
+      0.003979894733165485,
+      0.0,
+      0.9999883850048809
+    ],
+    "yaw_rad": 1.4224433403753787,
+    "center_level_rotated_xy_m": [
+      0.0159433952518631,
+      0.007085670396570848
+    ]
+  },
+  "geometry": {
+    "size_m": [
+      0.4309264476329595,
+      0.32615688581445346,
+      0.48561590866804505
+    ],
+    "collision": "One closed cuboid; thin six-panel shell inertia",
+    "scale_status": "scan-derived, not ruler-calibrated"
+  },
+  "physics": {
+    "body_type": "rigid",
+    "mass_kg": 1.0,
+    "mass_evidence": "Engineering placeholder; not weighed. Box contents unknown; trolley assumed unloaded. Replace mass_kg after measurement.",
+    "friction": {
+      "static": 0.6,
+      "dynamic": 0.5,
+      "restitution": 0.0
+    },
+    "friction_evidence": "Uncalibrated engineering estimates for cardboard / coated platform contact; material-pair coefficients require real calibration."
+  },
+  "assumptions": [
+    "Dimensions use the unchanged scan metric scale and a fitted floor; no real ruler calibration.",
+    "Mass, centre of mass and inertia are engineering estimates, not measurements.",
+    "Friction coefficients are engineering estimates, not measured material-pair data.",
+    "Only the isolated source object is exported; missing/occluded geometry is represented by analytic collision primitives.",
+    "Task delivery pinned in assets/box_to_trolley_distribution.json; original archives remain on the source workstation.",
+    "The carton is rigid and closed; corrugated-paper deformation and flaps are not simulated. The 1 kg mass is a placeholder, not an inferred load.",
+    "Visual completion (2026-11-08): weak +X and -Y panels copy the observed -X and +Y panels; the unobserved bottom copies the observed top. Panels are rigidly rotated, Gaussian depth ordering is preserved, and the bottom frontmost centre is translated 1 mm inside the original collider. Synthesized appearance, not newly captured evidence; physics and source scan are unchanged.",
+    "Surface cleanup (2026-11-25): splats centred more than 2 mm outside the cuboid and black splats more than 1 cm behind its surface are dropped; each side face's paper colour is scaled to 0.85 x the top's (fading to no change for the dark print). Visual-only appearance edit; physics and the source scan are unchanged."
+  ]
+}

@@ -1,0 +1,6 @@
+# Store exact asset bytes in LFS. Keep the integrity metadata in Git.
+** filter=lfs diff=lfs merge=lfs -text -eol -ident -working-tree-encoding
+/.gitattributes text eol=lf -filter -diff -merge -ident
+/README.md text eol=lf -filter -diff -merge -ident
+/g1-bundle.json -text -eol -filter -diff -merge -ident -working-tree-encoding
+/wheels/SHA256SUMS -text -eol -filter -diff -merge -ident -working-tree-encoding

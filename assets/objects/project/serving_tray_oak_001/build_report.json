@@ -1,0 +1,238 @@
+{
+  "asset_id": "object:project:serving_tray_oak_001",
+  "output": {
+    "path": "assets/objects/project/serving_tray_oak_001/serving_tray_oak.usdc",
+    "sha256": "909ece51c5634372b5405d62862006ae03af2d5e1f2d330244675868fd755592",
+    "size_bytes": 202028
+  },
+  "textures": [
+    {
+      "path": "assets/objects/project/serving_tray_oak_001/textures/white_oak_veneer_diff_1k.jpg",
+      "sha256": "8fdec14fd3c06de907693c9c3241037dc93327ad907296371a2f74a0becd8187",
+      "size_bytes": 595257
+    },
+    {
+      "path": "assets/objects/project/serving_tray_oak_001/textures/white_oak_veneer_nor_gl_1k.jpg",
+      "sha256": "9e8dd65e443d92107caa4cd30403d78946a8b8c5a6029e6446c7368865b1d1c0",
+      "size_bytes": 623607
+    },
+    {
+      "path": "assets/objects/project/serving_tray_oak_001/textures/white_oak_veneer_rough_1k.jpg",
+      "sha256": "a8670e80f203bd031ac3c80f0f606383be51a0ee108e016fa19cad6b9bd373e7",
+      "size_bytes": 520649
+    }
+  ],
+  "texture_sources": [
+    {
+      "path": "assets/materials/polyhaven/home_001/white_oak_veneer_diff_1k.jpg",
+      "sha256": "8fdec14fd3c06de907693c9c3241037dc93327ad907296371a2f74a0becd8187",
+      "size_bytes": 595257
+    },
+    {
+      "path": "assets/materials/polyhaven/home_001/white_oak_veneer_nor_gl_1k.jpg",
+      "sha256": "9e8dd65e443d92107caa4cd30403d78946a8b8c5a6029e6446c7368865b1d1c0",
+      "size_bytes": 623607
+    },
+    {
+      "path": "assets/materials/polyhaven/home_001/white_oak_veneer_rough_1k.jpg",
+      "sha256": "a8670e80f203bd031ac3c80f0f606383be51a0ee108e016fa19cad6b9bd373e7",
+      "size_bytes": 520649
+    }
+  ],
+  "geometry": {
+    "body_length_m": 0.4,
+    "body_width_m": 0.28,
+    "corner_radius_m": 0.015,
+    "base_plate_z_m": [
+      0.0,
+      0.01
+    ],
+    "side_wall_thickness_m": 0.012,
+    "side_wall_top_z_m": 0.055,
+    "end_board_thickness_m": 0.014,
+    "end_board_top_z_m": 0.156,
+    "end_board_outer_face_x_m": 0.2,
+    "inner_length_m": 0.372,
+    "inner_width_m": 0.256,
+    "inner_depth_m": 0.045,
+    "lip_z_m": [
+      0.14,
+      0.156
+    ],
+    "lip_x_m": [
+      0.2,
+      0.27
+    ],
+    "lip_protrusion_m": 0.07,
+    "lip_width_m": 0.13,
+    "lip_thickness_m": 0.016,
+    "lip_corner_radius_m": 0.025,
+    "overall_m": [
+      0.54,
+      0.28,
+      0.156
+    ]
+  },
+  "visual_bounds_m": [
+    [
+      -0.27,
+      -0.14,
+      0.0
+    ],
+    [
+      0.27,
+      0.14,
+      0.15600000000000003
+    ]
+  ],
+  "visual_triangles": 2080,
+  "visual_lowest_z_outside_end_boards_m": 0.14,
+  "visual_edge_easing_m": {
+    "boards": 0.0015,
+    "side_wall_top": 0.002,
+    "end_board_top": 0.006,
+    "end_board_top_sag": 0.01,
+    "lips": 0.003
+  },
+  "uv_tile_m": {
+    "across_grain": 0.45,
+    "along_grain": 0.9
+  },
+  "material": {
+    "roughness_scale_bias": [
+      1.0,
+      -0.31
+    ],
+    "normal_scale": [
+      0.7,
+      0.7,
+      2.0,
+      1.0
+    ],
+    "normal_bias": [
+      -0.35,
+      -0.35,
+      -1.0,
+      0.0
+    ],
+    "diffuse_tint": [
+      0.94,
+      0.89,
+      0.82
+    ]
+  },
+  "collision_boxes_m": {
+    "base": [
+      [
+        -0.186,
+        -0.14,
+        0.0
+      ],
+      [
+        0.186,
+        0.14,
+        0.01
+      ]
+    ],
+    "side_pos_y": [
+      [
+        -0.186,
+        0.128,
+        0.01
+      ],
+      [
+        0.186,
+        0.14,
+        0.055
+      ]
+    ],
+    "side_neg_y": [
+      [
+        -0.186,
+        -0.14,
+        0.01
+      ],
+      [
+        0.186,
+        -0.128,
+        0.055
+      ]
+    ],
+    "end_pos_x": [
+      [
+        0.186,
+        -0.14,
+        0.0
+      ],
+      [
+        0.2,
+        0.14,
+        0.156
+      ]
+    ],
+    "end_neg_x": [
+      [
+        -0.2,
+        -0.14,
+        0.0
+      ],
+      [
+        -0.186,
+        0.14,
+        0.156
+      ]
+    ],
+    "lip_pos_x": [
+      [
+        0.2,
+        -0.065,
+        0.14
+      ],
+      [
+        0.27,
+        0.065,
+        0.156
+      ]
+    ],
+    "lip_neg_x": [
+      [
+        -0.27,
+        -0.065,
+        0.14
+      ],
+      [
+        -0.2,
+        0.065,
+        0.156
+      ]
+    ]
+  },
+  "mass_kg": 0.7,
+  "density_kg_m3": 236.67838788206643,
+  "box_volumes_m3": {
+    "base": 0.0010416,
+    "side_pos_y": 0.00020088000000000015,
+    "side_neg_y": 0.00020088000000000015,
+    "end_pos_x": 0.0006115200000000007,
+    "end_neg_x": 0.0006115200000000007,
+    "lip_pos_x": 0.00014559999999999988,
+    "lip_neg_x": 0.00014559999999999988
+  },
+  "center_of_mass_m": [
+    0.0,
+    0.0,
+    0.05300240735731675
+  ],
+  "diagonal_inertia_kg_m2": [
+    0.00732490232936674,
+    0.02057834038184172,
+    0.023868264156523315
+  ],
+  "friction": 0.5,
+  "restitution": 0.0,
+  "contact_gap_m": 0.005,
+  "contact_margin_m": 0.0,
+  "assumptions": "Mass 0.70 kg and friction 0.5 are estimates; uniform density over the collision boxes",
+  "origin": "bottom centre, +Z up, X the long axis (end boards and lips at +-X)",
+  "runtime_generation": false
+}

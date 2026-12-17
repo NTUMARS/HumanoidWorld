@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "kosmo_044_barbershop"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Splats: humanoid-benchmark/kosmo_assets environments/24_044_hair_salon/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+)
+
+def Xform "kosmo_044_barbershop"
+{
+    matrix4d xformOp:transform = ((0.999999783, 0.000004009, -0.000658596, 0.000000000), (-0.000658596, 0.012173884, -0.999925679, 0.000000000), (0.000004009, 0.999925896, 0.012173884, 0.000000000), (0.000000000, 0.000000000, 1.524273765, 1.000000000))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+
+    def Xform "Gaussians" (
+        prepend references = @../../../external/kosmo_assets/environments/24_044_hair_salon/gaussian.usdz@</World/Gaussians>
+    )
+    {
+    }
+}

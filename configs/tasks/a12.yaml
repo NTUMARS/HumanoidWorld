@@ -1,0 +1,135 @@
+schema_version: 2
+id: a12
+instruction: Carry the parcel through the open door into the bedroom without touching
+  the door or its frame.
+scene: task_scan_081
+physics_profile: a12_scan_081
+layout:
+  robot_start:
+    position_xy_m:
+    - 0.89333
+    - -0.28011
+    yaw_deg: -121.0
+  add_instances:
+  - name: parcel
+    asset_id: object:project:small_box_scan_001_scale_080
+    adapter_usd: assets/objects/project/small_box_scan_001_kraft/carton_scale_080.usda
+    loader: rigid_usd
+    position_m:
+    - 0.737712054
+    - -0.539101754
+    - 0.44816395
+    rotation_deg:
+    - 83.5
+    - 0
+    - -31
+randomization:
+  xy_limits_m:
+    L3: 0.3
+  L3:
+    robot:
+      xy_m:
+      - 0.3
+      - 0.3
+      yaw_deg: 20.0
+success:
+  bedroom_entry_x_m: 0.26
+  jamb_center_room_m:
+  - 0.34
+  - -2.15
+  room_yaw_deg: -31.0
+  max_forearm_pitch_deg: 25.0
+expert:
+  turn_stance_room_x_y_m:
+  - 1.0
+  - -2.19
+  turn_radius_m: 0.42
+  turn_lookahead_m: 0.36
+  crossing_velocity_filter_s: 0.2
+  parcel_origin_in_pelvis_m:
+  - 0.30214843
+  - 0
+  - 0.18516395
+  parcel_rpy_in_pelvis_deg:
+  - 83.5
+  - 0
+  - 90
+  hand_seed:
+    left:
+    - 0.816712728
+    - 0.901396633
+    - 0.96001112
+    - 0.99581219
+    - 1
+    - 0
+    right:
+    - 0.812709396
+    - 0.898631975
+    - 0.957513771
+    - 0.992526523
+    - 1
+    - 0
+  hand_command:
+    left:
+    - 0.656712728
+    - 0.741396633
+    - 0.80001112
+    - 0.83581219
+    - 0.8
+    - 0
+    right:
+    - 0.652709396
+    - 0.738631975
+    - 0.797513771
+    - 0.832526523
+    - 0.8
+    - 0
+  carry_seed_posture:
+    left_shoulder_pitch_joint: -0.096799933
+    left_shoulder_roll_joint: 0.361983881
+    left_shoulder_yaw_joint: -0.07453644
+    left_elbow_joint: -0.174876322
+    left_wrist_roll_joint: -1.641952669
+    left_wrist_pitch_joint: 0.331309398
+    left_wrist_yaw_joint: 0.184485599
+    right_shoulder_pitch_joint: -0.095192998
+    right_shoulder_roll_joint: -0.332803373
+    right_shoulder_yaw_joint: 0.039440192
+    right_elbow_joint: -0.172247406
+    right_wrist_roll_joint: 1.619033195
+    right_wrist_pitch_joint: 0.371618733
+    right_wrist_yaw_joint: -0.183678728
+  carry_posture:
+    left_shoulder_pitch_joint: -0.105072464
+    left_shoulder_roll_joint: 0.350552624
+    left_shoulder_yaw_joint: -0.121322314
+    left_elbow_joint: -0.192352243
+    left_wrist_roll_joint: -1.630752352
+    left_wrist_pitch_joint: 0.286202507
+    left_wrist_yaw_joint: 0.209564954
+    right_shoulder_pitch_joint: -0.102040816
+    right_shoulder_roll_joint: -0.321635267
+    right_shoulder_yaw_joint: 0.086676244
+    right_elbow_joint: -0.189919358
+    right_wrist_roll_joint: 1.608512255
+    right_wrist_pitch_joint: 0.326364883
+    right_wrist_yaw_joint: -0.208445761
+  standing_arm_drive:
+    left_shoulder_pitch_joint: -0.49814591
+    left_shoulder_roll_joint: 0.42505808
+    left_shoulder_yaw_joint: -0.04981625
+    left_elbow_joint: -0.49778388
+    left_wrist_roll_joint: -1.65566032
+    left_wrist_pitch_joint: 0.27425651
+    left_wrist_yaw_joint: 0.13143939
+    right_shoulder_pitch_joint: -0.49734053
+    right_shoulder_roll_joint: -0.37737647
+    right_shoulder_yaw_joint: 0.04146338
+    right_elbow_joint: -0.49277428
+    right_wrist_roll_joint: 1.63944687
+    right_wrist_pitch_joint: 0.32225031
+    right_wrist_yaw_joint: -0.13890422
+episode:
+  max_duration_s: 30.0
+  recording_fps: 30
+  stable_start_s: 0.166666667

@@ -1,0 +1,72 @@
+{
+  "task_id": "example_pick_basket",
+  "asset_id": "object:project:wire_basket_wood_handle_001",
+  "grasp_shape": "Colliders/handle_top",
+  "side": "right",
+  "hand_rotation_in_handle_deg": [
+    180.0,
+    -90.0,
+    0.0
+  ],
+  "thumb_bend_fraction": 0.4,
+  "thumb_clearance_m": 1e-05,
+  "reference_episode": "debug/tasks/example_pick_basket/20261104_185000_smoke0/episode",
+  "resolution": [
+    1000,
+    800
+  ],
+  "views": [
+    {
+      "name": "side",
+      "eye_offset_m": [
+        -0.33,
+        0.36,
+        0.12
+      ],
+      "target_offset_m": [
+        0,
+        0,
+        0.02
+      ],
+      "focal_mm": 36
+    },
+    {
+      "name": "under",
+      "eye_offset_m": [
+        -0.27,
+        0.32,
+        -0.1
+      ],
+      "target_offset_m": [
+        0,
+        0,
+        0.005
+      ],
+      "focal_mm": 36
+    },
+    {
+      "name": "overview",
+      "eye_m": [
+        -3.1,
+        -3.8,
+        1.65
+      ],
+      "target_m": [
+        -1.98,
+        -4.91,
+        0.95
+      ],
+      "focal_mm": 18
+    }
+  ],
+  "description": "Horizontal forward entry and static first-touch closure fit. Four curled fingers and thumb surround the handle cross-section; no dynamics or controller.",
+  "hand_offset_in_handle_m": [
+    0.0,
+    -0.027,
+    0.0
+  ],
+  "thumb_placement_fraction": 0.5,
+  "closure_check": {
+    "max_finger_fraction": 0.5
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "asset": "object:project:umbrella_stand_ceramic_001",
+  "revision": "v2 procedural glazed stoneware, 2026-12-02",
+  "usd": "E:\\humanoid\\assets_inbox\\a30_umbrella_stand\\umbrella_stand_ceramic_001\\umbrella_stand_ceramic.usda",
+  "source": "procedural (build_a30.py stand_profile / stand_textures), no third-party asset",
+  "bounds_m": [
+    [
+      -0.0794,
+      -0.0794,
+      0.0
+    ],
+    [
+      0.0794,
+      0.0794,
+      0.4997
+    ]
+  ],
+  "collider": "bottom disc + 20 wall blocks, inner radius 0.069 m, outer 0.078 m, inner floor at 0.012 m, rim 0.500 m",
+  "colliders": 21,
+  "collider_volume_m3": 0.00266,
+  "mass_kg": 6.1181,
+  "center_of_mass_m": [
+    -0.0,
+    0.0,
+    0.2318
+  ],
+  "principal_inertia_kg_m2": [
+    0.0315485,
+    0.1587789,
+    0.1587789
+  ],
+  "friction_static_dynamic": [
+    0.5,
+    0.4
+  ],
+  "contact_gap_m": 0.005,
+  "assumptions": "density 2300 kg/m3 over the collider walls (not weighed); friction estimated; the rolled lip (1-2 mm proud of the wall) and the recessed base are visual only"
+}

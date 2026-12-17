@@ -1,0 +1,47 @@
+{
+  "id": "object:project:wood_wedge_001",
+  "type": "object",
+  "source": "Project-authored Blender geometry and procedural bitmap textures",
+  "source_revision": "grasp_props_001_v1_20260930",
+  "status": "newton_usd_and_mujoco_load_checked_grasp_unverified",
+  "files": {
+    "usd": "assets/objects/project/wood_wedge_001/wood_wedge_001.usdc",
+    "newton_usd": "assets/objects/project/wood_wedge_001/wood_wedge_001.usdc",
+    "glb": "assets/objects/project/wood_wedge_001/wood_wedge_001.glb",
+    "mjcf": "assets/objects/project/wood_wedge_001/physics/wood_wedge_001.xml",
+    "obj": "assets/objects/project/wood_wedge_001/wood_wedge_001.obj",
+    "texture": "assets/objects/project/wood_wedge_001/textures/wood_wedge_001_base_color.png",
+    "authoring": "assets/objects/project/grasp_props_001/grasp_props_001.blend",
+    "builder": "assets/objects/project/grasp_props_001/build_blender.py",
+    "physics_author": "assets/objects/project/grasp_props_001/author_newton_usd.py",
+    "specification": "assets/objects/project/grasp_props_001/specs.json",
+    "preview": "assets/objects/project/grasp_props_001/preview.png",
+    "readme": "assets/objects/project/grasp_props_001/README.md"
+  },
+  "units": {
+    "length": "metre",
+    "up_axis": "Z",
+    "origin": "center_xy_lowest_z_zero",
+    "glb_up_axis": "Y"
+  },
+  "physics": {
+    "mass_kg": 0.038,
+    "nominal_outer_size_m": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "mjcf_collision": "convex_mesh"
+  },
+  "runtime": {
+    "compiler": "home_v1_rigid_usd",
+    "standalone_mjcf": true,
+    "standalone_usd_visual": true
+  },
+  "limitations": [
+    "MuJoCo proxy is rigid and uses a flat color visual mesh; detailed texture is in USD/GLB",
+    "No robot grasp, contact tuning, or Newton scene integration verified"
+  ],
+  "appearance_reference_url": "https://robotwin-platform.github.io/doc/objects/108_block.html",
+  "appearance_reference_note": "Concept reference only; original geometry and dimensions were authored for this task"
+}

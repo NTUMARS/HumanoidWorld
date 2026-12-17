@@ -1,0 +1,20 @@
+# b1 rice ball into the microwave (main 4cd9bdc3 / 2926c6ea: the fixed suite, evaluation/task_suites/b1, runner
+# evaluation/runners/b1_gen_eval.py). E: five kosmo_assets rooms (02 / 11 / 12 / 14 / 20), ten cases each, background only.
+id: b1
+robot: g1
+task_config: configs/tasks/b1.yaml
+scene: eai_room_fridge_001
+assets: [runtime_g1, scene:eai_room_fridge_001, task:b1]
+prepare:  # E: the five pinned kosmo_assets captures (evaluation/task_suites/a1/kosmo_placements.json)
+- evaluation/runners/task_data/b1/tools/generalization/place_scenes.py assets/external/kosmo_assets --download
+runner: {kind: task_suites, task: B1, input: assets/external/kosmo_assets}
+budget_s: 60
+reference_policy: ACT/b1v2_b512_s4000
+categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
+train:  # the expert data with its pauses trimmed (153,128 frames). The reference policy was trained on revision b58f0434,
+        # the same episodes before the trim (179,689 frames)
+  dataset: humanoid-benchmark/b1-riceball-microwave
+  revision: 276ceb91a3d231e1f6ac944cc073228e2cb47608
+  episodes: '0:100'
+  contract: g1_sonic_dfx6
+  baseline: {policy: act, steps: 4000, batch_size: 512, seed: 0}

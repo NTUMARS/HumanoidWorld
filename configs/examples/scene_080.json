@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "humanworld_080_a20_flat",
+  "compiler": "gaussian_floor_v1",
+  "background_asset": "scene:project:humanworld_080_a20_flat",
+  "background_field": "visual_usd",
+  "collision_field": "collision_usd",
+  "light_intensity": 1000.0,
+  "asset_lights_enabled": false,
+  "coordinate_policy": "Inverse task placement with the training floor and source furniture collisions.",
+  "robot_initial_pose": {
+    "position": [
+      -2.35,
+      -3.5,
+      0.793
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      -90.0
+    ]
+  },
+  "instances": [
+    {
+      "loader": "rigid_usd",
+      "name": "basket",
+      "asset_id": "object:project:wire_basket_wood_handle_001",
+      "collision_approximation": "authored",
+      "position_m": [
+        -2.5,
+        -4.25,
+        0.571
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "fixed_objects": [
+    {
+      "name": "basket_table",
+      "asset_id": "object:project:eai_b3_desk_75cm_001",
+      "loader": "rigid_usd",
+      "position_m": [
+        -1.9,
+        -5.275,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        180.0
+      ]
+    },
+    {
+      "name": "basket_source_table",
+      "asset_id": "object:project:eai_black_side_table_001",
+      "adapter_usd": "assets/objects/project/eai_black_side_table_001/steel_glass_table_newton.usda",
+      "loader": "rigid_usd",
+      "position_m": [
+        -2.5,
+        -4.25,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "furniture": [],
+  "visual_instances": [],
+  "primitives": [],
+  "task_scene_layout": {
+    "task_id": "example_transfer_basket",
+    "scene_id": "humanworld_080_a20_flat"
+  }
+}
