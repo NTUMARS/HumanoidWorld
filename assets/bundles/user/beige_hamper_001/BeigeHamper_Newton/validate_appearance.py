@@ -2,11 +2,12 @@
 from runtime_setup import configure
 configure()
 from pathlib import Path
-import json,hashlib
+import json
 import numpy as np
 from pxr import Usd,UsdGeom,UsdUtils
 from gaussian_skin import GaussianSkin
 from cloth_backing import backing_vertices
+from inspect_scan import read_ply
 ROOT=Path(__file__).resolve().parent
 
 def intersects(v,f,o,d):
@@ -18,8 +19,7 @@ def intersects(v,f,o,d):
     return bool(np.any(valid&(u>=-1e-6)&(w>=-1e-6)&(u+w<=1.000001)&(distance>0)&(distance<2)))
 
 asset=ROOT/'BeigeHamper_Deformable.usd';skin=GaussianSkin(asset);stage=Usd.Stage.Open(str(asset))
-raw_sha=hashlib.sha256(skin.raw[:40200].tobytes()).hexdigest()
-assert raw_sha=='ded63554b9bf749e465145c55be0ca6740c183e28b9481646c4d9ce9687935a9'
+assert skin.raw[:40200].tobytes()==np.array(read_ply(ROOT/'hamper_original.ply')[2]).tobytes()
 back=UsdGeom.Mesh(stage.GetPrimAtPath('/Hamper/ClothOpaqueBacking'))
 assert np.array_equal(np.array(back.GetPointsAttr().Get()),backing_vertices(skin.v,skin.f))
 assert list(back.GetDisplayOpacityAttr().Get())==[1.]

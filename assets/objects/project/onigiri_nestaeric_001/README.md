@@ -19,7 +19,7 @@ in `assets/bundles/sketchfab/onigiri_nestaeric/`.
   one convex hull collider (`purpose = guide`, invisible), physics material.
 - `visual/onigiri_visual.usdc` and `visual/textures/`: 546,878 triangles of modelled rice grains and
   seaweed, UsdPreviewSurface specular workflow (roughness = 1 - the source glossiness).
-- `build_usd.py`: rebuilds everything from the source GLB (checks its SHA-256).
+- `build_usd.py`: rebuilds everything from the source GLB.
 
 ```bash
 PYTHONPATH=src .venv_sim/bin/python -I assets/objects/project/onigiri_nestaeric_001/build_usd.py

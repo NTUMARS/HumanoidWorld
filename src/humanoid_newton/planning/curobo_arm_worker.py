@@ -54,7 +54,7 @@ _VERIFIED = {}
 def verify_model_files_cached(config, root=REPO_ROOT):
     """verify_model_files, hashed again only when a checked file's size or modification time changed."""
     files = [root/relative for relative in config['files'].values()]
-    files += [root/relative for relative in _read(root/config['files']['provenance'])['source_hashes']]
+    files += [root/relative for relative in _read(root/config['files']['provenance'])['source_files']]
     stamp = tuple((str(f), f.stat().st_size, f.stat().st_mtime_ns) for f in files)
     key = (str(root), json.dumps(config['model_sha256'], sort_keys=True))
     if _VERIFIED.get(key) != stamp:

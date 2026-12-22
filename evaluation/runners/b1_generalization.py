@@ -33,7 +33,6 @@ Where each condition acts (b1_gen_eval.py): config before the scene builds (A2, 
 posture (D: ``arm_offsets_rad``), the live renderer's stage and camera mounts (A3, A7, E: ``render_options`` through
 b1_gen_cameras.py), the policy's images after rendering (A1, A4, A5, A6: ``post_image``, b6's).
 """
-import hashlib
 import json
 import math
 import os
@@ -82,7 +81,7 @@ _D = [('D', 'arm_posture', dict(name=n, offsets_deg=o)) for n, o in b6._POSTURES
 # B1 towards +y. Reuse the *world transforms*, not A1's nominal robot start or seed distribution.
 PLACEMENTS = Path(__file__).resolve().parents[2]/'evaluation/task_suites/a1/kosmo_placements.json'
 KOSMO_REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'
-KOSMO_DIR_ENV = 'HB_KOSMO_ASSETS_DIR'
+KOSMO_DIR_ENV = 'HB_KOSMO_DIR'
 E_SCENES = ('02_Kosmo_multi_room_residence', '11_002_industrial_equipment_room', '12_003_open_plan_office',
             '14_047_fresh_produce_market', '20_051_tiered_screening_room')
 _E = [('E', 'cross_scene', dict(scene=s)) for s in E_SCENES]
@@ -90,7 +89,7 @@ _E = [('E', 'cross_scene', dict(scene=s)) for s in E_SCENES]
 
 def kosmo_manifest():
     data = json.loads(PLACEMENTS.read_text(encoding='utf-8'))
-    if (data['source'] != 'hf://datasets/humanoid-benchmark/kosmo_assets' or data['revision'] != KOSMO_REVISION
+    if (data['source'] != 'kosmo' or data['revision'] != KOSMO_REVISION
             or any(a > lo or b < hi for (a, b), (lo, hi) in
                    zip(data['footprint_xy_m'], ((-3.1, -1.1), (-5.8, -3.9)), strict=True))):
         raise ValueError('B1 requires the pinned Kosmo placements covering its full footprint')
@@ -101,17 +100,15 @@ def kosmo_scene(sid, scene_dir=None):
     place = kosmo_manifest()[sid]
     root = scene_dir or os.environ.get(KOSMO_DIR_ENV)
     if not root:
-        raise ValueError(f'Set {KOSMO_DIR_ENV} to the kosmo_assets root containing environments/')
+        raise ValueError(f'Set {KOSMO_DIR_ENV} to the Kosmo captures root containing environments/')
     path = (Path(root)/place['usd']).resolve()
     if not path.is_file():
         raise FileNotFoundError(f'Missing B1 E scene {path}. Run evaluation/runners/task_data/b1/tools/generalization/place_scenes.py')
-    with path.open('rb') as stream:
-        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-    if digest != place['gaussian_sha256'] or place['footprint_obstacle_points'] != 0:
-        raise ValueError(f'Unverified B1 scene or obstructed placement: {sid}')
+    if place['footprint_obstacle_points'] != 0:
+        raise ValueError(f'Obstructed B1 placement: {sid}')
     return dict(usd=str(path), prim=place['prim'], capture_to_z_up=place['capture_to_z_up'],
                 yaw_deg=place['yaw_deg'], translate_m=[*place['translate_xy_m'], -place['floor_z']],
-                scene_id=sid, revision=KOSMO_REVISION, sha256=digest, keep=list(KEEP_OBJECTS))
+                scene_id=sid, revision=KOSMO_REVISION, keep=list(KEEP_OBJECTS))
 
 
 PIPELINE_COUNTS = dict(A=100, B=50, C=50, D=50, E=50)

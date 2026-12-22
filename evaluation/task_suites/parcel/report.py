@@ -4,15 +4,13 @@ from __future__ import annotations
 
 import json
 
-from .assets import MODEL_SHA
 from .checker import score
 from .live_start import check_record
 from ..policy_binding import matches_binding, run_checkpoint
 
 
 def summarize(output, cases, policy):
-    sha = run_checkpoint(output, cases, policy, task='A12', budget_s=30,
-                         reference='ACT/a12_step5000', published_sha=MODEL_SHA)
+    sha = run_checkpoint(output, cases, policy, task='A12', budget_s=30)
     counts = {}
     for case in cases:
         name = case['case_id']

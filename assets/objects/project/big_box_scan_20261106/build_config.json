@@ -3,7 +3,6 @@
   "kind": "box",
   "asset_id": "object:project:big_box_scan_20261106",
   "source_scan": "assets/bundles/user/big_box_scan_20261106/scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
-  "source_sha256": "b493091fabbd4a4fca00721433693544bab671432a1e104aef3c35a2b3066957",
   "source_provenance": "assets/bundles/user/big_box_scan_20261106/provenance.json",
   "scan_frame": {
     "floor_origin_scan_m": [
@@ -70,7 +69,7 @@
     "Mass, centre of mass and inertia are engineering estimates, not measurements.",
     "Friction coefficients are engineering estimates, not measured material-pair data.",
     "Only the isolated source object is exported; missing/occluded geometry is represented by analytic collision primitives.",
-    "Task delivery pinned in assets/box_to_trolley_distribution.json; original archives remain on the source workstation.",
+    "Task delivery: the asset library (ntumars/HumanoidWorld); original archives remain on the source workstation.",
     "The carton is rigid and closed; corrugated-paper deformation and flaps are not simulated. The 1 kg mass is a placeholder, not an inferred load.",
     "Visual completion (2026-11-08): weak +X and -Y panels copy the observed -X and +Y panels; the unobserved bottom copies the observed top. Panels are rigidly rotated, Gaussian depth ordering is preserved, and the bottom frontmost centre is translated 1 mm inside the original collider. Synthesized appearance, not newly captured evidence; physics and source scan are unchanged.",
     "Surface cleanup (2026-11-25): splats centred more than 2 mm outside the cuboid and black splats more than 1 cm behind its surface are dropped; each side face's paper colour is scaled to 0.85 x the top's (fading to no change for the dark print). Visual-only appearance edit; physics and the source scan are unchanged."

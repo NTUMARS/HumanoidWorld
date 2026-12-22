@@ -1,8 +1,9 @@
 """Install only the files required by selected scenes from the pinned HF asset repo.
 
-Existing verified files are never downloaded or overwritten. A mismatched local
-file is an error so an installation cannot silently destroy scene edits.
-An exact Git LFS pointer to a pinned payload can be completed after verification.
+Existing files are never downloaded or overwritten; a Git LFS pointer is replaced by its payload.
+A record may carry ``size_bytes`` and ``sha256`` (checkpoints, runtime archives): then an existing
+file must match them, so an installation cannot silently destroy local edits. A manifest may also
+list plain paths, which are only checked to be present.
 """
 
 from __future__ import annotations
@@ -39,22 +40,25 @@ def load_manifest(path: Path) -> dict:
     data = json.loads(path.read_text())
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported asset distribution schema")
-    repository = data.get("repository", {})
-    revision = repository.get("revision")
-    if (repository.get("type") != "dataset" or not isinstance(repository.get("id"), str)
+    repository = data.get("repository")  # optional: without one, files come from the asset library only
+    revision = (repository or {}).get("revision")
+    if repository is not None and (
+            repository.get("type") != "dataset" or not isinstance(repository.get("id"), str)
             or not isinstance(revision, str) or len(revision) != 40
             or any(char not in "0123456789abcdef" for char in revision)):
         raise ValueError("Asset repository must have a pinned full commit revision")
     files = data.get("files")
     scenes = data.get("scenes")
+    if isinstance(files, list):
+        files = data["files"] = {name: {} for name in files}
     if not isinstance(files, dict) or not isinstance(scenes, dict):
         raise ValueError("Asset manifest needs files and scenes mappings")
     for name, record in files.items():
         _asset_path(name)
-        if (not isinstance(record, dict) or type(record.get("size_bytes")) is not int
-                or record["size_bytes"] < 0 or not isinstance(record.get("sha256"), str)
-                or len(record["sha256"]) != 64
-                or any(char not in "0123456789abcdef" for char in record["sha256"])):
+        if not isinstance(record, dict) or ("sha256" in record and (
+                type(record.get("size_bytes")) is not int or record["size_bytes"] < 0
+                or not isinstance(record["sha256"], str) or len(record["sha256"]) != 64
+                or any(char not in "0123456789abcdef" for char in record["sha256"]))):
             raise ValueError(f"Invalid file record: {name}")
     for scene, names in scenes.items():
         if not isinstance(scene, str) or not isinstance(names, list):
@@ -67,6 +71,9 @@ def load_manifest(path: Path) -> dict:
 
 
 def matches_file(path: Path, record: dict) -> bool:
+    if "sha256" not in record:  # a plain path: any real file will do
+        return (not path.is_symlink() and path.is_file() and path.stat().st_size > 0
+                and not LFS_POINTER.fullmatch(path.read_bytes()[:1024]))
     if path.is_symlink() or not path.is_file() or path.stat().st_size != record["size_bytes"]:
         return False
     digest = hashlib.sha256()
@@ -85,10 +92,12 @@ def is_bytecode_cache(name: str) -> bool:
 
 
 def matches_lfs_pointer(path: Path, record: dict) -> bool:
-    """Only an exact pointer to the pinned payload may be completed in place."""
+    """Only a pointer to the payload may be completed in place (an exact one when the record has a digest)."""
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 1024:
         return False
     pointer = LFS_POINTER.fullmatch(path.read_bytes())
+    if pointer and "sha256" not in record:
+        return True
     return bool(pointer and pointer[1].decode() == record["sha256"]
                 and int(pointer[2]) == record["size_bytes"])
 
@@ -132,7 +141,7 @@ def install(
                 counts["verified"] += 1
                 continue
             if not matches_lfs_pointer(target, record):
-                raise ValueError(f"Local asset differs from pinned release; preserved unchanged: {target}")
+                raise ValueError(f"Local asset differs from the release; preserved unchanged: {target}")
         if check_only:
             missing.append(name)
             counts["missing"] += 1
@@ -156,7 +165,7 @@ def install(
                 fetched = staging / "payload"
                 shutil.copyfile(source, fetched)
             else:
-                if download is None:
+                if download is None and manifest.get("repository") is not None:
                     from huggingface_hub import hf_hub_download
 
                     def download(file_name: str, remote: dict, local_dir: Path) -> Path:
@@ -165,9 +174,11 @@ def install(
                             revision=remote["revision"], filename=file_name,
                             local_dir=local_dir,
                         ))
-                fetched = download(name, manifest["repository"], staging)
+                if manifest.get("repository") is None and download is None:
+                    raise FileNotFoundError(f"{name}: absent; install the asset library (scripts/g1.sh --download)")
+                fetched = download(name, manifest.get("repository"), staging)
             if not matches_file(fetched, record):
-                raise ValueError(f"Downloaded/reused asset failed SHA-256 verification: {name}")
+                raise ValueError(f"Downloaded/reused asset failed verification: {name}")
             if target.exists() or target.is_symlink():
                 if matches_file(target, record):
                     pass

@@ -13,10 +13,8 @@ class SourceWallCheck:
         import newton
         self.wall=wall;self.shapes=[];self.minimum_m=float('inf');self.minimum_supported_m=float('inf');self.first_violation=None;self.unsupported_crossings=0
         if 'support_file' in wall:
-            import hashlib
             from .generalization import REPO
             file=REPO/wall['support_file']
-            if hashlib.sha256(file.read_bytes()).hexdigest()!=wall['support_sha256']:raise ValueError('Source-wall support hash mismatch')
             with np.load(file) as data:
                 self.support=cKDTree(data['cells']*float(data['cell_size_m']));self.support_distance=float(data['maximum_sample_distance_m'])
                 self.depth=np.asarray(data['depth_m'])

@@ -8,8 +8,8 @@ Counts per model and checkpoint:
   (d) robot state                   50 trials
   (e) cross scene                   50 trials   -> 300 generalization trials
 
-Base layouts. Base b is the normal evaluation's held-out random layout b (in the H2 runners layout seed 1000 + b,
-policy seed 200000 + b). (a), (c), (d) and (e) cover bases 0-49 of the normal batch ((a) twice), so every trial pairs
+Base layouts. Base b is the normal evaluation's held-out random layout b. (a), (c), (d) and (e) cover bases 0-49
+of the normal batch ((a) twice), so every trial pairs
 with the unperturbed result of the same model on the same layout and seed, and each class's paired baseline is the
 normal 50-episode rate. (b) is placement within the training ranges: 50 fresh
 held-out layouts of the protocol's random profile, bases 50-99, run unperturbed; they are not in the normal batch, so
@@ -20,10 +20,6 @@ Subclasses inside a class:
       two trials on one base fall in different subclasses (50 % 7 != 0). The magnitudes stay the v1 values.
   (c), (e) variant k of n on the bases with base % n == k (two variants: 25 even + 25 odd bases).
   (d) trial j on base j with its own draw seed.
-
-The H2 pour and bottle runners also support a v1 subset with 56 trials via --suite v1
-(21 visual, 10 out-of-range placements, 10 geometry, 10 arm postures and 5 in the EAI room).
-Report this subset separately from earlier runs with other scenes and from v2.
 """
 from __future__ import annotations
 

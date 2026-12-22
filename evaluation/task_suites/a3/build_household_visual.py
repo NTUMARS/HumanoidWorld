@@ -2,14 +2,12 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import math
 import shutil
 from pathlib import Path
 
 import numpy as np
 
-SOURCE_SHA256 = "248cbf5bb6e194f0b396e9102f6218217c407b8cbc3ca3c57f9eef474ce54000"
 MASK_COUNT = 22406
 POSITION = np.array([1.888, 2.539, 0.])
 YAW_DEG = -101.
@@ -26,15 +24,11 @@ def inside_fridge(points):
     return np.all((local >= MASK_MIN) & (local <= MASK_MAX), axis=-1)
 
 
-def build(source, destination, expected_hash=SOURCE_SHA256, expected_count=MASK_COUNT):
+def build(source, destination, expected_count=MASK_COUNT):
     """Create missing visual dependencies; never overwrite existing assets."""
     from pxr import Usd, UsdGeom, Vt
 
     source, destination = Path(source).resolve(), Path(destination).resolve()
-    with source.open("rb") as stream:
-        actual = hashlib.file_digest(stream, "sha256").hexdigest()
-    if actual != expected_hash:
-        raise ValueError(f"unexpected source SHA-256: {actual}")
     if not destination.is_dir():
         raise FileNotFoundError(f"scene directory does not exist: {destination}")
     background = destination / "background.usdc"

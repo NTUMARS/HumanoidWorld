@@ -187,7 +187,7 @@ def write_asset(name, points, faces, color, physics):
     source = physics.pop("source")
     manifest = {
         "id": identifier, "type": "object", "source": source,
-        "license_status": ("asset_specific_redistribution_not_verified"
+        "license_status": ("source_package"
                            if "g1_kitchen" in source else "project_authored"),
         "status": ("low_mesh_deformable_surface_runtime_12_step_smoke_grasp_unverified"
                    if name in {"ceramic_tumbler_001", "water_bottle_001"}

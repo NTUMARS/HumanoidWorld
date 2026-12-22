@@ -2,12 +2,11 @@
   "schema_version": 1,
   "id": "g1_benchmark_runtime",
   "platform": "linux-x86_64",
-  "repository": {"id": "humanoid-benchmark/kosmo_assets", "type": "dataset", "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6"},
   "bundles": [
     {
       "path": "deliveries/g1/g1-robot-and-controller-3746131f32758693.tar.gz",
-      "size_bytes": 97981901,
-      "sha256": "0d7b1dbdc44481aae235d34f43b1188a34a1db94eb964fe5d16267d1c72f0b39",
+      "size_bytes": 96208185,
+      "sha256": "69154e238e9f8156fa21f436868d1d2b14b7c130cff873495da23fc0d8e541d2",
       "files": {
         "assets/bundles/inspire_rh56dfx_official/inspire_official_left.npz": {
           "size_bytes": 4031497,
@@ -1496,7 +1495,7 @@
         },
         "whole_body_controller/gear_sonic_deploy/target/release/g1_deploy_onnx_ref": {
           "size_bytes": 5431688,
-          "sha256": "8a1e0293cd88cb4cabc928e5277abf89172b28f8628ee609fa000d8ab303192e",
+          "sha256": "93b4f68431f6590c8acd87bc7b9ef42715f6954277ccb1940753c334795b60b4",
           "mode": 493
         },
         "whole_body_controller/gear_sonic_deploy/thirdparty/unitree_sdk2/thirdparty/lib/aarch64/libddsc.so": {
@@ -1875,17 +1874,17 @@
     },
     {
       "path": "deliveries/g1/runtime-cyclonedds-53f690075fb2d0bb.tar.gz",
-      "size_bytes": 4473501,
-      "sha256": "4b76b515eff37b342c490b160e9f6c2a1304e2a29bc66f8057aa897a7026b041",
+      "size_bytes": 4257764,
+      "sha256": "cd74790c7793e2c7da2882b21797ea7202db29df300b107da1d6c7b41c483e52",
       "files": {
         "whole_body_controller/runtime/cyclonedds/bin/ddsperf": {
           "size_bytes": 234544,
-          "sha256": "60a8182fc31ac07889beb438d3f0b7473c7f49ea9699de7210324d60f1f90995",
+          "sha256": "cdef9c52850e0155c1c8b0078d78c51593de360359efd69bc9f199280f137fb5",
           "mode": 493
         },
         "whole_body_controller/runtime/cyclonedds/bin/idlc": {
           "size_bytes": 863480,
-          "sha256": "c292db3da8eeb06565c1b00bf49c37449f0e9ba1245ed116258f291c5b8d7aec",
+          "sha256": "32386b31f6dd578574b31b4c20886111688871f133a9dad81bfa485abd4e334c",
           "mode": 493
         },
         "whole_body_controller/runtime/cyclonedds/include/dds/config.h": {
@@ -2960,17 +2959,17 @@
         },
         "whole_body_controller/runtime/cyclonedds/lib/libcycloneddsidl.so.0.10.5": {
           "size_bytes": 626704,
-          "sha256": "0d6293c68d7b83358cb34802b6e2773bc27f3b915dc2ffbc486b1c1dbfe21be4",
+          "sha256": "99c97b3204ff209958fe8425845bc511937ec4ecf34e6383d3004f9af7ccfd17",
           "mode": 420
         },
         "whole_body_controller/runtime/cyclonedds/lib/libddsc.so.0.10.5": {
           "size_bytes": 6657584,
-          "sha256": "31804a1b456fb2ba3dac50dc9dc86e10ca3e310f82bbd36ed8287f87c078caba",
+          "sha256": "aa8579696f7335e8286209481f29940875146a268bf16edab7dd10a557603beb",
           "mode": 420
         },
         "whole_body_controller/runtime/cyclonedds/lib/pkgconfig/CycloneDDS.pc": {
-          "size_bytes": 213,
-          "sha256": "0245ca0f40a165d15f440631846ee001c0fe1d72f5a28316cd73313dc8e9432a",
+          "size_bytes": 200,
+          "sha256": "9cca7859a9dc3653966c8206af98a3b2528c3801017b8e61bf2efde74d37b005",
           "mode": 420
         },
         "whole_body_controller/runtime/cyclonedds/share/doc/CycloneDDS/CHANGELOG.rst": {
@@ -3104,8 +3103,8 @@
     },
     {
       "path": "deliveries/g1/runtime-python-7b965773967e0dd7.tar.gz",
-      "size_bytes": 33393911,
-      "sha256": "6ec8dcb71f579b6a03528f111a7dd110980af229b75d23181285dccc0b6326af",
+      "size_bytes": 31358839,
+      "sha256": "5f728044cd5f39dba51ef8d373e7c8a7682658af2a78b53ccf641529e0f16a4f",
       "files": {
         "whole_body_controller/runtime/python/BUILD": {
           "size_bytes": 8,
@@ -4378,8 +4377,8 @@
           "mode": 420
         },
         "whole_body_controller/runtime/python/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py": {
-          "size_bytes": 44165,
-          "sha256": "b6d6d72df6a39994b3616ffa8eac6153b3a75c81334b33f243d39528c1d258ef",
+          "size_bytes": 42653,
+          "sha256": "f282031461388e8f5f16104aad2f1e66020334710f849bf8662dbfc8a5d3ba44",
           "mode": 420
         },
         "whole_body_controller/runtime/python/lib/python3.12/_threading_local.py": {

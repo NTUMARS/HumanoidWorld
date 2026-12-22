@@ -5,7 +5,7 @@
 The protocol and the shared builders are in evaluation/task_dr/suite_gen.py; this file holds what is specific to the
 task and its room (eai_room_fridge_001: the robot 1.5 m north of the three-drawer cabinet beside the worktop, facing
 it). Deterministic. The base seeds 2026120901..50 are disjoint from the expert dataset's (70003..70333).
-E (cross scene): the cabinet and the robot start moved as one rigid frame into five kosmo_assets rooms, the cabinet's
+E (cross scene): the cabinet and the robot start moved as one rigid frame into five Kosmo rooms, the cabinet's
 back against a wall (e_rooms.json, tools/e_wall_search.py; five rooms, no cabinet in a walkway).
 """
 import copy

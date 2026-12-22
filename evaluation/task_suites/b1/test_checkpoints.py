@@ -1,5 +1,4 @@
 """CPU-only tests for B1 rollout receipts. No Hub access or simulator required."""
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -20,15 +19,14 @@ class B1Receipts(unittest.TestCase):
         self.enterContext(patch.object(checkpoints, 'G1_LOCK', self.file))
         (self.root / 'model.py').write_bytes(b'')
 
-    def files(self, folder, records):
+    def files(self, folder, names):
         folder.mkdir(parents=True, exist_ok=True)
-        for name in records:
+        for name in names:
             payload = name.encode()
             if name == 'model.safetensors.index.json':
-                shards = [key for key in records if key.endswith('.safetensors')]
+                shards = [key for key in names if key.endswith('.safetensors')]
                 payload = json.dumps({'weight_map': dict(enumerate(shards))}).encode()
             (folder / name).write_bytes(payload)
-            records[name] = dict(size=len(payload), sha256=hashlib.sha256(payload).hexdigest())
 
     def receipt(self, name, folder):
         self.file.write_text(json.dumps(self.lock), encoding='utf-8')
@@ -46,10 +44,9 @@ class B1Receipts(unittest.TestCase):
         folder = self.root / entry['name']
         self.files(folder, entry['files'])
         policy = self.receipt(name, folder)
-        self.assertEqual(policy['checkpoint'], dict(repo=group['repo'], revision=group['revision'],
-                                                   prefix=entry['folder'], files=entry['files']))
+        self.assertEqual(policy['checkpoint'], dict(repo=group['repo'], prefix=entry['folder'], files=entry['files']))
         self.assertTrue(policy['model_sha256'])
-        (folder / 'protocol.json').write_bytes(b'x' * len('protocol.json'))
+        (folder / 'protocol.json').write_bytes(b'')
         with self.assertRaisesRegex(ValueError, 'protocol.json'):
             self.receipt(name, folder)
 
@@ -59,15 +56,15 @@ class B1Receipts(unittest.TestCase):
         name = group['family'] + '/' + entry['name']
         folder = self.root / entry['name']
         self.files(folder, entry['files'])
-        with self.assertRaisesRegex(ValueError, 'Missing or incomplete'):
+        with self.assertRaisesRegex(ValueError, 'Missing or empty'):
             self.receipt(name, folder)
         self.files(self.root / group['shared']['folder'], group['shared']['files'])
         self.assertEqual(self.receipt(name, folder)['checkpoint']['shared'], group['shared'])
 
     def test_legacy_and_participant_receipts(self):
         folder = self.root / 'custom'
-        model = dict(repo='test', revision='legacy', files={'model.pt': {}})
+        model = dict(repo='test', files=['model.pt'])
         self.files(folder, model['files'])
         with patch.dict(checkpoints.MODELS, {'Other/legacy': model}):
-            self.assertEqual(self.receipt('Other/legacy', folder)['checkpoint']['revision'], 'legacy')
+            self.assertEqual(self.receipt('Other/legacy', folder)['checkpoint']['repo'], 'test')
         self.assertEqual(self.receipt('Other/new', folder)['checkpoint'], {})

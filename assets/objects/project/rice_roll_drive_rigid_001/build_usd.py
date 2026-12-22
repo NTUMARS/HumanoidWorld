@@ -10,7 +10,6 @@ source assumptions; the inertia assumes a uniform-density convex solid.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import itertools
 import json
 import os
@@ -27,9 +26,7 @@ OUTPUT = ASSET_DIR / 'rice_roll_rigid.usdc'
 
 def fingerprint(path: Path) -> dict:
     path = path.resolve(strict=True)
-    return dict(path=path.relative_to(ROOT).as_posix(),
-                sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                size_bytes=path.stat().st_size)
+    return dict(path=path.relative_to(ROOT).as_posix())
 
 
 def collision_geometry(visual_points: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

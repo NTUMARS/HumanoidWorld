@@ -41,7 +41,7 @@ case does not set keeps the training randomization.
     the hook, mass x s^2, materials unchanged).
   D robot state (50): the initial arm posture (b6's five postures: right / left shoulder forward 30 deg, both elbows
     30 deg, arms out 20 deg, a mixed one), the offsets added to the ready posture (episode.ready_arms.left / right).
-  E cross scene (50): five environments of hf://datasets/humanoid-benchmark/kosmo_assets (E draws from
+  E cross scene (50): five environments of assets/external/kosmo (E draws from
     these 25), 10 rollouts each, ``E_SCENES``. A
     visual swap (a4_gen_cameras.py): the room's Gaussians and the room's washer are hidden, the environment's full
     capture (gaussian.usdz) is shown at a4's placement (tools/generalization/place_kosmo.py ->
@@ -117,9 +117,9 @@ GARMENT_SCALES = dict(larger_garment=1.15, smaller_garment=.85)
 _C = [('C', kind, dict(scale=scale)) for kind, scale in GARMENT_SCALES.items()]
 GARMENT_SOURCE = 'assets/objects/project/sharpa90_laundry_garment_001/GreenLinen.npz'
 _D = [('D', 'arm_posture', dict(name=n, offsets_deg=o)) for n, o in b6._POSTURES]
-# E: the kosmo_assets environments, placed for a4's footprint by tools/generalization/place_kosmo.py
+# E: the Kosmo environments, placed for a4's footprint by tools/generalization/place_kosmo.py
 KOSMO_PLACEMENTS = REPO/'evaluation/task_suites/a4/kosmo_placements.json'
-KOSMO_DIR_ENV = 'HB_KOSMO_ASSETS_DIR'  # the local kosmo_assets download at the placement file's revision
+KOSMO_DIR_ENV = 'HB_KOSMO_DIR'  # the local Kosmo captures at the placement file's revision
 TRAINING_SCENE = '17_075_communal_laundry'  # the room of the training data itself: not a new scene
 
 
@@ -315,7 +315,7 @@ def floor_corners():
 
 def render_options(case, scene_dir=None):
     """The live renderer's conditions (a4_gen_cameras.py): A3 floor, A7 camera pitch, E scene (a4's placement);
-    ``scene_dir``: the kosmo_assets download (default $HB_KOSMO_ASSETS_DIR)."""
+    ``scene_dir``: the Kosmo captures (default $HB_KOSMO_DIR)."""
     kind, p = case['kind'], case['params']
     if kind == 'cross_scene':  # the capture under its Z-up transform, then the placement
         doc = kosmo_placements()
@@ -325,7 +325,7 @@ def render_options(case, scene_dir=None):
                                capture_to_z_up=place['capture_to_z_up'], yaw_deg=place['yaw_deg'],
                                translate_m=[*place['translate_xy_m'], -place['floor_z']], scene_id=p['scene'],
                                start_xy_in_scene=place['start_xy'], heading_in_scene_deg=place['heading_deg'],
-                               revision=doc['revision'], gaussian_sha256=place.get('gaussian_sha256'), keep=[RACK]))
+                               revision=doc['revision'], keep=[RACK]))
     if kind == 'floor_texture':
         corners, st = floor_corners()
         return dict(floor=dict(texture=b6.FLOOR_TEXTURES[p['texture']], corners_xy=corners, st_m=st,

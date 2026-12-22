@@ -1,7 +1,7 @@
 {
   "id": "scene:project:sharpa90_laundry_075",
   "type": "scene",
-  "source": "Sharpa-90 scanned scene 075, KS-IN-RS-XS-R0-F1_04_202610281356 (public laundry room); files from the HF dataset humanoid-benchmark/task-scenes, scenes/075 (075_gaussians.ply, 075_usd.zip; revision 1026ccbc)",
+  "source": "Sharpa-90 scanned scene 075, KS-IN-RS-XS-R0-F1_04_202610281356 (public laundry room); files from the task-scenes scans, scenes/075 (075_gaussians.ply, 075_usd.zip; revision 1026ccbc)",
   "status": "built_not_robot_validated",
   "files": {
     "visual_usd": "assets/bundles/user/sharpa90_laundry_075/background_clean.usdc",
@@ -33,6 +33,6 @@
     "The display file is git-ignored and not in assets/distribution.json: every checkout builds it from the cleaned scan on HF (evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py)."
   ],
   "build": "collision.usda and build_report.json (committed): PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_data/a4/tools/scene/build_scene.py, from the first scan (scenes/075). The display: evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py (its docstring).",
-  "visual_clean": "visual_usd and visual_clean_usd name one file: the picture built from the group's cleaned scan, humanoid-benchmark/task-scenes scenes_clean/075/075_gaussians.ply (revision df5f89e7, 2026-12-04; SHA-256 c188367c...; the washing machines' brand marks painted over: 54 057 splats recoloured, no position, scale, rotation or opacity changed, so the collision is the same). Built by evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py; task a4 takes it with layout.background_fields {background_field: visual_clean_usd}. The first scan's picture (brand marks) is not delivered.",
+  "visual_clean": "visual_usd and visual_clean_usd name one file: the picture built from the group's cleaned scan, task-scenes scenes_clean/075/075_gaussians.ply (revision df5f89e7, 2026-12-04; SHA-256 c188367c...; the washing machines' brand marks painted over: 54 057 splats recoloured, no position, scale, rotation or opacity changed, so the collision is the same). Built by evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py; task a4 takes it with layout.background_fields {background_field: visual_clean_usd}. The first scan's picture (brand marks) is not delivered.",
   "validation_document": "evaluation/runners/task_data/a4/README.md"
 }

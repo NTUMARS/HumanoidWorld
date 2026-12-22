@@ -1,5 +1,5 @@
 """The live head/chest renderer of the a9 generalization suite: b6_gen_cameras.py (floor, camera_pitch_deg) with a9's
-E cross-scene swap for the kosmo_assets environments (the method is A1's a1_gen_cameras.py). It hides the room's Gaussians and every layout object of the room
+E cross-scene swap for the Kosmo environments (the method is A1's a1_gen_cameras.py). It hides the room's Gaussians and every layout object of the room
 (``<env>/objects``: refrigerator, cabinets, doors), keeps the task's pedal bin (``<env>/garbage_bin``, not under
 objects) and the robot, and adds the environment's full Gaussian capture (``scene['usd']``, ``scene['prim']``) under
 one holder: the capture's own Z-up transform (``capture_to_z_up``, a 4x4 row-vector matrix from the environment's

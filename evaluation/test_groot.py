@@ -37,7 +37,7 @@ class GrootG1(unittest.TestCase):
     def test_registered_tasks_and_interpreter(self):
         entries = self.cfg['checkpoints']
         self.assertEqual(len({entry['task_id'] for entry in entries.values()}), 16)
-        lock = adapter.read_json(adapter.REPO / 'evaluation/assets/g1-models.lock.json')['families']['groot']
+        lock = adapter.read_json(adapter.REPO / 'evaluation/assets/g1-models.json')['families']['groot']
         self.assertEqual(lock['family'], 'GR00T_N17')
         self.assertEqual(set(lock['tasks']), {entry['task_id'] for entry in entries.values()})
         self.assertFalse(Path(self.cfg['runtime']).is_absolute())
@@ -68,7 +68,7 @@ class GrootG1(unittest.TestCase):
 
     def test_wrong_robot_task_step_and_instruction(self):
         self.assertTrue(self.validate())
-        for key, value in [('robot', 'H2'), ('task_dir', 'a1-ground-object-pickup'), ('global_step', 7000),
+        for key, value in [('robot', 'other'), ('task_dir', 'a1-ground-object-pickup'), ('global_step', 7000),
                            ('action_chunk', 32), ('action_groups', {'joint': 47})]:
             with self.subTest(key=key), patch.dict(self.protocol, {key: value}), self.assertRaises(RuntimeError):
                 self.validate()

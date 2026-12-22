@@ -79,7 +79,7 @@ def e_config(scene_id, robot_xy, yaw_deg):
 
 
 def build_e():
-    """E 50: the kosmo_assets rooms of e_rooms.json, room['rows'] rollouts each. A room with fewer placements than
+    """E 50: the Kosmo rooms of e_rooms.json, room['rows'] rollouts each. A room with fewer placements than
     rows cycles them (the rows still differ by seed, hence by the L1/L3 draw); the 50 rows take the 50 base seeds in
     order."""
     rooms = json.loads((HERE/'e_rooms.json').read_text())['rooms']

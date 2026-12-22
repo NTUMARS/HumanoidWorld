@@ -2,504 +2,149 @@
   "A2": {
     "alias": "a2_reference50",
     "model": {
-      "repo_id": "humanoid-benchmark/a2-cup-to-tray-act",
+      "repo_id": "a2-cup-to-tray-act",
       "revision": "bfbc6f7c217322f656d7463ab6864636acd4e227",
       "prefix": "v2-3factor-50hz/b512-seed0/best",
-      "files": {
-        "model.pt": {
-          "size": 336140139,
-          "sha256": "ef3990f59d42c2d2a8b0ebb2fa7cbba9dde69af0a1af9af361eb59a107666363"
-        },
-        "config.json": {
-          "size": 17874,
-          "sha256": "868d83e61b5c1cdd4a7a80315b680f8323a441a82cd3cabcd6859e160f481dec"
-        },
-        "protocol.json": {
-          "size": 1303,
-          "sha256": "b03146357118612dc11ecc1643ac79923b6f02ba33e497a39cae0e6e69ed24a8"
-        }
-      }
+      "files": [
+        "model.pt",
+        "config.json",
+        "protocol.json"
+      ]
     },
     "runtime": {
       "path": "v2-3factor-50hz/b512-seed0/evaluation/main-interface-v1/runtime_assets.zip",
-      "size": 69276,
-      "sha256": "e3f98111068daa368c08f575507cecac80f85addb05cc197566c6294b21d1f0d",
-      "files": {
-        "assets/objects/project/empty_pp_tray_001/empty_pp_tray_001.usdc": {
-          "size": 155920,
-          "sha256": "456aaebe4ff4b961873d1e00ed1809966e0f4b52ffcb4c175cb401dff5e2099e"
-        },
-        "assets/objects/project/empty_pp_tray_001/textures/graphite_pp_base_color.png": {
-          "size": 26050,
-          "sha256": "af37d404042a1a7c99fbbf6a053f0de70d8e89e841be7480a39960b6380f8550"
-        },
-        "assets/objects/project/empty_pp_tray_001/textures/color_121212.hdr": {
-          "size": 109,
-          "sha256": "c4c6bc7a125abb414d9336a2b03c698f9db650c7917b69068beaedb569cb2291"
-        },
-        "configs/tasks/a2_cup_to_tray.yaml": {
-          "size": 3099,
-          "sha256": "c22a8abca6ac716ba31c1f7532cfddeb9c90395c43845d17f64b88c4cf61a93c"
-        },
-        "assets/objects/project/ceramic_tumbler_001/asset.json": {
-          "size": 1084,
-          "sha256": "56822af506e8a638f72bc857482238ce8ace13439a1b89eb22004f7e893e535f"
-        },
-        "assets/objects/project/ceramic_tumbler_001/ceramic_tumbler_001.usda": {
-          "size": 15863,
-          "sha256": "28c30d30f58b2f3e41269682ca9200a616c801c4e5dc2dc7e153fa7c8b3cbc89"
-        }
-      }
+      "files": [
+        "assets/objects/project/empty_pp_tray_001/empty_pp_tray_001.usdc",
+        "assets/objects/project/empty_pp_tray_001/textures/graphite_pp_base_color.png",
+        "assets/objects/project/empty_pp_tray_001/textures/color_121212.hdr",
+        "configs/tasks/a2_cup_to_tray.yaml",
+        "assets/objects/project/ceramic_tumbler_001/asset.json",
+        "assets/objects/project/ceramic_tumbler_001/ceramic_tumbler_001.usda"
+      ]
     },
     "startup_motion": "tired_one_leg_jumping_R_001__A359"
   },
   "A26": {
     "alias": "a26_reference50",
     "model": {
-      "repo_id": "humanoid-benchmark/a26-turn-on-light-act",
+      "repo_id": "a26-turn-on-light-act",
       "revision": "14e7fb826c3da5343cd606afa9f6e12610d9e841",
       "prefix": "wide20-50hz/reference-pd/best",
-      "files": {
-        "model.pt": {
-          "size": 336151275,
-          "sha256": "fe77a23c2e8138666ed76d9da659bd3af6a2adfb47b89c18eb6b9c33cb905ba6"
-        },
-        "config.json": {
-          "size": 20835,
-          "sha256": "d6185ed6a6bc7dcb4254b93eb93a21e0a4882ff6f2b1f8f49fae0165c845ae79"
-        },
-        "protocol.json": {
-          "size": 1594,
-          "sha256": "14b4678db2b9f7a9d1814945467352f200d6e4ff13bda98ff1d6ee8320a0bd45"
-        }
-      }
+      "files": [
+        "model.pt",
+        "config.json",
+        "protocol.json"
+      ]
     },
     "runtime": {
       "path": "evaluation/runtime-v1/runtime_assets.zip",
-      "size": 55324850,
-      "sha256": "40e18967d626fbafe83479f3af9b613819962fd49ca1c33df5db8e720c2c3abf",
-      "files": {
-        "assets/bundles/user/a26_kosmo/registration.json": {
-          "size": 30703,
-          "sha256": "283536b71ed8d449c4ca7b5a225edcc401590007ebfb353f8fcd406efaf742dc"
-        },
-        "assets/bundles/user/a26_room008/background.usda": {
-          "size": 3416882,
-          "sha256": "caae4d9d875bea7997f6d6b3dcf4dc5939ddefeb99f02a6feb3b560a4c66fede"
-        },
-        "assets/bundles/user/a26_room008/background_mesh.usda": {
-          "size": 487,
-          "sha256": "66c540dc820f7d6d65d599cd9b46fbeab1410b541479a751c5b7411cb49cad09"
-        },
-        "assets/bundles/user/a26_room008/relightable_mesh.usdc": {
-          "size": 21111131,
-          "sha256": "e6ae45bc4e3706fd163987747cecaddde4a0376191821000f7dd4265aa6d3556"
-        },
-        "assets/bundles/user/a26_room008_switchfix_v2/relightable_mesh.usdc": {
-          "size": 21114202,
-          "sha256": "9a09520a34caef55ead1ce33bb88c3a6f3f91df7ec269e361b65bc2bb8b38197"
-        },
-        "assets/objects/project/a26_kosmo_prop_019_v2/asset.json": {
-          "size": 554,
-          "sha256": "da0c15ecbf3846328b4bc86b3386db38595ec748e23eb83193b3e0c96ab53ea5"
-        },
-        "assets/objects/project/a26_kosmo_prop_019_v2/visual.usda": {
-          "size": 496,
-          "sha256": "65dde32071de52b1bbe67efed41f84a1f9315576367fd09b08520014e9d02ba6"
-        },
-        "assets/objects/project/a26_kosmo_prop_030_v2/asset.json": {
-          "size": 553,
-          "sha256": "f87d0be84535044f396f927b042671c4f37582e9d845fb9473e5eeb18a21c743"
-        },
-        "assets/objects/project/a26_kosmo_prop_030_v2/visual.usda": {
-          "size": 492,
-          "sha256": "fcf62f82a571dcde50d78a80e6aa2503eec5fb7e59f02bd14df6d591d65fa126"
-        },
-        "assets/objects/project/a26_kosmo_prop_035_v2/asset.json": {
-          "size": 553,
-          "sha256": "475936eb7aaeb54c0daa78eff09908fceebb8f950c4ff3f15080758cd2b0e47c"
-        },
-        "assets/objects/project/a26_kosmo_prop_035_v2/visual.usda": {
-          "size": 492,
-          "sha256": "8ae66bc9535abf13b497a78e2be0060eca5c6a3760325c6eee0b930cb7f09bd5"
-        },
-        "assets/objects/project/a26_kosmo_prop_047_v2/asset.json": {
-          "size": 552,
-          "sha256": "f169daed71cdc2529f98c879aa7415058fdcd86800e7807f903f56f22822a900"
-        },
-        "assets/objects/project/a26_kosmo_prop_047_v2/visual.usda": {
-          "size": 491,
-          "sha256": "fd129867439d2b503227ab567c903b20e3156b4f2b0de680ad0c8e3be40bc1a6"
-        },
-        "assets/objects/project/a26_room008_switch/asset.json": {
-          "size": 891,
-          "sha256": "0eb5a532424e786c0a9f811d2226e7f6a1dfe6f1b5ffe08187e0fd736ae43e9b"
-        },
-        "assets/objects/project/a26_room008_switch/provenance.npz": {
-          "size": 595,
-          "sha256": "3b8308c273d311e2252c108bfdb3def1ff31098d0fa1c88b05a530c3cda15ac8"
-        },
-        "assets/objects/project/a26_room008_switch/switch.usda": {
-          "size": 10073,
-          "sha256": "cc3ad745826a6fc5935cd3740f0f02e66204ef9a50edb3987d07652b6ec48080"
-        },
-        "assets/objects/project/a26_room008_switch_v2/asset.json": {
-          "size": 1397,
-          "sha256": "152080fe1421fc0eeccfe476bb763426d076255901bd3cd3765eeab456858a87"
-        },
-        "assets/objects/project/a26_room008_switch_v2/provenance.npz": {
-          "size": 20800,
-          "sha256": "ea2a54a62eaa844407f195646ac6f3630059f80ee21612ad8ffdb8a71b31f550"
-        },
-        "assets/objects/project/a26_room008_switch_v2/switch.usda": {
-          "size": 95059,
-          "sha256": "4f22cd04ed9e38aa336f00a36a36e31876f181d3a1ed9d45600e6f7b7804ba64"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/asset.json": {
-          "size": 458,
-          "sha256": "3405dc18ea78540ccccbb3f5e1144c4c70932ea9921a1248b0e1c26d7227fb7c"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0000_source_indices.npy": {
-          "size": 105624,
-          "sha256": "7c825dc3b525cc71b37371d713b115130d573530c45617a5ba43184a94e203e2"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0001_source_indices.npy": {
-          "size": 256592,
-          "sha256": "7e82b935d8e05a8db2b88f5a8954c1b7a05834a587b10b7c9d79dcb642298ccc"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0002_source_indices.npy": {
-          "size": 262016,
-          "sha256": "395f56965c37488ac234b4bf0438802d97f52b72f1c683a48a60cb3c99f399d9"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0003_source_indices.npy": {
-          "size": 191944,
-          "sha256": "8336ee46df92e43ab4c8f6cf8ff6f9060b94c10d81ed2fff24efcf75a55d3f5d"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0006_source_indices.npy": {
-          "size": 34272,
-          "sha256": "0214434e4d3a12cec3d545a7767ac5c3e08eb0e1b155334626ac4b34764e4080"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0007_source_indices.npy": {
-          "size": 608280,
-          "sha256": "43d0e57205c343f4099a43eb5784919d727226840adf3d3158099111a3c02fe0"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0008_source_indices.npy": {
-          "size": 20912,
-          "sha256": "1ab0ed67939e6363af12e07be044cd553c90e89daf6c0a2cad1556bb5580e759"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/collision.usdc": {
-          "size": 34069,
-          "sha256": "483fb5ceca79933be552f31d5dc4ed94e33ed8d7848d200487096e9ddb7b048b"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/provenance.json": {
-          "size": 1742,
-          "sha256": "f3ef7d9191b4d5ba40f20f3fdde23c5168b14fe88252078ff52e0a396a65bbd5"
-        },
-        "assets/objects/project/a26_room008_task_fixture_v1/visual.usdc": {
-          "size": 10353745,
-          "sha256": "5b8dd7df30d2205cb5a33212466aadc1170109dc5bb5525813787dbdd92da522"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/README.md": {
-          "size": 2566,
-          "sha256": "7a849b957c9a82554a7cd2512f85f64db3bca85319f9308a5780533cdda345e0"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/artifact_sha256.json": {
-          "size": 1291,
-          "sha256": "a80b0d9e132200aa1890a9e67e46d84e66d7373adf43c803d86c1f99a0ad2aea"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/asset.json": {
-          "size": 1057,
-          "sha256": "986e2987e4a0fe9e275093fa8dc481578833608a6e20a53db7d4302bb0856d04"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/build_report.json": {
-          "size": 2475,
-          "sha256": "a2fe6ea1cd2cb1a47f91ae0f9b940c3448ca4c5982e8e9edb5684f2d8fab9d3e"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/build_usd.py": {
-          "size": 10702,
-          "sha256": "dec1d91d1b42cfa2ea6a84353f5f6e11ab215270adba5f11a017720c4008b882"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/collision.usdc": {
-          "size": 134380,
-          "sha256": "e3154494b7dce7651eb072d5c103a728319d91423c436b12eca523026277fcc3"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/provenance.json": {
-          "size": 1919,
-          "sha256": "bcc20a4eca7186ff3386ccc8100b7ae19943f14d99751779565348c3da97cb5f"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/qualification.json": {
-          "size": 3534,
-          "sha256": "58fb982adebc9a6bd7d6ba83b80c3ed23242013daabe406477cbbb4602196385"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/references/KB31_1_WE.pdf": {
-          "size": 149627,
-          "sha256": "2e60c51bd2019aca905fb1b9111195fdf92b5954536864797c2114696ea40ee5"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/references/KB31_1_WE.txt": {
-          "size": 3595,
-          "sha256": "0e9c1b1d6aa12b9898f7ed7db64e062945a23c2db365f61e0476d6b6d7f76181"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/references/single_datasheet_page1.png": {
-          "size": 199348,
-          "sha256": "eef4da3d1a823e062cc35dc37133a76cd506274259542b8e2cd86fb7b18ff273"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/switch.usda": {
-          "size": 939410,
-          "sha256": "b2190874d4c20c3ec03e96bd5825ceef0b0192709de9d884e77d4f4f1ec055db"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3/visual.usdc": {
-          "size": 134256,
-          "sha256": "a667bb9cb4485a24c48e186a539608a05818b6ac3f49f4d238da78c019606b24"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s085/asset.json": {
-          "size": 1331,
-          "sha256": "b5cc7109e79fa97ba96150d0487a31fe16ec69ec1efd4ff6f5c0b05e81fd7bf0"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s085/collision.usdc": {
-          "size": 45373,
-          "sha256": "91369491842063cd819e06d9e21366ff5ff1d023590cd3e254d1323ad4623d98"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s085/switch.usda": {
-          "size": 966097,
-          "sha256": "79d35c22a20ee99a2fd8f318ec3d5ebad0bd6dae5582202a523a2ec294955995"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s085/visual.usdc": {
-          "size": 133500,
-          "sha256": "2fb9ea6891aabbde88252ff3f719b1a23d708d1d91ca6df1328a4c134ca1ba01"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s115/asset.json": {
-          "size": 1331,
-          "sha256": "d11bb7653a7f691872839bea54b6f9dd5f4a37380bca4de97e4af12ed4aba661"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s115/collision.usdc": {
-          "size": 45373,
-          "sha256": "2b1ec13957c36b8f787ed30226815790015d62f81a9d174e1379e33f826bff0c"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s115/switch.usda": {
-          "size": 958631,
-          "sha256": "6dac45f2a8ea6c1430103bacb5b0cde1b74f19d749b4d9237ae0b0f6125a5bbc"
-        },
-        "assets/objects/project/a26_wall_switch_reference_v3_s115/visual.usdc": {
-          "size": 133500,
-          "sha256": "8bf42c684c1eb52f7ee0be156fab99cfbc5c9ed0349d2bb038bcccbc4b6d4242"
-        },
-        "assets/scenes/project/a26_kosmo_e00_switchonly_v3/asset.json": {
-          "size": 688,
-          "sha256": "8163afa684c690656485def822ce86ec4fa3bada4b9a0a47d10565d9c276fd82"
-        },
-        "assets/scenes/project/a26_kosmo_e00_switchonly_v3/collision.usda": {
-          "size": 2542,
-          "sha256": "c5aa7c7a8dbb596e6008859571e0f8cdc755e9687425e909aa2729b89dd03e76"
-        },
-        "assets/scenes/project/a26_kosmo_e00_switchonly_v3/visual.usda": {
-          "size": 290,
-          "sha256": "51e25867d4fed833840bc8de5ac7610d09d33f4ebeb796302e7d5f3b93630373"
-        },
-        "assets/scenes/project/a26_kosmo_e01_switchonly_v3/asset.json": {
-          "size": 689,
-          "sha256": "67810c078c0bc7cca752b87f59c7a34710114bc68e2d46cf01241aad85da2b69"
-        },
-        "assets/scenes/project/a26_kosmo_e01_switchonly_v3/collision.usda": {
-          "size": 12290,
-          "sha256": "4d95916a02ce5308a338ed8763f23fbf8094db607efcdefbdae84f0c9cb69fd3"
-        },
-        "assets/scenes/project/a26_kosmo_e01_switchonly_v3/visual.usda": {
-          "size": 291,
-          "sha256": "151794758428186a586cd88e5aca7ecdffaa2dfcdfa160dbd8a0064595000690"
-        },
-        "assets/scenes/project/a26_kosmo_e02_switchonly_v3/asset.json": {
-          "size": 687,
-          "sha256": "ce79d6e2e8c4c36ab69eb34f89e8b85e6441b0647686be8da259e9c12ddc0812"
-        },
-        "assets/scenes/project/a26_kosmo_e02_switchonly_v3/collision.usda": {
-          "size": 5382,
-          "sha256": "99323ccfe5940424e75bb6c14a55c010f22feb1ddd02d3eff27cbf429539b01a"
-        },
-        "assets/scenes/project/a26_kosmo_e02_switchonly_v3/visual.usda": {
-          "size": 289,
-          "sha256": "d4a1c9784f6d81b4fa778614687e340b956d82cb1380bf460d97b69fbe0dce56"
-        },
-        "assets/scenes/project/a26_kosmo_e03_switchonly_v3/asset.json": {
-          "size": 687,
-          "sha256": "362049f5abc63b93769cc591f408efedab9b1c34b6b2767358547eba4e143686"
-        },
-        "assets/scenes/project/a26_kosmo_e03_switchonly_v3/collision.usda": {
-          "size": 1975,
-          "sha256": "bba26595c51dc1e1228dbe943c25d77a5f8e93c3a58a749139076df212ed5b03"
-        },
-        "assets/scenes/project/a26_kosmo_e03_switchonly_v3/visual.usda": {
-          "size": 289,
-          "sha256": "feaf4da44893c4df3a8ce02fe33d30b04f85f6c799156847f4d44c6d8d6acc6e"
-        },
-        "assets/scenes/project/a26_kosmo_e04_switchonly_v3/asset.json": {
-          "size": 697,
-          "sha256": "076207f420d2708ba3b34ad546cdefff2204c9703bbbd168bf79d0365e4236ee"
-        },
-        "assets/scenes/project/a26_kosmo_e04_switchonly_v3/collision.usda": {
-          "size": 2141,
-          "sha256": "fa2ff4c4dcc3ae4f926a8ef300d6857e46d6bb2563ec811f4016c68f08537949"
-        },
-        "assets/scenes/project/a26_kosmo_e04_switchonly_v3/visual.usda": {
-          "size": 299,
-          "sha256": "7b8fadf36591115a49c0b83c29a44eb9a4a52f2b61e49becbc797c82951fe067"
-        },
-        "assets/scenes/project/a26_kosmo_e05_switchonly_v3/asset.json": {
-          "size": 697,
-          "sha256": "4e9aef9904921cc405465a79d147216bbbb63fec0600324edc29c3a7f4d0e5d5"
-        },
-        "assets/scenes/project/a26_kosmo_e05_switchonly_v3/collision.usda": {
-          "size": 2753,
-          "sha256": "a69fae624dac762f119cf6ab38a69f85ab9633ca2ba1e503e6c3ce2f911261d7"
-        },
-        "assets/scenes/project/a26_kosmo_e05_switchonly_v3/visual.usda": {
-          "size": 299,
-          "sha256": "72be242da10e4ee9fa0ec92cd505a1e9a1236af2eab67a1e03f3dac4e2ef47b5"
-        },
-        "assets/scenes/project/a26_kosmo_e06_switchonly_v3/asset.json": {
-          "size": 697,
-          "sha256": "c91bd23a4fa2da4a2572b18f40e43b34df259ed0c35ef64796560de7b6226644"
-        },
-        "assets/scenes/project/a26_kosmo_e06_switchonly_v3/collision.usda": {
-          "size": 2344,
-          "sha256": "e7f8d8a692843664eab02ac757305754950c942b5a04beb480be704737accef1"
-        },
-        "assets/scenes/project/a26_kosmo_e06_switchonly_v3/visual.usda": {
-          "size": 299,
-          "sha256": "859eb39d7a26b05ac4de07fbc89dfe645c41528c32099492b76bfa63544d2d87"
-        },
-        "assets/scenes/project/a26_kosmo_e07_switchonly_v3/asset.json": {
-          "size": 687,
-          "sha256": "7149bf7d794248cfac06295dd90194f4b944b8086b4fb51f3804b96e57620479"
-        },
-        "assets/scenes/project/a26_kosmo_e07_switchonly_v3/collision.usda": {
-          "size": 3347,
-          "sha256": "2f4625a08defd0c31a9ab230a30138223c92b5f6b7f44b06927e3f120c924833"
-        },
-        "assets/scenes/project/a26_kosmo_e07_switchonly_v3/visual.usda": {
-          "size": 289,
-          "sha256": "d804c4c5617e8ba4bbca313a139a5eaf53719435907d8f970c2a7c71d0a6763f"
-        },
-        "assets/scenes/project/a26_kosmo_e08_switchonly_v3/asset.json": {
-          "size": 683,
-          "sha256": "fb577831b76f99c634f77a3d06582d390120c0934c22cde9de2fb57a253e91ae"
-        },
-        "assets/scenes/project/a26_kosmo_e08_switchonly_v3/collision.usda": {
-          "size": 4181,
-          "sha256": "ecb85ca7b4c4d191c84c41c340b4537679e16892c31c3a03c95bd4854d591be7"
-        },
-        "assets/scenes/project/a26_kosmo_e08_switchonly_v3/visual.usda": {
-          "size": 285,
-          "sha256": "737a71ac85dd53111dcd699ae2a5121738283c552c4cc62bd7954c7d8bd928df"
-        },
-        "assets/scenes/project/a26_kosmo_e09_switchonly_v3/asset.json": {
-          "size": 687,
-          "sha256": "79df62747a23cb9a6d776317a1dd9a2fb4936945464767245223db8fb1bef927"
-        },
-        "assets/scenes/project/a26_kosmo_e09_switchonly_v3/collision.usda": {
-          "size": 2357,
-          "sha256": "6e7b6cf3280374dac2a4e76032ba9b55a45539ba8f284ad709a4a4db00f7b03a"
-        },
-        "assets/scenes/project/a26_kosmo_e09_switchonly_v3/visual.usda": {
-          "size": 297,
-          "sha256": "baaf40ac05e1ad6de2e00efc55c0bed0e224d5d95af44c99ce95e60ab949d99c"
-        },
-        "assets/scenes/project/a26_kosmo_home_v2/asset.json": {
-          "size": 795,
-          "sha256": "c60ca7a18e8cb70ff53fe75d04029d43b93de3364ba7646e4374dffa39c7ab00"
-        },
-        "assets/scenes/project/a26_kosmo_home_v2/collision.usda": {
-          "size": 280,
-          "sha256": "e67f67c1d48bc0bf5a08072fda31d0c688bd4a72e99f1390d6275233e879b4c5"
-        },
-        "assets/scenes/project/a26_kosmo_home_v2/collision_source.usdc": {
-          "size": 2873337,
-          "sha256": "3d579942394afb4e2d1254d5742f33b4cb32428df8721493d43725ddae9bdbb6"
-        },
-        "assets/scenes/project/a26_kosmo_home_v2/visual.usda": {
-          "size": 351,
-          "sha256": "fe97846e3c5cebf823f4d484a2f1ecb29ea8cc2925d946ed751c9468e9e7af0a"
-        },
-        "assets/scenes/project/a26_kosmo_office003_v2/asset.json": {
-          "size": 802,
-          "sha256": "e66eb60e031a867be420f26903cc173b522369f2650ccef651713bf2e8c5ec76"
-        },
-        "assets/scenes/project/a26_kosmo_office003_v2/collision.usda": {
-          "size": 278,
-          "sha256": "0c94239d90c8a41a199d98d4efe098a3bf1583b4ed6b2655775ef56fd256747a"
-        },
-        "assets/scenes/project/a26_kosmo_office003_v2/collision_source.usdc": {
-          "size": 937250,
-          "sha256": "0995f0aad8c2f8713fb069725e1dd4a398362af17d6847660daa79c5d2bc6278"
-        },
-        "assets/scenes/project/a26_kosmo_office003_v2/visual.usda": {
-          "size": 343,
-          "sha256": "d9e48ac8a83efd11f7184479611a7fae07796f1a2f87f4f7de521f0cfa3fb2a4"
-        },
-        "assets/scenes/project/a26_room008/asset.json": {
-          "size": 1357,
-          "sha256": "bc17748809e6125dbd30ec4ae7fc4bed611ffe6f452aa4e00fb0c5adf8ee2455"
-        },
-        "assets/scenes/project/a26_room008/collision.usda": {
-          "size": 2993724,
-          "sha256": "5cac78589e24b801c011a3a44bd9725a60c6fb355c7e1450722ee3fc9e953279"
-        },
-        "assets/scenes/project/a26_room008_reference_v3/asset.json": {
-          "size": 1356,
-          "sha256": "24cb545aee66abf92fd2ff3260651ee18fdea06533c68ade1f47b189064e0738"
-        },
-        "assets/scenes/project/a26_room008_reference_v3/collision.usda": {
-          "size": 2995475,
-          "sha256": "0c8c136e143d010657db6b32e22d658b7099178265a6b43250543d677ccb0837"
-        },
-        "assets/scenes/project/a26_room008_switchfix_v2/asset.json": {
-          "size": 1340,
-          "sha256": "9c3c5e84a8618d18d315f7d540ee139cba021e5c6cf5732674859f3712284a65"
-        },
-        "assets/scenes/project/a26_room008_switchfix_v2/collision.usda": {
-          "size": 2995478,
-          "sha256": "84794c2b57a89d90e170ec297cb31cec398728b1b04d29af89d1ee96870c4992"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/00.npz": {
-          "size": 144303,
-          "sha256": "8ae154c1a53b3d9a364935417fc94c65b38a6d0e38db1dcda5275a0eda6180bb"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/01.npz": {
-          "size": 212269,
-          "sha256": "f1703a7dfc5871de28cb558b6b748931eb1860ee6428ee0bc4c2f6015a82752b"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/02.npz": {
-          "size": 80330,
-          "sha256": "920bdf8b9b96920e309456a4935aaa56f3b5df3796f7624843ffbb1984738266"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/03.npz": {
-          "size": 400543,
-          "sha256": "89112dfdd3d16ab08e437b3ee1267422edf6362d423d8bdd5a5f1a860a096aa4"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/04.npz": {
-          "size": 163575,
-          "sha256": "f82647a61ffd22ef31d8dfdfb9c5bcd6d3cbd7eb651c9a4e6213690d1cf8ed0a"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/05.npz": {
-          "size": 120284,
-          "sha256": "8a72004c2c35601e55216244d9153854ac468dcfeaf81cae39c34b5b41590c64"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/06.npz": {
-          "size": 92468,
-          "sha256": "8f823e3c07f003cd0ca2db2d770fff4795c7d45b5ecff362faa646ba378317d5"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/07.npz": {
-          "size": 130942,
-          "sha256": "a9abd0b02fed12126c228472efd6cbba74d30f16c92fc8ceef8984f242dec5ea"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/08.npz": {
-          "size": 55728,
-          "sha256": "24fa8540f8d931ffd0ef4b85f1626d5b3aceb251bcb2e2c333e158f5d2eed6f6"
-        },
-        "evaluation/a26/switchonly_wall_support_v3/09.npz": {
-          "size": 93407,
-          "sha256": "2c258bb35daaf66cb9437e4a7bba18a6bb425d3253ff59c32599782af327aa23"
-        }
-      }
+      "files": [
+        "assets/bundles/user/a26_kosmo/registration.json",
+        "assets/bundles/user/a26_room008/background.usda",
+        "assets/bundles/user/a26_room008/background_mesh.usda",
+        "assets/bundles/user/a26_room008/relightable_mesh.usdc",
+        "assets/bundles/user/a26_room008_switchfix_v2/relightable_mesh.usdc",
+        "assets/objects/project/a26_kosmo_prop_019_v2/asset.json",
+        "assets/objects/project/a26_kosmo_prop_019_v2/visual.usda",
+        "assets/objects/project/a26_kosmo_prop_030_v2/asset.json",
+        "assets/objects/project/a26_kosmo_prop_030_v2/visual.usda",
+        "assets/objects/project/a26_kosmo_prop_035_v2/asset.json",
+        "assets/objects/project/a26_kosmo_prop_035_v2/visual.usda",
+        "assets/objects/project/a26_kosmo_prop_047_v2/asset.json",
+        "assets/objects/project/a26_kosmo_prop_047_v2/visual.usda",
+        "assets/objects/project/a26_room008_switch/asset.json",
+        "assets/objects/project/a26_room008_switch/provenance.npz",
+        "assets/objects/project/a26_room008_switch/switch.usda",
+        "assets/objects/project/a26_room008_switch_v2/asset.json",
+        "assets/objects/project/a26_room008_switch_v2/provenance.npz",
+        "assets/objects/project/a26_room008_switch_v2/switch.usda",
+        "assets/objects/project/a26_room008_task_fixture_v1/asset.json",
+        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0000_source_indices.npy",
+        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0001_source_indices.npy",
+        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0002_source_indices.npy",
+        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0003_source_indices.npy",
+        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0006_source_indices.npy",
+        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0007_source_indices.npy",
+        "assets/objects/project/a26_room008_task_fixture_v1/chunk_0008_source_indices.npy",
+        "assets/objects/project/a26_room008_task_fixture_v1/collision.usdc",
+        "assets/objects/project/a26_room008_task_fixture_v1/provenance.json",
+        "assets/objects/project/a26_room008_task_fixture_v1/visual.usdc",
+        "assets/objects/project/a26_wall_switch_reference_v3/README.md",
+        "assets/objects/project/a26_wall_switch_reference_v3/artifact_sha256.json",
+        "assets/objects/project/a26_wall_switch_reference_v3/asset.json",
+        "assets/objects/project/a26_wall_switch_reference_v3/build_report.json",
+        "assets/objects/project/a26_wall_switch_reference_v3/build_usd.py",
+        "assets/objects/project/a26_wall_switch_reference_v3/collision.usdc",
+        "assets/objects/project/a26_wall_switch_reference_v3/provenance.json",
+        "assets/objects/project/a26_wall_switch_reference_v3/qualification.json",
+        "assets/objects/project/a26_wall_switch_reference_v3/references/KB31_1_WE.pdf",
+        "assets/objects/project/a26_wall_switch_reference_v3/references/KB31_1_WE.txt",
+        "assets/objects/project/a26_wall_switch_reference_v3/references/single_datasheet_page1.png",
+        "assets/objects/project/a26_wall_switch_reference_v3/switch.usda",
+        "assets/objects/project/a26_wall_switch_reference_v3/visual.usdc",
+        "assets/objects/project/a26_wall_switch_reference_v3_s085/asset.json",
+        "assets/objects/project/a26_wall_switch_reference_v3_s085/collision.usdc",
+        "assets/objects/project/a26_wall_switch_reference_v3_s085/switch.usda",
+        "assets/objects/project/a26_wall_switch_reference_v3_s085/visual.usdc",
+        "assets/objects/project/a26_wall_switch_reference_v3_s115/asset.json",
+        "assets/objects/project/a26_wall_switch_reference_v3_s115/collision.usdc",
+        "assets/objects/project/a26_wall_switch_reference_v3_s115/switch.usda",
+        "assets/objects/project/a26_wall_switch_reference_v3_s115/visual.usdc",
+        "assets/scenes/project/a26_kosmo_e00_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e00_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e00_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e01_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e01_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e01_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e02_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e02_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e02_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e03_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e03_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e03_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e04_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e04_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e04_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e05_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e05_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e05_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e06_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e06_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e06_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e07_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e07_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e07_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e08_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e08_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e08_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_e09_switchonly_v3/asset.json",
+        "assets/scenes/project/a26_kosmo_e09_switchonly_v3/collision.usda",
+        "assets/scenes/project/a26_kosmo_e09_switchonly_v3/visual.usda",
+        "assets/scenes/project/a26_kosmo_home_v2/asset.json",
+        "assets/scenes/project/a26_kosmo_home_v2/collision.usda",
+        "assets/scenes/project/a26_kosmo_home_v2/collision_source.usdc",
+        "assets/scenes/project/a26_kosmo_home_v2/visual.usda",
+        "assets/scenes/project/a26_kosmo_office003_v2/asset.json",
+        "assets/scenes/project/a26_kosmo_office003_v2/collision.usda",
+        "assets/scenes/project/a26_kosmo_office003_v2/collision_source.usdc",
+        "assets/scenes/project/a26_kosmo_office003_v2/visual.usda",
+        "assets/scenes/project/a26_room008/asset.json",
+        "assets/scenes/project/a26_room008/collision.usda",
+        "assets/scenes/project/a26_room008_reference_v3/asset.json",
+        "assets/scenes/project/a26_room008_reference_v3/collision.usda",
+        "assets/scenes/project/a26_room008_switchfix_v2/asset.json",
+        "assets/scenes/project/a26_room008_switchfix_v2/collision.usda",
+        "evaluation/a26/switchonly_wall_support_v3/00.npz",
+        "evaluation/a26/switchonly_wall_support_v3/01.npz",
+        "evaluation/a26/switchonly_wall_support_v3/02.npz",
+        "evaluation/a26/switchonly_wall_support_v3/03.npz",
+        "evaluation/a26/switchonly_wall_support_v3/04.npz",
+        "evaluation/a26/switchonly_wall_support_v3/05.npz",
+        "evaluation/a26/switchonly_wall_support_v3/06.npz",
+        "evaluation/a26/switchonly_wall_support_v3/07.npz",
+        "evaluation/a26/switchonly_wall_support_v3/08.npz",
+        "evaluation/a26/switchonly_wall_support_v3/09.npz"
+      ]
     },
     "startup_motion": "neutral_kick_R_001__A543_M"
   }

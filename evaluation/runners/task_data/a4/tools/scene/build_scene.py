@@ -1,4 +1,4 @@
-"""build_scene.py: the scanned laundry room (Sharpa-90 scene 075, HF humanoid-benchmark/task-scenes) as a registered
+"""build_scene.py: the scanned laundry room (Sharpa-90 scene 075, task-scenes) as a registered
 gaussian_floor_v1 scene: the visual file and the collision file. The scene config, the manifest and the index entries
 are written by hand beside them (configs/scenes/sharpa90_laundry_075.json, assets/scenes/project/.../asset.json).
 

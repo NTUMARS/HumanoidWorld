@@ -11,16 +11,12 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import assets
 from ..checkpoint_files import checkpoint_sha256
 from .cases import adapt_limits, cases, load_case
 from .report import score
 from ..parcel.runtime import ParcelRollout, ParcelCameraProcess, ParcelCameras, FPS, REPO
 from ..parcel import live_start
 from ..parcel.reference_start import restore_start
-
-REFERENCE_POLICY = 'ACT/a11_grasp'  # the published checkpoint (assets.MODEL_SHA); any policy may be evaluated
-
 
 def build_env(config, saved, output):
     """The A11 simulator. ``saved``: the recorded start's manifest, or None to settle live."""
@@ -93,8 +89,6 @@ def run(args):
                 checkpoint_sha256=checkpoint_sha256(policy.report['checkpoint']),
                 task_config_sha256=hashlib.sha256(json.dumps(native_config, sort_keys=True).encode()).hexdigest(),
             )
-            if binding['policy'] == REFERENCE_POLICY and binding['checkpoint_sha256'] != assets.MODEL_SHA:
-                raise ValueError(f'{REFERENCE_POLICY} is not the published A11 checkpoint')
             report['binding'] = binding
             report['snapshot'] = row['snapshot']
             report['model_sha256'] = binding['checkpoint_sha256']

@@ -5,7 +5,7 @@ hand that the expert never used have ranges of 1e-4 to 1e-3, so a deviation of 0
 by 2,000 to 14,000 (training/README.md). These rules, the ones of `evaluation/baselines/normalization.py`, replace the bounds
 of the hand and gravity values:
 
-* a hand value that moves in the training data uses its physical range (Inspire [0, 1], Sharpa joint limits);
+* a hand value that moves in the training data uses its physical range (Inspire [0, 1]);
 * a hand or gravity value with a training range below 0.02 is a constant: the state input is (value - training mean),
   which is not scaled up, and the action output is the training mean.
 

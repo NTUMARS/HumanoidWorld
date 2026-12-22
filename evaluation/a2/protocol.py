@@ -1,7 +1,7 @@
 """Fixed A2 evaluation cases adapted from the A18 v2 protocol.
 
 B draws new layouts inside the collection distribution. A/C/D/E are paired
-with plain layouts. Kosmo E placements and payload identities are frozen in e_scenes.lock.json.
+with plain layouts. Kosmo E placements and payload files are listed in e_scenes.lock.json.
 """
 import argparse
 from collections import Counter
@@ -13,9 +13,8 @@ VISUAL = ('lighting', 'distractors', 'table_linen', 'colour_cast', 'overexposure
 E_LOCK = json.loads(Path(__file__).with_name('e_scenes.lock.json').read_text())
 SCENES = tuple(sorted(E_LOCK['scenes']))
 if (len(SCENES) != 10 or len({s['environment'] for s in E_LOCK['scenes'].values()}) != 10
-        or E_LOCK['repository']['id'] != 'humanoid-benchmark/kosmo_assets'):
+        or E_LOCK['repository']['id'] != 'kosmo'):
     raise ValueError('E requires ten distinct owner Kosmo environments')
-REFERENCE_PDF_SHA256 = '3dedd39d76e15633771d0de267d14b1a24bc073029e6f936350112f96a5fde4a'
 
 
 def cases(version='e10_v1'):
@@ -83,12 +82,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', required=True, type=Path)
     args = p.parse_args()
-    lock = json.loads(Path(__file__).with_name('assets.lock.json').read_text())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(dict(schema_version=1, task='a2_cup_to_tray', fps=50,
         source_protocol='A18 generalization v2; task geometry adapted to A2',
-        reference_pdf_sha256=REFERENCE_PDF_SHA256,
-        assets=lock['repository'], counts=COUNTS, cases=cases(), smoke_ids=[x['id'] for x in smoke_cases()]), indent=2)+'\n')
+        assets=E_LOCK['repository'], counts=COUNTS, cases=cases(), smoke_ids=[x['id'] for x in smoke_cases()]), indent=2)+'\n')
     print(json.dumps(dict(cases=len(cases()), smoke=len(smoke_cases()), counts=dict(Counter(x['category'] for x in cases())))))
 
 

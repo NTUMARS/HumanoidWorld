@@ -178,9 +178,7 @@ def main():
                 'video':base+'_grasp_success.mp4','summary':base+'_result.json',
                 'trace':base+'_trace.json',
                 'minimum_lift_during_shake_m':result['minimum_lift_during_shake_m'],
-                'maximum_planar_slip_m':result['maximum_planar_slip_m'],
-                'mesh_content_sha256':result.get('mesh_content_sha256'),
-                'material_parameters_sha256':result.get('material_parameters_sha256')}
+                'maximum_planar_slip_m':result['maximum_planar_slip_m']}
         (folder/'asset.json').write_text(json.dumps(asset,ensure_ascii=False,indent=2)+'\n')
         index['assets'][asset['id']]=f'objects/project/{slug}/asset.json'
         print('PHYSICS',slug)

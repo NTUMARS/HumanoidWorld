@@ -1,6 +1,6 @@
 # Policy evaluation
 
-The default suite is G1. Use `python evaluation/run.py --robot h2 --list` to see the optional H2 tasks. Pass `--robot h2` explicitly for H2 runs. The optional A17 and A18 visual distractor sets now contain three objects. The A14 bulb task is excluded.
+The suite is G1. The A14 bulb task is excluded.
 
 The simulator owns task state, physics, rendering and scoring. A separate policy server consumes observations and
 returns actions. Use the same evaluation entry point for the shipped adapters and your own models.
@@ -8,17 +8,18 @@ returns actions. Use the same evaluation entry point for the shipped adapters an
 ## Install and check
 
 Run these commands from the repository root after following the [two-checkout guide](G1_PAIR.md)
-and [host checklist](../TESTING.md). Place the official asset checkout in `../hw-data` (the snapshot is its `assets/` folder).
+and [host checklist](../TESTING.md). `--download` puts the asset library in `../hw-assets`.
 
 ```bash
-bash scripts/g1.sh --bundle ../hw-data/assets
+bash scripts/g1.sh --download
 bash scripts/g1.sh --all --policy-map evaluation/g1-asset-smoke.json --check
 bash scripts/g1.sh --list
 bash scripts/g1.sh --check-network
 ```
 
-The [base lock](assets/humanoidworld.lock.json) pins 4,505 files at
-[ntumars/HumanoidWorld revision af6a8b9f](https://huggingface.co/datasets/ntumars/HumanoidWorld/tree/af6a8b9f0f5f297ab3a52b12c43d9bff772e2481/assets).
+The [layout](assets/humanoidworld.layout.json) places the 4,176 files of
+[ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld) (main branch; no
+revision or checksum is pinned).
 Setup can fetch the pinned Isaac Lab commit, Python dependencies and NVIDIA OVRTX over the network.
 The host must provide Vulkan, OpenGL, libXft and libXss. For a disconnected setup use
 [the supplemental snapshot and complete wheelhouse](G1_PAIR.md#optional-extras).
@@ -121,7 +122,6 @@ and stops before rollouts. These operations can run without a policy to process 
 .venv_sim/bin/python evaluation/run.py --task b6 --policy FLASH/b6v6_b512_s14000 --prepare
 ```
 
-Add `--from-sources` for the original asset groups. For a legacy prebuilt snapshot, combine it with `--offline`.
 By default `--offline` verifies the pinned release archives and task files, checks prebuilt inputs locally and
 verifies selected model groups separately. It never falls back to online downloads. Use the wrapper for the paired
 installation so the controller, cache paths and policy environments match. See [asset coverage](assets/MISSING.md).
@@ -131,7 +131,7 @@ installation so the controller, cache paths and policy environments match. See [
 | Path | Purpose |
 | --- | --- |
 | `run.py`, `hb_eval/` | Selection, verification and reports |
-| `tasks/{g1,h2}/*.yaml` | Task specifications and [format](tasks/README.md) |
+| `tasks/g1/*.yaml` | Task specifications and [format](tasks/README.md) |
 | `assets/` | Release, supplement, source and checkpoint locks |
 | `policy/<Family>/` | Adapter and checkpoint registry |
 | `serve_policy.py`, `policy_client.py`, `policy_wire.py` | Server, client and message format |
@@ -146,9 +146,10 @@ and the [fixed suites](task_suites/README.md) for implementation details.
 
 ## Train or register your own policy
 
-Expert training datasets are separate from the evaluation bundle. The task YAML's `train` section describes the
-dataset, episode range, contract and baseline recipe. Automatic fetching requires a pinned dataset revision and
-read access. For example, the following commands train an ACT model on B6.
+Expert training datasets are separate from the evaluation assets: each task's folder under `data/` of the public
+dataset [ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld) (no login). The task YAML's
+`train` section names the folder, episode range, contract and baseline recipe; the download follows the main branch
+and records the commit it came from. For example, the following commands train an ACT model on B6.
 
 ```bash
 .venvs/baselines/bin/python evaluation/train.py --task b6 --fetch-only
@@ -185,7 +186,6 @@ The data contract in `evaluation/baselines/data.py` maps columns to model inputs
 | --- | --- | --- | --- |
 | `g1_sonic_cmd` | 44 values from `observation.state[0:29]`, `observation.inspire_left_hand_state` 6, `observation.inspire_right_hand_state` 6, `observation.projected_gravity` 3 | 76 values from `action.motion_token` 64, `teleop.inspire_left_hand_cmd` 6, `teleop.inspire_right_hand_cmd` 6 (the commanded DFX6) | `observation.images.ego_view`, `observation.images.chest` |
 | `g1_sonic_dfx6` | Same 44 inputs | 76 values from `action.motion_token` 64 + the measured DFX6 of the same row | as above |
-| `h2_sharpa` | 78 values from `observation.state` 75 + `observation.projected_gravity` 3 | 75 values from `action.body_target` 31, `action.hands` 44 | `head`, `chest` |
 
 A2 uses the `g1_sonic_cmd` contract at 50 Hz with 16-row chunks. Its preflight checks the model's
 `config.json`. A11 and A12 use the standard 30 Hz SONIC path and require `model.pt` or safetensors for their checkpoint

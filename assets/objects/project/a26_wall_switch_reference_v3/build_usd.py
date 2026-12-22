@@ -5,7 +5,7 @@ Photo-derived proportions and unmeasured mechanics are explicit in provenance.
 No scan inputs or existing A26 versions are overwritten by this builder.
 """
 from pathlib import Path
-import json,hashlib,importlib.util
+import json,importlib.util
 import numpy as np
 import trimesh
 from pxr import Usd,UsdGeom,UsdPhysics,UsdShade,Sdf,Gf,Vt
@@ -16,7 +16,7 @@ DETENT=np.radians(4.);PLATE=.087;HALF=PLATE/2;HOLE_Y=.0275;HOLE_Z=.0265
 HINGES={'rocker':np.array([.004,0.,0.])}
 
 def write(path,data):path.write_text(json.dumps(data,indent=2)+'\n')
-def fingerprint(p):return dict(file=str(p.relative_to(HERE)),sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size)
+def fingerprint(p):return dict(file=str(p.relative_to(HERE)))
 
 def rect(y,z,r,n=12):
     p=[]

@@ -2,7 +2,7 @@
 from runtime_setup import configure
 configure()
 from pathlib import Path
-import json, hashlib
+import json
 import numpy as np
 from pxr import Usd, Vt, Sdf
 from inspect_scan import read_ply
@@ -40,7 +40,6 @@ def apply_correction():
         'total_point_records':len(raw),'display_masked_points':int(mask.sum()),
         'remaining_nonzero_opacity_points':int((clean>0).sum()),
         'deleted_point_records':0,'modified_source_float32_values':0,
-        'raw_record_sha256':hashlib.sha256(raw.tobytes()).hexdigest(),
         'physics_changed':False,'default_variant':'cleanBottom','restore_variant':'original',
         'note':'The scan contains baked illumination. This removes a visible bottom remnant; it is not intrinsic albedo recovery or a new physically simulated shadow.'}
     (ROOT/'shadow_correction.json').write_text(json.dumps(report,indent=2),encoding='utf8')

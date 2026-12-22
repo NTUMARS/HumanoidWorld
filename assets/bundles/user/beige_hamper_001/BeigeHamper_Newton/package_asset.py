@@ -2,7 +2,7 @@
 from runtime_setup import configure
 configure()
 from pathlib import Path
-import hashlib, json, shutil, zipfile
+import json, shutil, zipfile
 import numpy as np
 from pxr import Usd, UsdUtils
 
@@ -65,13 +65,11 @@ assert len(g.GetAttribute('positions').Get())==40200
 assert int((np.array(g.GetAttribute('opacities').Get())>0).sum())==40200
 assert not stage.GetPrimAtPath('/Hamper/ScanFrame/BottomCompletion')
 assert not stage.GetPrimAtPath('/Hamper/ScanFrame/FeetCompletion')
-checksums={n:hashlib.sha256((DEST/n).read_bytes()).hexdigest() for n in files}
-(DEST/'checksums.json').write_text(json.dumps(checksums,indent=2,ensure_ascii=False),encoding='utf8')
 archive=DEST.parent/'BeigeHamper_Newton.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
-    for name in sorted(files+['checksums.json']):
+    for name in sorted(files):
         file=DEST/name;z.write(file,file.relative_to(DEST.parent))
 with zipfile.ZipFile(archive) as z:assert z.testzip() is None
 print(json.dumps({'folder':str(DEST),'archive':str(archive),'zip_bytes':archive.stat().st_size,
-    'files':len(checksums)+1,'standalone_usd_dependencies_verified':True,
+    'files':len(files),'standalone_usd_dependencies_verified':True,
     'original_appearance_restore_verified':True},ensure_ascii=False,indent=2))

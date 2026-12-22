@@ -1,6 +1,6 @@
 """Display-only motion of a task pour liquid: a flowing stream, splash, bubbles and ripples.
 
-For the H2 pour-water task: the stream looks like it flows, and the glass shows some splash.
+For the pour-water task: the stream looks like it flows, and the glass shows some splash.
 Everything is generated from the recorded pour-coupling states (``engine/pour_coupling.py``: lip exit point and
 velocity, flow, landing, cup fill) and the recorded cup and source poses. The coupling's volumes, the score and the
 physics are unchanged. This is a visual layer, not fluid dynamics:

@@ -1,0 +1,880 @@
+{
+ "version": 2,
+ "families": {
+  "ode": {
+   "family": "ODEMLP",
+   "repo": "humanoid-benchmark/ode",
+   "tasks": {
+    "a3": {
+     "name": "a3_v4_trim3f_s5000",
+     "folder": "a3-fridge-open-v4/b512-trim3f/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "a7": {
+     "name": "a7_v4_trim3f_s5000",
+     "folder": "a7-cabinet-close-v4/b512-trim3f/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "a9": {
+     "name": "a9_b512_s5000",
+     "folder": "a9-pedal-open/b512/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "a10": {
+     "name": "a10v3_b512_s5000",
+     "folder": "a10-trolley-push-v3/b512/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "a20": {
+     "name": "a20_basketv2_s5000",
+     "folder": "a20-basket-transfer/b512-trimv2-pure/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "a29": {
+     "name": "a29_b512_s5000",
+     "folder": "a29-drawer-close/b512/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "b1": {
+     "name": "b1v2_trim3f_s5000",
+     "folder": "b1-riceball-microwave/b512-trim3f/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "b5": {
+     "name": "b5_b512_s5000",
+     "folder": "b5-chair-push/b512/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "b6": {
+     "name": "b6v6p_s5000",
+     "folder": "b6-pedal-bin/b512-v6/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "b7b": {
+     "name": "b7green_v3cmd_s7000",
+     "folder": "b7-green-clothes-hamper/b512-v3-cmd/step-007000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    },
+    "b8": {
+     "name": "b8_b512_s5000",
+     "folder": "b8-table-wipe/b512/step-005000",
+     "files": [
+      "model.pt",
+      "config.json",
+      "protocol.json",
+      "SHA256SUMS"
+     ]
+    }
+   }
+  },
+  "groot": {
+   "family": "GR00T_N17",
+   "repo": "humanoid-benchmark/groot",
+   "tasks": {
+    "a3": {
+     "name": "a3_v4_trim3f_s4000",
+     "folder": "a3-fridge-open-v4/b512-trim3f/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "a4": {
+     "name": "a4_cmd_s15000",
+     "folder": "a4-garment-off-rack-expert-v1/b512-cmd/step-015000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "a7": {
+     "name": "a7_v4_trim3f_s4000",
+     "folder": "a7-cabinet-close-v4/b512-trim3f/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "a9": {
+     "name": "a9_b512_s4000",
+     "folder": "a9-pedal-open/b512/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "a10": {
+     "name": "a10v3_b512_s4000",
+     "folder": "a10-trolley-push-v3/b512/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "a12": {
+     "name": "a12_cmd_s13000",
+     "folder": "a12-parcel-through-bedroom-door/b512-cmd/step-013000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "a20": {
+     "name": "a20_trimv2_s4000",
+     "folder": "a20-basket-transfer/b512-trimv2-pure/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "a29": {
+     "name": "a29_b512_s4000",
+     "folder": "a29-drawer-close/b512/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "b1": {
+     "name": "b1v2_b512_s4000",
+     "folder": "b1-riceball-microwave/b512-v2/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "b5": {
+     "name": "b5_b512_s4000",
+     "folder": "b5-chair-push-standing-start/b512/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "b6": {
+     "name": "b6v6pure_s4000",
+     "folder": "b6-pedal-bin/b512-v6-pure/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "b7a": {
+     "name": "b7black_leaddrop_s4000",
+     "folder": "b7-black-clothes-hamper/b512-leaddrop/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "b7b": {
+     "name": "b7green_leaddrop_s4000",
+     "folder": "b7-green-clothes-hamper/b512-leaddrop/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "b8": {
+     "name": "b8_b512_s4000",
+     "folder": "b8-table-wipe/b512/step-004000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "b17": {
+     "name": "b17_cmd_s51000",
+     "folder": "b17-tray-carry-bar-expert-v2/b512-cmd/step-051000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    },
+    "c6": {
+     "name": "c6_b512_s8000",
+     "folder": "c6-bathroom-door-fetch/b512/step-008000",
+     "files": [
+      "config.json",
+      "model.safetensors.index.json",
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors",
+      "processor_config.json",
+      "statistics.json",
+      "embodiment_id.json",
+      "protocol.json"
+     ]
+    }
+   }
+  },
+  "psi0": {
+   "family": "PSI0",
+   "repo": "humanoid-benchmark/psi0",
+   "tasks": {
+    "a3": {
+     "name": "a3_v4_cmd_s11000",
+     "folder": "a3-fridge-open-v4/b512-v4-cmd/step-011000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "a4": {
+     "name": "a4_v1_cmd_s15000",
+     "folder": "a4-garment-off-rack-expert-v1/b512-cmd/step-015000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "a7": {
+     "name": "a7_v4_cmd_s9000",
+     "folder": "a7-cabinet-close-v4/b512-v4-cmd/step-009000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "a9": {
+     "name": "a9_b512_s4000",
+     "folder": "a9-pedal-open/b512/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "a10": {
+     "name": "a10v3_s4000",
+     "folder": "a10-trolley-push-v3/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "a12": {
+     "name": "a12_cmd_s11250",
+     "folder": "a12-parcel-through-bedroom-door/b512-cmd/step-011250",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "a20": {
+     "name": "a20_trimv2_pure_s4000",
+     "folder": "a20-basket-transfer/b512-trimv2-pure/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "a29": {
+     "name": "a29_v1_b512_s4000",
+     "folder": "a29-drawer-close/b512/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "b1": {
+     "name": "b1_v2_b512_s4000",
+     "folder": "b1-riceball-microwave/b512-v2/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "b5": {
+     "name": "b5_standing_b512_s4000",
+     "folder": "b5-chair-push-standing-start/b512/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "b6": {
+     "name": "b6v6pure_s4000",
+     "folder": "b6-pedal-bin/b512-v6-pure/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "b7a": {
+     "name": "b7black_leaddrop_s4000",
+     "folder": "b7-black-clothes-hamper/b512-leaddrop/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "b7b": {
+     "name": "b7green_leaddrop_s4000",
+     "folder": "b7-green-clothes-hamper/b512-leaddrop/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "b8": {
+     "name": "b8_s4000",
+     "folder": "b8-table-wipe/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "b17": {
+     "name": "b17_v2_cmd_s51000",
+     "folder": "b17-tray-carry-bar-expert-v2/b512-cmd/step-051000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    },
+    "c6": {
+     "name": "c6_s4000",
+     "folder": "c6-bathroom-door-fetch/step-004000",
+     "files": [
+      "model.safetensors",
+      "clip_pooled_cache.pt",
+      "run_config.json",
+      "dataset_statistics.json",
+      "protocol.json"
+     ]
+    }
+   },
+   "shared": {
+    "repo": "USC-PSI-Lab/psi-model",
+    "folder": "psi0/postpre.sonic1.1.unifolm.2609181726.40k",
+    "files": [
+     "added_tokens.json",
+     "chat_template.jinja",
+     "config.json",
+     "generation_config.json",
+     "merges.txt",
+     "preprocessor_config.json",
+     "special_tokens_map.json",
+     "tokenizer.json",
+     "tokenizer_config.json",
+     "video_preprocessor_config.json",
+     "vocab.json"
+    ]
+   }
+  },
+  "act": {
+   "family": "ACT",
+   "repo": "humanoid-benchmark/act",
+   "tasks": {
+    "a1": {
+     "name": "a1_b512_s4000",
+     "folder": "a1-bread-microwave/b512/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "a5": {
+     "name": "a5v2t_b512_s8000",
+     "folder": "a5-box-to-trolley-v2/b512-trim3f/step-008000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "a8": {
+     "name": "a8_s120",
+     "folder": "a8-microwave-knob/b512-e120/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "a20": {
+     "name": "a20_b512_s4000",
+     "folder": "a20-basket-transfer/b512-trimv2/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "a29": {
+     "name": "a29_b512_s4000",
+     "folder": "a29-drawer-close/b512/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "a30": {
+     "name": "a30c13_s150",
+     "folder": "a30-umbrella-stand/b512-c13-e150/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "b1": {
+     "name": "b1v2_b512_s4000",
+     "folder": "b1-riceball-microwave/b512-v2/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "b5": {
+     "name": "b5_b512_s4000",
+     "folder": "b5-chair-push-standing-start/b512/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "b7a": {
+     "name": "b7black_leaddrop_b512_s4000",
+     "folder": "b7-black-clothes-hamper/b512-leaddrop/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "b7b": {
+     "name": "b7green_leaddrop_b512_s4000",
+     "folder": "b7-green-clothes-hamper/b512-leaddrop/step-004000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    }
+   }
+  },
+  "flash": {
+   "family": "FLASH",
+   "repo": "humanoid-benchmark/flash",
+   "tasks": {
+    "a3": {
+     "name": "a3_v4_trim3f_s12000",
+     "folder": "a3-fridge-open-v4/b512-trim3f/step-012000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "a7": {
+     "name": "a7_v4_trim3f_s12000",
+     "folder": "a7-cabinet-close-v4/b512-trim3f/step-012000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "b6": {
+     "name": "b6v6_b512_s14000",
+     "folder": "b6-pedal-bin/b512-v6-500/step-014000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "b8": {
+     "name": "b8_b512_s12000",
+     "folder": "b8-table-wipe/b512/step-012000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    },
+    "c6": {
+     "name": "c6_b512_s12000",
+     "folder": "c6-bathroom-door-fetch/b512/step-012000",
+     "files": [
+      "SHA256SUMS",
+      "config.json",
+      "model.pt",
+      "protocol.json"
+     ]
+    }
+   }
+  },
+  "fastwam": {
+   "family": "FastWAM",
+   "repo": "humanoid-benchmark/fastwam",
+   "tasks": {
+    "a3": {
+     "name": "a3_v4_cont2k_s6000",
+     "folder": "a3-fridge-open-v4/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/db6124d444ef41566d73455e3547ac6a113fae4c3e6c94d5f79b2a8be8298814.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "a7": {
+     "name": "a7_v4_cont2k_s6000",
+     "folder": "a7-cabinet-close-v4/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/7649f0a497710702f2a47162bf5c56e45fc1ca53b81f935c9a048b61c231f130.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "a9": {
+     "name": "a9_cont2k_s6000",
+     "folder": "a9-pedal-open/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/218f0bd19eeb8c1b0bc6ecaedf37002e727f3f26c8ace87858bdaddb749bc533.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "a10": {
+     "name": "a10_v3_cont2k_s6000",
+     "folder": "a10-trolley-push-v3/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/012c1778878f57dcfd1251771b96657ba3238ab1ec1875c0fede3b26ef6ecb86.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "a12": {
+     "name": "a12_cmd_s15750",
+     "folder": "a12-parcel-through-bedroom-door/b512-nv2-cmd/step-015750",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/cfe15c1b310beb16d071301c6f84fcc4cb5db8c0a8cc576ff0ba845835b5b7a8.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "a20": {
+     "name": "a20_cont2k_s6000",
+     "folder": "a20-basket-transfer/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/52510cc822aba2c8234a8da323bd0091b23a933cb8232d2fe82bc8085f47cd71.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "a29": {
+     "name": "a29_cont2k_s6000",
+     "folder": "a29-drawer-close/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/9588799ff3aa81ea8f846752adbc0870493b820580a611fddcad926ab45724a5.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "b1": {
+     "name": "b1_v2_cont2k_s6000",
+     "folder": "b1-riceball-microwave/b512-v2-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/7ea56447b8fbd535724f62e888350ddc9cc6543e4c03ecbf0ea9a2a92dbd8db0.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "b5": {
+     "name": "b5_standing_cont2k_s6000",
+     "folder": "b5-chair-push-standing-start/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/2b20df4838f4dbf93ca5e7c2ea5ad0e903bc5b844775b6917e1a61ca1eb8d191.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "b6": {
+     "name": "b6_v6_500_cont2k_s6000",
+     "folder": "b6-pedal-bin/b512-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/d82ae9ce680248c4bb47e139992293855384c2e769939796b7d59b722ba7a37a.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "b7a": {
+     "name": "b7black_leaddrop_cont2k_s6000",
+     "folder": "b7-black-clothes-hamper/b512-leaddrop-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/31e0f5d5a4ce6c1e4fbf5beb2283e83b63b79b777b162019e79997769ffd1013.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "b7b": {
+     "name": "b7green_leaddrop_cont2k_s6000",
+     "folder": "b7-green-clothes-hamper/b512-leaddrop-cont2k/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/6a0f62a5cf0c4881fa131680d06da52e3b86851cdbba31695a9cc5ce701997e1.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "b8": {
+     "name": "b8_cmd_s6000",
+     "folder": "b8-table-wipe/b512-nv2-cmd/step-006000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/5a20e43a27564ea8978edc7394a96e0c1295e82528d59dba0c4169f3bba9a630.t5_len128.wan22ti2v5b.pt"
+     ]
+    },
+    "c6": {
+     "name": "c6_cont4k_s12000",
+     "folder": "c6-bathroom-door-fetch/b512-cont4k/step-012000",
+     "files": [
+      "model.pt",
+      "training_config.yaml",
+      "dataset_stats.json",
+      "protocol.json",
+      "text_embeddings/eb2e3ffe6bb15ba9ec7675735a3be997a9a0425ad51e14b5d7f3b3200fae682b.t5_len128.wan22ti2v5b.pt"
+     ]
+    }
+   },
+   "shared": {
+    "repo": "Wan-AI/Wan2.2-TI2V-5B",
+    "folder": "",
+    "local": "Wan2.2-TI2V-5B",
+    "files": [
+     "Wan2.2_VAE.pth"
+    ]
+   }
+  }
+ }
+}

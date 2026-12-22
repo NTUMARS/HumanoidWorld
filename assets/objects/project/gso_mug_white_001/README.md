@@ -3,7 +3,7 @@
 `object:project:gso_mug_white_001` is a rigid mug built from the Google Scanned Objects photo scan `Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White`
 ([Gazebo Fuel](https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White)). A tall porcelain mug with an all-over bead relief.
 
-The original archive is kept unchanged in `source/` (sha256 in `source/provenance.json`). The shared converter is
+The original archive is kept unchanged in `source/` (recorded in `source/provenance.json`). The shared converter is
 `infra/assets/build_gso_mug.py`; rebuild with:
 
 ```bash

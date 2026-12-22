@@ -48,9 +48,9 @@ def show_list():
     print(f'{"task":<28}{"contract":<20}{"episodes":<10}dataset')
     for task, spec in task_specs().items():
         train = spec.get('train') or {}
-        if train.get('dataset'):
+        if train.get('folder'):
             print(f'{task:<28}{str(train.get("contract")):<20}{str(train.get("episodes") or "all"):<10}'
-                  f'{train["dataset"]}@{str(train.get("revision"))[:8]}')
+                  f'{train["dataset"]}:{train["folder"]}')
     print('\nlarge models:', ', '.join(LARGE), '\nsmall models:', ', '.join(SMALL))
 
 
@@ -129,7 +129,7 @@ def open_source(args):
                          f'{", ".join(c for c, v in CONTRACTS.items() if v.action_dim in ACTION_GROUPS)}')
     folder = args.data_dir
     if folder is None:
-        if not train.get('dataset'):
+        if not train.get('folder'):
             raise SystemExit(f'{args.task}: the task has no public training data; pass --data-dir')
         folder = paths.ROOT / 'data' / args.task
         # evaluation/train.py owns the download, so both entry points share data/<task>
@@ -138,7 +138,7 @@ def open_source(args):
             fetch += ['--fetch-pattern', 'meta/*']
         subprocess.run(fetch, check=True, cwd=paths.ROOT)
     episodes = args.episodes or (None if args.data_dir else train.get('episodes'))
-    dataset = str(args.data_dir.resolve()) if args.data_dir else f'{train["dataset"]}@{train.get("revision")}'
+    dataset = str(args.data_dir.resolve()) if args.data_dir else f'{train["dataset"]}:{train["folder"]}'
     return Source(folder, contract, episodes), dataset
 
 
@@ -149,7 +149,7 @@ def settings(args, source, dataset):
     world, batch = args.nnodes * args.gpus_per_node, args.batch_size or recipe['global_batch']
     if batch % world:
         raise SystemExit(f'the global batch {batch} is not divisible by {world} GPUs')
-    nodes = recipe['nodes_planner' if contract.action_dim == 82 else 'nodes']
+    nodes = recipe['nodes']
     if (args.nnodes, args.gpus_per_node, batch) != (nodes, recipe['gpus_per_node'], recipe['global_batch']):
         print(f'note: our runs used {nodes} nodes x {recipe["gpus_per_node"]} GPUs x '
               f'{recipe["global_batch"] // (nodes * recipe["gpus_per_node"])} samples; this one uses {args.nnodes} x '

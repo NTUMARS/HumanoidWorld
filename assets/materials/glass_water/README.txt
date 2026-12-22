@@ -30,6 +30,5 @@ Python, GPU drivers and software dependencies are not included. Interactive mode
 --record also needs imageio-ffmpeg.
 
 preview/ holds videos and images of grasping and pouring with the fixed glass; the robot hand model is not part
-of these two assets. validation/ holds run and export validation; manifest.json lists file checksums.
+of these two assets. validation/ holds run and export validation; manifest.json lists the files.
 The original benchmark bundle was assets/bundles/tong_bottle_water_cup.
-Source archive SHA256: 3dc006f5f39abc63971bbf1ccec1f00626eac9dcb4e3a3ba9e25e46ce45ed637.

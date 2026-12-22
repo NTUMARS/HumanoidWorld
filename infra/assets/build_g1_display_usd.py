@@ -12,7 +12,6 @@ the local display cache, with a notice, while the registered asset is stale.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -31,10 +30,8 @@ CONFIG = ROOT / 'configs/distribution/g1_runtime.json'
 
 
 def register(path: Path, config: Path = CONFIG) -> dict:
-    """Record the payload's size, hash and mode as an explicit runtime file of the G1 release."""
-    with path.open('rb') as stream:
-        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-    record = dict(size_bytes=path.stat().st_size, sha256=digest, mode=0o644)
+    """Record the payload's mode as an explicit runtime file of the G1 release."""
+    record = dict(mode=0o644)
     data = json.loads(config.read_text())
     data.setdefault('explicit_files', {})[path.relative_to(ROOT).as_posix()] = record
     data['explicit_files'] = dict(sorted(data['explicit_files'].items()))

@@ -27,9 +27,9 @@ layout:
       initial_joint_deg: {left_hinge: 0.0, right_hinge: 95.39221221440357}
 
 downloads:
-  # Files the evaluation needs beyond install.sh: missing assets come from this pinned asset dataset and are checked
-  # against evaluation/task_suites/training_asset_hashes.json (files already present, e.g. tracked in git, are kept).
-  assets: {dataset: humanoid-benchmark/humanoid-benchmark-assets, revision: 533b2b73817e63ef14c04ec7089912d6bcb3ae5a,
+  # Files the evaluation needs beyond install.sh (listed in evaluation/task_suites/training_assets.json): missing ones
+  # come from this pinned asset dataset (files already present, e.g. tracked in git, are kept).
+  assets: {dataset: humanoid-benchmark-assets, revision: 533b2b73817e63ef14c04ec7089912d6bcb3ae5a,
            include: ['assets/bundles/user/eai_room_fridge_001/**',            # the kitchen scan
                      'assets/bundles/user/eai_room_001/**',                     # its floor
                      'assets/bundles/user/eai_pedal_bin_001/**',                # the kitchen's pedal bin

@@ -63,62 +63,39 @@ class OfflineTests(unittest.TestCase):
                     offline.prepare(task, check_only=True)
         self.assertEqual(list(self.root.iterdir()), [])
 
-    def test_a11_release_carton_digests_match_the_published_files(self):
-        from evaluation.task_suites.a11 import assets
-
-        files = json.loads((assets.ROOT / 'evaluation/assets/humanoidworld.lock.json').read_bytes())['files']
-        self.assertEqual(len(assets.RELEASE_CARTONS), 3)
-        for name, expected in assets.RELEASE_CARTONS.items():
-            with self.subTest(name=name):
-                if name in files:
-                    self.assertEqual(files[name]['sha256'], expected)
-                else:
-                    self.assertEqual(digest((assets.ROOT / name).read_bytes()), expected)
-
-    def test_a11_archive_accepts_the_release_copy_and_rejects_other_changes(self):
+    def test_a11_archive_keeps_existing_files_and_extracts_missing_ones(self):
         from evaluation.task_suites.a11 import assets, cases
 
         name = 'assets/objects/eval/parcel_a11_larger_carton/asset.json'
-        carton = self.put(name, (assets.ROOT / name).read_bytes())
-        original = carton.read_bytes().replace(b'CC-BY-4.0', b'original license')
-        self.assertNotEqual(original, carton.read_bytes())
+        release = (assets.ROOT / name).read_bytes()
+        carton = self.put(name, b'{"local": "edit"}')
         cache = self.root / 'cache/a11'
         cache.mkdir(parents=True)
         for filename in ('inputs.zip', 'rooms.zip', '040_usd.zip'):
             with zipfile.ZipFile(cache / filename, 'w') as archive:
                 if filename == 'inputs.zip':
-                    archive.writestr(name, original)
-        inputs = {key: digest((cache / key).read_bytes()) for key in ('inputs.zip', 'rooms.zip')}
+                    archive.writestr(name, release)
         with (
-            patch.multiple(assets, ROOT=self.root, CACHE=cache, INPUTS=inputs, CHECKPOINT={},
-                           ROOM_SHA=digest((cache / '040_usd.zip').read_bytes())),
+            patch.multiple(assets, ROOT=self.root, CACHE=cache, INPUTS=('inputs.zip', 'rooms.zip'), CHECKPOINT=()),
+            patch.object(assets, 'fetch', side_effect=AssertionError('no download expected')),
             patch.object(cases, 'cases', return_value=[]),
             patch('builtins.print'),
         ):
             assets.install(check_only=True)
-            self.assertEqual(digest(carton.read_bytes()), assets.RELEASE_CARTONS[name])
-            carton.write_bytes(original)
-            assets.install(check_only=True)
-            changed = original.replace(b'original license', b'unexpected edit')
-            carton.write_bytes(changed)
-            for check_only in (True, False):
-                with self.assertRaisesRegex(ValueError, 'Existing asset differs'):
-                    assets.install(check_only=check_only)
-                self.assertEqual(carton.read_bytes(), changed)
-            (cache / 'inputs.zip').write_bytes(b'invalid archive')
-            with self.assertRaisesRegex(ValueError, 'Existing asset differs'):
+            self.assertEqual(carton.read_bytes(), b'{"local": "edit"}')  # an existing file is kept
+            carton.unlink()
+            with self.assertRaises(FileNotFoundError):
                 assets.install(check_only=True)
+            assets.install()
+            self.assertEqual(carton.read_bytes(), release)
 
-    def test_shared_archive_never_calls_hub_and_keeps_hash_checks(self):
+    def test_shared_archive_never_calls_hub(self):
         with patch.object(task_config, 'REPO', self.root):
-            entry = dict(sha256=digest(b'local'), dataset='test', path='sim/a', revision='pin')
+            entry = dict(dataset='test', path='sim/a', revision='pin')
             with self.assertRaises(FileNotFoundError):
                 task_config._published(entry)
             archive = self.put('cache/initial_scene.tar.gz')
             self.assertEqual(task_config._published(entry), archive)
-            archive.write_bytes(b'other')
-            with self.assertRaisesRegex(ValueError, 'SHA-256'):
-                task_config._published(entry)
 
     def test_unmaterialized_or_escaping_paths(self):
         self.put('scene.usdc', b'version https://git-lfs.github.com/spec/v1\n')
@@ -127,15 +104,13 @@ class OfflineTests(unittest.TestCase):
                 offline._file(name)
 
     def test_a2_registration_and_missing_link_check(self):
-        cfg = self.put('cache/collection/models/A2/pin/model/config.json',
+        self.put('cache/collection/models/A2/pin/model/config.json',
                        {'dataset': {'fps': 50}, 'contract': {'name': 'g1_sonic_cmd'}})
-        model = dict(revision='pin', prefix='model', files={
-            'config.json': dict(size=cfg.stat().st_size, sha256=digest(cfg.read_bytes()))})
-        release = dict(model=model, runtime={'files': {}}, alias='reference')
+        model = dict(revision='pin', prefix='model', files=['config.json'])
+        release = dict(model=model, runtime={'files': []}, alias='reference')
         lock = self.put('evaluation/collection_releases.json', {'A2': release})
-        self.put('evaluation/a2/assets.lock.json', {'files': {}})
-        self.put('evaluation/a2/e_scenes.lock.json', {'scenes': {}, 'files': {
-            'asset': dict(size=5, sha256=digest(b'local'))}})
+        self.put('evaluation/a2/assets.lock.json', {'files': []})
+        self.put('evaluation/a2/e_scenes.lock.json', {'scenes': {}, 'files': ['asset']})
         data = self.put('cache/collection/datasets/a2_e10/asset')
         registry = self.put('cache/collection_install/policies.json', {'OTHER': {}})
         receipt = self.root / 'cache/collection_install/A2.json'
@@ -159,8 +134,8 @@ class OfflineTests(unittest.TestCase):
             policies = json.loads(registry.read_text())
             self.assertIn('OTHER', policies)
             self.assertEqual(policies['ACT/reference']['path'], 'cache/collection/models/A2/pin/model')
-            data.write_bytes(b'wrong')
-            with self.assertRaisesRegex(ValueError, 'SHA-256'):
+            data.unlink()
+            with self.assertRaisesRegex(FileNotFoundError, 'a2_e10/asset'):
                 offline.prepare('a2')
 
     def test_relative_dataset_link(self):
@@ -180,7 +155,7 @@ class OfflineTests(unittest.TestCase):
         self.assertFalse(Path(actual).is_absolute())
         self.assertEqual(((self.root / source).parent / actual).resolve(), target)
 
-    def test_capture_files_and_checksums(self):
+    def test_capture_files(self):
         for task in ('a4', 'a9', 'b1'):
             cases = importlib.import_module(f'evaluation.task_suites.{task}.cases')
             if task == 'a4':
@@ -188,45 +163,37 @@ class OfflineTests(unittest.TestCase):
                     self.put(path)
             files = cases.kosmo_files(cases.generalization_cases())
             self.assertEqual(len(files), 5)
-            for name, _, _ in files:
-                self.put('assets/external/kosmo_assets/' + name)
-            with patch.object(cases, 'kosmo_files', return_value=[(n, digest(b'local'), 5) for n, _, _ in files]):
-                if task == 'a4':
-                    with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
-                        offline.prepare(task)
-                with patch.object(offline, 'A4_INPUTS', {k: digest(b'local') for k in offline.A4_INPUTS}):
-                    offline.prepare(task)
+            for name in files:
+                self.put('assets/external/kosmo/' + name)
+            offline.prepare(task)
+        (self.root / 'assets/external/kosmo' / files[0]).unlink()
+        with self.assertRaises(FileNotFoundError):
+            offline.prepare('b1')
 
     def test_crops_and_all_start_tables(self):
-        lock = dict(files={str(i): dict(local=f'rooms/{i}/scene.usdc') for i in range(5)})
-        lock['groups'] = {f'rooms:{task}_e': sorted(lock['files']) for task in ('a8', 'a30')}
-        self.put('evaluation/assets/kosmo_assets.lock.json', lock)
+        for task in ('a8', 'a30'):  # the rooms the task's prepare step crops
+            prepare = (Path(offline.__file__).parent / f'tasks/g1/{task}.yaml').read_text(encoding='utf-8')
+            self.assertTrue(all(scene in prepare for scene in offline.E_ROOMS[task]), task)
+        self.enterContext(patch.dict(offline.E_ROOMS, {task: tuple(map(str, range(5))) for task in ('a8', 'a30')}))
         self.put('assets/scenes/project/hws_079_a8/splat_cleanup.usdc')
         for i in range(5):
             self.put(f'cache/kosmo_a8/{i}/scene.usdc')
             self.put(f'cache/a30_kosmo/{i}/scene_a30.usdc')
         offline.prepare('a8')
-        base = 'datasets/a30-umbrella-stand'
-        self.put(base + '/meta/info.json', {})
-        self.put(base + '/meta/sim_episodes.jsonl',
-                 '\n'.join(json.dumps(dict(episode_index=i)) for i in range(150)).encode())
-        for i in range(150):
-            for kind in ('data', 'sim'):
-                self.put(f'{base}/{kind}/chunk-000/episode_{i:06d}.parquet')
+        table = 'evaluation/task_suites/a30/starts.json'
+        self.put(table, dict(episodes=[dict(episode=i) for i in range(150)]))
         offline.prepare('a30')
-        (self.root / base / 'sim/chunk-000/episode_000149.parquet').unlink()
-        with self.assertRaisesRegex(FileNotFoundError, '000149'):
+        self.put(table, dict(episodes=[dict(episode=i) for i in range(149)]))
+        with self.assertRaisesRegex(ValueError, 'start table'):
+            offline.prepare('a30')
+        (self.root / table).unlink()
+        with self.assertRaisesRegex(FileNotFoundError, 'starts.json'):
             offline.prepare('a30')
 
     def test_prebuilt_basket_and_b8(self):
-        self.put('configs/examples/basket_generalization_300_unique_scene_lock.json', dict(input_sha256={}))
-        self.put('configs/examples/b5_policy_evaluation/inputs.json', dict(files={'common': {}}))
-        self.put('configs/examples/b5_policy_evaluation/generalization_20261129.json', dict(input_sha256={}))
         for sid in ('003', '080', '085', '079', '002'):
             for task in ('a20', 'b5'):
-                folder = f'assets/scenes/project/humanworld_{sid}_{task}_flat'
-                self.put(folder + '/collision.usdc')
-                self.put(folder + '/derivation.json', dict(collision_usdc_sha256=digest(b'local')))
+                self.put(f'assets/scenes/project/humanworld_{sid}_{task}_flat/collision.usdc')
         for item in ('wood_brick_001', 'wood_cube_001'):
             self.put(f'assets/objects/project/{item}/{item}.usdc')
         self.put('configs/examples/b8_generalization_plan.json')
@@ -237,29 +204,8 @@ class OfflineTests(unittest.TestCase):
         for task in ('a20', 'b5', 'b8'):
             offline.prepare(task)
         data.write_bytes(b'other')
-        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+        with self.assertRaisesRegex(ValueError, 'cache receipt'):
             offline.prepare('b8')
-
-    def test_b5_scene_drift_is_detected_without_git_history(self):
-        folder = 'configs/examples/b5_policy_evaluation/'
-        path = 'configs/scenes/room.json'
-        current = self.put(path, {'robot': {'height': 1}})
-        locked = current.read_bytes()
-        pin = digest(locked)
-        self.put(folder + 'inputs.json', {'files': {'eai': {path: pin}}})
-        self.put(folder + 'generalization_20261129.json', {'input_sha256': {}})
-        offline._check_locked_manifests('b5')
-        current.write_text('{"robot": {"height": 2}}')
-        with self.assertRaisesRegex(ValueError, 'missing archived input'):
-            offline._check_locked_manifests('b5')
-        archive = self.root / 'configs/locked_inputs' / (pin + '.json')
-        archive.parent.mkdir()
-        archive.write_bytes(locked)
-        with self.assertRaisesRegex(ValueError, '/robot/height'):
-            offline._check_locked_manifests('b5')
-        archive.write_bytes(current.read_bytes())
-        with self.assertRaisesRegex(ValueError, 'invalid archived input checksum'):
-            offline._check_locked_manifests('b5')
 
 
 if __name__ == '__main__':

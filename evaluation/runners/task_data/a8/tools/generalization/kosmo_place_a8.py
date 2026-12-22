@@ -1,5 +1,4 @@
-"""kosmo_place_a8.py SRC_DIR OUT_DIR ENV [ENV ...]: the a8 E (cross scene) placements in the Kosmo environments (HF
-humanoid-benchmark/kosmo_assets), on the scenes cropped for a30 (evaluation/runners/task_data/a30/tools/generalization/
+"""kosmo_place_a8.py SRC_DIR OUT_DIR ENV [ENV ...]: the a8 E (cross scene) placements in the Kosmo environments (assets/external/kosmo), on the scenes cropped for a30 (evaluation/runners/task_data/a30/tools/generalization/
 kosmo_scenes.py: SRC_DIR/<ENV>/scene_a30.usdc, the environment's Gaussian capture cropped 9 m round a clear floor area,
 /World/Background (its Z-up transform) /Gaussians, and SRC_DIR/placements_kosmo_a30.json with its floor z).
 
@@ -276,7 +275,7 @@ def main():
                 for block in iter(lambda: f.read(1 << 24), b''):
                     digest.update(block)
             pl.update(floor_z=round(floor_z, 4), usd='scene.usdc', sha256=digest.hexdigest(),
-                      source='kosmo_assets environments/' + name + ' (a30 crop scene_a30.usdc)')
+                      source='Kosmo environments/' + name + ' (a30 crop scene_a30.usdc)')
             if pl['mode'] == 'scene_surface':
                 pl['surface_z'] = round(floor_z + pl['h_rel'], 4)
             table[name] = pl

@@ -18,7 +18,6 @@ production-1 recordings of tray_carry_bar list it as a fixed object) with its me
 
     .venv_sim/bin/python assets/objects/project/office_bar_booth_b_001/build_usd.py
 """
-import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -105,8 +104,7 @@ def parts():
 
 
 def fingerprint(path):
-    return dict(path=Path(path).resolve().relative_to(ROOT).as_posix(),
-                sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest())
+    return dict(path=Path(path).resolve().relative_to(ROOT).as_posix())
 
 
 def build(output=OUTPUT):

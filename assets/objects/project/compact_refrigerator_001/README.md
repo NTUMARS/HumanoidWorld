@@ -15,6 +15,6 @@ its passive revolute joint is preserved.
 
 Editable source: `evaluation/runners/build_compact_refrigerator.py` (development only).
 Production loads the generated USD without importing debug modules. Rebuilding
-requires updating the scene reference hash and both asset/scene manifests.
+requires updating both asset/scene manifests.
 
 No vendor geometry or texture is included in this asset.

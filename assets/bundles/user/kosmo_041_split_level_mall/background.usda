@@ -3,7 +3,7 @@
     defaultPrim = "kosmo_041_split_level_mall"
     metersPerUnit = 1
     upAxis = "Z"
-    doc = "Splats: humanoid-benchmark/kosmo_assets environments/15_041_multi_level_commercial_space/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+    doc = "Splats: Kosmo environments/15_041_multi_level_commercial_space/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
 )
 
 def Xform "kosmo_041_split_level_mall"
@@ -12,7 +12,7 @@ def Xform "kosmo_041_split_level_mall"
     uniform token[] xformOpOrder = ["xformOp:transform"]
 
     def Xform "Gaussians" (
-        prepend references = @../../../external/kosmo_assets/environments/15_041_multi_level_commercial_space/gaussian.usdz@</World/Gaussians>
+        prepend references = @../../../external/kosmo/environments/15_041_multi_level_commercial_space/gaussian.usdz@</World/Gaussians>
     )
     {
     }

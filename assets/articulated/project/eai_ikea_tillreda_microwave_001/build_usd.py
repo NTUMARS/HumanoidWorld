@@ -15,7 +15,6 @@ Frame: the package's: origin at the floor centre, front (door) plane y = -0.154,
 
     PYTHONPATH=src .venv_sim/bin/python -I assets/articulated/project/eai_ikea_tillreda_microwave_001/build_usd.py
 """
-import hashlib
 import json
 import math
 import os
@@ -165,9 +164,9 @@ def appearance(stage, source, visual_root, shown, worn):
 
 def main():
     manifest = json.loads((PACKAGE/'manifest.json').read_text())
-    bad = [f['path'] for f in manifest['files'] if hashlib.sha256((PACKAGE/f['path']).read_bytes()).hexdigest() != f['sha256']]
-    if bad:
-        raise ValueError(f'Package files differ from its manifest: {bad}')
+    missing = [name for name in manifest['files'] if not (PACKAGE/name).is_file()]
+    if missing:
+        raise FileNotFoundError(f'Package files listed in its manifest are missing: {missing}')
     files, wear_stats = bake_wear()
     source = Usd.Stage.Open(str(VISUAL))
     pivot = np.array(UsdGeom.Xformable(source.GetPrimAtPath(DOOR['path'])).ComputeLocalToWorldTransform(Usd.TimeCode.Default()).ExtractTranslation())

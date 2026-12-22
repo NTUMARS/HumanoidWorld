@@ -1,7 +1,7 @@
 """Train an FM-DiT, DP (DDPM-DiT), ACT, FLASH, ODE-MLP or ODE-DiT baseline on a task's LeRobot v2.1 expert dataset.
 
-    <baselines env>/bin/python -I evaluation/baselines/train.py --policy fm_dit --contract h2_sharpa \\
-        --dataset data/h2_pour_water/h2_pour_water_r1/lerobot --out <run dir> --steps 60000
+    <baselines env>/bin/python -I evaluation/baselines/train.py --policy fm_dit --contract g1_sonic_cmd \\
+        --dataset <task dataset>/lerobot --out <run dir> --steps 60000
 
 The recipe is DextraVerse's shared IL recipe (configs/algorithm/il/train.yaml; runners/train_dex_flow_matching.py):
 AdamW (lr 1e-4, betas 0.95/0.999, weight decay 1e-6), cosine decay (here after a 500-step linear warm-up, as
@@ -36,9 +36,9 @@ Data augmentation (docs/augmentation.md, evaluation/augmentation), the
 same for every model of the benchmark, is on by default (--augmentation on): per training item one augmentation call
 on the cached 168x224 frames of all cameras (colour shared, geometry / light patches / white balance per camera, one
 of the 15 effects boosted 1.5 x) and the per-sample joint bias (+-2 deg) + noise (0.25 deg, clipped 3 sigma) on the
-body joint angles of the raw state (G1 29, H2 31), before the policy's normalizers; actions untouched. The native
+body joint angles of the raw state (G1 29), before the policy's normalizers; actions untouched. The native
 random shift is off (--shift 0; a shift with the augmentation on is refused). Before the first step a preflight reads training items
-through the augmented and the plain path and checks the state width (G1 44 / H2 78, no velocity), that only the body
+through the augmented and the plain path and checks the state width (G1 44, no velocity), that only the body
 joints move and by at most 2.75 deg, that the action rows (and FLASH's history) are bit-identical, that the images
 change, and that the offline-check items are deterministic; it is stored in run.json (--preflight-only stops after it).
 --augmentation off is an explicit exception, recorded in run.json and the checkpoints. The ResNet18
@@ -86,8 +86,7 @@ are re-fit on this run's data (its config.json stats). A source checkpoint writt
 --init-from runs (028df1bb format: training.init_from.step) counts that parent step into the total.
 
 Experimental switches (without them nothing above changes, bit for bit):
-- --norm range (every policy; normalization.py): hands normalized by their physical range (G1 INSPIRE [0, 1]; H2 Sharpa the
-  registered URDF's joint limits, by name), hand and gravity values with a training span below 0.02 held at their
+- --norm range (every policy; normalization.py): hands normalized by their physical range (G1 INSPIRE [0, 1]), hand and gravity values with a training span below 0.02 held at their
   training value (input and output; FLASH's history and the ODE start through the same normalizer), the normalized
   state clipped to +-5; body joints and the SONIC token keep the native bounds. Recorded as policy.extra.norm (the
   bounds and the constants) and in protocol.json; the deployment applies it from the checkpoint. The table of constant
@@ -806,7 +805,7 @@ def main():
     overrides = {k: json.loads(v) for k, v in (item.split('=', 1) for item in args.model)}
     base = dict(policy=args.policy, n_cameras=len(cameras), state_dim=contract.state_dim,
                 action_dim=contract.action_dim, horizon=horizon)
-    if ode:  # the body part integrated as the ODE state: the contract's first action group (G1 token 64, H2 body 31)
+    if ode:  # the body part integrated as the ODE state: the contract's first action group (G1 token 64)
         _, first, last = contract.action[0]
         overrides.setdefault('ode_body_dim', last - first)
     first_history_record = None

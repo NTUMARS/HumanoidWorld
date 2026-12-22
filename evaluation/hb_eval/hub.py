@@ -1,15 +1,16 @@
-"""Hugging Face downloads of the evaluation, served from the checkout and humanoid-benchmark/HumanoidWorld_assets.
+"""Hugging Face downloads of the evaluation, served from the checkout and the asset library ntumars/HumanoidWorld.
 
 Every evaluation input fetched from a Hugging Face repository is a file of the checkout:
 
 - with ``local_dir`` inside the checkout, at ``<local_dir>/<filename>`` (where the caller asked for it);
-- otherwise at ``assets/hf/<type>s/<repo_id>/<revision>/<filename>`` (instead of the user's HF cache).
+- otherwise at ``assets/hf/<type>s/<name>/<revision>/<filename>`` (instead of the user's HF cache), ``<name>``
+  being the repository id without the benchmark's organization (``humanoid-benchmark/act`` -> ``act``).
 
 A file already there is used as is (callers verify their own pins). A missing one is taken from
-the assets/ folder of ntumars/HumanoidWorld at that same path when the release lock lists it
-(evaluation/assets/humanoidworld.lock.json, SHA-256 checked), so a new machine needs no other repository.
-Only files the release does not list are fetched from their own repository (maintainers building the release);
-``HB_HUB_RELEASE_ONLY=1`` forbids that. The functions take the arguments of the huggingface_hub functions they
+the asset library ntumars/HumanoidWorld (main branch) when its layout lists that path
+(evaluation/assets/humanoidworld.layout.json), so a new machine needs no other repository.
+Only a file the library does not list is fetched from its own repository, and only from a public repository named
+with its organization (``<org>/<name>``); ``HB_HUB_RELEASE_ONLY=1`` forbids that too. The functions take the arguments of the huggingface_hub functions they
 replace.
 """
 from __future__ import annotations
@@ -23,14 +24,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MIRROR = 'assets/hf'
+ORGANIZATION = 'humanoid-benchmark'  # the benchmark's model repositories, mirrored without it
 
 
 def _rev(revision) -> str:
     return str(revision) if revision else 'main'
 
 
+def _folder(repo_id: str, repo_type: str | None) -> Path:
+    name = repo_id.split('/', 1)[1] if repo_id.startswith(ORGANIZATION + '/') else repo_id
+    return ROOT / MIRROR / f'{repo_type or "model"}s' / name
+
+
 def mirror_path(repo_id: str, filename: str, *, repo_type: str | None = None, revision=None) -> Path:
-    return ROOT / MIRROR / f'{repo_type or "model"}s' / repo_id / _rev(revision) / filename
+    return _folder(repo_id, repo_type) / _rev(revision) / filename
 
 
 def _inside(path: Path) -> str | None:
@@ -57,9 +64,9 @@ def _from_release(relative: str, dest: Path) -> bool:
 
 
 def _from_source(dest: Path, repo_id, name, repo_type, revision, kwargs) -> None:
-    if os.environ.get('HB_HUB_RELEASE_ONLY'):
-        raise FileNotFoundError(f'{repo_id}@{_rev(revision)}/{name}: not in HumanoidWorld_assets '
-                                '(HB_HUB_RELEASE_ONLY=1)')
+    if os.environ.get('HB_HUB_RELEASE_ONLY') or '/' not in repo_id:
+        raise FileNotFoundError(f'{repo_id}@{_rev(revision)}/{name}: not in the asset library '
+                                '(install it: scripts/g1.sh --download)')
     import huggingface_hub
     kwargs = {k: v for k, v in kwargs.items() if k in ('token', 'force_download', 'endpoint', 'etag_timeout')}
 
@@ -89,10 +96,10 @@ def hf_hub_download(repo_id: str, filename: str, *, subfolder: str | None = None
 
 def list_repo_files(repo_id: str, *, repo_type: str | None = None, revision=None, **kwargs) -> list[str]:
     """The file list of a pinned revision, kept in the checkout next to its mirrored files."""
-    listing = ROOT / MIRROR / f'{repo_type or "model"}s' / repo_id / f'{_rev(revision)}.files.json'
+    listing = _folder(repo_id, repo_type) / f'{_rev(revision)}.files.json'
     if not listing.is_file() and not _from_release(_inside(listing), listing):
-        if os.environ.get('HB_HUB_RELEASE_ONLY'):
-            raise FileNotFoundError(f'{listing}: not in HumanoidWorld_assets (HB_HUB_RELEASE_ONLY=1)')
+        if os.environ.get('HB_HUB_RELEASE_ONLY') or '/' not in repo_id:
+            raise FileNotFoundError(f'{listing}: not in the asset library (install it: scripts/g1.sh --download)')
         from huggingface_hub import HfApi
         names = HfApi().list_repo_files(repo_id, repo_type=repo_type, revision=revision,
                                         token=kwargs.get('token'))
@@ -115,4 +122,4 @@ def snapshot_download(repo_id: str, *, repo_type: str | None = None, revision=No
                                                 local_dir=local_dir, **kwargs), names))
     if local_dir is not None:
         return str(local_dir)
-    return str(ROOT / MIRROR / f'{repo_type or "model"}s' / repo_id / _rev(revision))
+    return str(_folder(repo_id, repo_type) / _rev(revision))

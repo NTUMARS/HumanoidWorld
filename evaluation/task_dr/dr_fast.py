@@ -1,6 +1,6 @@
 """Run one category of a task suite (evaluation/<suite>/jobs/<category>_350.json) for one or more policies.
 
-    python evaluation/task_dr/dr_fast.py --suite b17_tray --category plain --models ACT/b17c_b512_s11000
+    python evaluation/task_dr/dr_fast.py --suite a29_drawer --category plain --models ACT/a29_b512_s4000
     python evaluation/task_dr/dr_fast.py --suite b17_tray --category A --models <Policy>/<checkpoint>,... --workers 4
 
 The fast path of evaluation/a10_dr/dr_fast.py for any registered task: the model is loaded ONCE into a persistent

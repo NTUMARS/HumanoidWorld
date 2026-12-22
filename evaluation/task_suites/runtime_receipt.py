@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from .training_render import ASSET_HASH_FILE, PROFILE_FILE
+from .training_render import ASSET_FILE, PROFILE_FILE
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -95,28 +95,26 @@ def build_receipt(args, source, cases):
         from .a11 import assets
         from .a11.cases import load_case
 
-        reference = args.policy == ['ACT/a11_grasp']
-        if reference:
-            for name, sha in assets.CHECKPOINT.items():
-                assets.verify(source / 'checkpoint' / name, sha)
+        if args.policy == ['ACT/a11_grasp']:
+            for name in assets.CHECKPOINT:
+                assets.verify(source / 'checkpoint' / name)
         sonic = digest(require_standard_sonic())  # the standard SONIC, as every G1 task (a11/runtime.py)
         for case in cases:
             load_case(source, case)
         return dict(task=args.task, suite=args.suite, budget_s=args.budget_s, policy=args.policy[0],
-                    checkpoint_sha256=assets.MODEL_SHA if reference else _policy_checkpoint(args.policy[0]), inputs_sha256=assets.INPUTS['inputs.zip'],
-                    rooms_sha256=assets.INPUTS['rooms.zip'], scan_sha256=assets.ROOM_SHA,
+                    checkpoint_sha256=_policy_checkpoint(args.policy[0]), inputs_sha256=digest(source / 'inputs.zip'),
+                    rooms_sha256=digest(source / 'rooms.zip'), scan_sha256=digest(source / '040_usd.zip'),
                     runtime_revision=assets.KOSMO_REV, scan_revision=assets.SCENE_REV,
                     model_revision=assets.ACT_REV, dataset_revision=assets.DATA_REV,
                     sonic_sha256=sonic, ovrtx=distribution_version('ovrtx'), cases=cases)
     if args.task == 'A12':
-        from .parcel.assets import ACT_REV, DATA_REV, INPUT_SHA, MODEL_SHA, verify_checkpoint
+        from .parcel.assets import ACT_REV, DATA_REV, verify_checkpoint
         from .parcel.live_start import is_live
         from .parcel.policy_start import load
 
-        reference = args.policy == ['ACT/a12_step5000']
-        if reference:
+        if args.policy == ['ACT/a12_step5000']:
             verify_checkpoint(source / 'checkpoint')
-        model_sha = MODEL_SHA if reference else _policy_checkpoint(args.policy[0])
+        model_sha = _policy_checkpoint(args.policy[0])
         for case in cases:
             if is_live(case):  # no recorded start to verify
                 continue
@@ -128,7 +126,7 @@ def build_receipt(args, source, cases):
             load(folder, expected)
         binary = require_standard_sonic()  # the standard SONIC, as every G1 task (parcel/runtime.py)
         return dict(task=args.task, suite=args.suite, commit=source_commit(), budget_s=args.budget_s,
-                    policy=args.policy[0], checkpoint_sha256=model_sha, inputs_sha256=INPUT_SHA,
+                    policy=args.policy[0], checkpoint_sha256=model_sha, inputs_sha256=digest(source / 'inputs.zip'),
                     model_revision=ACT_REV, dataset_revision=DATA_REV,
                     sonic_sha256=digest(binary), ovrtx=distribution_version('ovrtx'), cases=cases)
     from policy_client import resolve_policy
@@ -184,7 +182,7 @@ def build_receipt(args, source, cases):
         'initial_stable_frames': 5, 'frame_fps': 30, 'budget_s': args.budget_s,
         'sonic_sha256': digest(require_standard_sonic()),
         'train_camera_profile_sha256': digest(PROFILE_FILE),
-        'train_asset_lock_sha256': digest(ASSET_HASH_FILE),
+        'train_assets_sha256': digest(ASSET_FILE),
         'input_sha256': {p.relative_to(source).as_posix(): digest(p) for p in inputs},
         'runtime': {pkg: distribution_version(pkg) for pkg in ('ovrtx', 'ovstage', 'isaaclab', 'newton', 'warp-lang')},
         'policies': policies,
@@ -215,7 +213,7 @@ def _policies(args):
 
 def build_a1_receipt(args, source, cases):
     """A1 (evaluation/runners/a1_gen_eval.py): its runner, task and suite sources, the colour look files, the kosmo captures
-    the selected E cases render (``source``: the kosmo_assets download) and the policies."""
+    the selected E cases render (``source``: the Kosmo captures) and the policies."""
     from .a1 import cases as suite
 
     return _runner_receipt(args, source, cases, suite, A1_SOURCES,
@@ -225,7 +223,7 @@ def build_a1_receipt(args, source, cases):
 def build_a9_receipt(args, source, cases):
     """A9 (evaluation/runners/a9_gen_eval.py): its runner, task (a9 on b6's bin and press) and suite sources, the pedal bin's
     asset files the C cases scale, the colour look files, the kosmo captures the selected E cases render (``source``:
-    the kosmo_assets download) and the policies."""
+    the Kosmo captures) and the policies."""
     from .a9 import cases as suite
 
     return _runner_receipt(args, source, cases, suite, A9_SOURCES,
@@ -236,7 +234,7 @@ def build_a9_receipt(args, source, cases):
 def build_a4_receipt(args, source, cases):
     """A4 (evaluation/runners/a4_gen_eval.py): its runner, task, garment runtime and suite sources, the laundry room's files
     (the git files and the display built from the cleaned scan), the colour look files, the kosmo captures the
-    selected E cases render (``source``: the kosmo_assets download) and the policies."""
+    selected E cases render (``source``: the Kosmo captures) and the policies."""
     from .a4 import cases as suite
 
     return _runner_receipt(args, source, cases, suite, (*A4_SOURCES, *suite.SCENE_FILES, suite.DISPLAY),
@@ -267,11 +265,8 @@ def _runner_receipt(args, source, cases, suite, task_sources, policy_start):
     sources.extend(p for p in (MANIFEST, PLACEMENTS) if p is not None)
     look = sorted((ROOT / 'assets/robots/g1/camera_look').rglob('*'))
     inputs = {}
-    for relative, expected, _ in (suite.kosmo_files(cases) if source is not None and PLACEMENTS is not None else ()):
-        observed = digest(source / relative)
-        if observed != expected:
-            raise ValueError(f'{source / relative}: sha256 {observed}, the placements pin {expected}')
-        inputs[relative] = observed
+    for relative in (suite.kosmo_files(cases) if source is not None and PLACEMENTS is not None else ()):
+        inputs[relative] = digest(source / relative)  # provenance: the captures this run rendered
     return {
         'source_commit': source_commit(),
         'source_sha256': {p.relative_to(ROOT).as_posix(): digest(p) for p in sources},

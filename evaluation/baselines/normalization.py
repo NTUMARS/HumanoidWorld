@@ -4,39 +4,31 @@ Why: the default normalizer (policies.Normalizer, DextraVerse 'limits') maps eve
 [-1, 1]. In a one-hand task the idle hand's measured INSPIRE openings span only 1e-4 .. 1e-3, so they are scaled up
 by 1e3 .. 1e4; with the commanded hands (contract g1_sonic_cmd) the idle hand's command spans 0 and the model's output
 noise there reaches the robot. At deployment a slight move of the idle hand puts the input far out of distribution and
-feeds back. H2 has the same pattern (A18: 18 of the 22 left-hand values
-span <= 0.0018).
+feeds back.
 
 The range rules (every policy with a policies.Normalizer: ACT, FM-DiT, FM-DiT (FLASH), DP, FLASH, ODE-MLP / ODE-DiT):
 
-1. **Hands by their physical range**, not by the data's min / max: G1 INSPIRE DFX6 openings and commands are [0, 1];
-   H2 Sharpa joints (22 per hand, rad) use each joint's lower / upper limit in the registered H2 model
-   (robot:h2_sharpa, `H2_SHARPA_URDF`, sha256 `H2_SHARPA_URDF_SHA256`; table `SHARPA_JOINT_LIMITS`, matched by joint
-   name through the dataset's meta/info.json `names`, so the order of the state and the action columns does not
-   matter).
+1. **Hands by their physical range**, not by the data's min / max: G1 INSPIRE DFX6 openings and commands are [0, 1].
 2. **Near-constant hand and gravity values are constants**: a hand or gravity dimension whose training span
    (max - min, raw units) is below `CONST_SPAN` (0.02) is not scaled up: its normalized value is 0 whatever the input
    (training and deployment alike, i.e. it is fixed to its training value), and an action dimension of that kind is
    always returned as its training value (the median of the training rows), never the model's output. FLASH's
    executed-action history and the ODE start row go through the same action normalizer, so their constant
-   dimensions are that same constant. Body joints, the G1 SONIC motion token and any other value (e.g. the H2 planner
-   command) never take part in this rule; they keep the policy's native bounds (min / max; the ODE policies q01 / q99).
+   dimensions are that same constant. Body joints, the G1 SONIC motion token and any other value never take part in
+   this rule; they keep the policy's native bounds (min / max; the ODE policies q01 / q99).
 3. **The normalized state is clipped to +-`STATE_CLIP` (5)** (ODE already clipped it; now every policy).
 
 Everything lives in the policy's normalizer modules (policies.RangeNormalizer: scale / offset as before plus the
 `const_mask` / `const_value` buffers), whose buffers are saved in model.pt and whose settings are in config.json
-(`policy.extra.norm`). The deployment (runtime.BaselinePolicy and the G1 / H2 adapters, the in-training MSE) thus
+(`policy.extra.norm`). The deployment (runtime.BaselinePolicy and the G1 adapters, the in-training MSE) thus
 applies the rules from the checkpoint alone; a checkpoint without `extra.norm` uses the default normalizer and behaves exactly as before.
 """
 from __future__ import annotations
 
-import hashlib
-from pathlib import Path
-
 import numpy as np
 
 NORM_KIND = 'range'
-CONST_SPAN = 0.02  # raw units (G1 DFX6: opening fraction; H2 Sharpa: rad; gravity: unit vector components)
+CONST_SPAN = 0.02  # raw units (G1 DFX6: opening fraction; gravity: unit vector components)
 STATE_CLIP = 5.0
 
 # G1 + INSPIRE: measured openings and commands, physical [0, 1] (same columns as data.UNIT_RANGE_COLUMNS)
@@ -44,75 +36,10 @@ G1_HAND_COLUMNS = ('observation.inspire_left_hand_state', 'observation.inspire_r
                    'teleop.inspire_left_hand_cmd', 'teleop.inspire_right_hand_cmd')
 G1_HAND_RANGE = (0.0, 1.0)
 
-# H2 + Sharpa: the registered model (assets/robots/h2_sharpa/asset.json files.urdf; delivered by
-# assets/h2_sharpa_distribution.json, bundle h2-robot-and-materials-409c2949fc407895). Its 44 revolute hand joints
-# have these <limit lower upper> (rad), identical for the left_ and right_ hand (check_sharpa_limits re-reads them).
-H2_SHARPA_URDF = 'cache/i4h/assets/h2_with_sharpa/urdf/H2_with_sharpa_hands.urdf'
-H2_SHARPA_URDF_SHA256 = '9b00c1df01079b317bb89cccb4a6ea76cb2f31e999383c71587bf04d693acae1'
-SHARPA_JOINT_LIMITS = {
-    'thumb_CMC_FE': (-0.1745, 1.9199),
-    'thumb_CMC_AA': (-0.3491, 0.3491),
-    'thumb_MCP_FE': (-0.5236, 1.3963),
-    'thumb_MCP_AA': (-0.3491, 0.3491),
-    'thumb_IP': (0.0, 1.7453),
-    'index_MCP_FE': (-0.17453293, 1.5708),
-    'index_MCP_AA': (-0.3491, 0.3491),
-    'index_PIP': (0.0, 1.7453),
-    'index_DIP': (0.0, 1.3963),
-    'middle_MCP_FE': (-0.17453293, 1.5708),
-    'middle_MCP_AA': (-0.3491, 0.3491),
-    'middle_PIP': (0.0, 1.7453),
-    'middle_DIP': (0.0, 1.3963),
-    'ring_MCP_FE': (-0.17453293, 1.5708),
-    'ring_MCP_AA': (-0.3491, 0.3491),
-    'ring_PIP': (0.0, 1.7453),
-    'ring_DIP': (0.0, 1.3963),
-    'pinky_CMC': (0.0, 0.2618),
-    'pinky_MCP_FE': (-0.17453293, 1.5708),
-    'pinky_MCP_AA': (-0.3491, 0.3491),
-    'pinky_PIP': (0.0, 1.7453),
-    'pinky_DIP': (0.0, 1.3963),
-}
-H2_HAND_COLUMNS = ('action.hands',)  # plus observation.state past the contract's body_dims (the Sharpa joints)
 GRAVITY_COLUMNS = ('observation.projected_gravity',)
 TOKEN_COLUMNS = ('action.motion_token',)
 BODY_COLUMNS = ('action.body_target',)  # plus observation.state up to the contract's body_dims
 CONST_KINDS = dict(state=('hand', 'gravity'), action=('hand',))
-
-
-def sharpa_limit(name: str):
-    """(lower, upper) rad of a Sharpa joint `left_<finger joint>` / `right_<finger joint>`."""
-    for side in ('left_', 'right_'):
-        if name.startswith(side) and name[len(side):] in SHARPA_JOINT_LIMITS:
-            return SHARPA_JOINT_LIMITS[name[len(side):]]
-    raise KeyError(f'{name!r} is not a Sharpa hand joint of {H2_SHARPA_URDF}')
-
-
-def urdf_hand_limits(path) -> dict:
-    """{joint: (lower, upper)} of the revolute finger joints of a URDF (the registered H2 + Sharpa model)."""
-    import xml.etree.ElementTree as ET
-    out = {}
-    for joint in ET.parse(str(path)).getroot().findall('joint'):
-        name, limit = joint.get('name'), joint.find('limit')
-        if joint.get('type') == 'revolute' and limit is not None and any(
-                f'_{finger}_' in name for finger in ('thumb', 'index', 'middle', 'ring', 'pinky')):
-            out[name] = (float(limit.get('lower')), float(limit.get('upper')))
-    return out
-
-
-def check_sharpa_limits(path) -> dict:
-    """Compare SHARPA_JOINT_LIMITS with the URDF at `path` (raises on any difference); returns its sha256."""
-    data = Path(path).read_bytes()
-    digest = hashlib.sha256(data).hexdigest()
-    limits = urdf_hand_limits(path)
-    want = {f'{side}{j}': v for side in ('left_', 'right_') for j, v in SHARPA_JOINT_LIMITS.items()}
-    if set(limits) != set(want):
-        raise ValueError(f'{path}: finger joints {sorted(set(limits) ^ set(want))} differ from SHARPA_JOINT_LIMITS')
-    bad = {k: (limits[k], want[k]) for k in want if not np.allclose(limits[k], want[k], rtol=0, atol=1e-9)}
-    if bad:
-        raise ValueError(f'{path}: limits differ from SHARPA_JOINT_LIMITS: {bad}')
-    return dict(path=str(path), sha256=digest, registered_sha256=H2_SHARPA_URDF_SHA256,
-                registered=digest == H2_SHARPA_URDF_SHA256, joints=len(limits))
 
 
 def _names(features: dict, column: str, width: int):
@@ -123,8 +50,7 @@ def _names(features: dict, column: str, width: int):
 def dim_layout(contract, features: dict) -> dict:
     """{'state': [...], 'action': [...]}: per value of the contract's layouts a dict(kind, column, index, name,
     range): kind 'body' | 'hand' | 'gravity' | 'token' | 'other', range the physical (lower, upper) of a hand value.
-    G1: observation.state[:body_dims] body, the INSPIRE columns hand [0, 1]; H2: observation.state[:body_dims] and
-    action.body_target body, observation.state[body_dims:] and action.hands hand (URDF limits by joint name)."""
+    G1: observation.state[:body_dims] body, the INSPIRE columns hand [0, 1]."""
     out = {}
     for key, spec in (('state', contract.state), ('action', contract.action)):
         rows = []
@@ -137,25 +63,16 @@ def dim_layout(contract, features: dict) -> dict:
                 if column == 'observation.state':
                     if j < contract.body_dims:
                         kind = 'body'
-                    elif contract.robot == 'h2_sharpa':
-                        kind = 'hand'
                 elif column in BODY_COLUMNS:
                     kind = 'body'
                 elif column in G1_HAND_COLUMNS:
                     kind, rng = 'hand', G1_HAND_RANGE
-                elif column in H2_HAND_COLUMNS:
-                    kind = 'hand'
                 elif column in GRAVITY_COLUMNS:
                     kind = 'gravity'
                 elif column in TOKEN_COLUMNS:
                     kind = 'token'
                 if kind == 'hand' and rng is None:
-                    if contract.robot != 'h2_sharpa':
-                        raise ValueError(f'{column}[{j}]: no physical range for robot {contract.robot}')
-                    if names is None:
-                        raise ValueError(f'{column}: meta/info.json has no joint names; the Sharpa limits are matched '
-                                         'by name')
-                    rng = sharpa_limit(name)
+                    raise ValueError(f'{column}[{j}]: no physical range for robot {contract.robot}')
                 rows.append(dict(kind=kind, column=column, index=j, name=name,
                                  range=None if rng is None else [float(rng[0]), float(rng[1])]))
         out[key] = rows
@@ -174,9 +91,7 @@ def build_spec(contract, features: dict, stats: dict, rows: dict, bounds: str = 
         raise ValueError(f'bounds {bounds!r}')
     layout = dim_layout(contract, features)
     out = dict(version=NORM_KIND, const_span=float(const_span), state_clip=float(state_clip), bounds=bounds,
-               hand_ranges=dict(g1='INSPIRE DFX6 openings and commands: [0, 1]',
-                                h2_sharpa=dict(source=H2_SHARPA_URDF, sha256=H2_SHARPA_URDF_SHA256,
-                                               rule='each joint\'s URDF <limit lower upper> (rad), by name')),
+               hand_ranges=dict(g1='INSPIRE DFX6 openings and commands: [0, 1]'),
                const_kinds={k: list(v) for k, v in CONST_KINDS.items()})
     for key in ('state', 'action'):
         entry, dims = stats[key], layout[key]

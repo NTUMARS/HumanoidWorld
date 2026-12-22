@@ -11,8 +11,8 @@ def Xform "Room"
     uniform token[] xformOpOrder = ["xformOp:transform"]
 
     def Xform "Scan" (
-        doc = "kosmo_assets 04_085_residential_interior in place of HumanWorld scan 085 (rooms from the 25 kosmo_assets environments), under the HumanWorld scene.usd's Y-up to Z-up rotation; the collision stays derived from the scan's own collisions.usdc (collision.usdc, derivation.json)"
-        prepend references = @../../../external/kosmo_assets/environments/04_085_residential_interior/gaussian.usdz@</World/Gaussians>
+        doc = "Kosmo 04_085_residential_interior in place of HumanWorld scan 085 (rooms from the 25 Kosmo environments), under the HumanWorld scene.usd's Y-up to Z-up rotation; the collision stays derived from the scan's own collisions.usdc (collision.usdc, derivation.json)"
+        prepend references = @../../../external/kosmo/environments/04_085_residential_interior/gaussian.usdz@</World/Gaussians>
     )
     {
         matrix4d xformOp:transform = ((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))

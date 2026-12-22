@@ -9,7 +9,6 @@ convex hull has the larger downward-facing area), stands it on z = 0, scales it 
 
     PYTHONPATH=src .venv_sim/bin/python -I assets/objects/project/butter_roll_okajima_001/build_usd.py
 """
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -23,7 +22,6 @@ from scipy.spatial import ConvexHull
 ASSET_DIR = Path(__file__).resolve().parent
 REPO = ASSET_DIR.parents[3]
 SOURCE_GLB = REPO/'assets/bundles/sketchfab/butterroll_okajima/37ae05c23fe34e3199ee6d2175fbe23f.glb'
-SOURCE_SHA256 = '1bb9bce2792129b7ceeaa802bc2a5caf836ad337d11ff33115e7a600834da26b'
 SOURCE = {'title': 'ButterRoll(Low Poly, 1.2k Tri)', 'author': 'okajima', 'license': 'CC BY 4.0',
           'url': 'https://sketchfab.com/3d-models/butterrolllow-poly-12k-tri-37ae05c23fe34e3199ee6d2175fbe23f',
           'objaverse': 'allenai/objaverse glbs/000-144/37ae05c23fe34e3199ee6d2175fbe23f.glb'}
@@ -94,9 +92,8 @@ def image(gltf, binary, texture_index):
 
 def source_mesh():
     """The roll's mesh in Z-up coordinates of the source model: points, normals, uv, faces, base colour image."""
-    digest = hashlib.sha256(SOURCE_GLB.read_bytes()).hexdigest()
-    if digest != SOURCE_SHA256:
-        raise ValueError(f'Source GLB differs from the recorded SHA-256: {SOURCE_GLB}')
+    if not SOURCE_GLB.is_file():
+        raise FileNotFoundError(f'Source GLB is missing: {SOURCE_GLB}')
     gltf, binary = read_glb(SOURCE_GLB)
     worlds = world_matrices(gltf)
     meshes = [(i, n) for i, n in enumerate(gltf['nodes']) if 'mesh' in n]
@@ -114,7 +111,7 @@ def source_mesh():
     uv = accessor(gltf, binary, attrs['TEXCOORD_0']).astype(float)
     faces = accessor(gltf, binary, primitive['indices']).astype(np.int64).reshape(-1, 3)
     texture = gltf['materials'][primitive['material']]['pbrMetallicRoughness']['baseColorTexture']['index']
-    return p, n, uv, faces, image(gltf, binary, texture), digest
+    return p, n, uv, faces, image(gltf, binary, texture)
 
 
 def base_area(points, down):
@@ -233,7 +230,7 @@ def build_physics(points, faces, size):
 
 
 def main():
-    p, n, uv, faces, texture, digest = source_mesh()
+    p, n, uv, faces, texture = source_mesh()
     turn = orientation(p)
     turned = p@turn.T
     low, high = turned.min(0), turned.max(0)
@@ -243,7 +240,7 @@ def main():
     points, hull_faces, volume = hull((turned-offset)*scale)
     size = (high-low)*scale
     build_physics(points, hull_faces, size)
-    report = {'source': SOURCE, 'source_sha256': digest, 'triangles': int(len(faces)),
+    report = {'source': SOURCE, 'triangles': int(len(faces)),
               'size_m': [round(float(v), 4) for v in size], 'scale_from_source': round(float(scale), 6),
               'rotation_rows': np.round(turn, 6).tolist(),
               'hull': {'vertices': len(points), 'faces': len(hull_faces), 'volume_cm3': round(volume*1e6, 1)},

@@ -10,39 +10,31 @@ namespace, follow [controller networking](../../G1_PAIR.md#controller-network).
 
 Custom checkpoints may use `model.pt`, `model.safetensors` or an indexed set of safetensors shards.
 Use a single format per directory. The [checkpoint digest](../checkpoint_files.py) in the run receipt
-must match every rollout. The reference policy also has a fixed published hash.
+must match every rollout.
 
-## Standalone installation from original sources
+## Installation
 
-Skip this section when using the G1 base snapshot. For a standalone installation, check the
-[host requirements](../../../TESTING.md) first.
-Sign in to Hugging Face with read access to the team's assets, task scenes,
-A12 inputs and model. The installer also accepts an externally set `HF_TOKEN`.
+Check the [host requirements](../../../TESTING.md) first. The task's inputs (G1 runtime, controller, 100 recorded
+starting states, room 081, boxes and five pairs of visual and collision scan archives) and the reference ACT
+weights are in `assets/tasks/a12/` and `assets/models/act/a12-parcel-through-bedroom-door/` of the public dataset [`ntumars/HumanoidWorld`](https://huggingface.co/datasets/ntumars/HumanoidWorld)
+(main branch, no login). `bash scripts/g1.sh --download` installs them into the checkout (`--bundle DIR` for a
+local copy) and builds the five transformed rooms; `bash scripts/g1.sh --all --check` checks the installation.
+
+For a standalone ACT server environment:
 
 ```bash
-bash install.sh --task a12
 export HB_PYTHON="$PWD/.venv_sim/bin/python"
 uv venv --python "$HB_PYTHON" cache/a12-act
 uv pip install --python cache/a12-act/bin/python \
   --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match \
   -r evaluation/task_suites/parcel/requirements.txt
-"$HB_PYTHON" evaluation/run.py --task a12 --policy ACT/a12_step5000 --fetch
 "$HB_PYTHON" evaluation/run.py --task a12 --policy ACT/a12_step5000 --check
 ```
 
 For standalone runs using the environment above, export
 `HB_ENV_BASELINES="$PWD/cache/a12-act/bin/python"`. The standard G1 wrapper selects
-`.venvs/baselines/bin/python` automatically. The fetch step verifies
-SHA-256 digests for the G1 runtime, controller, model, 100 recorded starting states,
-room 081, boxes and five pairs of visual and collision scan archives. It also
-builds and verifies the five transformed rooms. The check step works offline.
-
-- [G1 and rooms](https://huggingface.co/datasets/humanoid-benchmark/kosmo_assets/tree/3a07308fd4634c9c2a0dfe3f9abeefb9d451983e)
-  are registered in `evaluation/assets/kosmo_assets.lock.json`.
-- [A12 starts](https://huggingface.co/datasets/humanoid-benchmark/a12-parcel-through-bedroom-door/tree/764beca50b375fa00c1cfde43a31ab6760618a8a/evaluation),
-  [room 081](https://huggingface.co/datasets/humanoid-benchmark/task-scenes/tree/0d0cd9906d3f5280b9147da6006f0ffedbe711cf/scenes/081)
-  and [ACT step 5000](https://huggingface.co/humanoid-benchmark/act/tree/1704ddef0d826617ba958d7408a6580be1b06911/a12-parcel-through-bedroom-door/b64/step-005000)
-  are pinned in `assets.py`.
+`.venvs/baselines/bin/python` automatically. The check step works offline and checks that every file listed
+in `assets.py` is present.
 
 ## Run
 

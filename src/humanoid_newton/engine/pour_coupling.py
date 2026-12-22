@@ -1,7 +1,7 @@
 """Task-owned virtual liquid between a free pouring source (a pitcher) and a target cup.
 
 Newton's SolverMuJoCo does not simulate fluids, so the liquid of a pour task is an explicit, deterministic state
-updated every physics step from the measured poses of two rigid bodies (H2 + Sharpa pour-water task):
+updated every physics step from the measured poses of two rigid bodies (pour-water task):
 
 * The source holds ``volume`` of liquid in a cylindrical cavity (``inner_radius_m`` from ``floor_height_m`` up). The
   free surface is the plane perpendicular to world up that encloses ``volume`` at the current tilt: a table of the

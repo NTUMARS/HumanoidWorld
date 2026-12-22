@@ -44,8 +44,7 @@ Only the leading body joint angles, in radians, are changed, and before normaliz
 * Every value gets Gaussian noise with a standard deviation of 0.25 degrees, clipped at three standard deviations.
 
 The largest change of one joint is 2.75 degrees. The body joints are the first 29 values of the G1 state (44 values
-in total) and the first 31 values of the H2 state (78 values in total, including the head). Measured hands, projected
-gravity and all action labels are left as recorded. The state has no joint velocities, no delay and no dropped history.
+in total). Measured hands, projected gravity and all action labels are left as recorded. The state has no joint velocities, no delay and no dropped history.
 
 ## What stays off
 
@@ -64,7 +63,7 @@ rng = np.random.default_rng(seed)
 # frames: uint8 array (V, H, W, 3), the cameras of one time step
 frames, params = augment_frames_uint8(frames, rng=rng)
 
-# state: array (..., D) with the body joints first, body_dims = 29 for G1 and 31 for H2
+# state: array (..., D) with the body joints first, body_dims = 29 for G1
 state = perturb_body(state, body_dims=29, rng=rng)
 ```
 

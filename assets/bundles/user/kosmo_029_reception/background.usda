@@ -3,7 +3,7 @@
     defaultPrim = "kosmo_029_reception"
     metersPerUnit = 1
     upAxis = "Z"
-    doc = "Splats: humanoid-benchmark/kosmo_assets environments/21_029_reception_and_service_area/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+    doc = "Splats: Kosmo environments/21_029_reception_and_service_area/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
 )
 
 def Xform "kosmo_029_reception"
@@ -12,7 +12,7 @@ def Xform "kosmo_029_reception"
     uniform token[] xformOpOrder = ["xformOp:transform"]
 
     def Xform "Gaussians" (
-        prepend references = @../../../external/kosmo_assets/environments/21_029_reception_and_service_area/gaussian.usdz@</World/Gaussians>
+        prepend references = @../../../external/kosmo/environments/21_029_reception_and_service_area/gaussian.usdz@</World/Gaussians>
     )
     {
     }

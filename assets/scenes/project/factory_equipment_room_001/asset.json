@@ -1,7 +1,7 @@
 {
   "id": "scene:project:factory_equipment_room_001",
   "type": "scene",
-  "source": "HF dataset humanoid-benchmark/task-scenes, scene 002 (factory equipment room, Industrial, KS-IN-WE-M-R0-F1_03_202610131043; 002_usd.zip: 5,484,223 Gaussians, 7,369,498 collision triangles)",
+  "source": "the task-scenes scans, scene 002 (factory equipment room, Industrial, KS-IN-WE-M-R0-F1_03_202610131043; 002_usd.zip: 5,484,223 Gaussians, 7,369,498 collision triangles)",
   "status": "built_not_robot_validated",
   "files": {
     "visual_usd": "assets/bundles/user/factory_equipment_room_001/background.usda",
@@ -19,10 +19,7 @@
     "passed": true,
     "gaussian_points": 5484223,
     "collision_faces": 7369498,
-    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling",
-    "ordered_triangle_sha256": [
-      "ec1477bd28acf1af5912ac16fd16f370c719369022074c4aa33b4811c88ed532"
-    ]
+    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling"
   },
   "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
   "floor_fit": {
@@ -64,7 +61,7 @@
   "limitations": [
     "Walls and equipment collide as 2.5D floor-standing boxes (9745, 5 cm cells) from the source collision triangles (evaluation/runners/task_scene_collision.py: no morphological opening, gaps < 0.2 m closed, outer walls raised to 2.2 m and backed 0.2 m; the spawn region is enclosed for a 0.2 m radius): overhangs (pipes, platforms) are solid down to the floor and nothing above 2.2 m collides; the tall cabinets collide only as their perimeter (hollow).",
     "Splat colour is SH degree 0 (view-independent); the scan has no metric survey beyond the source.",
-    "No robot has walked or manipulated in this scene; static H2 display only.",
+    "No robot has walked or manipulated in this scene; static robot display only.",
     "Payloads are git-ignored and not in the pinned HF asset delivery; reinstall by unzipping the task-scenes <id>_usd.zip into the bundle and re-running this script and gs_scan_collision.py."
   ],
   "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_scene_build.py --id factory_equipment_room_001 --unzipped assets/bundles/user/factory_equipment_room_001/002 --spawn -7.0 -3.0 --spawn-yaw 180.0 --source ... --license ...; then evaluation/runners/task_scene_collision.py factory_equipment_room_001 assets/bundles/user/factory_equipment_room_001/derived/collision_mesh_source.ply --spawn -7.0 -3.0 --halfspace --receipt-dir assets/bundles/user/factory_equipment_room_001/derived/collision_v2",

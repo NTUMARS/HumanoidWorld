@@ -21,11 +21,11 @@ What the humanoid interface changes (recorded in every checkpoint's config):
   frame and its runner repeats the first observation. `'frame0'` (the default of every new training) does the same:
   the history is one row h0 replicated over the n_history points (has_history True), built from the frame's
   OBSERVATION only (never the anchor's own action row): every history value that the state measures is taken from
-  the state (`first_history_state`: its index in the contract's state; G1 the measured DFX6 = state44[29:41], H2
-  action75 = observation.state75 matched by joint name, data.first_history_layout), and the value that nothing
+  the state (`first_history_state`: its index in the contract's state; G1 the measured DFX6 = state44[29:41],
+  data.first_history_layout), and the value that nothing
   measures (the G1 SONIC token) is a fixed start (`first_history_value`: the element-wise median of the frame-0
   tokens of the training episodes, computed once by train.py). Both lists are recorded in the checkpoint's config, and
-  the deployment (runtime.BaselinePolicy.start_history, used by the G1 and H2 adapters) builds the same h0 from the
+  the deployment (runtime.BaselinePolicy.start_history, used by the G1 adapters) builds the same h0 from the
   first query's measured state. A checkpoint whose config has no `first_history` (every FLASH checkpoint trained
   earlier) is `'zero'`: no row means has_history False and the flow starts from the zero coefficients, in
   training as at deployment, exactly as it was trained and evaluated.
@@ -38,8 +38,8 @@ What the humanoid interface changes (recorded in every checkpoint's config):
   the rows the runners record as executed (the next query's history, as in training). The
   adapters also return the polynomial itself (`physical_polynomial`) and the runners evaluate it at the downstream
   controller's rate, as upstream's runner resamples it at the simulator's control rate (evaluation/control_rate.py:
-  H2 every 500 Hz physics step, with the analytic derivative as the arm velocity feed-forward; G1 every 20 ms SONIC /
-  INSPIRE control period, where the interface has no velocity channel). A deploy entry with `execution: frame_rate`
+  G1 every 20 ms SONIC / INSPIRE control period, where the interface has no velocity channel). A deploy entry with
+  `execution: frame_rate`
   keeps the per-frame execution of the evaluations before.
 - Polynomial fits run in float32 outside autocast (FLASH runs them inside its bf16 autocast); the encoder and the
   DiT run under the trainer's bf16 autocast as upstream.

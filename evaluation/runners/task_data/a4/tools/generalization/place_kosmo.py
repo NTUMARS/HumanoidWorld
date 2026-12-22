@@ -1,6 +1,6 @@
-"""place_kosmo.py KOSMO_DIR OUT_JSON: the a4 placement in each kosmo_assets environment (E cross scene, visual swap;
+"""place_kosmo.py KOSMO_DIR OUT_JSON: the a4 placement in each Kosmo environment (E cross scene, visual swap;
 the: E draws from the 25 open-sourced environments of
-hf://datasets/humanoid-benchmark/kosmo_assets, the first open-source release). The method is a9's tool of the same
+assets/external/kosmo, the first open-source release). The method is a9's tool of the same
 name (and A1's before it), with a4's footprint. Writes OUT_JSON
 (evaluation/task_suites/a4/kosmo_placements.json), read by a4_generalization.render_options.
 
@@ -26,11 +26,10 @@ The robot start (task world NOMINAL, yaw 165) maps onto the chosen scene point a
 
 EXCLUDE: 17_075_communal_laundry, the a4 training room itself (another capture of room 075: not a new scene).
 
-    .venv_sim/bin/python evaluation/runners/task_data/a4/tools/generalization/place_kosmo.py <kosmo_assets dir> \\
-        evaluation/task_suites/a4/kosmo_placements.json [--hashes]
-(needs every environment's mesh.usdz and scene.usdc; --hashes only fills in the SHA-256 of the captures present)
+    .venv_sim/bin/python evaluation/runners/task_data/a4/tools/generalization/place_kosmo.py <kosmo dir> \\
+        evaluation/task_suites/a4/kosmo_placements.json
+(needs every environment's mesh.usdz and scene.usdc)
 """
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -38,7 +37,7 @@ import sys
 
 import numpy as np
 
-REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'  # humanoid-benchmark/kosmo_assets main
+REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'  # of the Kosmo captures
 EXCLUDE = ('17_075_communal_laundry',)
 NOMINAL = np.array([-5.521, -0.567]); NOMINAL_YAW = 165.0  # configs/tasks/a4.yaml robot_start
 WALL_ORIGIN, WALL_DEG = np.array([-5.3, -.45]), -9.1  # the training room's wall frame (a4_generalization.py)
@@ -178,30 +177,8 @@ def place(points, normals_z):
     return result
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as stream:
-        for block in iter(lambda: stream.read(8 << 20), b''):
-            h.update(block)
-    return h.hexdigest()
-
-
-def fill_hashes(root, out):
-    """--hashes: the SHA-256 and size of every placed environment's gaussian.usdz that is present under ``root`` (the
-    placements were searched on the meshes; the captures of the environments in use are downloaded afterwards)."""
-    doc = json.loads(out.read_text())
-    for name, scene in doc['scenes'].items():
-        gaussian = root/scene['usd']
-        if gaussian.is_file():
-            scene['gaussian_sha256'], scene['gaussian_bytes'] = sha256(gaussian), gaussian.stat().st_size
-            print(name, scene['gaussian_sha256'][:16], scene['gaussian_bytes'], flush=True)
-    out.write_text(json.dumps(doc, indent=1) + '\n')
-
-
 def main():
     root, out = Path(sys.argv[1]), Path(sys.argv[2])
-    if '--hashes' in sys.argv:
-        return fill_hashes(root, out)
     envs = sorted(d for d in (root/'environments').iterdir() if (d/'mesh.usdz').is_file() and d.name not in EXCLUDE)
     scenes, unplaced = {}, {}
     for d in envs:
@@ -216,14 +193,10 @@ def main():
             unplaced[d.name] = dict(footprint_obstacle_points=p['footprint_obstacle_points'],
                                     footprint_floor=p['footprint_floor'])
             continue
-        gaussian = d/'gaussian.usdz'
-        have = gaussian.is_file()
         scenes[d.name] = dict(p, usd=f'environments/{d.name}/gaussian.usdz', prim='/World/Gaussians',
                               capture_to_z_up=matrix.round(9).tolist(), floor_z=round(floor_z, 4),
-                              gaussian_sha256=sha256(gaussian) if have else None,
-                              gaussian_bytes=gaussian.stat().st_size if have else None,
                               mesh_triangles=tris)
-    doc = dict(source='hf://datasets/humanoid-benchmark/kosmo_assets', revision=REVISION, excluded=list(EXCLUDE),
+    doc = dict(source='kosmo', revision=REVISION, excluded=list(EXCLUDE),
                tool='evaluation/runners/task_data/a4/tools/generalization/place_kosmo.py', wall_frame=dict(origin_xy_m=WALL_ORIGIN.tolist(), wall_deg=WALL_DEG), wall_box_uv_m=WALL_BOX,
                view_box_uv_m=VIEW_BOX, footprint_uv_m=BOX, nominal_start=[*NOMINAL.tolist(), NOMINAL_YAW], scenes=scenes, unplaced=unplaced)
     out.parent.mkdir(parents=True, exist_ok=True)

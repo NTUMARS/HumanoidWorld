@@ -77,7 +77,7 @@ def edit_stage(path, gen):
         src = Usd.Stage.Open(sc['usd'], load=Usd.Stage.LoadNone)
         if not src or not src.GetPrimAtPath(sc['prim']):
             raise ValueError(f"Missing E scene Gaussians {sc['prim']} in {sc['usd']}")
-        if 'capture_to_z_up' in sc:  # kosmo_assets capture (b6_generalization.kosmo_scene): the placement's frame
+        if 'capture_to_z_up' in sc:  # Kosmo capture (b6_generalization.kosmo_scene): the placement's frame
             parent = Gf.Matrix4d(sc['capture_to_z_up'])
         else:
             parent = UsdGeom.XformCache().GetLocalToWorldTransform(src.GetPrimAtPath(sc['prim']).GetParent())

@@ -1,6 +1,6 @@
 """Author the Ceramic Studio water pitcher and the clear glass tumbler as Newton rigid bodies (USD).
 
-H2 + Sharpa pour-water task (owner request 2026-11-05): the right hand grasps the pitcher's handle with a fist and pours
+Pour-water task (owner request 2026-11-05): the right hand grasps the pitcher's handle with a fist and pours
 into the tumbler standing on the table. Both are procedural (no registered pitcher exists; the registered cups are
 opaque, soft or deformable). The liquid is not geometry: the task-owned pour coupling
 (``humanoid_newton.engine.pour_coupling``) owns its volume, the renderer draws it from the recorded state, and its
@@ -9,8 +9,8 @@ to the task config's ``pour_liquids`` parameters (``geometry()`` writes them to 
 
 Pitcher (``ceramic_studio_pitcher_001``): a straight cylinder, 74 mm across and 135 mm tall (cavity 69 mm across from
 5 mm up to the rim, 486 mL), a spout flaring the rim out to 49 mm from the axis at +X, and a D-shaped loop handle at
--X: a 26 mm bar 34 mm off the body (room for the Sharpa fingertips curling behind it) with an 80 mm tall opening
-(four Sharpa fingers, about 20 mm each). Cream glaze with a cobalt band under the rim. Colliders: the body prism, a
+-X: a 26 mm bar 34 mm off the body (room for the fingertips curling behind it) with an 80 mm tall opening
+(four fingers, about 20 mm each). Cream glaze with a cobalt band under the rim. Colliders: the body prism, a
 spout hull and five handle hulls (top arm, top corner, bar, bottom corner, bottom arm); 0.18 kg empty.
 
 Tumbler (``ceramic_studio_glass_tumbler_001``): a straight clear glass tumbler, 68 mm across and 95 mm tall (cavity

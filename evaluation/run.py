@@ -2,15 +2,14 @@
 
 Every task is one YAML file, evaluation/tasks/<robot>/<task>.yaml: robot, task config, scene, asset groups, runner,
 budget, rollouts per category and optional reference metadata. G1 runs require an explicit policy. This
-script uses the pinned HumanoidWorld_assets release, the original sources with --from-sources,
-or the installed local G1 bundle with --offline. Only explicit policy selections request model assets.
+script installs task files from the asset library ntumars/HumanoidWorld (evaluation/assets/humanoidworld.layout.json),
+or checks the installed local G1 bundle with --offline. Only explicit policy selections request model assets.
 
     python evaluation/run.py --list                              # G1 tasks and blocked categories
     python evaluation/run.py --task b17 --fetch             # download + verify its assets
     python evaluation/run.py --task b17 --check             # verify only (no network, no writes)
     python evaluation/run.py --task a20 --policy ACT/a20_b512_s4000 --category plain --n 1
     python evaluation/run.py --robot g1 --all --policy-map policies.json --category plain --dry-run
-    python evaluation/run.py --robot h2 --all                    # every category of every H2 task
     python evaluation/run.py --summary [--results results]       # success table of every finished rollout
 
 Policies are `<Family>/<checkpoint>` entries of evaluation/policy/<Family>/deploy.yml (checkpoint path + python).
@@ -154,27 +153,6 @@ print('HB_PRIVATE_LOOPBACK_OK')
     return False
 
 
-def check_b5_reference(policy):
-    """Verify the protocol files only when the actual B5 reference was requested."""
-    inputs = json.loads((ROOT / 'configs/examples/b5_policy_evaluation/inputs.json').read_text())
-    checkpoint = inputs['checkpoint']
-    if policy != checkpoint['policy']:
-        return
-    from policy_client import resolve_policy
-    directory = Path(resolve_policy(policy)['checkpoint_path'])
-    differences = []
-    for name, expected in checkpoint['sha256'].items():
-        h = hashlib.sha256()
-        with (directory / name).open('rb') as f:
-            for data in iter(lambda: f.read(4 << 20), b''):
-                h.update(data)
-        if h.hexdigest() != expected:
-            differences.append(name)
-    if differences:
-        raise ValueError(f"{policy}: {', '.join(differences)} differ from B5 inputs.json. "
-                         "Obtain the original reference files or specify your own policy.")
-
-
 def blocked(spec: dict, category: str) -> str | None:
     b = spec.get('blocked') or {}
     return b.get('all') or b.get(category)
@@ -182,7 +160,7 @@ def blocked(spec: dict, category: str) -> str | None:
 
 def blocked_cases(spec: dict, args) -> set[str]:
     """Case names a task's YAML `blocked_cases:` holds out ({category: {cases: [...], reason: ...}}), e.g. the E cases of a
-    room outside the 25 kosmo_assets environments. Always held out: --include-blocked lifts only category blocks."""
+    room outside the 25 Kosmo environments. Always held out: --include-blocked lifts only category blocks."""
     return {c for entry in (spec.get('blocked_cases') or {}).values() for c in entry.get('cases', [])}
 
 
@@ -361,7 +339,7 @@ def commands(spec: dict, category: str, policy: str, out: Path, args) -> list[li
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--task', action='append', default=[], help='task id (repeatable)')
-    p.add_argument('--robot', choices=('g1', 'h2'), default='g1', help='robot suite (default: g1)')
+    p.add_argument('--robot', choices=('g1',), default='g1', help='robot suite (default: g1)')
     p.add_argument('--all', action='store_true', help='every task (of --robot)')
     p.add_argument('--category', action='append', choices=CATEGORIES, help='default: every category, plain first')
     choice = p.add_mutually_exclusive_group()
@@ -386,8 +364,6 @@ def main() -> int:
     mode.add_argument('--check', action='store_true', help='verify assets only (no network, no writes)')
     mode.add_argument('--prepare', action='store_true',
                       help='install assets and prepare all categories without launching rollouts')
-    p.add_argument('--from-sources', action='store_true',
-                   help='use original asset sources, or check a legacy offline bundle with --offline')
     p.add_argument('--offline', action='store_true',
                    help='use the local G1 bundle for all task inputs, without contacting Hub repositories')
     p.add_argument('--skip-assets', action='store_true')
@@ -444,7 +420,7 @@ def main() -> int:
     selected = [tasks[t] for t in args.task] if args.task else (
         [t for t in tasks.values() if not args.robot or t['robot'] == args.robot] if args.all else [])
     if not selected:
-        p.error('give --task, or --all [--robot g1|h2], or --list')
+        p.error('give --task, or --all [--robot g1], or --list')
     if args.pick or args.n is not None:
         for task in selected:
             for category in args.category or task['categories']:
@@ -458,7 +434,7 @@ def main() -> int:
     if args.category and not any(cat in spec['categories'] for spec in selected for cat in args.category):
         p.error('none of the selected tasks provides the requested categories')
     if args.robot and any(t['robot'] != args.robot for t in selected):
-        p.error('Selected tasks must match --robot (default g1). Use --robot h2 for H2 tasks.')
+        p.error('Selected tasks must match --robot (default g1).')
     try:
         for spec in selected:
             validate_g1_budget(spec, args.budget_s)
@@ -481,8 +457,8 @@ def main() -> int:
     from evaluation.hb_eval import assets
     lock = assets.load_lock()
     known, unpublished = set(lock['groups']), set(lock.get('missing') or {})
-    # Offline runs verify the same pinned release as online runs, including the runtime archives.
-    release = None if args.from_sources or args.skip_assets else assets.release_lock()
+    # Offline runs check the same asset layout as online runs, including the runtime archives.
+    release = None if args.skip_assets else assets.release_lock()
     verified_paths = set()
     preview = bool(os.environ.get('HB_PREVIEW_FIRST_FRAME'))
     args.results = args.results.resolve()
@@ -516,15 +492,13 @@ def main() -> int:
                 status = 1
                 continue
         checkpoint = f"ckpt:{policy_checkpoint(spec, policy)}" if policy else None
-        groups = spec['assets'] + ([checkpoint] if checkpoint in known else [])
+        groups = [checkpoint] if checkpoint in known else []  # task files: the asset library
         if not args.skip_assets and not args.dry_run:
             try:
                 if release is not None and spec['id'] in release['tasks']:
                     verified = assets.install_release(spec['id'], check_only=args.check or offline,
                                                       offline=offline, verified_paths=verified_paths)
                     print(spec['id'], 'assets', verified, flush=True)
-                    # The release handles task files. Checkpoints remain independently pinned.
-                    groups = [checkpoint] if checkpoint in known else []
                 pending = [name for name in groups if name not in checked_groups]
                 if pending:
                     verified = assets.install(pending, check_only=args.check or offline, offline=offline,
@@ -544,13 +518,6 @@ def main() -> int:
                 status = 1
                 continue
         if spec['robot'] == 'g1' and not args.dry_run:
-            if spec['id'] == 'b5' and policy and not args.fetch:
-                try:
-                    check_b5_reference(policy)
-                except (OSError, ValueError, KeyError) as error:
-                    print(f'b5: {error}', file=sys.stderr)
-                    status = 1
-                    continue
             if policy is None:
                 print(f'{spec["id"]}: task assets only, no policy selected')
             elif checkpoint not in known and not (

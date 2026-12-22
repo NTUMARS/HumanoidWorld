@@ -3,7 +3,6 @@ id: b6
 robot: g1
 task_config: configs/tasks/b6.yaml
 scene: eai_room_fridge_001
-assets: [runtime_g1, scene:eai_room_fridge_001, task:b6, rooms:b6b7_e]
 runner:
   kind: queue
   plain: evaluation/runners/b6_policy_eval.py --protocol v5_ready_start --policy {policy} --seed {seed} --task-text {task} --output {output}
@@ -13,10 +12,9 @@ pipeline: b6_generalization  # A..E interleaved in blocks (run.py seeds_for)
 budget_s: 60
 reference_policy: FLASH/b6v6_b512_s14000
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-train:  # the expert data for training (evaluation/train.py --task b6); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/b6-pedal-bin
-  revision: 64e19a4d0767595fb41833c2aec239ab67b82986
+train:  # the expert data for training (evaluation/train.py --task b6): ntumars/HumanoidWorld data/b6-pedal-bin
+  dataset: ntumars/HumanoidWorld
+  folder: data/b6-pedal-bin
   episodes: '0:100'
   contract: g1_sonic_dfx6
   baseline: {policy: flash, steps: 16000, batch_size: 512, seed: 42}
-  note: "history squashed 2026-11-28 (the baseline's v6 commit ad2f5bf is gone); 542 episodes, the baseline trained on 0:500"

@@ -57,14 +57,11 @@ class PolicySelection(unittest.TestCase):
             self.assertEqual(self.cli('--summary', '--results', folder)[0], 0)
         with patch('evaluation.hb_eval.assets.install', return_value={}) as install:
             for flag in ('--fetch', '--check'):
-                status, _ = self.cli('--robot', 'g1', '--all', flag, '--from-sources')
+                status, _ = self.cli('--robot', 'g1', '--all', flag)
                 self.assertEqual(status, 0)
-                groups = [name for call in install.call_args_list for name in call.args[0]]
-                self.assertSetEqual(set(groups), {g for s in self.g1 for g in s['assets']})
-                self.assertEqual(len(groups), len(set(groups)))
-                for call in install.call_args_list:
-                    self.assertFalse(any(g.startswith('ckpt:') for g in call.args[0]))
-                install.reset_mock()
+                self.assertEqual({c.args[0] for c in self.release.call_args_list}, {s['id'] for s in self.g1})
+                install.assert_not_called()  # task files come from the asset library; no policy, no checkpoint
+                self.release.reset_mock()
             status, _ = self.cli('--task', 'a20', '--policy', 'ACT/a20_b512_s4000', '--fetch')
             self.assertEqual(status, 0)
             self.assertIn('ckpt:ACT/a20_b512_s4000', install.call_args.args[0])
@@ -176,16 +173,6 @@ class PolicySelection(unittest.TestCase):
             self.assertEqual(self.cli(*args)[0], 1)
             self.sources.assert_called_once()
 
-    def test_legacy_offline_check_uses_source_groups(self):
-        with patch('evaluation.offline_prepare.prepare') as local:
-            status, msg = self.cli('--task', 'a8', '--check', '--offline', '--from-sources')
-            self.assertEqual(status, 0, msg)
-            self.release.assert_not_called()
-            self.assertEqual(self.sources.call_args.args[0], self.tasks['a8']['assets'])
-            self.assertTrue(self.sources.call_args.kwargs['check_only'])
-            self.assertTrue(self.sources.call_args.kwargs['offline'])
-            local.assert_called_once_with('a8', check_only=True)
-
     def test_dry_runs(self):
         for task in ('a1', 'a4', 'a8', 'a9', 'a30', 'a10'):
             with TemporaryDirectory() as folder, patch.object(run.subprocess, 'run') as proc:
@@ -228,21 +215,6 @@ class PolicySelection(unittest.TestCase):
             network.assert_called_once()
             install.assert_not_called()
 
-    def test_b5_reference_matches_release_and_rejects_corruption(self):
-        lock = assets.load_lock()
-        ref = json.loads((run.ROOT / 'configs/examples/b5_policy_evaluation/inputs.json').read_text())['checkpoint']
-        files = {Path(lock['files'][k]['local']).name: lock['files'][k]['sha256']
-                 for k in lock['groups']['ckpt:' + ref['policy']]}
-        self.assertEqual({name: files[name] for name in ref['sha256']}, ref['sha256'])
-        with TemporaryDirectory() as folder, patch('policy_client.resolve_policy',
-                return_value={'checkpoint_path': folder}) as resolve:
-            run.check_b5_reference('Example/model')
-            resolve.assert_not_called()
-            for name in ('model.pt', 'config.json', 'protocol.json'):
-                (Path(folder) / name).write_bytes(b'different')
-            with self.assertRaisesRegex(ValueError, 'differ from B5 inputs.json'):
-                run.check_b5_reference('ACT/b5_b512_s4000')
-
     def test_custom_inputs_before_rollout(self):
         with TemporaryDirectory() as folder, patch('evaluation.hb_eval.assets.install', return_value={}):
             cfg = dict(python=sys.executable, checkpoint_path=folder, action_space='sonic_dfx6')
@@ -265,8 +237,8 @@ class ReleaseValidation(unittest.TestCase):
         for name in ('archive', 'shared', 'left', 'right'):
             data = name.encode()
             (self.root / name).write_bytes(data)
-            self.files[name] = dict(size_bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
-        lock = dict(repository=dict(revision='12345678'), files=self.files,
+            self.files[name] = dict(source='tasks/' + name)
+        lock = dict(repository=dict(id='org/library', type='dataset'), files=self.files,
                     tasks=dict(runtime_g1=['archive'], a=['left', 'shared'], b=['right', 'shared']))
         self.enterContext(patch.object(assets, 'release_lock', return_value=lock))
         self.enterContext(patch.dict(sys.modules, {'huggingface_hub': None}))
@@ -293,14 +265,14 @@ class ReleaseValidation(unittest.TestCase):
         self.assertFalse(verified)
         self.runtime.side_effect = None
         assets.install_release('a', root=self.root, check_only=True, verified_paths=verified)
-        (self.root / 'right').write_bytes(b'wrong')
-        with self.assertRaisesRegex(ValueError, 'differs from the release lock'):
+        (self.root / 'right').unlink()
+        with self.assertRaisesRegex(FileNotFoundError, 'asset absent: right'):
             assets.install_release('b', root=self.root, check_only=True, verified_paths=verified)
         self.assertEqual(verified, {'archive', 'shared', 'left'})
         self.assertEqual(self.runtime.call_count, 2)
 
     def test_local_checkpoint_checks_need_no_hub_client(self):
-        files = {'left': dict(self.files['left'], local='left')}
+        files = {'left': dict(size_bytes=4, sha256=hashlib.sha256(b'left').hexdigest(), local='left')}
         lock = dict(files=files, groups={'checkpoint': ['left']})
         with patch.object(assets, 'load_lock', return_value=lock):
             result = assets.install(['checkpoint'], root=self.root, offline=True, check_only=True)

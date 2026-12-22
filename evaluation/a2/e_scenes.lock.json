@@ -1,6 +1,6 @@
 {
   "repository": {
-    "id": "humanoid-benchmark/kosmo_assets",
+    "id": "kosmo",
     "type": "dataset",
     "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6"
   },
@@ -126,962 +126,245 @@
       "floor_coverage": 1.0
     }
   },
-  "files": {
-    "environments/02_Kosmo_multi_room_residence/scene.usdc": {
-      "size": 2880459,
-      "sha256": "baf10909d2337d1cb2308d22d2e67d7db896e233ec95a14622c98e0c8c84e8b5"
-    },
-    "environments/02_Kosmo_multi_room_residence/background.usdz": {
-      "size": 441413175,
-      "sha256": "e495e9f025284dc286a9dace74b58e78c04fac7c8020cbe26b66d51050213dcd"
-    },
-    "assets/012_chair_a_box.usdz": {
-      "size": 11307861,
-      "sha256": "976f49ec35f0d3951d8920aed0c6d93593bebdfdf2ed9d01ebc34578c52fe62a"
-    },
-    "assets/013_chair_a_box_seat_pad.usdz": {
-      "size": 14078163,
-      "sha256": "fbd03fd1d8cbe90a465fcf38a59928c7fc07b4b64e754991c7595c71fe437679"
-    },
-    "assets/014_chair_a_card.usdz": {
-      "size": 10468184,
-      "sha256": "6198cb7fb0a691ac7898900aca085c7e8293e7bc71c78a683346ed902b18467d"
-    },
-    "assets/015_chair_b_box.usdz": {
-      "size": 11307861,
-      "sha256": "28aebeccc6b8fcf8f3f318d0267de1a30437d895f95daa97d734bd3cd011d531"
-    },
-    "assets/016_chair_b_box_seat_pad.usdz": {
-      "size": 9638588,
-      "sha256": "e9a2b3a909ba1e6ddb413b88140511ddc7296514405cc1f871c465736721b453"
-    },
-    "assets/017_chair_b_card.usdz": {
-      "size": 10468184,
-      "sha256": "71beae5db6a1b54ba07482e65bd4f1e2de568dc21bc9320c6524175250bbefec"
-    },
-    "assets/018_dining_table.usdz": {
-      "size": 6791007,
-      "sha256": "21acaad01d8002ef9d31175c1d859aa68cc4ff2b13d1d626ed548f6c3571e65b"
-    },
-    "assets/019_green_vessel.usdz": {
-      "size": 7614281,
-      "sha256": "c431fbd7f3fc26974c94d0ea37d1716ca9535972a2bf067d1ad48671ebb9f5e3"
-    },
-    "assets/020_pink_fold.usdz": {
-      "size": 8364286,
-      "sha256": "d2f864bffce00f6042aad8bb442aca4248d8bf386ddc765a5fc0688b53ea21fe"
-    },
-    "assets/021_tissue_box.usdz": {
-      "size": 11334076,
-      "sha256": "19292b23a64f6b20cb268817f7318d2303029c05a05630dc3171f0ac2b6d4cf3"
-    },
-    "assets/022_white_folded_item.usdz": {
-      "size": 8701144,
-      "sha256": "5794e0bffefee258074c710039eea7f9ba5305cf2c19a515f5a4ddb8895c9405"
-    },
-    "assets/023_dark_jar.usdz": {
-      "size": 6157569,
-      "sha256": "54a0601f446c430c8c9eee796a0b309cd171f59f05270d3e2ce6754941fb93f7"
-    },
-    "assets/024_dish_underlay.usdz": {
-      "size": 6880922,
-      "sha256": "eef926b54eca1a44c71fc3c3fd2b08bcbac9baeb3eac2fd36ac34cdfee6cadc1"
-    },
-    "assets/025_empty_chair.usdz": {
-      "size": 6619295,
-      "sha256": "2714dd6aeae707adccc7fa8fc4b209d3906c14ae9b9d6c702e820d898b4509e9"
-    },
-    "assets/026_floral_pillow.usdz": {
-      "size": 6866855,
-      "sha256": "26b6bcc8c0ce2f89db4284f51fc591bbdb3f42fe2cb59db3f1fcbd621e2daef8"
-    },
-    "assets/027_metal_vessel.usdz": {
-      "size": 8695000,
-      "sha256": "adf5e7c69a44b5e751e14b911590f72f5724d9289e3e1a89269c8607dff671e1"
-    },
-    "assets/028_pale_cup.usdz": {
-      "size": 6238542,
-      "sha256": "d4d2154efa68b1210d9a0d11f199359f2fc909ec90b7ffaff49b352dfec9594c"
-    },
-    "assets/029_pink_dish.usdz": {
-      "size": 8357283,
-      "sha256": "96ff33e4f93577cad0fef588b6f068ed48d23a69d4e056c8694509ea4e4f7136"
-    },
-    "assets/030_round_plush.usdz": {
-      "size": 13399699,
-      "sha256": "edfb239b3288f412aa182951c071a0793203390ec829af6ae1cf80a28c9444bf"
-    },
-    "assets/031_tablecloth.usdz": {
-      "size": 14576385,
-      "sha256": "caf4a159be24da9d6c39f0030d7355ed8c60f3a621293a74e736b8f0784f8c4c"
-    },
-    "assets/032_tea_table.usdz": {
-      "size": 7749495,
-      "sha256": "f55e77f154ce8434787f37b5b605990484a5dbf91a6682eb85fbf55c9f647567"
-    },
-    "assets/033_tea_tray.usdz": {
-      "size": 5415859,
-      "sha256": "8cf8e34394caddab809d9001b448eca0b5b0e90a23e4333e1777604b0a938e33"
-    },
-    "assets/034_teal_mini.usdz": {
-      "size": 9439616,
-      "sha256": "4be114fe0e6b7586b202f9a39de436bf310a9b512efccbc0bf083b43e95a0b53"
-    },
-    "assets/035_tiger_plush.usdz": {
-      "size": 13726185,
-      "sha256": "df94f9749dade58f39f0b33f8596fbbe03816bd534ea9e5ad3b2dec29933e02a"
-    },
-    "assets/036_tissue_box.usdz": {
-      "size": 6843102,
-      "sha256": "8934b97c972d1655128129beeabacb710c964c2c1fea05f389622c3c852cc399"
-    },
-    "assets/037_toy_chair.usdz": {
-      "size": 9832295,
-      "sha256": "a192ad5b90eccf63909c1ff559124b00b1ed96c41eed6d678d8608fa72932554"
-    },
-    "assets/038_white_slip.usdz": {
-      "size": 7116660,
-      "sha256": "1d5d5df08d22522e6f914fc223d4c178393229f4e902aff3f7e9b25d7cf00f4a"
-    },
-    "assets/039_yellow_packet.usdz": {
-      "size": 9654246,
-      "sha256": "e14d53d01d9e4e4bd6c703de089554b156aa7f7abc70c87dc8c49c4bb3b0b07f"
-    },
-    "assets/040_bamboo_trough.usdz": {
-      "size": 11708068,
-      "sha256": "6522ffec3beb88d52e03eaf4c1a591c3e1491ad4085580c3ad0638217fb69cb0"
-    },
-    "assets/041_bar_inner.usdz": {
-      "size": 7496540,
-      "sha256": "dee32053c7c82c7ce6ae1c19945c81fa86f8d50c85320289fa6d3fe5476a730c"
-    },
-    "assets/042_bar_outer.usdz": {
-      "size": 5572633,
-      "sha256": "1b434343be0d202097d45883e5db50d4ea09955da8bdba6c7987b5138be4c44c"
-    },
-    "assets/043_black_dish.usdz": {
-      "size": 5658353,
-      "sha256": "c387ed6b5b644c5b54133db2872d0f32d5aefb27844a82685aed1b6e97d0ea65"
-    },
-    "assets/044_blue_book.usdz": {
-      "size": 6825427,
-      "sha256": "3a80faeabad08c9f764bfed3812f4558d75a6b37e619fc5bdb903b45a63f766d"
-    },
-    "assets/045_brush_rack.usdz": {
-      "size": 7252352,
-      "sha256": "7fb18c2c9b36af97010486e65e55f922cddb81db7c39b8a74a9313c624c4e9f8"
-    },
-    "assets/046_brush_rack_pale_shaft_brush.usdz": {
-      "size": 4274904,
-      "sha256": "f22e8e45740486212fb4a85ebfd2fe42dc2ebdb5cc5cda7e4f07db28d6ab282e"
-    },
-    "assets/047_carved_pot.usdz": {
-      "size": 11798831,
-      "sha256": "04548fb17335da73febfafc3606d1bdcc87b742bae0b90bcebbaeed16878a71e"
-    },
-    "assets/048_clear_vessel.usdz": {
-      "size": 8059555,
-      "sha256": "35eb9d6d79b52db6e8c8378e801dcfe93d2aabd9056fa82a083c1470b260c69b"
-    },
-    "assets/049_dark_pot.usdz": {
-      "size": 8105234,
-      "sha256": "7bbf681b79a2cae79369d7edb650dae1797d18cab60a4b5a48c148ffbf20bcc7"
-    },
-    "assets/050_desk_mat.usdz": {
-      "size": 9944039,
-      "sha256": "dcd9c439c4accfa90baae346dceed750935c653d8a57e137dbc69a25767e316a"
-    },
-    "assets/051_graphic_layer.usdz": {
-      "size": 7942649,
-      "sha256": "43b4d8044a9c6fadae1502a20bfa3a3144ece71d0909d677b21176505a132fca"
-    },
-    "assets/052_green_mug.usdz": {
-      "size": 5249343,
-      "sha256": "e5c099f403d9572f9576bccc3648a5bbce5424fe7738a9d4e97ab7b85571b12f"
-    },
-    "assets/053_green_stem.usdz": {
-      "size": 8183659,
-      "sha256": "044bab85161d50db8a11ff78b4c96a33408d110c96b2515491a74580c66e49cb"
-    },
-    "assets/054_grid_sheet.usdz": {
-      "size": 8210352,
-      "sha256": "5126b3be8815195ff41c1c0a7b235a94cc97c053cd5ef45ae1dd60075f2eb694"
-    },
-    "assets/055_loose_paper.usdz": {
-      "size": 7290205,
-      "sha256": "c417e0d9b3d9ccb9a02f66b45f5afa0453cf78bbeb849f1a135d46070fd27a62"
-    },
-    "assets/056_near_grid_sheet.usdz": {
-      "size": 8874609,
-      "sha256": "88bb402f783bfa8124bdc38f29ef519b52f02f41984d519e77729e00398805cc"
-    },
-    "assets/057_pale_card.usdz": {
-      "size": 6439337,
-      "sha256": "2bb94528b1c0b08edd631c4280c156d38f20a4a43d1ec35e7d796152a25da397"
-    },
-    "assets/058_plain_pot.usdz": {
-      "size": 8552968,
-      "sha256": "f171a917e423a14f8948a112442013b82c000fe241d6c0c7b4f8b292bc475248"
-    },
-    "assets/059_plain_tool_a.usdz": {
-      "size": 7744122,
-      "sha256": "8614c17ffb2604a9ad8c1bab07a5ef0abb53c153bddccd7691758072e69db331"
-    },
-    "assets/060_plain_tool_b.usdz": {
-      "size": 4988929,
-      "sha256": "069e0f5fdb7676d9632ebde8bc9077bded6b50ee31bab212b096f596d4132104"
-    },
-    "assets/061_plain_tool_c.usdz": {
-      "size": 5161886,
-      "sha256": "6b8b303240e4d2ff0030b776805397efe78440a6babef393d698efacb8df43a3"
-    },
-    "assets/062_plain_tool_f.usdz": {
-      "size": 6279854,
-      "sha256": "83e4ffa14d471b3fce275d7eb5f171c54e1debabde2426aa79dc2ddcc55381a4"
-    },
-    "assets/063_printed_book.usdz": {
-      "size": 7714575,
-      "sha256": "05bdb9bb0ac8ddb54a2cfe874018355f283b0c451e8b495eb704b764d1d92af9"
-    },
-    "assets/064_red_booklet.usdz": {
-      "size": 8097858,
-      "sha256": "46f9460aa9a17159dde7de8ce2122e9268a82540a46ed40455052de4393a266c"
-    },
-    "assets/065_round_dish.usdz": {
-      "size": 9384042,
-      "sha256": "9009dd816d84fa32af38ee0d1d08bc07e12b21a2a46126151f74e5de747e4540"
-    },
-    "assets/066_silver_tool.usdz": {
-      "size": 7510186,
-      "sha256": "ab362eddeabf47c82421a6b4a5ed1e9f15b02c28da31f121e880bb35fba71fce"
-    },
-    "assets/067_silver_upright.usdz": {
-      "size": 7446685,
-      "sha256": "813588442863e8cf6c137929dafb77efa6c526e6966d062479441a72c3d3d174"
-    },
-    "assets/068_slant_tool.usdz": {
-      "size": 6127139,
-      "sha256": "7bd1d998812cc5a865d2b695facfeb726a051c9009528b4766cceb7cfc52dce5"
-    },
-    "assets/069_white_lobed_piece.usdz": {
-      "size": 7956069,
-      "sha256": "e33e76a94c6edc7426475b9ea7bbaf3a77d0735d547337c963eec943c345e618"
-    },
-    "assets/070_white_rest.usdz": {
-      "size": 9117391,
-      "sha256": "ef4487f1cf85e76c882586a953b44bbb563c16ddfb08c08d6833097f818be74a"
-    },
-    "assets/071_writing_table.usdz": {
-      "size": 9870809,
-      "sha256": "eca675d64df16e2cdd578646683dcee1f23f135dae3b06ccbe1ec96f95dcbdce"
-    },
-    "assets/072_plain_tool_d.usdz": {
-      "size": 5499403,
-      "sha256": "4117d4c7fe632e87f1d4990896a6c6acefc52047f0d235664fa101be74219d15"
-    },
-    "assets/073_plain_tool_e.usdz": {
-      "size": 4304284,
-      "sha256": "61e061ad172a035a23429bcb7dcb40d7ca5e5fbc247262b39e6942e24fcb884d"
-    },
-    "environments/07_082_furnished_residential_interior/scene.usdc": {
-      "size": 873255,
-      "sha256": "fb3ecf1c390e2ad59317d9601b2f954e36f63018887feddc8fa5ea5f21563ba8"
-    },
-    "environments/07_082_furnished_residential_interior/background.usdz": {
-      "size": 188764304,
-      "sha256": "6e82703f99464e2d91da11ffabf6661a852190337a5aa4c3dad3d8cd75a3b5c5"
-    },
-    "assets/171_dark_rim_fragment.usdz": {
-      "size": 9327148,
-      "sha256": "1324877d01fdbed4be2bee535e85dc82c9c4787014e84755db32edb304845ab4"
-    },
-    "assets/172_upright_black_pouch.usdz": {
-      "size": 8303305,
-      "sha256": "d43fabe17cdbd766b10bf2ea532023d18c880bd4fc01d20b47a9453ccc94c238"
-    },
-    "assets/173_pattern_seat_chair.usdz": {
-      "size": 8722313,
-      "sha256": "b6a8fae156f3420e4add469ca14bf6c6cf360d683265f3e43641f31b53b9cdcc"
-    },
-    "assets/174_chair_far_left.usdz": {
-      "size": 8722896,
-      "sha256": "ebfddbe33e1a591cb071e6394a59af53d8da8f0eaca9348105a8da121c0e3481"
-    },
-    "assets/175_chair_far_right.usdz": {
-      "size": 8723480,
-      "sha256": "9a53b6ac4cce957c3abf436af648cc1c93487cb296e01fb079e54c80318e2539"
-    },
-    "assets/176_chair_near_right.usdz": {
-      "size": 8724065,
-      "sha256": "565ea2051e25badc1bc442747457d34efcf2fe7fe803243a6d26282420301fd1"
-    },
-    "assets/177_dining_table.usdz": {
-      "size": 6146157,
-      "sha256": "313389c4cc0413f6a04902359fdcfdb548e6885d605ebcd29111947d4c93182b"
-    },
-    "assets/178_end_plant.usdz": {
-      "size": 10058041,
-      "sha256": "70b5a6eea227c3530081e75cc36aa96f4ad31c2612c0f791ce9eadfab7d3ebc1"
-    },
-    "assets/179_flower_vase.usdz": {
-      "size": 13343154,
-      "sha256": "385a90154573a3feb7fdde0abad5f4a4d1ccd4fad4440bc25ddfbfe2a2bb73eb"
-    },
-    "assets/180_red_cap.usdz": {
-      "size": 10996992,
-      "sha256": "fc1e789f2517f99ae06275b0ccf7b4acb8aec5aee20dc0dc7c0c83df51ce4b4f"
-    },
-    "assets/181_sofa_plant_end.usdz": {
-      "size": 7718088,
-      "sha256": "98dbc4fdf5e9d57257da54acd818c093b5ee2b0906073ab892a3e06dc5b69f66"
-    },
-    "assets/182_sofa_table_end.usdz": {
-      "size": 7716428,
-      "sha256": "397dd99665e4101f4d286384f3cbaf6b2cf227f151f68732daaafd3cff652db0"
-    },
-    "environments/09_087_residential_interior/scene.usdc": {
-      "size": 1003706,
-      "sha256": "f30c6fcace2e3105cf8b59f40af6abdb9122de9f847f885f218bcca14ee82a87"
-    },
-    "environments/09_087_residential_interior/background.usdz": {
-      "size": 123152559,
-      "sha256": "b43c550e07b09caecde5a2f5fce7fe18deb8363db5c8e1437a6c51e0bf155bfe"
-    },
-    "assets/193_black_frame_bed.usdz": {
-      "size": 8453857,
-      "sha256": "dcbd0c4ed34a0649b07421733c5543ba85475de92f28fbcd6f5b1b58dbe458e5"
-    },
-    "assets/194_white_quilted_mattress.usdz": {
-      "size": 12478587,
-      "sha256": "34b79182efad419bfe4c9c37e0bf26c464139443f94a583172489a25d6e4a211"
-    },
-    "assets/195_black_end_form.usdz": {
-      "size": 8532840,
-      "sha256": "809219b8d10beba1eb8811c7a4d3c109966e017c1d8ba92908a7c7a21da50d52"
-    },
-    "assets/196_chair_case_end.usdz": {
-      "size": 9729658,
-      "sha256": "4343d49384af6d4969eee68dc537ebe88d2a39ff2082d6db95341c725085cc4f"
-    },
-    "assets/197_chair_case_wall.usdz": {
-      "size": 9730166,
-      "sha256": "e114d35ff31611b29bb8d26adedc4cca1e4828524e68c667b59a010cbeaccbf3"
-    },
-    "assets/198_chair_clear_end.usdz": {
-      "size": 9730674,
-      "sha256": "14523d504d4cad44622bc1674807ec7981ac1ba41983bcdfc9b48f6705b4089f"
-    },
-    "assets/199_chair_clear_wall.usdz": {
-      "size": 9731182,
-      "sha256": "80881c448dd71c9f3b5b3b8ad5c3893d1cc4b354a4b399bc26f0d2cdee9578f0"
-    },
-    "assets/200_dining_table.usdz": {
-      "size": 8539917,
-      "sha256": "d425228afb0ecb6dd8c7775e14a6d2e5cddddccae6202144cd52c01838f4e809"
-    },
-    "assets/201_open_case.usdz": {
-      "size": 6320827,
-      "sha256": "e51d604e4b68f2edcf6278e637f2af6620395fbc5b547d9a8d6d8efd54f781b8"
-    },
-    "assets/202_pink_folded_item.usdz": {
-      "size": 8083483,
-      "sha256": "eb52d366bcdf72c3e02b4af9b80fe539675c815f83556e5529160ad170868219"
-    },
-    "assets/203_silver_slot_item.usdz": {
-      "size": 7043101,
-      "sha256": "e4f5d3e9bdf02b2015e10062a47514de00b6a31a3fe4338082c0850ccc259189"
-    },
-    "assets/204_white_loop_item.usdz": {
-      "size": 9497995,
-      "sha256": "5b61ffe26c83adb5793d27a13998d992b30a68a403cca4b339ef122ca1e522a8"
-    },
-    "assets/205_long_low_cabinet.usdz": {
-      "size": 7233664,
-      "sha256": "6f54eff5c8204ef06fc6dd2cdd6a82e52040629fafad80bf8be0c8f83ec53b39"
-    },
-    "assets/206_sofa_left_section.usdz": {
-      "size": 8171666,
-      "sha256": "710ab67a03501999ac08d4bacca91f4ff1dd88ecf34026d6876a686ef66a76ce"
-    },
-    "assets/207_sofa_right_section.usdz": {
-      "size": 8679076,
-      "sha256": "65258c8e1dd868c85808e73e68ec70da52dddcd582d3418edb2baed83153962e"
-    },
-    "environments/10_080_residential_interior/scene.usdc": {
-      "size": 686032,
-      "sha256": "f08ee2d0f3261dc775b5795ed3e3f8927c51ca1ea364dff40fccd67dc28f3f57"
-    },
-    "environments/10_080_residential_interior/background.usdz": {
-      "size": 204886287,
-      "sha256": "74734e78b0cd44ca6a62cf37f550baefa190ac617d00c88bf1e8f3aa8c0f7124"
-    },
-    "assets/208_chair_right.usdz": {
-      "size": 8260120,
-      "sha256": "cebbb7652453f11a067ce9b515ce5d1878d718f9cd20da36ff53914ddba51e5d"
-    },
-    "assets/209_pale_fold.usdz": {
-      "size": 8331845,
-      "sha256": "41306668a9cb4f4d14067bf1e227b9526bf1bdb1a62761d41dee92460edaf111"
-    },
-    "assets/210_raised_black_piece.usdz": {
-      "size": 6343283,
-      "sha256": "990d53b50c0015b0f86521b2c757f9b78587ff9995f3a1db462e21bab17b6f76"
-    },
-    "assets/211_chair_end_wall.usdz": {
-      "size": 8260676,
-      "sha256": "32edeac15fbd89aa8208635bc2fe1d6147c8fa4ea84f429b21299f0b7b45c80b"
-    },
-    "assets/212_chair_sofa_aisle.usdz": {
-      "size": 8261106,
-      "sha256": "edc04c1efbd0689a02e182c6376494f23ef5d082d8037d25cc6843a83edcbbf7"
-    },
-    "assets/213_chair_sofa_wall.usdz": {
-      "size": 8261533,
-      "sha256": "528204afadf703a0c53e3f30945912fc22c70b0f672a6174952608d3bd27c6f9"
-    },
-    "assets/214_dining_table.usdz": {
-      "size": 7760065,
-      "sha256": "dda98c407422f1191ff7c81c86d923cd16118abb7a6ca325ca86741ec7673aea"
-    },
-    "assets/215_flower_arrangement.usdz": {
-      "size": 12553006,
-      "sha256": "eb12f6638a478de0131fce0f10d7ceabd3acaf6aefb07ada91d1e7e3f3df958d"
-    },
-    "assets/216_sofa_left.usdz": {
-      "size": 7716314,
-      "sha256": "70e84a7d4b2c2e3a931ca9cbeeca31a122a8fd6f8dcefbe105ae7cad73e16a11"
-    },
-    "assets/217_sofa_right.usdz": {
-      "size": 7718105,
-      "sha256": "d862f3ce145a535b0bfdf0f777d00ba687b127dcfb685a3caa3c6d5bfb4d278e"
-    },
-    "environments/12_003_open_plan_office/scene.usdc": {
-      "size": 943276,
-      "sha256": "b529df14cd927901c24f0456da02c3ee7560d96db4ed187d07408ca77aa8f1c7"
-    },
-    "environments/12_003_open_plan_office/background.usdz": {
-      "size": 108902475,
-      "sha256": "9902295754a26cf9b28a101c7d0f9817a785129c489607c2e1bd0914223e4d8a"
-    },
-    "assets/226_bench.usdz": {
-      "size": 7580615,
-      "sha256": "760bbaf2ec7c088ac2576325aba2a2a2d64c635d62e8c521b4c65f0ec88db69e"
-    },
-    "assets/227_far_19.usdz": {
-      "size": 9945462,
-      "sha256": "9b70c2b9860abf5571bafb3761baf0926c6dd16276e169b20fe23f24ad344c4f"
-    },
-    "assets/228_far_47.usdz": {
-      "size": 10982451,
-      "sha256": "f7a768e4cd310053fc98ca1a0892acf7bd357a2b03d717a7d0ce5ce9e01b8e44"
-    },
-    "assets/229_far_48.usdz": {
-      "size": 10962209,
-      "sha256": "5bc7fbbf97ce6034e9732c83c3a4a9ab7a7b28c065bfd6057a586067859991bf"
-    },
-    "assets/230_far_last.usdz": {
-      "size": 11207072,
-      "sha256": "cfb5d9cab9169713e69daf83629cf5ac794f3704850073b5629b92fce15807e3"
-    },
-    "assets/231_near_20.usdz": {
-      "size": 11154251,
-      "sha256": "d6eefe9d1e8f7929ccda0c182a1207f7aa5b10dede975eafad605efe73a450b5"
-    },
-    "assets/232_near_21.usdz": {
-      "size": 11154251,
-      "sha256": "ec7eecd9873b7104e7e0681520c3d3acf3f9a4cfc4e1c78bba875556d839f56e"
-    },
-    "assets/233_near_22.usdz": {
-      "size": 11154251,
-      "sha256": "c79f5de350cf2a1383976731e721bb784e11258cabcfdcd0a252e67078e52904"
-    },
-    "assets/234_near_end.usdz": {
-      "size": 11154251,
-      "sha256": "33a30bbcfd1fa885c219c61d65a5e975640d6b9d727532827923473c6957a943"
-    },
-    "assets/235_bench.usdz": {
-      "size": 187250,
-      "sha256": "a030fb960f289ad2b663b00105e72821575db6957a6376d9d1eb929c5bbba02d"
-    },
-    "assets/236_drawer_a.usdz": {
-      "size": 10160232,
-      "sha256": "f074601e763252a513ccf4970c01f3d761fabfe354c8cf30fd9b6d7ea4c14965"
-    },
-    "assets/237_drawer_b.usdz": {
-      "size": 10160232,
-      "sha256": "60ede53860400d9ea01e563739b79f8e86188cd3a338fb0b2bc3292e1c95c9aa"
-    },
-    "assets/238_drawer_c.usdz": {
-      "size": 10160232,
-      "sha256": "d115e73d15343c2110b2f927978a7f9830bfe556f71caeb85f93e78b5dedea76"
-    },
-    "assets/239_reverse_a.usdz": {
-      "size": 10160232,
-      "sha256": "52d23f186d12d639dc5e2ea89c161d47f4c823c8b911c6a17e6b99ce29bf0d10"
-    },
-    "assets/240_reverse_b.usdz": {
-      "size": 10160232,
-      "sha256": "03b94b81e6b5dbd47aa74409c93bf59b9018dbcd6818d04d30b62e9ed7d44994"
-    },
-    "assets/241_reverse_c.usdz": {
-      "size": 10160232,
-      "sha256": "9d1e58f5eff858d238582981cfb6fb90a730eb5b613e1a71e4b2857d99ce6b25"
-    },
-    "assets/242_desk_row.usdz": {
-      "size": 7775780,
-      "sha256": "5fa6e1af4dce2c33e717af39c5c1c1313f2e71500c2f6cec59f6466cc002f21f"
-    },
-    "assets/243_pedestal_end.usdz": {
-      "size": 10160232,
-      "sha256": "7d1333e6b5de2ae63bb226b7b7d1c8735917f450fa4babe839ea4c9dfcf9d749"
-    },
-    "assets/244_pedestal_leg_side.usdz": {
-      "size": 10160232,
-      "sha256": "8ef3cdc85b035dfabb6f077c540e31fe5db437ce1730f92fc1000c3476947da5"
-    },
-    "assets/245_pedestal_middle.usdz": {
-      "size": 10160232,
-      "sha256": "701148fa7ec8b2d250e3fa6a53e94c6528c23e89101adf63cffe1b8b8ec8ee59"
-    },
-    "environments/13_008_office_break_area/scene.usdc": {
-      "size": 382680,
-      "sha256": "17b9ebbe753fb71213124e12a2112e91e091b809b5bf0aa779adbf0451b9496e"
-    },
-    "environments/13_008_office_break_area/background.usdz": {
-      "size": 90674995,
-      "sha256": "bd3c043d21ed9ad12c0bf3dcf9f87bfea81d4a556c47f0a80057511e2231d938"
-    },
-    "assets/246_bar_stool.usdz": {
-      "size": 8645024,
-      "sha256": "eccef3b0d96025751157d9c0f955feb8be1cb55c96f99c5401b2169eefa7338b"
-    },
-    "assets/247_bar_stool_with_backrest.usdz": {
-      "size": 9253882,
-      "sha256": "8956b578e8b37cd4c104d20f68cdf655900c7247f7bef54b0dcf443c3279b431"
-    },
-    "assets/248_three_section_u_shaped_island_counter.usdz": {
-      "size": 11596155,
-      "sha256": "73839e66103ac1f5cfde9b8e30b779a0cf5824ada99bfa9ab1ffd3cb4b03d81d"
-    },
-    "assets/249_moth_orchid_in_white_pot.usdz": {
-      "size": 15471974,
-      "sha256": "59a7452559f34c2532f401b104e0b21cafb6563a9c72dcac4981356cb1e061da"
-    },
-    "assets/250_three_compartment_recycling_bin.usdz": {
-      "size": 1074738,
-      "sha256": "6bca4bf5d97c655a57d478cf61375d12e491273beaa1f706b686080b86004a22"
-    },
-    "assets/251_floor_water_dispenser.usdz": {
-      "size": 8216315,
-      "sha256": "13ad4a571631f97bfae1289f6be434102df56a76932bcb87acc2227f3dcd822c"
-    },
-    "environments/16_040_sofa_showroom/scene.usdc": {
-      "size": 1797968,
-      "sha256": "293f5b092ef4821100ae2bd8f8639d218399c1b9127eb9cfa71fdedb88409146"
-    },
-    "environments/16_040_sofa_showroom/background.usdz": {
-      "size": 308680539,
-      "sha256": "1cc2df444b6f5defaecd4b20097bc8b661f6529299a72a05b847759544fadfe0"
-    },
-    "assets/510_chair_table.usdz": {
-      "size": 103439,
-      "sha256": "ccb56680713ba90fc1e96520ef5c9ee801af57e4d9af10d37acbc943abc165b5"
-    },
-    "assets/511_check_far.usdz": {
-      "size": 847887,
-      "sha256": "a0bb3f1e4b0c3c2532800757e5d34408cf8cacdfe8a4b27943dc0723240c8edf"
-    },
-    "assets/512_check_near.usdz": {
-      "size": 847887,
-      "sha256": "9e5851109b59b58fc3ad0c0a9e8734a15b7b28ea03a697beed4aaac61459c5de"
-    },
-    "assets/513_curved_sofa.usdz": {
-      "size": 1033418,
-      "sha256": "b9f6b0581e1c284b150fa2fc187b7a750c7eb7862a7c88f604a2a97fcc190bc3"
-    },
-    "assets/514_floral_chair.usdz": {
-      "size": 4883010,
-      "sha256": "7a7534bf87c98f058060f86662d07a5859d8255bfcbf831c4afdfe2192140890"
-    },
-    "assets/515_green_far.usdz": {
-      "size": 751221,
-      "sha256": "035542c121f4998cb14dcdac9d70754a3be09fc04f1161a87c5c59837e3f82f9"
-    },
-    "assets/516_green_near.usdz": {
-      "size": 849369,
-      "sha256": "23001de72b1848144de54472a79c4e22fe61a518c034f5a6fae7a50d5c20ff80"
-    },
-    "assets/517_printed_disc.usdz": {
-      "size": 48932064,
-      "sha256": "9bfe000806cff10ccb51b4034db14b918e773382a80907d706590583a7934902"
-    },
-    "assets/518_sofa_table.usdz": {
-      "size": 98680,
-      "sha256": "cd7da4cb0d787c7bd0a3439d3cc2f6835bbbefa627eb91a9e2a80f30b567f6a3"
-    },
-    "assets/519_chair_4.usdz": {
-      "size": 8762131,
-      "sha256": "304b49496a5457d658b8dfbb4eda0c921bd9cd8132ce0c3f7bb0b583cff79868"
-    },
-    "assets/520_chair_5.usdz": {
-      "size": 8194069,
-      "sha256": "fc868e9a0add24a45db23e8174ef4b190d83d761d2eeb9c23fc1c8c8b2025a6e"
-    },
-    "assets/521_white_disc.usdz": {
-      "size": 1160328,
-      "sha256": "fc0e917fbd5d3ad0854964092d8fb215ecafd36d7b292eb04c76777e9b69c607"
-    },
-    "assets/522_black_box.usdz": {
-      "size": 39766,
-      "sha256": "425f009f31f6b02dcdcfbacb40d6d4889549f34d20c067e069c133254d80fc8e"
-    },
-    "assets/523_box_white_stack.usdz": {
-      "size": 83016,
-      "sha256": "ad1ad3278fd88c34cad9b6008a3d5cfa47c84dd8a53f50da28c2299855930167"
-    },
-    "assets/524_chair_round_a.usdz": {
-      "size": 658620,
-      "sha256": "3e024a606170df8f97ff19a4259c15d1183d5a07ddb6090d6fe3d3acbacedf6e"
-    },
-    "assets/525_chair_round_b.usdz": {
-      "size": 662033,
-      "sha256": "d36b8310b5f5e0e8e84b5b8480a5c1ed98f8f41f3844adad56e97e052467d16a"
-    },
-    "assets/526_chair_square_a.usdz": {
-      "size": 656495,
-      "sha256": "43a4ea5488eecb9eef97df24e7dd7fb63e731ee57f0d5bc96ba83b112ce05caf"
-    },
-    "assets/527_chair_square_b.usdz": {
-      "size": 654119,
-      "sha256": "0a63cb4e2dff7238a079b8e467418f330431a97353ac966d73b1a74f3bbf976c"
-    },
-    "assets/528_dark_seat_item.usdz": {
-      "size": 2901092,
-      "sha256": "7c26dc7e7e61ceb1be260791447c1c64051a91ac4f44d0af5960f80807506518"
-    },
-    "assets/529_display_frame.usdz": {
-      "size": 2746800,
-      "sha256": "06c2ab2e2deb6c471c7ec4cbb552641eb2538df0ff8f5a1561317979d5469053"
-    },
-    "assets/530_round_end_mark_a.usdz": {
-      "size": 3593,
-      "sha256": "3365657a8469d04139149a93ceaa0bdd27f53dcce51c67f1e7efe0bb9b1665ad"
-    },
-    "assets/531_round_end_mark_b.usdz": {
-      "size": 3582,
-      "sha256": "88051f1068a04f20461649bc45d5615c9f9b76eb4fd02cdf8a73b6e1170fc782"
-    },
-    "assets/532_shared_table.usdz": {
-      "size": 385547,
-      "sha256": "135ab8b1011ad350996af548fd31b157b5d7606cd307d8b0eefe206144421e24"
-    },
-    "environments/17_075_communal_laundry/scene.usdc": {
-      "size": 988246,
-      "sha256": "9b198c875255962fd8887e6d7b5f89fe2dec18fb0c4cefab7b2e06303babbe3e"
-    },
-    "environments/17_075_communal_laundry/background.usdz": {
-      "size": 171052695,
-      "sha256": "0d2443692e27ab673d6ecd57e149456e98fca4a69064d4736b83b32ebd7faf33"
-    },
-    "assets/533_floor_bin.usdz": {
-      "size": 10004656,
-      "sha256": "ccd6cb12ab43543df2ee08c536c00e99d96cacfd0853fc619f1a91e20f297913"
-    },
-    "assets/534_water_dispenser.usdz": {
-      "size": 23983150,
-      "sha256": "b62cb7a4b200914e252ca20c20e034b5bb3e4b6711403c2d294441e7ec8fa887"
-    },
-    "assets/535_front_loading_washer_04.usdz": {
-      "size": 7182796,
-      "sha256": "38631f489c2ccccc5ae936819ec1b3aa0d2ed8439798802dbe88b69e17524789"
-    },
-    "assets/536_front_loading_washer_03.usdz": {
-      "size": 7189925,
-      "sha256": "f0f76911aec8fa19979972917629140d8ea6fdd31ac762beb054bd469468887b"
-    },
-    "assets/537_front_loading_washer_02_open.usdz": {
-      "size": 7806267,
-      "sha256": "729a761bc72fe30df92bbab606d3408873efd56bd83c0902af5e3b4229140e1b"
-    },
-    "assets/538_front_loading_washer_01.usdz": {
-      "size": 7182997,
-      "sha256": "fcb46edb2982d31c8abdbde326532fe99a365697ed2df79195d144df97ae651c"
-    },
-    "assets/539_top_loading_washer_01.usdz": {
-      "size": 8037603,
-      "sha256": "a703734bb07d39e74d71a5fac5c5b39c11a383aeaa5bb68703fb2ab64394770f"
-    },
-    "environments/21_029_reception_and_service_area/scene.usdc": {
-      "size": 2122210,
-      "sha256": "37d30bc74e228c47756fb64bbce24d6ae82986483a3ee7365126537e6962135c"
-    },
-    "environments/21_029_reception_and_service_area/background.usdz": {
-      "size": 429034858,
-      "sha256": "e5cb99ec92370f5b99c56426627b12bd1575d8630d9fe2eaa32917564ecd6705"
-    },
-    "assets/726_desktop_calculator.usdz": {
-      "size": 14752730,
-      "sha256": "26bab3d5000f00b84209f6e6eb686a8eaa96ad539079cf66f611357c317c05fa"
-    },
-    "assets/727_square_clear_ashtray_like_dish.usdz": {
-      "size": 6540907,
-      "sha256": "9ba25f1f3d26418d6edb684cb5e71ef0c4c55be8a74ccbecfab7a951514595cd"
-    },
-    "assets/728_black_pen_shaped_item.usdz": {
-      "size": 4031210,
-      "sha256": "e1dd954cd0893fe97853dead075ec4ba9b8d14ebc0e6a9683a09ea000089fb58"
-    },
-    "assets/729_orange_brown_cigarette_stub_with_dark_tip.usdz": {
-      "size": 8559833,
-      "sha256": "e8df92bdee82f39d2e9ce84bae21e23f05d7ea7d31bec44e7a0fa952efa20336"
-    },
-    "assets/730_orange_brown_cigarette_stub.usdz": {
-      "size": 11086929,
-      "sha256": "6f2840bc8a6bc8149ee8a4bd040b628753e9d9282f272ec9998634cb19b97c3c"
-    },
-    "assets/731_black_computer_mouse.usdz": {
-      "size": 5749547,
-      "sha256": "3b38ac36cc19e92869a5d42481235296edbe279b2ea678eb40c419f3344814bf"
-    },
-    "assets/732_mouse_pad.usdz": {
-      "size": 8900888,
-      "sha256": "f20b16bfb060b8d4bcc011b6d199211094294a32b757b5a42d60f59d4d0d23c1"
-    },
-    "assets/733_printed_cardboard_box.usdz": {
-      "size": 11244152,
-      "sha256": "062a0207ee834d1f8b90aa7126583ada1f48fe720b3e0281aa968ead1e47cbd2"
-    },
-    "assets/734_gold_rectangular_clipboard.usdz": {
-      "size": 6141086,
-      "sha256": "07ab254e730d8e244fb40d1977cf8c94767341a6545c9861556fcd4f78ec92bb"
-    },
-    "assets/735_gourd_shaped_carving.usdz": {
-      "size": 11759265,
-      "sha256": "a83e01ac2ab8a0c153a0bb2cf2a96b136c9adab972493e72791d522603584782"
-    },
-    "assets/736_pale_green_square_notepad.usdz": {
-      "size": 7622752,
-      "sha256": "f53d6dde2847c53f37b84c516353122eed96a121e5732b472d7166d92482bf10"
-    },
-    "assets/737_tabletop_qr_code_sign.usdz": {
-      "size": 1476274,
-      "sha256": "5ebd1d2b374bcda78839b1b1f2b5ea4d8984c96dc1f8507f4d3be2e1a5f1c3b3"
-    },
-    "assets/738_computer_keyboard.usdz": {
-      "size": 8975764,
-      "sha256": "ef786cbaed3ff86cbdccc2af8139c262a08e1a72f87aad9117b4409807cdfbb8"
-    },
-    "assets/739_handheld_microphone.usdz": {
-      "size": 7531946,
-      "sha256": "7a9cc71b5ed8a4104a124e045a3a7464e674d006562f9c0b7edbb50906b8f81d"
-    },
-    "assets/740_handheld_microphone.usdz": {
-      "size": 6882597,
-      "sha256": "957fff4e3af0fc145f77fe774c7df7028ffadd5a956e994a8633e28f47d8d2d3"
-    },
-    "assets/741_monitor.usdz": {
-      "size": 4411021,
-      "sha256": "ccc3b49e72cd98000b9f9cdfe62dd5b9844f9138038aac84e038305739a48ab8"
-    },
-    "assets/742_monitor.usdz": {
-      "size": 6881582,
-      "sha256": "05f783aa9c990a51d765f5a5a5939a752ff091d4c74f663ac0bdb222d672133e"
-    },
-    "assets/743_mouse_pad.usdz": {
-      "size": 6949741,
-      "sha256": "575cbfc9f498c4ff2378b541cf5fdeb3b624ac7e5a40a911797c965d6fd7043b"
-    },
-    "assets/744_folded_pale_blue_and_white_item.usdz": {
-      "size": 6923427,
-      "sha256": "fea95379bdd92e5d1be1e7731e0f30b142db2444d42bb16c6c05e3d54a4ba771"
-    },
-    "assets/745_desktop_audio_equipment.usdz": {
-      "size": 1739246,
-      "sha256": "3a069f3e264b93b878fde405bf8b0f058db2138d8cf7f3f59fbb7aa82a063ea9"
-    },
-    "assets/746_clear_bottle_with_flowering_stem.usdz": {
-      "size": 9145400,
-      "sha256": "a132c662d28920c8063c85b29d44f9b58748155eee93953f7210f25dd01c55d6"
-    },
-    "assets/747_upright_gray_and_white_box.usdz": {
-      "size": 6516279,
-      "sha256": "691ce37a697b7571d09c36c709d4dbef5252237fc3b6b5b4ca59b93831bd3797"
-    },
-    "assets/748_two_level_reception_counter.usdz": {
-      "size": 8361101,
-      "sha256": "812f690f9031153e54aeb8396e21246a977daed34591a67b71a1166547ee5c5d"
-    },
-    "assets/749_red_armchair.usdz": {
-      "size": 6235622,
-      "sha256": "fc950789568557f45db3aa356312de895c96fd09e124f44f0bf4603d0e48e79a"
-    },
-    "assets/750_small_rectangular_tan_box.usdz": {
-      "size": 8233411,
-      "sha256": "39e91b73e7f204c1051342393b9b19f35eb97960961752fcc4b7241a246a0557"
-    },
-    "assets/751_wastepaper_bin.usdz": {
-      "size": 10684240,
-      "sha256": "8d707fb82e0e52f8eb7fedec464acd3da52c6ab79fea0c0e3def80c44be06208"
-    },
-    "assets/752_white_remote_like_device.usdz": {
-      "size": 12660901,
-      "sha256": "cf49dbba4e9448d64f7c4082060225bf3669f7ba65a5ca94362d5a0918ba3fd7"
-    },
-    "assets/753_white_sheet_of_paper.usdz": {
-      "size": 9895264,
-      "sha256": "e5e0a6f9a3f5e42f75cbd4de1d3118f629c922fcc69f273311b8583ed04a81c8"
-    },
-    "assets/754_yellow_shopping_bag.usdz": {
-      "size": 4643077,
-      "sha256": "d053ebcb0c60e1ab7831d91446a6ac24b8295c08929128f692ceb2f100be19aa"
-    },
-    "assets/755_upholstered_booth_bench.usdz": {
-      "size": 7996173,
-      "sha256": "af3beafb17d259c58c735c764262ea117113fc4085c9610195abbf2e15f2e1d2"
-    },
-    "assets/756_wastepaper_bin_with_bag.usdz": {
-      "size": 11002228,
-      "sha256": "a1f4432b8541602c7a0ad21b907c2c6aebcbc79dd2dd28f4a8be19ae9d1fed6e"
-    },
-    "assets/757_upholstered_booth_bench.usdz": {
-      "size": 7687590,
-      "sha256": "23d0a4dd015bd1fdab66627869b54208730154a0bb0130da0d3db484c61cb680"
-    },
-    "assets/758_upholstered_booth_bench.usdz": {
-      "size": 9445787,
-      "sha256": "8a8328a944ca4aacd7180fd40004472107e23faac5b9de94f5be7a7fdd36f446"
-    },
-    "assets/759_shallow_square_clear_tray.usdz": {
-      "size": 6147361,
-      "sha256": "1076e4f02acc10b620f07eb0fed71f5b7c24cf84110f3d3a62402f7c8719f748"
-    },
-    "assets/760_rectangular_dining_table.usdz": {
-      "size": 7222754,
-      "sha256": "2151e19daedb85b5e0b6f4f99c0128a59dfe77119dcb897b3b29ac4866d8b319"
-    },
-    "assets/761_lined_waste_bin.usdz": {
-      "size": 14578465,
-      "sha256": "d3dc01e3974c3049c36789a8c5e083bc9ab1ea3a75cb8bb8ca1dfddefb78a99f"
-    },
-    "environments/24_044_hair_salon/scene.usdc": {
-      "size": 1836447,
-      "sha256": "d6ad0693464d12b0b5e641eef0b321f8ccc865a401c7885e843b00590f477e0e"
-    },
-    "environments/24_044_hair_salon/background.usdz": {
-      "size": 175298952,
-      "sha256": "d6f5c2d17dad244b445299d342a706a3e8c68973021c030de10270efdaf943fe"
-    },
-    "assets/818_chair_cyan.usdz": {
-      "size": 8752269,
-      "sha256": "0b16ad47a296d8d82ae81ea03b1d79571cada5875f2156585b6609e08f85bcd0"
-    },
-    "assets/819_chair_orange_a.usdz": {
-      "size": 8752269,
-      "sha256": "44d381c02dca83329018bf6bc62572c03d1d3c107f5e3ad30df08bcbe45aeab5"
-    },
-    "assets/820_chair_orange_b.usdz": {
-      "size": 8752263,
-      "sha256": "2311b4e0b5d4c8cd43d0cb11a07dfb7607a706b54bb31a3db3f403ab11f09cbb"
-    },
-    "assets/821_chair_orange_c.usdz": {
-      "size": 8752264,
-      "sha256": "6ba7cd935e17a67a8dad4b3470de1e55798e2607f8352466287bc1488fc3b9d1"
-    },
-    "assets/822_chair_orange_d.usdz": {
-      "size": 8752270,
-      "sha256": "4244212ebc87fb4187306384261d79c5bc29cc7bfeea1b52c0b21810e175ca22"
-    },
-    "assets/823_chair_pink.usdz": {
-      "size": 8752271,
-      "sha256": "a90ed58316fa925a56775d163d6ea36bea9e7660902a416492bb26b1abc6f8fd"
-    },
-    "assets/824_dining_table.usdz": {
-      "size": 1404706,
-      "sha256": "bbf51c2ffb514439b7112f8c6670f4fd44ad13bce8d63ac5b60534e1cfba0b3c"
-    },
-    "assets/825_metal_cup.usdz": {
-      "size": 1054082,
-      "sha256": "f8301051d0a2796d8e6b138fdbf44ed984f51c21d1ee298f18f35250f0d9d4b5"
-    },
-    "assets/826_serving_disc.usdz": {
-      "size": 554998,
-      "sha256": "e904507641abffb11ad79391be8d9e00a5f6c8afa130178866dcd4bf4b57a4e6"
-    },
-    "assets/827_slot_box.usdz": {
-      "size": 7799514,
-      "sha256": "6df4c9c65e25aac9a9f6993681704bf57c5d1438d5f4ffc78abdff52a77d873c"
-    },
-    "assets/828_chair_1.usdz": {
-      "size": 8364020,
-      "sha256": "397d6f8126545e6f797331c158c95fa391d9724a0caba99cdb9cd226169066bf"
-    },
-    "assets/829_chair_2.usdz": {
-      "size": 8364096,
-      "sha256": "70934222ce003914f0ec94b3de29dc091e70ab655f58cd3e65278f276e801977"
-    },
-    "assets/830_chair_24.usdz": {
-      "size": 8364013,
-      "sha256": "1c8c97c08142829dfc695f1c2a9412f9514a2d3ab2673c743b53f780680efa53"
-    },
-    "assets/831_chair_25.usdz": {
-      "size": 8363994,
-      "sha256": "389638ddd3aa27c4dbcff834cc57da49a16cea5743c5704c3a093a46f79e36ae"
-    },
-    "assets/832_side_rack.usdz": {
-      "size": 5470671,
-      "sha256": "7580c1c5f97f5b2dfe846769ecd56f62437f0cf783c6eee75f2d96d6367f4359"
-    },
-    "assets/833_square_table.usdz": {
-      "size": 1047423,
-      "sha256": "d8a4aca61179a7a0a043bbb78f8630da3d72331edc76542c4b366f1f70eddb94"
-    },
-    "assets/834_card_end_chair.usdz": {
-      "size": 8579781,
-      "sha256": "5a1944c0a52fd4c3f1772bcdd1d2064739fca9669713b39265f944067b5d2531"
-    },
-    "assets/835_dining_table.usdz": {
-      "size": 6728515,
-      "sha256": "9fca3cf7c7c7084d0763e3ec4323972db989c046d22da4fb2bb55e9fe7f1fac9"
-    },
-    "assets/836_flower_vase.usdz": {
-      "size": 1142365,
-      "sha256": "783d5277d97cab85358d6735a8dbe32e3e628ab2f897162a7e899ce63eea049e"
-    },
-    "assets/837_side_a_card_chair.usdz": {
-      "size": 7409648,
-      "sha256": "55ffcfefbb25b06d5339674adc7133a9829e6361f0bb2726962173f89cecfc67"
-    },
-    "assets/838_side_a_vase_chair.usdz": {
-      "size": 7409648,
-      "sha256": "95334b9acb4f7818616807c9c550f720195a97859c745ebd93501bf213f25962"
-    },
-    "assets/839_side_b_card_chair.usdz": {
-      "size": 7409652,
-      "sha256": "0ddbf2d95857d14090a9a48e6beaf4e7c3deab0733ff0bc1af549df82b07be7f"
-    },
-    "assets/840_side_b_vase_chair.usdz": {
-      "size": 7409652,
-      "sha256": "66622b3fe9e4d6d1bc966513b74a157182750869a060cb94666320de13b848b8"
-    },
-    "assets/841_silver_cup.usdz": {
-      "size": 502586,
-      "sha256": "48f11e29fe5f181fe2238356eb8085a2dc5c1826191d2e12b89729df45921884"
-    },
-    "assets/842_table_box.usdz": {
-      "size": 1743220,
-      "sha256": "ce386f9c0edf72210bc3bc9b0d051b94d65fbb5ccdf5427e7d31de6cf1ef6f21"
-    },
-    "assets/843_vase_end_chair.usdz": {
-      "size": 6197526,
-      "sha256": "132b8bebb911f974eadfee3fdc3b4aca17a4deb16736ba8608150eae7b1e9fdc"
-    },
-    "assets/844_white_card.usdz": {
-      "size": 7778499,
-      "sha256": "bb9b1bfc278a29f843c909cf0d207c9a453b3cc46e6635d51c72f4a5b0089d67"
-    },
-    "assets/845_side_rack_right.usdz": {
-      "size": 5470669,
-      "sha256": "d0b5759ef2bc9710c94977c8ef2f7b7c0c5f0a1b0bcf2ad7cd7e07f01217f948"
-    }
-  }
+  "files": [
+    "environments/02_Kosmo_multi_room_residence/scene.usdc",
+    "environments/02_Kosmo_multi_room_residence/background.usdz",
+    "objects/012_chair_a_box.usdz",
+    "objects/013_chair_a_box_seat_pad.usdz",
+    "objects/014_chair_a_card.usdz",
+    "objects/015_chair_b_box.usdz",
+    "objects/016_chair_b_box_seat_pad.usdz",
+    "objects/017_chair_b_card.usdz",
+    "objects/018_dining_table.usdz",
+    "objects/019_green_vessel.usdz",
+    "objects/020_pink_fold.usdz",
+    "objects/021_tissue_box.usdz",
+    "objects/022_white_folded_item.usdz",
+    "objects/023_dark_jar.usdz",
+    "objects/024_dish_underlay.usdz",
+    "objects/025_empty_chair.usdz",
+    "objects/026_floral_pillow.usdz",
+    "objects/027_metal_vessel.usdz",
+    "objects/028_pale_cup.usdz",
+    "objects/029_pink_dish.usdz",
+    "objects/030_round_plush.usdz",
+    "objects/031_tablecloth.usdz",
+    "objects/032_tea_table.usdz",
+    "objects/033_tea_tray.usdz",
+    "objects/034_teal_mini.usdz",
+    "objects/035_tiger_plush.usdz",
+    "objects/036_tissue_box.usdz",
+    "objects/037_toy_chair.usdz",
+    "objects/038_white_slip.usdz",
+    "objects/039_yellow_packet.usdz",
+    "objects/040_bamboo_trough.usdz",
+    "objects/041_bar_inner.usdz",
+    "objects/042_bar_outer.usdz",
+    "objects/043_black_dish.usdz",
+    "objects/044_blue_book.usdz",
+    "objects/045_brush_rack.usdz",
+    "objects/046_brush_rack_pale_shaft_brush.usdz",
+    "objects/047_carved_pot.usdz",
+    "objects/048_clear_vessel.usdz",
+    "objects/049_dark_pot.usdz",
+    "objects/050_desk_mat.usdz",
+    "objects/051_graphic_layer.usdz",
+    "objects/052_green_mug.usdz",
+    "objects/053_green_stem.usdz",
+    "objects/054_grid_sheet.usdz",
+    "objects/055_loose_paper.usdz",
+    "objects/056_near_grid_sheet.usdz",
+    "objects/057_pale_card.usdz",
+    "objects/058_plain_pot.usdz",
+    "objects/059_plain_tool_a.usdz",
+    "objects/060_plain_tool_b.usdz",
+    "objects/061_plain_tool_c.usdz",
+    "objects/062_plain_tool_f.usdz",
+    "objects/063_printed_book.usdz",
+    "objects/064_red_booklet.usdz",
+    "objects/065_round_dish.usdz",
+    "objects/066_silver_tool.usdz",
+    "objects/067_silver_upright.usdz",
+    "objects/068_slant_tool.usdz",
+    "objects/069_white_lobed_piece.usdz",
+    "objects/070_white_rest.usdz",
+    "objects/071_writing_table.usdz",
+    "objects/072_plain_tool_d.usdz",
+    "objects/073_plain_tool_e.usdz",
+    "environments/07_082_furnished_residential_interior/scene.usdc",
+    "environments/07_082_furnished_residential_interior/background.usdz",
+    "objects/171_dark_rim_fragment.usdz",
+    "objects/172_upright_black_pouch.usdz",
+    "objects/173_pattern_seat_chair.usdz",
+    "objects/174_chair_far_left.usdz",
+    "objects/175_chair_far_right.usdz",
+    "objects/176_chair_near_right.usdz",
+    "objects/177_dining_table.usdz",
+    "objects/178_end_plant.usdz",
+    "objects/179_flower_vase.usdz",
+    "objects/180_red_cap.usdz",
+    "objects/181_sofa_plant_end.usdz",
+    "objects/182_sofa_table_end.usdz",
+    "environments/09_087_residential_interior/scene.usdc",
+    "environments/09_087_residential_interior/background.usdz",
+    "objects/193_black_frame_bed.usdz",
+    "objects/194_white_quilted_mattress.usdz",
+    "objects/195_black_end_form.usdz",
+    "objects/196_chair_case_end.usdz",
+    "objects/197_chair_case_wall.usdz",
+    "objects/198_chair_clear_end.usdz",
+    "objects/199_chair_clear_wall.usdz",
+    "objects/200_dining_table.usdz",
+    "objects/201_open_case.usdz",
+    "objects/202_pink_folded_item.usdz",
+    "objects/203_silver_slot_item.usdz",
+    "objects/204_white_loop_item.usdz",
+    "objects/205_long_low_cabinet.usdz",
+    "objects/206_sofa_left_section.usdz",
+    "objects/207_sofa_right_section.usdz",
+    "environments/10_080_residential_interior/scene.usdc",
+    "environments/10_080_residential_interior/background.usdz",
+    "objects/208_chair_right.usdz",
+    "objects/209_pale_fold.usdz",
+    "objects/210_raised_black_piece.usdz",
+    "objects/211_chair_end_wall.usdz",
+    "objects/212_chair_sofa_aisle.usdz",
+    "objects/213_chair_sofa_wall.usdz",
+    "objects/214_dining_table.usdz",
+    "objects/215_flower_arrangement.usdz",
+    "objects/216_sofa_left.usdz",
+    "objects/217_sofa_right.usdz",
+    "environments/12_003_open_plan_office/scene.usdc",
+    "environments/12_003_open_plan_office/background.usdz",
+    "objects/226_bench.usdz",
+    "objects/227_far_19.usdz",
+    "objects/228_far_47.usdz",
+    "objects/229_far_48.usdz",
+    "objects/230_far_last.usdz",
+    "objects/231_near_20.usdz",
+    "objects/232_near_21.usdz",
+    "objects/233_near_22.usdz",
+    "objects/234_near_end.usdz",
+    "objects/235_bench.usdz",
+    "objects/236_drawer_a.usdz",
+    "objects/237_drawer_b.usdz",
+    "objects/238_drawer_c.usdz",
+    "objects/239_reverse_a.usdz",
+    "objects/240_reverse_b.usdz",
+    "objects/241_reverse_c.usdz",
+    "objects/242_desk_row.usdz",
+    "objects/243_pedestal_end.usdz",
+    "objects/244_pedestal_leg_side.usdz",
+    "objects/245_pedestal_middle.usdz",
+    "environments/13_008_office_break_area/scene.usdc",
+    "environments/13_008_office_break_area/background.usdz",
+    "objects/246_bar_stool.usdz",
+    "objects/247_bar_stool_with_backrest.usdz",
+    "objects/248_three_section_u_shaped_island_counter.usdz",
+    "objects/249_moth_orchid_in_white_pot.usdz",
+    "objects/250_three_compartment_recycling_bin.usdz",
+    "objects/251_floor_water_dispenser.usdz",
+    "environments/16_040_sofa_showroom/scene.usdc",
+    "environments/16_040_sofa_showroom/background.usdz",
+    "objects/510_chair_table.usdz",
+    "objects/511_check_far.usdz",
+    "objects/512_check_near.usdz",
+    "objects/513_curved_sofa.usdz",
+    "objects/514_floral_chair.usdz",
+    "objects/515_green_far.usdz",
+    "objects/516_green_near.usdz",
+    "objects/517_printed_disc.usdz",
+    "objects/518_sofa_table.usdz",
+    "objects/519_chair_4.usdz",
+    "objects/520_chair_5.usdz",
+    "objects/521_white_disc.usdz",
+    "objects/522_black_box.usdz",
+    "objects/523_box_white_stack.usdz",
+    "objects/524_chair_round_a.usdz",
+    "objects/525_chair_round_b.usdz",
+    "objects/526_chair_square_a.usdz",
+    "objects/527_chair_square_b.usdz",
+    "objects/528_dark_seat_item.usdz",
+    "objects/529_display_frame.usdz",
+    "objects/530_round_end_mark_a.usdz",
+    "objects/531_round_end_mark_b.usdz",
+    "objects/532_shared_table.usdz",
+    "environments/17_075_communal_laundry/scene.usdc",
+    "environments/17_075_communal_laundry/background.usdz",
+    "objects/533_floor_bin.usdz",
+    "objects/534_water_dispenser.usdz",
+    "objects/535_front_loading_washer_04.usdz",
+    "objects/536_front_loading_washer_03.usdz",
+    "objects/537_front_loading_washer_02_open.usdz",
+    "objects/538_front_loading_washer_01.usdz",
+    "objects/539_top_loading_washer_01.usdz",
+    "environments/21_029_reception_and_service_area/scene.usdc",
+    "environments/21_029_reception_and_service_area/background.usdz",
+    "objects/726_desktop_calculator.usdz",
+    "objects/727_square_clear_ashtray_like_dish.usdz",
+    "objects/728_black_pen_shaped_item.usdz",
+    "objects/729_orange_brown_cigarette_stub_with_dark_tip.usdz",
+    "objects/730_orange_brown_cigarette_stub.usdz",
+    "objects/731_black_computer_mouse.usdz",
+    "objects/732_mouse_pad.usdz",
+    "objects/733_printed_cardboard_box.usdz",
+    "objects/734_gold_rectangular_clipboard.usdz",
+    "objects/735_gourd_shaped_carving.usdz",
+    "objects/736_pale_green_square_notepad.usdz",
+    "objects/737_tabletop_qr_code_sign.usdz",
+    "objects/738_computer_keyboard.usdz",
+    "objects/739_handheld_microphone.usdz",
+    "objects/740_handheld_microphone.usdz",
+    "objects/741_monitor.usdz",
+    "objects/742_monitor.usdz",
+    "objects/743_mouse_pad.usdz",
+    "objects/744_folded_pale_blue_and_white_item.usdz",
+    "objects/745_desktop_audio_equipment.usdz",
+    "objects/746_clear_bottle_with_flowering_stem.usdz",
+    "objects/747_upright_gray_and_white_box.usdz",
+    "objects/748_two_level_reception_counter.usdz",
+    "objects/749_red_armchair.usdz",
+    "objects/750_small_rectangular_tan_box.usdz",
+    "objects/751_wastepaper_bin.usdz",
+    "objects/752_white_remote_like_device.usdz",
+    "objects/753_white_sheet_of_paper.usdz",
+    "objects/754_yellow_shopping_bag.usdz",
+    "objects/755_upholstered_booth_bench.usdz",
+    "objects/756_wastepaper_bin_with_bag.usdz",
+    "objects/757_upholstered_booth_bench.usdz",
+    "objects/758_upholstered_booth_bench.usdz",
+    "objects/759_shallow_square_clear_tray.usdz",
+    "objects/760_rectangular_dining_table.usdz",
+    "objects/761_lined_waste_bin.usdz",
+    "environments/24_044_hair_salon/scene.usdc",
+    "environments/24_044_hair_salon/background.usdz",
+    "objects/818_chair_cyan.usdz",
+    "objects/819_chair_orange_a.usdz",
+    "objects/820_chair_orange_b.usdz",
+    "objects/821_chair_orange_c.usdz",
+    "objects/822_chair_orange_d.usdz",
+    "objects/823_chair_pink.usdz",
+    "objects/824_dining_table.usdz",
+    "objects/825_metal_cup.usdz",
+    "objects/826_serving_disc.usdz",
+    "objects/827_slot_box.usdz",
+    "objects/828_chair_1.usdz",
+    "objects/829_chair_2.usdz",
+    "objects/830_chair_24.usdz",
+    "objects/831_chair_25.usdz",
+    "objects/832_side_rack.usdz",
+    "objects/833_square_table.usdz",
+    "objects/834_card_end_chair.usdz",
+    "objects/835_dining_table.usdz",
+    "objects/836_flower_vase.usdz",
+    "objects/837_side_a_card_chair.usdz",
+    "objects/838_side_a_vase_chair.usdz",
+    "objects/839_side_b_card_chair.usdz",
+    "objects/840_side_b_vase_chair.usdz",
+    "objects/841_silver_cup.usdz",
+    "objects/842_table_box.usdz",
+    "objects/843_vase_end_chair.usdz",
+    "objects/844_white_card.usdz",
+    "objects/845_side_rack_right.usdz"
+  ]
 }

@@ -2,8 +2,8 @@
 
 Project-authored procedural geometry styled after the small green-painted steel rack standing
 against the studio's south wall (square tubes, sheet-steel shelf pans with folded lips, a
-diagonal side brace, a rail above the top shelf). It is sized for H2 + Sharpa: the top shelf
-is at 1.05 m, H2's hip height. A side reach with the top-down bulb grasp there keeps the elbow
+diagonal side brace, a rail above the top shelf). The top shelf
+is at 1.05 m. A side reach with the top-down bulb grasp there keeps the elbow
 under the shoulder for the pregrasp, grasp and lift (2026-10-31 IK study: at 1.18 m only
 elbow-behind-shoulder branches reach it; at 1.00 m and below no consistent branch exists).
 The front of the rack faces local +Y.
@@ -22,7 +22,6 @@ Run explicitly with the simulator Python; task startup only loads the written US
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -66,8 +65,7 @@ FRICTION = .6
 
 def fingerprint(path: Path) -> dict:
     path = Path(path).resolve(strict=True)
-    return dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                size_bytes=path.stat().st_size)
+    return dict(path=path.relative_to(ROOT).as_posix())
 
 
 def oriented_hull(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

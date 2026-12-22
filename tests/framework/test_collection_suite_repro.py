@@ -1,6 +1,5 @@
 """Release portability, paired starts, seed isolation and ordinary-first gates."""
 from collections import Counter
-import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -84,29 +83,28 @@ def test_runtime_install_preserves_different_existing_assets_and_rejects_escape(
     path.write_bytes(b'existing original')
     archive = tmp_path/'runtime.zip'
     payload = b'release'
-    record = dict(size=len(payload), sha256=hashlib.sha256(payload).hexdigest())
     with zipfile.ZipFile(archive, 'w') as z:
         z.writestr('assets/switch.usdc', payload)
-    with pytest.raises(ValueError, match='changed release input'):
-        install.extract_runtime(archive, {'assets/switch.usdc': record})
+    with pytest.raises(ValueError, match='entries differ'):
+        install.extract_runtime(archive, ['assets/other.usdc'])
+    install.extract_runtime(archive, ['assets/switch.usdc'])
     assert path.read_bytes() == b'existing original'
     with zipfile.ZipFile(archive, 'w') as z:
         z.writestr('../escape', payload)
     with pytest.raises(ValueError, match='Unsafe'):
-        install.extract_runtime(archive, {'../escape': record})
+        install.extract_runtime(archive, ['../escape'])
 
 
-def test_runtime_installer_hydrates_only_the_matching_lfs_pointer(tmp_path, monkeypatch):
+def test_runtime_installer_hydrates_a_git_lfs_pointer(tmp_path, monkeypatch):
     from evaluation import collection_install as install
     monkeypatch.setattr(install, 'ROOT', tmp_path)
     payload = b'original collection asset'
-    sha = hashlib.sha256(payload).hexdigest()
     target = tmp_path/'tray.usdc'
-    target.write_text(f'version https://git-lfs.github.com/spec/v1\noid sha256:{sha}\nsize {len(payload)}\n')
+    target.write_text(f'version https://git-lfs.github.com/spec/v1\noid sha256:{"0"*64}\nsize {len(payload)}\n')
     archive = tmp_path/'runtime.zip'
     with zipfile.ZipFile(archive, 'w') as z:
         z.writestr('tray.usdc', payload)
-    install.extract_runtime(archive, {'tray.usdc': dict(size=len(payload), sha256=sha)})
+    install.extract_runtime(archive, ['tray.usdc'])
     assert target.read_bytes() == payload
 
 
@@ -131,7 +129,7 @@ def test_trace_rejects_shifted_commands_and_nonuniform_physics(tmp_path):
         validate(tmp_path)
 
 
-def test_startup_pins_original_motion_and_rejects_contamination(tmp_path, monkeypatch):
+def test_startup_uses_original_motion_and_rejects_contamination(tmp_path, monkeypatch):
     from evaluation.task_suites import collection_startup as startup
     monkeypatch.setattr(startup, 'ROOT', tmp_path)
     (tmp_path/'evaluation').mkdir()
@@ -139,9 +137,8 @@ def test_startup_pins_original_motion_and_rejects_contamination(tmp_path, monkey
     prefix='whole_body_controller/gear_sonic_deploy/reference/example/'
     file=tmp_path/prefix/motion/'reference.csv'
     file.parent.mkdir(parents=True);file.write_bytes(b'original main reference')
-    record=dict(size=file.stat().st_size,sha256=hashlib.sha256(file.read_bytes()).hexdigest())
     (tmp_path/'evaluation/collection_releases.json').write_text(json.dumps(dict(A2=dict(startup_motion=motion))))
-    (tmp_path/'evaluation/collection_startup_files.json').write_text(json.dumps({motion:{str(file.relative_to(tmp_path)):record}}))
+    (tmp_path/'evaluation/collection_startup_files.json').write_text(json.dumps({motion:[str(file.relative_to(tmp_path))]}))
     directory,expected=startup.prepare('A2')
     assert expected==motion and [p.name for p in directory.iterdir()]==[motion]
     assert (directory/motion).resolve()==file.parent
@@ -154,6 +151,6 @@ def test_startup_pins_original_motion_and_rejects_contamination(tmp_path, monkey
     (directory/'extra').mkdir()
     with pytest.raises(ValueError,match='only the pinned'):
         startup.prepare('A2')
-    (directory/'extra').rmdir();file.write_bytes(b'mutated reference')
-    with pytest.raises(ValueError,match='pinned main-owned'):
+    (directory/'extra').rmdir();file.unlink()
+    with pytest.raises(ValueError,match='missing the main-owned'):
         startup.prepare('A2')

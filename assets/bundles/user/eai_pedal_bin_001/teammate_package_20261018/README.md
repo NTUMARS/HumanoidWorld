@@ -56,7 +56,7 @@ display mesh keeps the CAD surfaces.
 - `asset/kinematics.json`, `asset/picking.npz`: pivots, inertia and pedal picking data.
 - `bin_dynamics.py`, `interaction_parameters.json`: Newton linkage controller and reference parameters.
 - `asset/material_settings.json`, `asset/usd_report.json`: material and USD metadata.
-- `manifest.json`: file sizes and SHA-256.
+- `manifest.json`: the package's file list.
 
 Original photos, videos, renders, Blender/CAD sources and the B3 room are not included. The textures the model uses are
 included.

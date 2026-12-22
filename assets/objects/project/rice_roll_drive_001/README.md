@@ -9,7 +9,7 @@
 which references this original visual without changing its geometry or textures.
 The original source package is
 `rice_roll_Newton_minimal_package_10.31x6.04x5.71cm.zip`, downloaded 2026-10-29. The unchanged archive and all 16 original
-files are retained under `assets/bundles/user/rice_roll_001/`; `provenance.json` records their SHA-256 and sizes.
+files are retained under `assets/bundles/user/rice_roll_001/`; `provenance.json` lists them.
 CC BY 4.0. Preserve the package's TextureCan CC0 component notice.
 
 ## Representation
@@ -34,7 +34,7 @@ The asset's only offline converter creates a visual-only USD from `visual.npz`:
 No robot or room is generated. USD vertices, topology, normals and UVs match the original arrays exactly;
 tetrahedral rest-skin error is below 2e-8 m. The portable UsdPreviewSurface material uses four source textures;
 its base and clearcoat share a normal. The separate coat-normal texture remains unchanged in the original package
-but is not shaded independently. `build_report.json` owns the exact conversion checks and dependency hashes.
+but is not shaded independently. `build_report.json` owns the exact conversion checks and dependency list.
 
 ## Task preview and limits
 

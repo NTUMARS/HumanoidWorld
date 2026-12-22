@@ -33,7 +33,7 @@ Nothing exists below z 0.140 at |x| > 0.200; the build checks this (`visual_lowe
   and wraps round each board's edges.
 - **Material.** One UsdPreviewSurface reads three maps. The diffuse map gets a warm lacquer tint (0.94/0.89/0.82). The
   OpenGL normal map uses the repository's restrained decode. The roughness map is remapped from a mean of 0.73 to
-  about 0.42 (satin lacquer). The textures are copied into `textures/`; source URLs and hashes are in
+  about 0.42 (satin lacquer). The textures are copied into `textures/`; source URLs are in
   `assets/materials/polyhaven/home_001/manifest.json`.
 - **Collision.** Seven invisible boxes, each a convex-hull mesh with outward-wound faces: base, two side walls, two end
   boards (full boxes to z 0.156) and two lips. Contact gap 5 mm, margin 0. Load the tray with `collision_approximation:

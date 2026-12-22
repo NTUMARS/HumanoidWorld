@@ -1,17 +1,13 @@
 """Write registered cuRobo arm configs from their authoritative robot source.
 
-The G1 + INSPIRE branch uses spheres inscribed in the collision hulls. The
-experimental H2 + Sharpa branch references its original URDF. It offers a
-conservative hull-volume cover, or G1's inscribed approximation with explicit
-gaps and mandatory independent native-geometry trajectory sweeps. It never
-writes another robot.
+The G1 + INSPIRE config uses spheres inscribed in the collision hulls.
 
 Step 3 of the planner model (see mjcf_to_urdf.py; moved from ``evaluation/runners/`` because it produces the
 registered ``assets/robots/g1/planning/`` files). Plans pelvis-rooted waist (3) + both arms (14); INSPIRE finger joints
 are locked (every request replaces the template values with the measured ones). Legs are not collision bodies.
 Runs in ``.venv_sim`` (numpy, trimesh, PyYAML; the URDF is read with ElementTree). With ``--output`` ending in
 ``.json`` and ``--provenance``, writes the registered files: the config with repository-relative paths, the
-planning-only URDF copy beside it and ``provenance.json`` with the SHA-256 of every source and output file.
+planning-only URDF copy beside it and ``provenance.json`` listing every source and output file.
 
     .venv_sim/bin/python infra/assets/mjcf_to_urdf.py --output results/g1.urdf
     .venv_sim/bin/python infra/assets/check_urdf_fk.py --urdf results/g1.urdf
@@ -24,7 +20,6 @@ planning-only URDF copy beside it and ``provenance.json`` with the SHA-256 of ev
 import argparse
 from dataclasses import dataclass
 from datetime import date
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -129,7 +124,7 @@ def link_meshes(collisions, link, merge=False):
     meshes = []
     for path, transform, scale in collisions[link]:
         if isinstance(path, PrimitiveCollision):
-            raise ValueError('Analytic source primitives require the conservative H2 branch')
+            raise ValueError('Analytic source primitives are not supported by the inscribed sphere fit')
         mesh = trimesh.load(path, force='mesh')
         mesh.apply_scale(scale)
         mesh.apply_transform(transform)
@@ -153,357 +148,13 @@ def link_spheres(collisions, link, tolerance, max_spheres, report, merge=False):
     return result
 
 
-def _merge_cover_cells(grid, counts, keep, lo, step, planes, protrusion_limit):
-    """Merge rectangular neighbors without increasing the fine cover's padding.
-
-    Each replacement sphere contains the entire merged block. Its maximum
-    protrusion across every original hull face may not exceed the original
-    fine-cell cover's worst protrusion. This reduces interior/transverse sphere
-    count while preserving pad/finger boundary resolution.
-    """
-    blocks = [dict(low=point.copy(), high=point+1, cells=[int(index)])
-              for index, point in enumerate(grid) if keep[index]]
-    changed = True
-    while changed:
-        changed = False
-        for axis in range(3):
-            groups = {}
-            other = [i for i in range(3) if i != axis]
-            for block in blocks:
-                key = tuple(block['low'][other].tolist()+block['high'][other].tolist())
-                groups.setdefault(key, []).append(block)
-            following = []
-            for key in sorted(groups):
-                row = sorted(groups[key], key=lambda b: int(b['low'][axis]))
-                i = 0
-                while i < len(row):
-                    a = row[i]
-                    if i+1 < len(row) and a['high'][axis] == row[i+1]['low'][axis]:
-                        b = row[i+1]
-                        low, high = np.minimum(a['low'], b['low']), np.maximum(a['high'], b['high'])
-                        centre = lo+(low+high)*step/2
-                        radius = np.linalg.norm((high-low)*step/2)
-                        protrusion = float((planes[:, :3] @ centre+planes[:, 3]+radius).max())
-                        if protrusion <= protrusion_limit+1.e-12:
-                            following.append(dict(low=low, high=high, cells=a['cells']+b['cells']))
-                            changed, i = True, i+2
-                            continue
-                    following.append(a)
-                    i += 1
-            blocks = following
-    return blocks
-
-
-def conservative_cell_spheres(vertices, cell_m):
-    """Conservative volume cover of a source convex hull by cell circumspheres.
-
-    The grid partitions the complete hull AABB. A cell is discarded only when
-    a source hull face strictly separates every corner from the hull. Every
-    remaining cell is wholly enclosed in its assigned sphere. Thus no source
-    hull volume is omitted, including thin pads; this is not a sample-coverage
-    criterion. Certificate checks include all original input mesh vertices.
-    """
-    from scipy.spatial import ConvexHull
-    vertices = np.asarray(vertices, dtype=float)
-    hull = ConvexHull(vertices)
-    planes = hull.equations
-    lo, hi = vertices.min(0), vertices.max(0)
-    counts = np.maximum(1, np.ceil((hi-lo)/float(cell_m)).astype(int))
-    step = (hi-lo)/counts
-    grid = np.stack(np.meshgrid(*[np.arange(n) for n in counts], indexing='ij'), -1).reshape(-1, 3)
-    centres = lo + (grid+.5)*step
-    # min over the eight corners for every outward supporting plane.
-    signed_min = centres @ planes[:, :3].T + planes[:, 3] - np.abs(planes[:, :3]) @ (step/2)
-    outside = signed_min > 1.e-12
-    keep = ~outside.any(1)
-    fine_radius = float(np.linalg.norm(step/2))
-    initial_protrusion = float((centres[keep] @ planes[:, :3].T+planes[:, 3]+fine_radius).max())
-    blocks = _merge_cover_cells(grid, counts, keep, lo, step, planes, initial_protrusion)
-    kept = np.array([lo+(b['low']+b['high'])*step/2 for b in blocks])
-    half = np.array([(b['high']-b['low'])*step/2 for b in blocks])
-    serial_centres = np.round(kept, 10)
-    radius = np.linalg.norm(half, axis=1) + np.linalg.norm(serial_centres-kept, axis=1) + 1.e-10
-    radii = np.ceil(radius*1.e10)/1.e10
-    signs = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)])
-    corners = signs[None] * half[:, None]
-    cell_error = np.linalg.norm((kept[:, None]+corners)-serial_centres[:, None], axis=2).max(1)-radii
-    assignment = np.full(len(grid), -1, dtype=int)
-    for index, block in enumerate(blocks):
-        assignment[block['cells']] = index
-    vertex_cell = np.clip(np.floor((vertices-lo)/np.maximum(step, 1.e-30)).astype(int), 0, counts-1)
-    vertex_flat = np.ravel_multi_index(vertex_cell.T, counts)
-    vertex_sphere = assignment[vertex_flat]
-    if np.any(vertex_sphere < 0):
-        raise ValueError('Source mesh vertices were excluded from the conservative cover')
-    vertex_error = np.linalg.norm(vertices-serial_centres[vertex_sphere], axis=1)-radii[vertex_sphere]
-    if cell_error.max(initial=0.) > 1.e-9 or vertex_error.max(initial=0.) > 1.e-9:
-        raise ValueError('Conservative hull-volume cover certificate failed')
-    # Padding is diagnostic, not a modified physical collider. This reports the
-    # largest protrusion across an original supporting plane, with honest name.
-    protrusion = (serial_centres @ planes[:, :3].T + planes[:, 3] + radii[:, None]).max(initial=0.)
-    certificate = dict(method='hull_aabb_cell_circumspheres', input_vertices=len(vertices),
-        hull_faces=len(planes), grid_counts=counts.tolist(), grid_bounds_m=[lo.tolist(), hi.tolist()],
-        cell_step_m=step.tolist(), requested_max_cell_m=float(cell_m), retained_cells=int(keep.sum()),
-        cover_block_count=len(blocks),
-        merged_blocks=[dict(grid_low=b['low'].tolist(), grid_high=b['high'].tolist(),
-                            source_flat_cells=b['cells']) for b in blocks],
-        excluded_cells=int((~keep).sum()), retained_flat_indices=np.flatnonzero(keep).tolist(),
-        excluded_separating_plane={str(int(i)): int(np.flatnonzero(outside[i])[0]) for i in np.flatnonzero(~keep)},
-        max_cell_corner_outside_sphere_m=float(cell_error.max(initial=0.)),
-        max_source_vertex_outside_sphere_m=float(vertex_error.max(initial=0.)),
-        max_face_normal_protrusion_m=float(max(protrusion, 0.)),
-        fine_cover_max_face_normal_protrusion_m=float(max(initial_protrusion, 0.)),
-        max_sphere_radius_m=float(radii.max(initial=0.)), covers_complete_source_hull_volume=True)
-    return serial_centres, radii, certificate
-
-
-def conservative_link_spheres(collisions, link, cell_m):
-    """Physical mesh hulls plus exact sphere/cylinder source primitives."""
-    spheres, reports = [], []
-    for geometry, transform, scale in collisions[link]:
-        start = len(spheres)
-        if isinstance(geometry, PrimitiveCollision):
-            if geometry.kind == 'sphere':
-                centres = np.array([[0., 0., 0.]])
-                radii = np.array([geometry.parameters[0]])
-                certificate = dict(method='exact_source_sphere', source_radius_m=geometry.parameters[0],
-                                   covers_complete_source_hull_volume=True)
-            else:
-                radius, length = geometry.parameters
-                count = max(1, int(np.ceil(length/cell_m)))
-                spacing = length/count
-                centres = np.column_stack((np.zeros(count), np.zeros(count),
-                                           -length/2+(np.arange(count)+.5)*spacing))
-                radii = np.full(count, np.hypot(radius, spacing/2))
-                certificate = dict(method='analytic_cylinder_slice_circumspheres', source_radius_m=radius,
-                                   source_length_m=length, slice_length_m=spacing,
-                                   covers_complete_source_hull_volume=True)
-            centres = centres @ transform[:3, :3].T + transform[:3, 3]
-            radii += 1.e-10
-            source = dict(primitive=geometry.kind, parameters=list(geometry.parameters))
-        else:
-            mesh = trimesh.load(geometry, force='mesh', process=False)
-            vertices = np.asarray(mesh.vertices)*scale
-            vertices = vertices @ transform[:3, :3].T + transform[:3, 3]
-            # Source link frames need not align with the physical collider's
-            # long/thin axes. A rigid OBB frame improves pad precision and
-            # sphere budget; the final centres are transformed back to the
-            # unchanged original link frame.
-            physical_hull = trimesh.convex.convex_hull(vertices)
-            cover_from_link, _ = trimesh.bounds.oriented_bounds(physical_hull)
-            cover_vertices = vertices @ cover_from_link[:3, :3].T + cover_from_link[:3, 3]
-            centres, radii, certificate = conservative_cell_spheres(cover_vertices, cell_m)
-            link_from_cover = np.linalg.inv(cover_from_link)
-            centres = centres @ link_from_cover[:3, :3].T + link_from_cover[:3, 3]
-            certificate['cover_from_link_matrix'] = cover_from_link.tolist()
-            source = dict(mesh=str(geometry.resolve().relative_to(REPO)), sha256=sha256(geometry))
-        spheres.extend(dict(center=[float(v) for v in p], radius=float(r)) for p, r in zip(centres, radii))
-        reports.append(dict(link=link, sphere_start=start, sphere_count=len(radii), source=source,
-                            collision_origin_matrix=transform.tolist(), collision_scale=scale.tolist(), **certificate))
-    return spheres, reports
-
-
-def source_self_collision_ignores(urdf, collision_links):
-    """Only welded bodies and directly neighboring source collision bodies.
-
-    A chain of links without collision geometry can hold the axes of one
-    compound joint (waist, wrist, CMC). Walk through those empty frames only,
-    stopping at the first collision-bearing component. Never skip a physical
-    collision body or exempt an entire hand, opposite arm, or hip/hand pair.
-    """
-    root = ET.parse(urdf).getroot()
-    union = {link.get('name'): link.get('name') for link in root.findall('link')}
-    def find(name):
-        while union[name] != name:
-            union[name] = union[union[name]]
-            name = union[name]
-        return name
-    for joint in root.findall('joint'):
-        if joint.get('type') == 'fixed':
-            union[find(joint.find('child').get('link'))] = find(joint.find('parent').get('link'))
-    physical = {find(name) for name in collision_links}
-    parents = {find(j.find('child').get('link')): find(j.find('parent').get('link'))
-               for j in root.findall('joint') if find(j.find('parent').get('link')) != find(j.find('child').get('link'))}
-    edges = set()
-    for component in physical:
-        parent = parents.get(component)
-        while parent is not None and parent not in physical:
-            parent = parents.get(parent)
-        if parent is not None:
-            edges.add(frozenset((component, parent)))
-    ignored, reasons = {}, []
-    for i, a in enumerate(collision_links):
-        for b in collision_links[i+1:]:
-            reason = ('same_source_fixed_component' if find(a) == find(b) else
-                      'source_direct_collision_neighbors_through_empty_frames' if frozenset((find(a), find(b))) in edges else None)
-            if reason:
-                ignored.setdefault(a, []).append(b)
-                reasons.append(dict(links=[a, b], reason=reason))
-    return ignored, reasons
-
-
-def inscribed_h2_link_spheres(collisions, link, tolerance, maximum):
-    """G1's approximate fitting, with honest source-volume gaps for this H2 trial.
-
-    Thin or curved boundaries can be absent from inscribed spheres. The report
-    never treats sampled surface coverage as a full-geometry certificate;
-    native source-geometry sweeps remain required for every planned trajectory.
-    """
-    spheres, reports = [], []
-    for geometry, transform, scale in collisions[link]:
-        if isinstance(geometry, PrimitiveCollision):
-            if geometry.kind == 'sphere':
-                centres, radii = np.zeros((1, 3)), np.array([geometry.parameters[0]])
-                primitive_gap = 0.
-            else:
-                radius, length = geometry.parameters
-                count = max(1, int(np.ceil(length/(radius*1.5))))
-                centres = np.column_stack((np.zeros(count), np.zeros(count),
-                    np.linspace(-max(length/2-radius, 0.), max(length/2-radius, 0.), count)))
-                radii = np.full(count, min(radius, length/2))
-                z_probes = np.r_[-length/2, length/2, (centres[:-1, 2]+centres[1:, 2])/2]
-                primitive_gap = float((np.hypot(radius, np.abs(z_probes[:, None]-centres[None, :, 2]))-radii[None]).min(1).max())
-            centres = centres @ transform[:3, :3].T+transform[:3, 3]
-            source = dict(primitive=geometry.kind, parameters=list(geometry.parameters))
-            entry = dict(method='source_primitive_inscribed_spheres', sampled_surface_coverage=None,
-                         worst_sampled_surface_gap_m=None, worst_source_surface_gap_m=primitive_gap)
-        else:
-            mesh = trimesh.load(geometry, force='mesh', process=False)
-            mesh.apply_scale(scale)
-            mesh.apply_transform(transform)
-            hull = mesh.convex_hull
-            centres, radii, coverage, worst = inscribed_spheres(hull, tolerance, maximum, np.random.default_rng(0))
-            source = dict(mesh=str(geometry.resolve().relative_to(REPO)), sha256=sha256(geometry))
-            entry = dict(method='g1_shared_inscribed_greedy_surface_fit', sampled_surface_coverage=coverage,
-                         worst_sampled_surface_gap_m=worst if np.isfinite(worst) else None,
-                         no_sphere_fits=not len(radii), hull_extents_m=hull.extents.tolist())
-        reports.append(dict(link=link, sphere_start=len(spheres), sphere_count=len(radii), source=source,
-                            requested_surface_tolerance_m=tolerance,
-                            covers_complete_source_hull_volume=False, **entry))
-        spheres.extend(dict(center=[float(v) for v in point], radius=float(radius)) for point, radius in zip(centres, radii))
-    return spheres, reports
-
-
-def write_h2_config(args):
-    """Original registered H2 URDF, 15 active body joints, measured locks."""
-    import sys
-    sys.path.insert(0, str(REPO/'src'))
-    from humanoid_newton.runtime.project_catalog import asset_file
-    urdf = asset_file('robot:h2_sharpa', 'urdf').resolve()
-    if args.urdf.resolve() != urdf:
-        raise ValueError('H2 planning must reference the registered original URDF directly')
-    if args.waist_tilt_limit_rad is not None:
-        raise ValueError('H2 planning preserves original joint limits; do not generate another URDF')
-    root = ET.parse(urdf).getroot()
-    movable = [joint.get('name') for joint in root.findall('joint') if joint.get('type') != 'fixed']
-    planned = ['waist_pitch_joint'] + [f'{side}_{name}' for side in ('right', 'left') for name in ARM]
-    if len(movable) != 75 or not set(planned) <= set(movable):
-        raise ValueError('The original H2/Sharpa joint contract changed')
-    collisions, _ = urdf_collisions(urdf)
-    excluded = [f'{side}_ankle_{axis}_link' for side in ('left', 'right') for axis in ('roll', 'pitch')]
-    links = [name for name, rows in collisions.items() if rows and name not in excluded]
-    spheres, reports = {}, []
-    for link in links:
-        hand = any(token in link for token in ('thumb_', 'index_', 'middle_', 'ring_', 'pinky_', 'hand_C_MC'))
-        cell = (args.pad_cover_cell_m if 'elastomer' in link else
-                args.palm_cover_cell_m if link.endswith('hand_C_MC') else
-                args.hand_cover_cell_m if hand else args.body_cover_cell_m)
-        if args.h2_sphere_fit == 'conservative':
-            spheres[link], rows = conservative_link_spheres(collisions, link, cell)
-        else:
-            tolerance = args.hand_tolerance_m if hand else args.body_tolerance_m
-            maximum = 40 if link.endswith('hand_C_MC') else 16 if 'elastomer' in link else 12 if hand else 30
-            spheres[link], rows = inscribed_h2_link_spheres(collisions, link, tolerance, maximum)
-        reports.extend(rows)
-    count = sum(map(len, spheres.values()))
-    if count >= 1024:
-        raise ValueError(f'{count} spheres exceed pinned cuRobo budget; change the explicit fitting parameters')
-    ignored, reasons = source_self_collision_ignores(urdf, links)
-    kinematics = dict(urdf_path=str(urdf.relative_to(REPO)),
-        asset_root_path=str(urdf.parent.relative_to(REPO)), base_link='pelvis', ee_link='right_hand_C_MC',
-        link_names=[link.get('name') for link in root.findall('link')],
-        lock_joints={name: 0. for name in movable if name not in planned}, extra_links=None,
-        collision_link_names=links, collision_spheres=spheres, collision_sphere_buffer=0.,
-        extra_collision_spheres={}, self_collision_ignore=ignored, self_collision_buffer={},
-        use_global_cumul=True, mesh_link_names=links, external_asset_path=None,
-        cspace=dict(joint_names=planned, retract_config=[0.]*len(planned),
-                    null_space_weight=[1.]*len(planned), cspace_distance_weight=[1.]*len(planned),
-                    max_jerk=500., max_acceleration=15.))
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(dict(robot_cfg=dict(kinematics=kinematics)), indent=2)+'\n')
-    coverage_scope = ('Conservative complete source collision-hull volume' if args.h2_sphere_fit == 'conservative' else
-                      'Approximate inscribed sphere fit, with explicitly reported missing source volume; '
-                      'every trajectory requires an independent full native-geometry sweep')
-    scope = (coverage_scope+' for head, torso, pelvis, hips, upper legs/knees, '
-             'both arms and all Sharpa collision links. Four terminal ankle/foot links are excluded only from '
-             'arm-planner spheres because they remain fixed support; physical foot contact and standing checks '
-             'remain mandatory. No complete foot/world avoidance claim. No non-adjacent robot collision ignored.')
-    geometry_report = dict(schema_version=1, robot_asset='robot:h2_sharpa', source_urdf=str(urdf.relative_to(REPO)),
-        method=('conservative source hull-volume cell cover and exact primitives' if args.h2_sphere_fit == 'conservative'
-                else 'G1 shared inscribed sphere approximation; not a complete-volume collision certificate'),
-        sphere_fit=args.h2_sphere_fit, sphere_count=count,
-        body_surface_tolerance_m=args.body_tolerance_m, hand_surface_tolerance_m=args.hand_tolerance_m,
-        collision_scope=scope, excluded_collision_links=excluded, ignored_pairs=reasons,
-        body_cover_cell_m=args.body_cover_cell_m, hand_cover_cell_m=args.hand_cover_cell_m,
-        pad_cover_cell_m=args.pad_cover_cell_m, palm_cover_cell_m=args.palm_cover_cell_m,
-        geometries=reports)
-    if args.report:
-        args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps(geometry_report, indent=2)+'\n')
-    if args.profile:
-        profile = json.loads((REPO/'configs/planning/g1_inspire_curobo.json').read_text())
-        profile.update(id='h2_sharpa_curobo', robot_asset='robot:h2_sharpa', hand='sharpa',
-            request_contract='named_joints_v1', waist_mode='planned', execution_mode='trajectory',
-            base_link='pelvis', ee_links=dict(right='right_hand_C_MC', left='left_hand_C_MC'),
-            measured_joint_names=movable, planned_joint_names=dict(right=planned, left=planned),
-            asset_root_path=str(urdf.parent.relative_to(REPO)), self_collision_scope='full',
-            model_asset_fields=dict(config='sharpa_arm_planner_config', urdf='urdf',
-                                    provenance='sharpa_arm_planner_provenance'),
-            evidence_limit='Planner/runtime settings are shared trajectory shaping, not H2 tracking calibration; '
-                           'measured enclosure, contacts, support separation and retention still qualify execution.')
-        profile.pop('execution_limits', None)  # INSPIRE tracking tolerances are not H2/Sharpa calibration.
-        profile['other_hand_scope'] = ('Both hands are empty during staging in this experiment. A held object '
-                                       'requires locking its arm or an explicit carried-object constraint.')
-        profile['collision_sphere_fit'] = args.h2_sphere_fit
-        profile['requires_native_geometry_sweep'] = args.h2_sphere_fit == 'inscribed'
-        args.profile.parent.mkdir(parents=True, exist_ok=True)
-        args.profile.write_text(json.dumps(profile, indent=2)+'\n')
-    if args.provenance:
-        files = [args.output, urdf, Path(__file__).resolve(), REPO/'infra/assets/check_urdf_fk.py',
-                 REPO/'assets/robots/h2_sharpa/asset.json']
-        files.extend(path for rows in collisions.values() for path, _, _ in rows if isinstance(path, Path))
-        if args.profile:
-            files.append(args.profile)
-        if args.report:
-            files.append(args.report)
-        record = dict(schema_version=1, robot_asset='robot:h2_sharpa',
-            source='Registered original H2+Sharpa URDF; no converted or copied robot model. '
-                   'Generated by the shared infra/assets/make_curobo_g1_config.py --robot-asset robot:h2_sharpa entry.',
-            curobo_commit='5810bc9cb69129a0e1a8aad47704bd6da35370c0', collision_scope=scope,
-            collision_method=geometry_report['method'], source_limits_preserved=True,
-            finger_lock_policy='Each request replaces every non-active source joint, including all 44 fingers, '
-                               'with current measured values. Zero template locks are not an executable hand posture.',
-            source_hashes={str(Path(f).resolve().relative_to(REPO)): sha256(f) for f in sorted(set(files))})
-        args.provenance.parent.mkdir(parents=True, exist_ok=True)
-        args.provenance.write_text(json.dumps(record, indent=2)+'\n')
-    print(f'{args.output}: {len(planned)} planned joints, {count} {args.h2_sphere_fit} spheres on {len(links)} links')
-
-
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--urdf', type=Path, required=True)
-    p.add_argument('--robot-asset', choices=('robot:g1', 'robot:h2_sharpa'), default='robot:g1')
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--body-tolerance-m', type=float, default=.01)
     p.add_argument('--hand-tolerance-m', type=float, default=.003)
     p.add_argument('--report', type=Path)
-    p.add_argument('--profile', type=Path, help='Optional H2 named-joint planner profile output')
-    p.add_argument('--body-cover-cell-m', type=float, default=.08)
-    p.add_argument('--hand-cover-cell-m', type=float, default=.008)
-    p.add_argument('--pad-cover-cell-m', type=float, default=.004)
-    p.add_argument('--palm-cover-cell-m', type=float, default=.012)
-    p.add_argument('--h2-sphere-fit', choices=('conservative', 'inscribed'), default='conservative',
-                   help='H2: exact hull-volume cover, or the G1 approximate fit plus mandatory native-geometry sweeps')
     p.add_argument('--merge-hull', action='append', default=[], metavar='LINK_SUFFIX',
                    help='fit the spheres of links ending with this to the convex hull of all their collision meshes '
                         '(e.g. hand_base_link: the palm block of many CoACD pieces); repeatable')
@@ -516,13 +167,6 @@ def main():
     p.add_argument('--waist-tilt-limit-rad', type=float,
                    help='Clip waist roll/pitch limits (yaw untouched) in a planning-only URDF copy')
     args = p.parse_args()
-    if any(not np.isfinite(value) or value <= 0. for value in
-           (args.body_cover_cell_m, args.hand_cover_cell_m, args.pad_cover_cell_m, args.palm_cover_cell_m)):
-        p.error('Conservative cover cell sizes must be finite and positive')
-    if args.robot_asset == 'robot:h2_sharpa':
-        return write_h2_config(args)
-    if args.profile:
-        p.error('--profile is currently the H2 named-joint profile output')
     urdf = args.urdf.resolve()
     if args.waist_tilt_limit_rad is not None:
         text, limit = urdf.read_text(), args.waist_tilt_limit_rad
@@ -604,17 +248,9 @@ def main():
     print(f'{args.output}: {len(joints)} planned joints, {count} spheres on {len(spheres)} links')
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with Path(path).open('rb') as stream:
-        for block in iter(lambda: stream.read(1 << 20), b''):
-            h.update(block)
-    return h.hexdigest()
-
-
 def write_provenance(args, urdf, collisions, count):
-    """provenance.json: the planner's identity and the SHA-256 of its outputs, the source MJCF and every collision
-    mesh (planning/arm_request.py refuses a planner whose sources changed)."""
+    """provenance.json: the planner's identity and the list of its outputs, the source MJCF and every collision
+    mesh (planning/arm_request.py refuses a planner whose source files are missing)."""
     output = args.output.resolve()
     if output.suffix != '.json' or not output.is_relative_to(REPO):
         raise SystemExit('--provenance needs a .json --output inside the repository')
@@ -637,7 +273,7 @@ def write_provenance(args, urdf, collisions, count):
                          'native clearance.'),
         finger_lock_policy=('Every planning request replaces template values with current measured finger joints; no '
                             'fixed thumb preshape or object grasp pose.'),
-        source_hashes={str(Path(f).resolve().relative_to(REPO)): sha256(f) for f in files})
+        source_files=[str(Path(f).resolve().relative_to(REPO)) for f in files])
     args.provenance.write_text(json.dumps(record, indent=2) + '\n')
 
 

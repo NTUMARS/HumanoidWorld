@@ -35,19 +35,15 @@ randomization:
 | B layout | 50 | the robot's start 0.45-0.75 m outside the training square (back, forward, left) or its heading 25-40 deg off; the bin 0.25-0.45 m along the wall or off the wall |
 | C geometry | 50 | the bin x1.15 / x0.85, derived at run time by [scaled_bin.py](../generalization/scaled_bin.py) (no asset file); its back stays where the registered bin's stands |
 | D robot state | 50 | b6's five arm postures added to the ready posture |
-| E cross scene | 50 | five environments of `humanoid-benchmark/kosmo_assets` (`E_SCENES`), a visual swap at the placements of [kosmo_placements.json](../../../../../task_suites/a9/kosmo_placements.json) ([place_kosmo.py](../generalization/place_kosmo.py)) |
+| E cross scene | 50 | five Kosmo environments (`E_SCENES`), a visual swap at the placements of [kosmo_placements.json](../../../../../task_suites/a9/kosmo_placements.json) ([place_kosmo.py](../generalization/place_kosmo.py)) |
 
 Each variant passed a one-second [preview](../generalization/preview.py) with a stable start and no grey frames.
 The [case definitions](../../../../a9_generalization.py) give the parameter ranges and the
 [case table](../../../../../task_suites/a9/cases_20261212.json) lists the settings for each seed.
 
-E needs the five environments' captures (1.85 GB) in `data/kosmo_assets` (or `--kosmo-dir`), at the placement file's
-revision; the runner compares each file's SHA-256 with the placement file and stops on a difference:
-
-```bash
-uv run --no-project --with huggingface-hub==1.31.0 --python python3 \
-    evaluation/runners/task_data/a9/tools/generalization/fetch_kosmo.py
-```
+E needs the five environments' captures (1.85 GB), installed with the asset library (`bash scripts/g1.sh
+--download`). Pass their folder (the `runner.input` of `evaluation/tasks/g1/a9.yaml`) as `--kosmo-dir` or
+`$HB_KOSMO_DIR`; the runner checks that each file is present and stops on a missing one.
 
 ## Reproduce
 
@@ -68,33 +64,21 @@ since 2026-11-30) a policy stops at the start.
    bash scripts/hb.sh check a9                   # CPU
    bash scripts/hb.sh doctor
    ```
-   The asset repository `humanoid-benchmark/kosmo_assets`, revision dc5c9a37, holds the same scene files:
-   [assets.lock.json](assets.lock.json) pins the 326 files a9's scene had on 2026-12-12 with size and SHA-256, equal
-   to main's records (main's manifest still names the older `humanoid-benchmark-assets`; the bytes are the same). To
-   take the scene from there, run main's installer with the lock before `install.sh`, which then verifies the files
-   in place:
-   ```bash
-   uv run --no-project --with huggingface-hub==1.31.0 --python python3 infra/assets/install_scene_assets.py \
-       --scene eai_room_fridge_001 --manifest evaluation/runners/task_data/a9/tools/policy_eval/assets.lock.json
-   ```
-   Every evaluation renders with main's renderer (OVRTX 0.5.1, installed by `install.sh`). The pedal bin's
-   articulation and the room's cabinets are the repository's own git files: never copy `kosmo_assets`' `assets/` tree
-   over a checkout, its copies of `eai_pedal_bin_001/physics/eai_pedal_bin.xml` (the 2026-10-20 version, before the
-   foot blockers and the lid collider change) and of four lower-cabinet `.usda` files differ from `main`'s. The
-   installer takes only the listed files.
+   The scene's files are part of the asset library (`bash scripts/g1.sh --download`), which `install.sh` then finds
+   in place. Every evaluation renders with main's renderer (OVRTX 0.5.1, installed by `install.sh`). The pedal
+   bin's articulation and the room's cabinets are the repository's own git files.
 2. **Policy.** Register the policy under test with its checkpoint path and Python
    (`evaluation/policy/<Policy>/deploy.yml`; the baselines: `evaluation/README.md#baselines-fm-dit-dp-act-ode`, the
    environment of `evaluation/baselines/requirements.lock.txt`). Contract: action76 with the commanded hands
    (`g1_sonic_cmd`), state44, the head and chest views, 30 Hz.
-3. **E environments** (only for the E cases): the five captures, `fetch_kosmo.py` above.
-4. **Dataset** (only for the replay check): the stall-trimmed release,
-   `hf download humanoid-benchmark/a9-pedal-open --repo-type dataset --revision 37ccc5cd --local-dir <data>/a9-v2`
-   (v1, the same episodes before the trim, is commit 8d432063 and also replays).
+3. **E environments** (only for the E cases): the five captures, installed with the asset library (above).
+4. **Dataset** (only for the replay check): `data/a9-pedal-open` of the public dataset `ntumars/HumanoidWorld`,
+   downloaded into `data/a9` by `.venvs/baselines/bin/python evaluation/train.py --task a9 --fetch-only` (no login).
 5. **The interface's check with the training data** (1-2 minutes an episode on a free machine, about 5 GB of GPU
    memory a lane and 1 GB for its policy server; `--no-views`: the action side only, 1.7 GB a lane):
 
    ```bash
-   .venv_sim/bin/python evaluation/runners/task_data/a9/tools/policy_eval/replay_dataset.py --dataset <data>/a9-v2 \
+   .venv_sim/bin/python evaluation/runners/task_data/a9/tools/policy_eval/replay_dataset.py --dataset data/a9 \
        --output data/eval/a9/replay/check --episodes 0-9 --lanes 2 --policy $P
    ```
 

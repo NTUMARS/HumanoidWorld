@@ -9,7 +9,6 @@ Output is a bitwise subset of the source splats in the scan frame, plus their so
   4. every other candidate is kept if it lies inside the body's convex hull (interior and concave folds)
      or within HALO_M of the body (fur fringe); the rest are floaters.
 """
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -59,7 +58,6 @@ gsply.write(f"{out}/dog_sit_gaussians.ply", header, d[keep])
 np.save(f"{out}/source_indices.npy", keep.astype(np.int32))
 json.dump({
     "source": "gdrive:Humanoid_benchmark/interactive_assets/1101_dog_sit.zip, output/ply-result/point_cloud/iteration_100/point_cloud.ply (LOD0)",
-    "source_sha256": hashlib.sha256(open(src, "rb").read()).hexdigest(),
     "source_splats": int(len(d)), "kept_splats": int(len(keep)), "body_opaque": int(len(body)), "halo_or_interior": int(len(halo)),
     "frame": "original scan frame (metres, Z up); splat values bitwise unchanged",
     "bbox_min_m": lo.round(5).tolist(), "bbox_max_m": hi.round(5).tolist(),

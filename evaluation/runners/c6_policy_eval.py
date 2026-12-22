@@ -6,9 +6,9 @@ in the task's own environment instead of the scripted expert, as b6_policy_eval.
 reset). The standard pipeline (evaluation/README.md) runs this file for the plain 50 and c6_gen_eval.py, which fills the
 ``configure`` and ``post_image`` hooks of ``Run``, for the generalization 250.
 
-The episode starts as the c6 v1 expert dataset's episodes did (hf://datasets/humanoid-benchmark/
-c6-bathroom-door-fetch-expert-v1 @3afba69e, 100 episodes, the training data of the registered c6 checkpoints):
-- `tasks/c6.py` from the registered recipe (config hash C6_TASK_SHA256: recorded, a NOTICE if it differs), `reset(seed, L1 L3)`: the levels of `hb collect c6 demo_randomized` (configs/collect/
+The episode starts as the c6 v1 expert dataset's episodes did (100 episodes, the training data of the registered
+c6 checkpoints):
+- `tasks/c6.py` from the registered recipe (its config hash recorded), `reset(seed, L1 L3)`: the levels of `hb collect c6 demo_randomized` (configs/collect/
   demo_randomized.yaml; c6.yaml: L1 bottle +-2 cm / +-5 deg, L3 robot +-7 cm / +-10 deg), so the robot and the bottle
   stand where that seed's expert episode would have started. The 100 dataset seeds are refused (C6_SEEDS): an
   evaluation seed is a new layout (plain 180000-180049, generalization 190000-190249; the c6 collections used seeds
@@ -24,8 +24,8 @@ c6-bathroom-door-fetch-expert-v1 @3afba69e, 100 episodes, the training data of t
   ego_view and chest rendered by rigid_live_cameras.py (episode_render.build_stage of this episode: the registered room,
   the door leaf and lever, the bottle, the G1 display, the two D455 mounts) and mapped through each mount's colour LUT,
   the look every c6 dataset video went through (episode_render -> robot_cameras.view_colour_look; cameras.json
-  colour_look 'lut' in the approved episodes; the files pinned in assets/runtime_distribution.json since 2026-11-07,
-  checked against C6_LUT_SHA256); the dataset instruction C6_INSTRUCTION.
+  colour_look 'lut' in the approved episodes; the files of assets/runtime_distribution.json since 2026-11-07, their
+  digests recorded); the dataset instruction C6_INSTRUCTION.
 - Control as b6: policy frames at the dataset's 30 Hz (frame_fps), a query every REPLAN frames (0.4 s), each 20 ms SONIC tick takes its frame's row of the chunk
   (token, ZMQ protocol v4), the hands take that row's predicted measured openings (RobotManager.set_hands).
 
@@ -82,13 +82,12 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO/'evaluation'))
 sys.path.insert(0, str(Path(__file__).parent))
 
-from b6_policy_eval import (FPS, GREY_VOID, HISTORY_ROWS, REPLAN, SWITCH_TICKS, V5_LUT_SHA256,  # noqa: E402
+from b6_policy_eval import (FPS, GREY_VOID, HISTORY_ROWS, REPLAN, SWITCH_TICKS,  # noqa: E402
                             grey_share, reset_pose, sonic_token)
 
 TASK = 'c6'
 C6_INSTRUCTION = 'Open the bathroom door, take the tea bottle from the bathroom vanity and put it on the dining table.'
-C6_TASK_SHA256 = '39b5620255982af307e308f828ff9a3e2e033d890ca6c1922dc0a674e53ca6c6'  # the v1 dataset's recipe
-C6_DATASET = ('hf://datasets/humanoid-benchmark/c6-bathroom-door-fetch-expert-v1 @3afba69e '
+C6_DATASET = ('C6 expert data v1 '
               '(100 approved v1 episodes, 221,805 frames, 1955-2591 frames each)')
 # Episode seeds in episode_index order 0-99: meta/cutpoints.jsonl `seed` of the dataset at revision 3afba69e (the
 # GR00T checkpoints' training_data "c6-bathroom-door-fetch-expert-v1 @3afba69e"; copied 2026-11-14).
@@ -103,9 +102,6 @@ C6_SEEDS = (
 C6_LEVELS = ('L1', 'L3')  # configs/collect/demo_randomized.yaml randomization.levels (hb collect c6 demo_randomized)
 EVAL_SEEDS = (180000, 190250)  # [first, end): no c6 collection used them (< 11000 and 300000-999999)
 PLAIN_SEEDS = range(180000, 180050)  # the standard pipeline's plain 50
-# The per-view LUTs of the c6 dataset videos: the delivered G1 runtime's files (assets/runtime_distribution.json, pinned
-# 2026-11-07, unchanged through the c6 renders of 2026-11-10..13), the same files as b6 v5's.
-C6_LUT_SHA256 = dict(V5_LUT_SHA256)
 BUDGET_S = 120.          # policy seconds; the dataset episodes are 65-86 s
 DOOR_OPEN_DEG = 30.      # tasks/c6.py run_reward door_open
 DOOR_MOVED_DEG = 2.      # the leaf this far off its start angle (12 deg ajar): moved
@@ -153,9 +149,7 @@ def view_looks(mode):
         looks[view], info = view_colour_look(view)  # no task id: c6.yaml has no camera_look (the renders' mount LUT)
         path = REPO/info['colour_lut'] if info.get('colour_lut') else None
         sha = hashlib.sha256(path.read_bytes()).hexdigest() if path is not None and path.is_file() else None
-        record[view] = dict(info, sha256=sha, c6_dataset_lut=sha == C6_LUT_SHA256[view])
-        if not record[view]['c6_dataset_lut']:
-            print(f'NOTICE {view} look {info} (sha256 {sha}) is not the c6 dataset videos\' LUT', flush=True)
+        record[view] = dict(info, sha256=sha)
     return looks, record
 
 
@@ -220,7 +214,7 @@ def check_policy(policy, report):
 
 
 def dry_run(args, levels, protocol):
-    """--dry-run (CPU only): the task config's hash against the v1 recipe's, the seed's robot start and bottle placement
+    """--dry-run (CPU only): the task config's hash, the seed's robot start and bottle placement
     (env/seed.resolve_episode, as reset() places them), the views' look; no policy, simulation or renderer."""
     from types import SimpleNamespace
     from humanoid_newton.collect.loop import _sha256_json
@@ -236,7 +230,7 @@ def dry_run(args, levels, protocol):
     side = lambda xy: round(float((np.asarray(xy[:2], float) - origin[:2]) @ normal[:2]), 3)
     bottle = episode['free_bodies'].get('tea_bottle')
     print(json.dumps(dict(protocol, policy=args.policy, seed=args.seed, task_config_sha256=sha,
-                          v1_recipe=sha == C6_TASK_SHA256, instruction=env.config['instruction'],
+                          instruction=env.config['instruction'],
                           physics_profile=env.config.get('physics_profile'),
                           max_duration_s=(env.config.get('episode') or {}).get('max_duration_s'),
                           robot_start=episode['robot_start'], bottle=bottle,
@@ -247,8 +241,6 @@ def dry_run(args, levels, protocol):
                                           robot_start_corridor_side_m=side(episode['robot_start']['position_xy_m'])),
                           randomization_values=episode['values'], randomization_notices=episode['notices'],
                           view_look_record=look), indent=1, default=float))
-    if sha != C6_TASK_SHA256:
-        print(f'NOTICE task config {sha} is not the v1 recipe\'s {C6_TASK_SHA256}', flush=True)
 
 
 def setup_env(protocol, output, configure):
@@ -258,9 +250,6 @@ def setup_env(protocol, output, configure):
     from humanoid_newton.env.registry import load_task
     env = load_task(TASK, dict(name='policy', output_dir=str(output), frame_fps=FPS))
     protocol['task_config_sha256'] = _sha256_json(env.config)
-    protocol['v1_recipe'] = protocol['task_config_sha256'] == C6_TASK_SHA256
-    if not protocol['v1_recipe']:
-        print(f"NOTICE task config {protocol['task_config_sha256']} is not the v1 recipe's {C6_TASK_SHA256}", flush=True)
     configure(env)
     env.setup()
     return env

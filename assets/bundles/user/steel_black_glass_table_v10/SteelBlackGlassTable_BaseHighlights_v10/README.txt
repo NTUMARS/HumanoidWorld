@@ -21,7 +21,6 @@ No Gaussians are added or removed and no opacity is set to zero. The original Ga
 unchanged.
 appearance=scan_repaired_v9 switches back to the v9 repaired display exactly; the browser has a "v9 base ring"
 comparison option.
-v10 repair data SHA256: 9cbdc9340e56386006bf3cceacdc7884680f2e2748efa00207bf039ececf2dca
 Rebuild: python build_base_highlights_v10.py; check: python validate_base_v10.py.
 backups/before_base_highlights_v10 holds the v9 repair data; qa/v10 holds highlight audits, base ring and overall
 comparisons and browser checks.
@@ -62,9 +61,6 @@ Data sources
 56,860 points kept; 673 outer centres, 421 external floaters and 816 floor/background points are excluded. Every index
 file is kept and the full source can recover all records. The table body plus the three exclusion sets cover all
 58,770 points of the original region.
-Full source SHA256: 01e1892fc14398624e745bab79c09f8a998692161ae603109d0b8b976463c2bf
-Original table records SHA256: 5bd385434d87691534f585ac0cef20793690469627128eff777c57831080d29a
-v9 repair records SHA256: b973b6ba25cbbd58b45f488e6b646df94abfef12654c14294fd08adec721f24c
 
 Physics and validation
 Metres, kilograms, Z up; 131 colliders, base ring open in the middle.

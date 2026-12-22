@@ -29,7 +29,7 @@ same seed (``edit_config``).
   D robot state (50): the start arm posture (b6's five: right / left shoulder forward 30 deg, both elbows bent 30 deg,
     arms out 20 deg, a mixed one), the offsets added to the task's start arms (expert.start_arms, the raised forearms
     the reset settles to before frame 0).
-  E cross scene (50): five kosmo_assets environments (hf://datasets/humanoid-benchmark/kosmo_assets,
+  E cross scene (50): five Kosmo environments (assets/external/kosmo,
     five of the 25), 10 rollouts each, ``E_SCENES``: a home,
     an industrial room, an office, a market and a screening room, chosen from the 17 whose best placement holds the
     A1 footprint (start area, desk, microwave) on the floor clear of furniture (01_EAI_single_room_apartment is the
@@ -85,10 +85,10 @@ _C = [('C', 'larger_bread', dict(scale=1.15)), ('C', 'smaller_bread', dict(scale
 SCALED_BREAD = dict(larger_bread='object:project:butter_roll_okajima_001_s115',
                     smaller_bread='object:project:butter_roll_okajima_001_s085')
 _D = [('D', 'arm_posture', dict(name=n, offsets_deg=o)) for n, o in b6._POSTURES]
-# E: the kosmo_assets environments (E draws from the 25 open-sourced ones, minus the training room)
+# E: the Kosmo environments (E draws from the 25 open-sourced ones, minus the training room)
 # placed for the A1 footprint by tools/generalization/place_kosmo.py; the placement file is versioned in the suite
 KOSMO_PLACEMENTS = Path(__file__).resolve().parents[2]/'evaluation/task_suites/a1/kosmo_placements.json'
-KOSMO_DIR_ENV = 'HB_KOSMO_ASSETS_DIR'  # the local kosmo_assets download at the placement file's revision
+KOSMO_DIR_ENV = 'HB_KOSMO_DIR'  # the local Kosmo captures at the placement file's revision
 
 
 def kosmo_placements():
@@ -294,7 +294,7 @@ def _check_one_factor(kind, plain, edited, record):
 
 def render_options(case, scene_dir=None):
     """The live renderer's conditions (a1_gen_cameras.py): A3 floor, A7 camera pitch, E scene (A1 placement);
-    ``scene_dir``: the kosmo_assets download (default $HB_KOSMO_ASSETS_DIR)."""
+    ``scene_dir``: the Kosmo captures (default $HB_KOSMO_DIR)."""
     kind, p = case['kind'], case['params']
     if kind == 'floor_texture':
         return dict(floor=dict(texture=b6.FLOOR_TEXTURES[p['texture']], region_xy=FLOOR_REGION_XY,

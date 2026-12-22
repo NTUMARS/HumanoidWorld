@@ -1,7 +1,6 @@
 # Sitting plush dog scan (Drive 1101_dog_sit)
 
-Source: team Drive `Humanoid_benchmark/interactive_assets/1101_dog_sit.zip` (81,228,156 bytes, SHA-256
-`c750acce599008f8923ac966dcad9120e629d18fabd98b47d80c5ca7117951e4`), downloaded 2026-11-02 and unzipped unchanged
+Source: team Drive `Humanoid_benchmark/interactive_assets/1101_dog_sit.zip` (81,228,156 bytes), downloaded 2026-11-02 and unzipped unchanged
 into `scan_20261101/`. It is a Gaussian-splat build of a room: 3DGS LOD0
 `point_cloud.ply` (626,337 splats, SH degree 0), LOD1 `point_cloud_1.ply`, and a coarse room mesh. The plush golden
 retriever hangs upside down by its tail from a clip hanger, about 1 m above the floor.
@@ -12,7 +11,7 @@ retriever hangs upside down by its tail from a clip hanger, about 1 m above the 
 | --- | --- |
 | `dog_sit_gaussians.ply` | 43,798 splats: a bitwise subset of LOD0 in the scan frame (metres, Z up), same PLY layout |
 | `source_indices.npy` | int32 LOD0 indices of those splats |
-| `segmentation.json` | source hash, counts, bounding box and the exact rules below |
+| `segmentation.json` | source, counts, bounding box and the exact rules below |
 | `preview_*.png` | CPU orthographic splat renders from `splat_preview.py` |
 
 The format matches the `yellow_furry_dog_plush_001` package (`original_gaussians.ply` +

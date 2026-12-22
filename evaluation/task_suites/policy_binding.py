@@ -3,8 +3,8 @@ import json
 import re
 
 
-def run_checkpoint(output, cases, policy, *, task, budget_s, reference, published_sha):
-    """A11/A12 pin the weights before launch, independently of each worker."""
+def run_checkpoint(output, cases, policy, *, task, budget_s):
+    """A11/A12 record the weights' digest before launch, independently of each worker."""
     path = output / 'evaluation_protocol.json'
     if not path.is_file():
         raise ValueError(f'Missing {task} run receipt: {path}')
@@ -16,8 +16,6 @@ def run_checkpoint(output, cases, policy, *, task, budget_s, reference, publishe
     sha = receipt.get('checkpoint_sha256')
     if not isinstance(sha, str) or not re.fullmatch(r'[0-9a-f]{64}', sha):
         raise ValueError(f'{task} requires a recorded SHA-256 for {policy} weights')
-    if policy == reference and sha != published_sha:
-        raise ValueError(f'{policy} does not match its published SHA-256')
     return sha
 
 

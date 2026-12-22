@@ -232,7 +232,6 @@
       "note": "Authors the scan-built fridge (gs_lab_fridge.py). Since 2026-10-17 the scene's refrigerator is the Panasonic model, eai_panasonic_refrigerator_001 (evaluation/runners/eai_panasonic_fridge.py); the room mask and collision below still come from this build. The scan-built fridge and its splat parts were deleted on 2026-10-18 (user: Panasonic is final); this section only records how the room layers were made, and gs_lab_fridge.py can no longer rebuild it. Its door_handles entry was removed on 2026-10-18 when the fridge's handle became handle_righthand_2",
       "source_asset": "scene:project:eai_room_001",
       "source_field": "visual_usd",
-      "expected_source_sha256": "3cf3d9ef4ea531266e9da1858109bc5e9cedd2a852c62ac2ff21eeec0e022125",
       "bundle_dir": "assets/bundles/user/eai_room_fridge_001",
       "capture_frame_fit": "Door front plane fitted to 587 scan mesh_raw.ply triangles (x = -6.4053 + 0.021 y, residual p5-p95 -10..14 mm); door edges from the partitioned door splats (local y -0.29..+0.225, width 0.515); height and depth from the mesh top face; door seam from the splat density peak at z 0.92-0.95 m; handle recesses on -y, hinges on +y",
       "bounds_local_source_units": [
@@ -339,7 +338,7 @@
           ]
         }
       },
-      "door_reference": "User video ~/Downloads/00cf05faff2104d2533ad06bd324b6fb.mp4: white liners; upper door rim and one shallow shelf; lower door three bins; freezer one shelf; fridge glass shelves and a crisper drawer; black grip recesses on the -y edges; hinges on +y",
+      "door_reference": "User video a reference video: white liners; upper door rim and one shallow shelf; lower door three bins; freezer one shelf; fridge glass shelves and a crisper drawer; black grip recesses on the -y edges; hinges on +y",
       "door_front_texture": {
         "texel_m": 0.002,
         "color_space": "sRGB",
@@ -1073,7 +1072,7 @@
     "furniture": [
       {
         "name": "center_sofa",
-        "source": "B3 central sofa package (~/Downloads/b3_sofa_usd): RigidStructure (cleaned: 31 floor triangles removed, 1 hole filled) and the soft cushion's rest surface; scene frame; base: the package's hidden seat supports raised to the cushion underside",
+        "source": "B3 central sofa package (the B3 sofa package): RigidStructure (cleaned: 31 floor triangles removed, 1 hole filled) and the soft cushion's rest surface; scene frame; base: the package's hidden seat supports raised to the cushion underside",
         "parts": [
           {
             "name": "frame",
@@ -1238,14 +1237,11 @@
       },
       "hinge_alignment_note": "For each door, the hinge axis is inset so that its inner face at 90 degrees is coplanar with the 18 mm cabinet side wall inner face.",
       "probe_open_target_angle_deg": 89,
-      "probe_duration_s": 4.6,
-      "expected_source_visual_sha256": "683b245d074abacf4d91c79daebe303956d08b712a0682d34d5b802e7daf7efe",
-      "expected_source_collision_sha256": "f2bcd30dd6a26b299e189a2a078033264a22d9c7a6d88cd60eb0a856c22cb56e"
+      "probe_duration_s": 4.6
     },
     "glass_door_authoring": {
       "source_asset": "scene:project:eai_room_fridge_001",
       "source_field": "visual_before_glass_doors_usd",
-      "expected_source_sha256": "3237181f85d331b55ad53293e10edb115106c7845ff78d9394697c4d14516dd1",
       "bundle_dir": "assets/bundles/user/eai_glass_doors_001",
       "room_collision": {
         "source_asset": "scene:project:eai_room_fridge_001",
@@ -1541,7 +1537,7 @@
         "lower_cabinets_left_3_left": -0.0027,
         "lower_cabinets_left_3_right": -0.0053
       },
-      "door_face_note": "Cabinet-local x of each real door face: area-weighted median of the scan lidar triangles (~/Downloads/B3/output/mesh/mesh_raw.ply, capture frame of eai_room_001) facing out of the door outline, 2026-10-18.",
+      "door_face_note": "Cabinet-local x of each real door face: area-weighted median of the scan lidar triangles (the B3 capture mesh_raw.ply, capture frame of eai_room_001) facing out of the door outline, 2026-10-18.",
       "bake": {
         "albedo_ref": 0.8,
         "pixel_m": 0.0015,
@@ -1647,7 +1643,7 @@
         "lower_cabinets_side_2_left_door": 0.0073,
         "lower_cabinets_side_2_right_door": 0.0065
       },
-      "front_face_note": "Cabinet-local x of each real front: area-weighted median of the scan lidar triangles (~/Downloads/B3/output/mesh/mesh_raw.ply) facing out of the front outline, 2026-10-18 (within 2 mm of the Gaussian face fit).",
+      "front_face_note": "Cabinet-local x of each real front: area-weighted median of the scan lidar triangles (the B3 capture mesh_raw.ply) facing out of the front outline, 2026-10-18 (within 2 mm of the Gaussian face fit).",
       "front_gap_m": 0.0015,
       "bake": {
         "albedo_ref": 0.8,

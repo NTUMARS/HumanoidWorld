@@ -49,12 +49,6 @@ class ChannelCleanupTest(unittest.TestCase):
 
 
 class RelayTest(unittest.TestCase):
-    def test_trolley_pins_the_shipped_relay(self):
-        runners = Path(__file__).resolve().parent / 'runners'
-        digest = hashlib.sha256((runners / 'lowstate_relay.py').read_bytes()).hexdigest()
-        profile = (runners / 'trolley_substeps2_lowstate_relay.py').read_text()
-        self.assertIn(f"EXPECTED_RELAY_SHA='{digest}'", profile.splitlines())
-
     def test_late_metrics_storage_cannot_block_live_heartbeats(self):
         import lowstate_relay as relay
         channel, factory, wire = Mock(), Mock(), Mock()

@@ -1,4 +1,4 @@
-"""E rooms of A3 and A7: five captured Kosmo environments (HF humanoid-benchmark/kosmo_assets), ten cases each.
+"""E rooms of A3 and A7: five captured Kosmo environments (assets/external/kosmo), ten cases each.
 
 The task object stays where training has it (A3: the refrigerator, A7: lower_cabinets_left_3) and is the only fixture
 left; the robot keeps its training start. A captured room is placed round it so that a wall stands 3.5 cm behind the

@@ -1,7 +1,7 @@
 {
   "id": "scene:project:kosmo_086_furnished_residence",
   "type": "scene",
-  "source": "HF humanoid-benchmark/kosmo_assets@621c7f35 capture KS-IN-RS-XS-R2-F1_01_202609161742",
+  "source": "Kosmo capture KS-IN-RS-XS-R2-F1_01_202609161742",
   "status": "built_not_robot_validated",
   "files": {
     "visual_usd": "assets/bundles/user/kosmo_086_furnished_residence/background.usda",
@@ -17,10 +17,7 @@
     "passed": true,
     "gaussian_points": 2345707,
     "collision_faces": 3255306,
-    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling",
-    "ordered_triangle_sha256": [
-      "2131f941387ab63e202d4fa904dd92b4327ebf4618da20b3997162ca537f7655"
-    ]
+    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling"
   },
   "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
   "floor_fit": {
@@ -62,7 +59,7 @@
   "limitations": [
     "Walls and equipment collide as 2.5D floor-standing boxes from the source collision triangles (gs_scan_collision.py, 5 cm cells): overhangs (pipes, platforms) are solid down to the floor and nothing above 2.2 m collides.",
     "Splat colour is SH degree 0 (view-independent); the scan has no metric survey beyond the source.",
-    "No robot has walked or manipulated in this scene; static H2 display only.",
+    "No robot has walked or manipulated in this scene; static robot display only.",
     "Payloads are git-ignored and not in the pinned HF asset delivery; reinstall by unzipping the task-scenes <id>_usd.zip into the bundle and re-running this script and gs_scan_collision.py."
   ],
   "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_scene_build.py --id kosmo_086_furnished_residence --unzipped assets/bundles/user/kosmo_086_furnished_residence/086 --spawn 6.65 2.01 --spawn-yaw 180.0 --source ... --license ...; then evaluation/runners/gs_scan_collision.py kosmo_086_furnished_residence assets/bundles/user/kosmo_086_furnished_residence/derived/collision_mesh_source.ply --spawn 6.65 2.01 --halfspace",

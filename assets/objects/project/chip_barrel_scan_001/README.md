@@ -7,7 +7,7 @@ in a tape wrap, 83.6 mm across, about a centimetre wider than the real barrel. T
 one hand (owner's teleoperation video, `real_task/b6_garbage/garbage.mov`).
 
 The unchanged archive and its 38 files are kept under `assets/bundles/user/chip_barrel_scan_20261101/`, and
-`provenance.json` records their hashes. The converter builds the asset explicitly:
+`provenance.json` lists them. The converter builds the asset explicitly:
 
 ```bash
 PYTHONPATH=src .venv_sim/bin/python assets/objects/project/chip_barrel_scan_001/build_usd.py
@@ -41,4 +41,4 @@ PYTHONPATH=src .venv_sim/bin/python assets/objects/project/chip_barrel_scan_001/
   measured. The contact gap is 5 mm; it widens contact detection only, with no force before the surfaces
   touch.
 
-`build_report.json` owns every measured number, the source hashes and the checks.
+`build_report.json` owns every measured number, the source files and the checks.

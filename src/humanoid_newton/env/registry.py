@@ -31,18 +31,18 @@ TASK_CONFIG_DIR = REPO_ROOT / 'configs/tasks'
 # office_break_bar_001: task B17 tray_carry_bar.
 # factory_equipment_room_001: task A5 box_to_trolley_v2_factory.
 # sharpa90_laundry_075: Sharpa-90 scanned scene 075, the public laundry room (task a4; the room's display is built
-# from HF humanoid-benchmark/task-scenes scenes_clean/075, evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py).
+# from task-scenes scenes_clean/075, evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py).
 ACTIVE_SCENES = ('eai_room_001', 'eai_room_fridge_001', 'kosmo_home_crossroom_001', 'roomtour',
                  'hws_002', 'hws_004', 'hws_019', 'hws_022', 'hws_027',
                  'hws_028', 'hws_042', 'hws_053', 'hws_062', 'hws_074', 'office_break_bar_001',
                  'factory_equipment_room_001',
                  'task_scan_081', 'kosmo_10_080', 'kosmo_08_086', 'kosmo_07_082', 'kosmo_05_089',
                  'kosmo_02_multi_room',
-                 # kosmo_assets rooms of the box_to_trolley_v2_factory cross-scene evaluation (evaluation/a5_box_trolley/e_rooms.json)
+                 # Kosmo rooms of the box_to_trolley_v2_factory cross-scene evaluation (evaluation/a5_box_trolley/e_rooms.json)
                  'kosmo_024_material_showroom', 'kosmo_029_reception', 'kosmo_040_sofa_showroom', 'kosmo_044_barbershop',
                  'kosmo_051_screening_hall', 'kosmo_080_residence', 'kosmo_085_residence',
                  'hws_079_a8', 'hws_079',
-                 # kosmo_assets rooms of the A10 trolley_push cross-scene evaluation (configs/evaluation/a10_cross_scene_kosmo.json)
+                 # Kosmo rooms of the A10 trolley_push cross-scene evaluation (configs/evaluation/a10_cross_scene_kosmo.json)
                  'kosmo_a10_002', 'kosmo_a10_008', 'kosmo_a10_029', 'kosmo_a10_051',
                  # A2 / A26 / A11
                  'a26_room008', 'a26_kosmo_home_v2', 'a26_kosmo_office003_v2', 'task_scan_040')
@@ -328,30 +328,25 @@ def is_lfs_pointer(path: Path) -> bool:
         return stream.read(len(_LFS_POINTER)) == _LFS_POINTER
 
 
-def _distribution_check(scene_id: str, names: list | None, distribution: dict) -> Check:
+def _distribution_check(scene_id: str, names: list | None) -> Check:
     if names is None:
         return Check('payload (distribution)', 'skip',
                      f'{scene_id} is not in assets/distribution.json (local-only scene); entry files below')
-    missing = [name for name in names if not (REPO_ROOT / name).is_file()]
-    differ = [name for name in names if name not in missing
-              and (REPO_ROOT / name).stat().st_size != distribution['files'][name]['size_bytes']]
+    missing = [name for name in names if not (REPO_ROOT / name).is_file() or is_lfs_pointer(REPO_ROOT / name)]
     if missing:
-        return Check('payload (distribution)', 'fail', f'{len(missing)} of {len(names)} pinned files missing '
+        return Check('payload (distribution)', 'fail', f'{len(missing)} of {len(names)} listed files missing '
                      f'(first: {missing[0]}); run bash install.sh --scene {scene_id}')
-    if differ:
-        return Check('payload (distribution)', 'warn', f'{len(names)} pinned files present; {len(differ)} differ in '
-                     f'size from the pinned release (local edits or newer builds; first: {differ[0]})')
-    return Check('payload (distribution)', 'ok', f'{len(names)} pinned files present')
+    return Check('payload (distribution)', 'ok', f'{len(names)} listed files present')
 
 
 def scene_payload_checks(scene_id: str, scene: dict | None = None) -> list[Check]:
-    """Scene files present: the pinned file list in ``assets/distribution.json`` (sizes only; ``bash install.sh
-    --scene <id> --check`` compares hashes) and the entry files the scene loader resolves through the asset
-    catalog (``scene``: a composed task scene, else the registered scene)."""
+    """Scene files present: the file list in ``assets/distribution.json`` (present and downloaded, not a Git LFS
+    pointer) and the entry files the scene loader resolves through the asset catalog (``scene``: a composed task
+    scene, else the registered scene)."""
     checks = []
     try:
         distribution = json.loads((REPO_ROOT / 'assets/distribution.json').read_text())
-        checks.append(_distribution_check(scene_id, distribution['scenes'].get(scene_id), distribution))
+        checks.append(_distribution_check(scene_id, distribution['scenes'].get(scene_id)))
     except (OSError, KeyError, ValueError) as exc:
         checks.append(Check('payload (distribution)', 'fail', f'assets/distribution.json unusable: '
                             f'{type(exc).__name__}: {exc}'))

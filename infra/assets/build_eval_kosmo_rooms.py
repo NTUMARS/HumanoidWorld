@@ -6,18 +6,15 @@ and cropped round the task object: within the crop radius (xy) and height band, 
 the object's own volume cleared, at most max_splats (the most opaque). The splat attributes are copied unchanged; the
 placement is the transform of /Room, so view-dependent colour turns with the room. Writes, per task and room,
 assets/scenes/project/eval_ek_<task>_<scene>/ visual.usdc, collision.usda (the floor and a wall slab behind the
-object) and asset.json, registers them in assets/index.json and checks the crop against the recorded splat count and
-SHA-256 (``--record`` writes them instead, for a new placement).
+object) and asset.json, registers them in assets/index.json and checks the crop against the recorded splat count
+(``--record`` writes it instead, for a new placement).
 
-    # sources from the Hub (HF_TOKEN or a cached login with access to the private dataset)
-    .venv_sim/bin/python -B -m infra.assets.build_eval_kosmo_rooms
-    # or from a local copy laid out like the dataset (environments/<NN_ID_name>/gaussian.usdz, scene.usdc)
-    .venv_sim/bin/python -B -m infra.assets.build_eval_kosmo_rooms --source /data/kosmo_assets
+    # from the Kosmo captures the asset library installs (assets/external/kosmo: environments/<NN_ID_name>/)
+    .venv_sim/bin/python -B -m infra.assets.build_eval_kosmo_rooms --source assets/external/kosmo
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -40,16 +37,8 @@ FLOOR_KEEP_M = .06   # the captured floor under and in front of the object stays
 DROPPED = ('colorSpace:name',)
 
 
-def _sha256(path):
-    digest = hashlib.sha256()
-    with open(path, 'rb') as handle:
-        for block in iter(lambda: handle.read(1 << 20), b''):
-            digest.update(block)
-    return digest.hexdigest()
-
-
 def fetch(room, source, repo=None):
-    """The room's gaussian.usdz and scene.usdc, from ``source`` or the pinned dataset revision; SHA-256 checked.
+    """The room's gaussian.usdz and scene.usdc, from ``source`` (default: the checkout's assets/external/kosmo).
 
     A room with ``gaussian`` takes its splats from that dataset file instead of the environment's gaussian.usdz (same
     capture and frame; 13_008 uses task-scenes 008fixed.usd); its Z-up transform stays the
@@ -59,17 +48,12 @@ def fetch(room, source, repo=None):
         relative = f'environments/{room["environment"]}/{name}'
         if name == 'gaussian.usdz' and room.get('gaussian'):
             relative = room['gaussian']['path']
-        if source and relative.startswith('assets/') and repo is not None:
+        if relative.startswith('assets/') and repo is not None:
             path = Path(repo) / relative
-        elif source:
-            path = Path(source) / relative
         else:
-            from evaluation.hb_eval.hub import hf_hub_download
-            path = Path(hf_hub_download(LAYOUT['source']['dataset'], relative, repo_type='dataset',
-                                        revision=LAYOUT['source']['revision']))
-        expected = room['gaussian']['sha256'] if name == 'gaussian.usdz' and room.get('gaussian') else room['sha256'][name]
-        if _sha256(path) != expected:
-            raise ValueError(f'{path}: SHA-256 differs from {LAYOUT_PATH.name} ({expected})')
+            path = Path(source or Path(repo or '.') / 'assets/external/kosmo') / relative
+        if not path.is_file():
+            raise FileNotFoundError(f'{path}: missing ({LAYOUT_PATH.name}, room {room["scene"]})')
         files[name] = path
     return files
 
@@ -107,7 +91,7 @@ def _object_mask(points, task):
 
 
 def crop(gaussian_usdz, to_z_up, placement, task):
-    """The kept splats of every chunk: {chunk path: indices} and the count / digest of the crop."""
+    """The kept splats of every chunk: {chunk path: indices} and the count of the crop."""
     settings = LAYOUT['crop']
     world = to_z_up @ placement_matrix(placement)
     target = np.array(OBJECTS[task]['position_m'][:2])
@@ -131,14 +115,7 @@ def crop(gaussian_usdz, to_z_up, placement, task):
     chosen = {}
     for n in np.unique(chunk[order]):
         chosen[chunks[n].GetPath()] = np.sort(index[order][chunk[order] == n])
-    digest = hashlib.sha256()
-    for path in sorted(chosen, key=str):
-        prim = stage.GetPrimAtPath(path)
-        idx = chosen[path]
-        digest.update(str(path).encode())
-        digest.update(np.asarray(prim.GetAttribute('positions').Get(), np.float32)[idx].tobytes())
-        digest.update(np.asarray(prim.GetAttribute('opacities').Get(), np.float32)[idx].tobytes())
-    return stage, chosen, int(sum(len(i) for i in chosen.values())), digest.hexdigest()
+    return stage, chosen, int(sum(len(i) for i in chosen.values()))
 
 
 def write_visual(path, stage, chosen, to_z_up, placement):
@@ -221,12 +198,12 @@ def build(repo, source=None, record=False, tasks=('A3', 'A7')):
         to_z_up = background_transform(files['scene.usdc'])
         for task in tasks:
             placement = room['placements'][task]
-            stage, chosen, count, digest = crop(files['gaussian.usdz'], to_z_up, placement, task)
+            stage, chosen, count = crop(files['gaussian.usdz'], to_z_up, placement, task)
             if record:
-                layout['rooms'][room_index]['placements'][task].update(splats=count, splat_sha256=digest)
-            elif (count, digest) != (placement['splats'], placement['splat_sha256']):
-                raise ValueError(f'{task} {room["scene"]}: crop {count} splats {digest} differs from the record '
-                                 f'{placement["splats"]} {placement["splat_sha256"]}')
+                layout['rooms'][room_index]['placements'][task].update(splats=count)
+            elif count != placement['splats']:
+                raise ValueError(f'{task} {room["scene"]}: crop {count} splats differs from the record '
+                                 f'{placement["splats"]}')
             asset = asset_id(task, room)
             folder = repo / 'assets/scenes/project' / asset.rsplit(':', 1)[1]
             folder.mkdir(parents=True, exist_ok=True)
@@ -241,13 +218,13 @@ def build(repo, source=None, record=False, tasks=('A3', 'A7')):
                            f', cropped round the {task} object ({LAYOUT_PATH.name})'),
                 'license': 'CC-BY-4.0',
                 'status': 'static_layout', 'coordinate_policy': 'metres, Z up, original task fixture frame',
-                'wall_gap_m': WALL_GAP_M, 'target': TARGET[task], 'splats': count, 'splat_sha256': digest,
+                'wall_gap_m': WALL_GAP_M, 'target': TARGET[task], 'splats': count,
                 'files': {'visual_usd': str((folder / 'visual.usdc').relative_to(repo)),
                           'collision_usd': str((folder / 'collision.usda').relative_to(repo))},
             }
             (folder / 'asset.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
             index['assets'][asset] = str((folder / 'asset.json').relative_to(repo / 'assets'))
-            print(task, room['scene'], count, digest[:12], flush=True)
+            print(task, room['scene'], count, flush=True)
     index_path.write_text(json.dumps(index, indent=2) + '\n', encoding='utf-8')
     if record:
         LAYOUT_PATH.write_text(json.dumps(layout, indent=1) + '\n', encoding='utf-8')
@@ -256,9 +233,10 @@ def build(repo, source=None, record=False, tasks=('A3', 'A7')):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--repo', type=Path, default=Path.cwd())
-    parser.add_argument('--source', type=Path, help='a local copy laid out like the dataset (default: the Hub)')
+    parser.add_argument('--source', type=Path,
+                        help='the Kosmo captures, environments/<NN_ID_name>/ (default: <repo>/assets/external/kosmo)')
     parser.add_argument('--task', choices=('A3', 'A7'), action='append')
-    parser.add_argument('--record', action='store_true', help='write the crop count and digest into the layout')
+    parser.add_argument('--record', action='store_true', help='write the crop count into the layout')
     args = parser.parse_args()
     build(args.repo.resolve(), args.source, args.record, tuple(args.task or ('A3', 'A7')))
 

@@ -12,7 +12,7 @@ rack, the robot and the garment drawn from its live particles) with the suite's 
   - 4 cm above the floor (b6: 1 cm): the scan's white tiles and black mats show through a lower quad as patches
     (many at 1 cm, some at 2.5 and 3 cm, a faint few at 4 and 5 cm).
 - ``camera_pitch_deg`` (A7): each view's mount turned about its own x axis (+ tilts the view down), as b6's.
-- ``scene`` (E): a9_gen_cameras.py's swap for the kosmo_assets environments. The room's Gaussians and every layout
+- ``scene`` (E): a9_gen_cameras.py's swap for the Kosmo environments. The room's Gaussians and every layout
   object but ``keep`` (the rack; the room's washer is hidden) are made invisible, and the environment's full capture
   is added under one holder: the capture's own Z-up transform, then a4's placement (yaw about z, translation with the
   capture's floor at z 0). The garment (/World/Garments), the robot, the room's physics and lights stay.

@@ -25,7 +25,7 @@ PYTHONPATH=src:evaluation .venv_sim/bin/python evaluation/eval_queue.py --out <o
 
 A seed in 235000-235299 picks its case; `--gen-case CATEGORY/KIND/VARIANT` forces one on another seed (previews); a
 plain seed (230000-230099) runs `a4_policy_eval.py` unchanged. `--prepare-inputs` builds the floor textures and the
-scaled garments once. E needs the five environments' captures: `fetch_kosmo.py` (below).
+scaled garments once. E needs the five environments' captures, installed with the asset library (`scripts/g1.sh --download`).
 
 ## Files
 
@@ -36,9 +36,9 @@ scaled garments once. E needs the five environments' captures: `fetch_kosmo.py` 
 | `render_probe.py` | the policy views of one recorded frame rendered again with render-stage conditions (floor, camera pitch, a kosmo environment): a look in 25 s, no simulation |
 | `scaled_garment.py` | C: the garment's physics file scaled, derived into `cache/scaled_assets` (`--check`: its size, mass and the rack's tubes) |
 | `wake_test.py` | C: the (scaled) garment woken with no hand near and simulated 3 s: how far it moves from its hang |
-| `place_kosmo.py` | E: the placement of a4's footprint in each kosmo_assets environment -> `evaluation/task_suites/a4/kosmo_placements.json` |
+| `place_kosmo.py` | E: the placement of a4's footprint in each Kosmo environment -> `evaluation/task_suites/a4/kosmo_placements.json` |
 | `write_suite_cases.py` | the suite's versioned case table (50 ordinary + 300 generalization) from `a4_generalization.PIPELINE` -> `evaluation/task_suites/a4/cases_20261213.json` |
-| `fetch_kosmo.py` | E: downloads the captures of `a4_generalization.E_SCENES` at the placement file's revision and checks their SHA-256 |
+| `check_kosmo.py` | E: checks that the captures of `a4_generalization.E_SCENES` are installed (the asset library installs them) |
 | `room_plan.py` | the training room's plan from its collision file, in the wall frame (the free floor: B's ranges, A2's places) |
 | `evaluation/task_suites/a4/kosmo_placements.json` | E: the 18 placed environments (of 24; the training room is excluded) and the 6 without room (beside the suite's case table, as A1's and A9's) |
 

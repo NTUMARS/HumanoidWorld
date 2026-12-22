@@ -2,7 +2,7 @@
 from runtime_setup import configure
 configure()
 from pathlib import Path
-import hashlib, json
+import json
 import numpy as np
 import trimesh
 from scipy.spatial import ConvexHull
@@ -87,10 +87,8 @@ def main():
     source_path=ROOT/'source/output/ply-result/point_cloud/iteration_100/point_cloud.ply'
     if source_path.exists():
         header,names,scene=read_ply();d=np.array(scene[ids])
-        source_sha256=hashlib.sha256(source_path.read_bytes()).hexdigest()
     else:
         header,names,d=read_ply(ROOT/'hamper_original.ply');d=np.array(d)
-        source_sha256=json.loads((ROOT/'manifest.json').read_text())['source_scene_sha256']
     selection=json.loads((ROOT/'selection.json').read_text());cfg=json.loads((ROOT/'physics_config.json').read_text())
     origin=np.array(selection['origin_source']);r=np.array(selection['local_to_source_rotation'])
     p=(d[:,:3].astype(float)-origin)@r
@@ -117,7 +115,6 @@ def main():
     root.SetCustomDataByKey('physicsCalibration','UNMEASURED: assumed mass/friction; scan-fit rigid geometry')
     root.SetCustomDataByKey('source','Desktop/assets/clothes_box.zip: toy3')
     root.SetCustomDataByKey('pointCount',int(len(ids)))
-    root.SetCustomDataByKey('rawPointRecordsSHA256',hashlib.sha256(d.tobytes()).hexdigest())
     # Coordinate changes are authored on an Xform, preserving source float positions.
     frame=UsdGeom.Xform.Define(stage,'/Hamper/ScanFrame')
     matrix=np.eye(4);matrix[:3,:3]=r;matrix[3,:3]=-origin@r
@@ -172,8 +169,7 @@ def main():
     if (ROOT/'feet_repair.json').exists():
         from repair_feet import author as author_feet
         author_feet()
-    manifest={'source_scene_sha256':source_sha256,
-              'original_record_sha256':hashlib.sha256(d.tobytes()).hexdigest(),'point_count':len(ids),'fields':names,
+    manifest={'point_count':len(ids),'fields':names,
               'sh_degree':0,'source_has_higher_order_sh':False,'collision_shapes':len(parts),
               'display_correction':display_correction,
               'bottom_completion':completion,

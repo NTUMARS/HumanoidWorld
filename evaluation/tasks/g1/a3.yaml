@@ -3,18 +3,17 @@ id: a3
 robot: g1
 task_config: configs/tasks/a3.yaml
 scene: eai_room_fridge_001
-assets: [runtime_g1, scene:eai_room_fridge_001, look:a3a7_carpet, rooms:a3a7_e]
-prepare:  # assets of training_asset_hashes.json from humanoid-benchmark-assets, the 350 case archives, the E rooms
+prepare:  # assets of training_assets.json from humanoid-benchmark-assets, the 350 case archives, the E rooms
 - -m evaluation.task_suites.prepare --task A3 --inputs cache/a3_inputs
-- -B -m infra.assets.build_eval_kosmo_rooms --task A3 --source assets/external/kosmo_assets
+- -B -m infra.assets.build_eval_kosmo_rooms --task A3 --source assets/external/kosmo
 runner: {kind: task_suites, task: A3, input: cache/a3_inputs}
 budget_s: 30
 reference_policy: FLASH/a3_v4_trim3f_s12000  # = main register_checkpoint a3_v4_trim3f_final (flash a3-fridge-open-v4/b512-trim3f/step-012000, model.pt sha256 046d78e0)
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-train:  # the expert data for training (evaluation/train.py --task a3); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/a3-fridge-open
-  revision: fe89f5b3f2bfbdd59a6101181b87c63eb597506d
+train:  # the expert data for training (evaluation/train.py --task a3): ntumars/HumanoidWorld data/a3-fridge-open
+  dataset: ntumars/HumanoidWorld
+  folder: data/a3-fridge-open
   episodes: '0:100'
   contract: g1_sonic_cmd
   baseline: {policy: flash, steps: 12000, batch_size: 512}
-  note: "pause-trimmed (trim3f) release, 125 episodes; baseline FLASH step 12000"
+  note: "pause-trimmed (trim3f); baseline FLASH step 12000"

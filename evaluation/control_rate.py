@@ -6,12 +6,10 @@ that polynomial at the simulator's control rate and sends the analytic derivativ
 the adapter returns the polynomial beside the 30 Hz rows (reply meta `polynomial`, array `poly_coeff`) and the runner
 evaluates it at every step of the downstream controller instead of holding or interpolating the 30 Hz rows:
 
-- H2 (evaluation/runners/h2_sharpa_policy_eval.py): at each 500 Hz physics step, the 31 body PD targets and the 44 Sharpa
-  targets; once an arm has the feed-forward (ENGAGE), its dq target is the polynomial's time derivative;
 - G1 (the evaluation/runners/<task>_policy_eval.py runners): at each 20 ms control period, the SONIC token and the INSPIRE
   DFX6 commands.
 
-Query times, rendered observations and the number of executed rows (H2 16, G1 12) are unchanged, and the rows
+Query times, rendered observations and the number of executed rows (G1 12) are unchanged, and the rows
 recorded as executed (the next query's history) are still the 30 Hz rows, i.e. the polynomial at the frame times, as
 in training. A reply without a polynomial (every other model, or a FLASH entry with `execution: frame_rate`) runs the
 original per-frame path. Standard library and numpy only: the simulation side and the policy servers both load it.
@@ -55,7 +53,7 @@ class PolynomialChunk:
 
     @classmethod
     def from_reply(cls, meta: dict, arrays: dict):
-        """The polynomial of a policy reply (serve_policy.py / h2_sharpa_policy_server.py), or None."""
+        """The polynomial of a policy reply (serve_policy.py), or None."""
         spec = (meta or {}).get('polynomial')
         if not spec or 'poly_coeff' not in (arrays or {}):
             return None

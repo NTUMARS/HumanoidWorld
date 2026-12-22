@@ -13,15 +13,6 @@ from humanoid_newton.env.registry import load_task_config
 from humanoid_newton.env.seed import resolve_episode
 from humanoid_newton.tasks.b1 import b1
 
-REVISIONS = {30: 'b58f0434c93935446e54f756c72cbe0161e632be', 50: '8a63e2207b9ba1cfc4360c2b10ff0436dcaed5c4'}
-
-
-def download(root, hz):
-    from huggingface_hub import snapshot_download
-    snapshot_download(f'humanoid-benchmark/b1-riceball-microwave-expert-v2-{hz}hz', repo_type='dataset',
-                      revision=REVISIONS[hz], local_dir=root, allow_patterns=['meta/*', 'data/**/*.parquet',
-                                                                             'sim/**/*.parquet'])
-
 
 def inspect_episode(task, args, index):
     args.replay_episode = index
@@ -48,14 +39,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset30', required=True, type=Path)
     p.add_argument('--dataset50', required=True, type=Path)
-    p.add_argument('--download', action='store_true', help='fetch the pinned exports without videos into fresh folders')
     p.add_argument('--output', required=True, type=Path)
     args = p.parse_args()
-    if args.download:
-        for hz, root in ((30, args.dataset30), (50, args.dataset50)):
-            if root.exists() and any(root.iterdir()):
-                p.error(f'Use an empty directory for download: {root}')
-            download(root, hz)
     task = object.__new__(b1)
     task.config = load_task_config('b1')
     results = [inspect_episode(task, args, i) for i in range(200)]

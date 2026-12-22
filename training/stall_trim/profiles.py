@@ -37,34 +37,7 @@ G1_SONIC_INSPIRE = dict(
     ),
 )
 
-# H2 + Sharpa datasets. Check every column against the dataset's meta/info.json and run calibrate.py (see README.md)
-# before using it. The joint targets are piecewise constant while the robot moves, so they must never be the only
-# command signal. The measured joints carry the motion.
-H2_SHARPA = dict(
-    name='h2_sharpa',
-    detect=('action.arms', 'action.body_target'),
-    motion={
-        'body': [[('observation.state', list(range(31)))]],             # 31 body joints incl. head, rad
-        'hands': [[('observation.state', list(range(31, 75)))]],        # 22 + 22 Sharpa joints, rad
-        'base': [[('sim:sim.base_pose_world', [0, 1, 2])]],
-    },
-    command={
-        'arm_targets': [[('action.arms', None)]],
-        'hand_targets': [[('action.hands', None)]],
-        'body_targets': [[('action.body_target', None)]],
-        'locomotion': [[('action.locomotion', None)]],
-    },
-    token=None,
-    success='sim:sim.success',
-    limits=dict(
-        vis=6.0, rot_deg=1.5, scale=0.02, shift=4.0, tok_quant=1.0, tok_q=0, tok_n=0,
-        arm_targets=0.02, hand_targets=0.02, body_targets=0.02, locomotion=1e-6,
-        body=0.02, hands=0.02, base=0.003,
-    ),
-    calibrated=False,
-)
-
-PROFILES = {p['name']: p for p in (G1_SONIC_INSPIRE, H2_SHARPA)}
+PROFILES = {p['name']: p for p in (G1_SONIC_INSPIRE,)}
 
 
 def pick(info, name=None):

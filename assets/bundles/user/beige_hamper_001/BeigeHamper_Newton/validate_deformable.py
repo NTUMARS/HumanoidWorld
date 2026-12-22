@@ -2,18 +2,18 @@
 from runtime_setup import configure
 configure()
 from pathlib import Path
-import hashlib,json
+import json
 import numpy as np
 from pxr import Usd,UsdUtils
 from gaussian_skin import GaussianSkin
 from cloth_lining import ClothLining
 from newton_deformable import DeformableHamper
+from inspect_scan import read_ply
 ROOT=Path(__file__).resolve().parent
 
 def run():
     asset=ROOT/'BeigeHamper_Deformable.usd';skin=GaussianSkin(asset)
-    expected='ded63554b9bf749e465145c55be0ca6740c183e28b9481646c4d9ce9687935a9'
-    actual=hashlib.sha256(skin.raw[:40200].tobytes()).hexdigest();assert actual==expected
+    assert skin.raw[:40200].tobytes()==np.array(read_ply(ROOT/'hamper_original.ply')[2]).tobytes()
     _,assets,missing=UsdUtils.ComputeAllDependencies(str(asset));assert not assets and not missing
     lining=ClothLining(skin);lp,lc=lining.deform(skin.v)
     stage=Usd.Stage.Open(str(asset));authored=np.array(stage.GetPrimAtPath('/Hamper/ClothOpacityLining').GetAttribute('positions').Get())
@@ -39,7 +39,7 @@ def run():
     assert max(pressed)>baseline['rim_max_displacement_m']*1.5
     assert recovered['rim_max_displacement_m']<max(pressed)*.5
     assert recovered['finite'] and recovered['pin_max_error_m']==0
-    report={'source_count':40200,'source_raw_sha256':actual,'raw_records_bitwise_preserved':True,
+    report={'source_count':40200,'raw_records_bitwise_preserved':True,
       'bottom_completion_count':skin.bottom_count,'feet_completion_count':skin.feet_count,
       'hidden_source_display_points':int((skin.alpha[:40200]==0).sum()),
       'inferred_opaque_lining_points':len(lp),'lining_usd_and_runtime_match':True,

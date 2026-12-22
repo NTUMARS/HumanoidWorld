@@ -5,7 +5,7 @@ the task and the expert data but no policy runner, so it runs on the shared task
     python evaluation/c6/gen_c6.py   # task_configs/base.json, jobs/plain_350.json
 
 The protocol and the shared builders are in evaluation/task_dr/suite_gen.py. Deterministic. The base seeds
-2026120901..50 are disjoint from the expert dataset's (humanoid-benchmark/c6-bathroom-door-fetch: seeds
+2026120901..50 are disjoint from the expert dataset's (data/c6-bathroom-door-fetch of ntumars/HumanoidWorld: seeds
 under 3000, main debug/tasks/c6/approved_expert_trajectories.md). Success is the task's own checker (door open >= 30
 deg, the bottle upright on the dining table's top, released, robot standing); the episode limit is the task's 160 s.
 """

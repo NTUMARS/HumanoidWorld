@@ -42,11 +42,10 @@ faithful cloth digital twin.
 
 Validation and reproduction
 v6 ran 16 s of contact hanging (with a light push at 3 s) and a 5 s fall after removing the stand.
-v7 verifies the physics files by SHA256 and the ClothesSimulation class by syntax tree, confirming that the physics
-configuration, mesh, settled pose and solver logic are unchanged; the v6 test was not re-run.
+v7 keeps the v6 physics configuration, mesh, settled pose and solver logic unchanged; the v6 test was not re-run.
 v7 display checks: saved states at start, 8 s, 16 s and after the fall; valid Gaussian positions/covariances; hanging
 top shape change below 4 mm RMS; no display Gaussian centre inside the rod; fallen display identical to v6.
-python verify_straight_display.py: portable physics fingerprint and display check.
+python verify_straight_display.py: physics files present and display check.
 python verify_fold_data.py: consistency of original records, USD and loader display.
 python validate_fold.py and python check_long_fold.py: re-run the physics validation (needs a Newton/Warp GPU setup).
 Results: ekrar_validation/straight_display_validation.json, data_fidelity.json, validation.json.
@@ -56,4 +55,3 @@ lighting, not browser screenshots.
 Appearance binding files: straight_display.json, straight_display_reference.npz, relative_scan_binding.py.
 Re-export the main USD: python export_straight_display.py.
 Repackage: python package_straight.py.
-straight_package_sha256.json holds the file checksums.

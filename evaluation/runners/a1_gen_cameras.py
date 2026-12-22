@@ -1,5 +1,5 @@
 """The live head/chest renderer of the A1 generalization suite: b6_gen_cameras.py (light_scale, floor, camera_pitch_deg)
-with A1's E cross-scene swap for the kosmo_assets environments. As b1_gen_cameras.py, it keeps the objects
+with A1's E cross-scene swap for the Kosmo environments. As b1_gen_cameras.py, it keeps the objects
 the case names (``scene['keep']``: A1's desk, microwave and bread) and hides the room's Gaussians and every other layout
 object; it then adds the environment's full Gaussian capture (``scene['usd']``, ``scene['prim']``) under one holder:
 the capture's own Z-up transform (``capture_to_z_up``, a 4x4 row-vector matrix from the environment's scene.usdc),

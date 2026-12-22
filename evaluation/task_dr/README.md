@@ -19,13 +19,13 @@ by one runner.
 | `B` spatial | 50 | wider start layout (objects and robot), its own seeds, screened on CPU (`screen.py`) |
 | `C` geometry | 50 | the task object at 110 % (25) and 90 % (25); A29: the drawer starts 100 mm (25) and 220 mm (25) out |
 | `D` robot state | 50 | ten initial arm postures x five seeds (`layout.robot_initial_joints_deg`) |
-| `E` cross scene | 50 | A5 only: the task frame moved rigidly into six kosmo_assets rooms (`e_rooms.json`) |
+| `E` cross scene | 50 | A5 only: the task frame moved rigidly into six Kosmo rooms (`e_rooms.json`) |
 
 `A` touches the render stage and the policy frames only; physics and the checker are unchanged.
 
 A5 `E`: the robot start, carton and trolley move as one rigid frame (rotation about the start, then translation;
-the expert's approach heading turns with it) to screened placements in six rooms of HF
-`humanoid-benchmark/kosmo_assets` (rev 621c7f35), registered as `kosmo_<id>_<name>` scenes by
+the expert's approach heading turns with it) to screened placements in six Kosmo environment captures (installed with the asset library,
+`scripts/g1.sh --download`), registered as `kosmo_<id>_<name>` scenes by
 `evaluation/runners/task_scene_build.py` + `task_scene_collision.py` (payloads git-ignored under `assets/bundles/user/`).
 A placement keeps the task footprint (0.5 m behind to 2.7 m ahead of the start, 0.8 m to either side) on mesh floor
 at least 0.21 m from every obstacle, the simulator's collision boxes included (the base room has
@@ -37,7 +37,7 @@ yaw is the randomization's G1 limit). B17 `C` scales the tray with its mugs' spo
 reads. A5 `B` = carton and trolley +-20 cm across and +-15 deg, robot +-20 cm / +-15 deg (dataset 10 cm / 10 deg);
 along the walk the objects keep +-10 cm so they cannot overlap. A5 `C` scales the carton and its dimensions.
 
-A29 (`a20_drawer_close`): the collection task's code is on the collection server only, so the task module and its configuration here are a local reconstruction from the expert dataset's metadata (HF `humanoid-benchmark/a29-drawer-close-expert-v1` @faddcdff: README, `meta/acquisition.json`, `meta/sim_episodes.jsonl`). With it the 150 dataset seeds resolve to exactly the recorded start poses (difference 0). The expert is not ported (`play_expert` raises); the runner never calls it. A29 `B` = robot +-0.40 m / +-20 deg (dataset 0.20 m / 10 deg). The cabinet is a fixed asset of the room and cannot be scaled, so A29 `C` varies the drawer's start opening (dataset 150 mm). A29 `E` is not defined yet (it needs the drawer cabinet moved into other rooms), so A29 gets 300 rollouts. Its policies train on the black-marble 30 Hz replay, rendered in a repaired kitchen (black worktop, soft fill light) that is not in this checkout's scene: until it is, the A29 policy views differ from the training views.
+A29 (`a20_drawer_close`): the collection task's code is on the collection server only, so the task module and its configuration here are a local reconstruction from the expert dataset's metadata (its README, `meta/acquisition.json`, `meta/sim_episodes.jsonl`). With it the 150 dataset seeds resolve to exactly the recorded start poses (difference 0). The expert is not ported (`play_expert` raises); the runner never calls it. A29 `B` = robot +-0.40 m / +-20 deg (dataset 0.20 m / 10 deg). The cabinet is a fixed asset of the room and cannot be scaled, so A29 `C` varies the drawer's start opening (dataset 150 mm). A29 `E` is not defined yet (it needs the drawer cabinet moved into other rooms), so A29 gets 300 rollouts. Its policies train on the black-marble 30 Hz replay, rendered in a repaired kitchen (black worktop, soft fill light) that is not in this checkout's scene: until it is, the A29 policy views differ from the training views.
 
 ## Success
 

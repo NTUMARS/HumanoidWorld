@@ -16,7 +16,7 @@ offset. Five blocks of 60 (A 20, B/C/D/E 10 each), every sub-kind and every vari
     set) scaled x1.5 / x0.5 about its hook
   D robot state (50): the initial standing arm posture offset (larger than b6's: 45 deg pitch / elbows, 35 deg roll),
     5 postures
-  E cross scene (50): the 10 kosmo_assets environments of b6 (visual swap), placed for the b7 footprint
+  E cross scene (50): the 10 Kosmo environments of b6 (visual swap), placed for the b7 footprint
   (evaluation/runners/task_data/b6/kosmo_placements_b7.json)
 
 Training randomization of both datasets: the robot start x -2.28 + U(-0.15, 0.25), y -3.058 +- 0.12, yaw +-8 deg; the

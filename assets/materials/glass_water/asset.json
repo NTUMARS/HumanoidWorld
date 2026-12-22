@@ -1,8 +1,8 @@
 {
   "id": "material:user:glass_water",
   "type": "material",
-  "status": "ovrtx_rtpt_tested_h2_pour_water",
-  "source": "Provided glass + water package (2026-11-06): source bundle assets/bundles/tong_bottle_water_cup; source archive SHA256 3dc006f5f39abc63971bbf1ccec1f00626eac9dcb4e3a3ba9e25e46ce45ed637",
+  "status": "ovrtx_rtpt_tested_pour_water",
+  "source": "Provided glass + water package (2026-11-06): source bundle assets/bundles/tong_bottle_water_cup",
   "license": "Package as provided by the owner; bundled MDL files are NVIDIA Omniverse core materials under BSD-3-Clause (materials/LICENSE.txt, keep the notice)",
   "files": {
     "manifest": "assets/materials/glass_water/manifest.json",
@@ -25,8 +25,7 @@
     }
   },
   "consumers": [
-    "object:project:ceramic_studio_glass_tumbler_001 (visual material references the glass look)",
-    "configs/examples/h2_sonic_sharpa_ceramic_studio_pour_water.json pour_liquids render.material (water look)"
+    "object:project:ceramic_studio_glass_tumbler_001 (visual material references the glass look)"
   ],
   "limitations": [
     "Closed (not thin-walled) volumes: glass holding water needs the opt-in RTPT transmission budget (splat_render.apply_transmission_budget, 8 bounces); at the default 3 the water and far wall render black.",

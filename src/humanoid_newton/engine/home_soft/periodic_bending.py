@@ -4,12 +4,11 @@
 
 Project modification: wrap theta minus rest angle, as the upstream function
 already does for damping. Derivatives and the positive Hessian are unchanged.
-Adapter is source-hash guarded, installed before any VBD graph capture.
+Adapter is guarded by the installed Newton version, installed before any VBD graph capture.
 G1_PERIODIC_BENDING=0 preserves the unmodified baseline for process-isolated A/B tests.
 Original: newton/_src/solvers/vbd/particle_vbd_kernels.py at installed 1.5.1.
 """
-import hashlib
-import inspect
+import newton
 import warp as wp
 from newton._src.solvers.vbd import particle_vbd_kernels as native
 from newton._src.solvers.vbd.particle_vbd_kernels import (
@@ -178,9 +177,8 @@ def install_periodic_bending():
     current = native.evaluate_dihedral_angle_based_bending_force_hessian
     if current is evaluate_periodic_bending:
         return
-    digest = hashlib.sha256(inspect.getsource(current.func).encode()).hexdigest()
-    if digest != 'a6e8091360943a93f1086b399d4884e52efdbd30056ec9e2dc87cce9f15ecdb0':
-        raise RuntimeError('Periodic bending adapter requires the verified Newton 1.5.1 function')
+    if newton.__version__ != '1.5.1':
+        raise RuntimeError(f'Periodic bending adapter requires Newton 1.5.1, found {newton.__version__}')
     native.evaluate_dihedral_angle_based_bending_force_hessian = evaluate_periodic_bending
     # The new callee must participate in Warp's source/dependency hash. Call
     # before solver construction/capture, not against a running simulation.

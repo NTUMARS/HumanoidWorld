@@ -26,7 +26,7 @@ The B4 revision adds `garbage_main_bottom_collision_box` to the fixed body.
 Its top is at the measured visible inner base, z=0.02 m in bin coordinates;
 the 2 mm inset from the four wall proxies avoids overlap. The steel body is
 black powder-coated (`CoatedBlack`, set by the build step; the source body was silver).
-The physical model and visual file hashes are pinned in `asset.json`.
+The physical model and visual files are listed in `asset.json`.
 
 | File | Purpose |
 | --- | --- |

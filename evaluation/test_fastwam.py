@@ -31,7 +31,7 @@ class FastWAMChecks(unittest.TestCase):
             self.assertEqual(entry['instruction'], text.strip())
 
     def test_lock_holds_the_encoded_instruction_and_the_vae(self):
-        lock = json.loads((model.ROOT/'evaluation/assets/g1-models.lock.json').read_bytes())['families']['fastwam']
+        lock = json.loads((model.ROOT/'evaluation/assets/g1-models.json').read_bytes())['families']['fastwam']
         for task, record in lock['tasks'].items():
             entry = self.deploy['checkpoints'][record['name']]
             self.assertEqual(entry['task_id'], task)

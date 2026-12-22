@@ -10,23 +10,24 @@ environment (`configs/tasks/b1.yaml`, `src/humanoid_newton/tasks/b1.py`).
 
 ## Expert replay at 30 Hz without a model
 
-Install with `bash install.sh --scene eai_room_fridge_001 --task b1`, then `bash scripts/hb.sh check b1`. Use an HF
-account with read access to the datasets. Keep `--task b1` to scope the installer to this task. For existing untrimmed exports omit `--download`.
+Install with `bash install.sh --scene eai_room_fridge_001 --task b1`, then `bash scripts/hb.sh check b1`. Keep
+`--task b1` to scope the installer to this task. The replay needs local copies of the untrimmed v2 exports of the
+original collection, the 30 Hz export and its 50 Hz companion (`$D30`, `$D50`). They are not part of the public
+dataset, whose `data/b1-riceball-microwave` (`evaluation/train.py --task b1 --fetch-only`) is the pause-trimmed
+training release.
 
 ```bash
 PY=.venv_sim/bin/python
 TOOLS=evaluation/runners/task_data/b1/tools/policy_eval
 D30=$PWD/data/b1/expert30
 D50=$PWD/data/b1/expert50
-"$PY" "$TOOLS/check_expert.py" --dataset30 "$D30" --dataset50 "$D50" --download \
+"$PY" "$TOOLS/check_expert.py" --dataset30 "$D30" --dataset50 "$D50" \
     --output data/b1/inputs.json
 "$PY" "$TOOLS/replay_dataset.py" --dataset30 "$D30" --dataset50 "$D50" \
     --episodes 0-9 --lanes 1 --output data/eval/b1/expert30 -- --token-rate 30 --replay-hands measured30
 ```
 
-The 30 Hz export is pinned to `b58f0434c93935446e54f756c72cbe0161e632be` (the training revision before pause
-trimming), the 50 Hz companion to `8a63e2207b9ba1cfc4360c2b10ff0436dcaed5c4`. The CPU check verifies the
-layout, action streams and recorded final geometry of all 200 episodes. It cannot establish task success.
+The CPU check verifies the layout, action streams and recorded final geometry of all 200 episodes. It cannot establish task success.
 The second command replays ten expert seeds through the queue's `b1_gen_eval.py` runner. Each 30 Hz action
 consists of the 64 training token components and 12 measured INSPIRE openings. The controller runs at 50 Hz.
 The companion export supplies the tick-to-frame map and a consistency check. Use a fresh output folder for
@@ -53,10 +54,10 @@ From the repository root, after step 0 below (install, checkpoint registered in 
 ```bash
 P=ACT/b1v2_b512_s4000
 OUT=data/eval/b1/$P/full350
-# Five Kosmo captures. Omit --download for an existing snapshot.
-export HB_KOSMO_ASSETS_DIR=$PWD/data/kosmo_assets
-.venv_sim/bin/python evaluation/runners/task_data/b1/tools/generalization/place_scenes.py "$HB_KOSMO_ASSETS_DIR" \
-  --download --receipt data/eval/b1/kosmo.json
+# Five Kosmo captures, installed with the asset library (scripts/g1.sh --download). Export HB_KOSMO_DIR as
+# their folder (the runner.input of evaluation/tasks/g1/b1.yaml) before this step.
+.venv_sim/bin/python evaluation/runners/task_data/b1/tools/generalization/place_scenes.py "$HB_KOSMO_DIR" \
+  --receipt data/eval/b1/kosmo.json
 # A and C inputs (once, before a parallel queue): floor textures and the scaled rice balls
 .venv_sim/bin/python evaluation/runners/task_data/b6/tools/generalization/gen_textures.py cache/b6_generalization/textures
 .venv_sim/bin/python evaluation/runners/task_data/b1/tools/generalization/make_scaled_rice.py
@@ -71,7 +72,7 @@ PYTHONPATH=src:evaluation setsid nohup .venv_sim/bin/python evaluation/eval_queu
 .venv_sim/bin/python evaluation/runners/task_data/b1/tools/policy_eval/summarize.py --dir $OUT
 ```
 
-- Keep `HB_KOSMO_ASSETS_DIR` exported for the queue. Its root must contain `environments/`.
+- Keep `HB_KOSMO_DIR` exported for the queue. Its root must contain `environments/`.
 - Workers: a rollout takes about 8-9 GB of GPU memory with its renderer; the queue starts one only when
   `--min-free-gpu-mb` (default 9000) is free. On a shared card, stay at 1-2 workers. About 10 min a rollout.
 - Disk: about 35 MB a rollout (12 GB for 350), plus OVRTX's datastore cache of the E scenes (about 1-3 GB a scene,
@@ -90,9 +91,9 @@ PYTHONPATH=src:evaluation setsid nohup .venv_sim/bin/python evaluation/eval_queu
 0. Setup (as b6): `bash install.sh --scene eai_room_fridge_001 --task b1` (the scene, the microwave and the b1 rice ball
    `rice_roll_scan_big_1101_002`, pinned in `assets/distribution.json`), then `bash scripts/hb.sh check b1`. The
    checkpoints (registered in `evaluation/policy/<Policy>/deploy.yml`; point `path`/`python` at your copies):
-   - ACT `ACT/b1v2_b512_s4000`: `hf://humanoid-benchmark/act` @8e98779f `b1-riceball-microwave/b512-v2/step-004000`
+   - ACT `ACT/b1v2_b512_s4000`: `hf://humanoid-benchmark/act` `b1-riceball-microwave/b512-v2/step-004000`
      (`config.json`, `model.pt`, `protocol.json`), served by the `evaluation/baselines/requirements.txt` environment;
-   - GR00T N1.7 `GR00T_N17/b1v2_b512_s4000`: `hf://humanoid-benchmark/groot` @c02a6f5d
+   - GR00T N1.7 `GR00T_N17/b1v2_b512_s4000`: `hf://humanoid-benchmark/groot`
      `b1-riceball-microwave/b512-v2/step-004000` (`config.json`, `model.safetensors.index.json`, the two
      `model-0000*-of-00002.safetensors`, `processor_config.json`, `statistics.json`, `embodiment_id.json`,
      `protocol.json`, `trainer_state.json`), the `variant: hb` environment of the other hb entries (a GR00T runtime and
@@ -112,7 +113,7 @@ PYTHONPATH=src:evaluation setsid nohup .venv_sim/bin/python evaluation/eval_queu
    That runner also takes the plain seeds (b1_policy_eval.py unchanged), so a complete evaluation is one folder and one
    queue: a `runs.txt` of the 350 seeds 200000-200049 + 210000-210299. A rollout folder is about 35 MB, 28 of them
    the episode logs (`episode/*.jsonl`, not read by the summary; gzip them on a small disk: about 8 MB a rollout).
-   E uses the five captures from `humanoid-benchmark/kosmo_assets` at `dc5c9a37` as above. The floor
+   E uses the five Kosmo captures of the asset library as above. The floor
    textures and the scaled rice balls (C) are built on first use (`evaluation/runners/task_data/b6/tools/generalization/gen_textures.py`,
    `evaluation/runners/task_data/b1/tools/generalization/make_scaled_rice.py`); build them once before a parallel queue.
 2. Summary: `summarize.py --dir <evaluation folder>`: success with Wilson 95 % intervals, the stage reach (touch,

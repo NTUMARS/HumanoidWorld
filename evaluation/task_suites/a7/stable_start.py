@@ -7,7 +7,7 @@ import numpy as np
 
 
 STABLE_FRAMES = 5
-# humanoid-benchmark/b6-pedal-bin-expert-v5@9f4c91db, meta/cutpoints.jsonl.
+# the B6 expert data v5, meta/cutpoints.jsonl.
 LIMITS = {
     "max_arm_error_deg": 7.0,
     "max_arm_speed_deg_s": 10.0,

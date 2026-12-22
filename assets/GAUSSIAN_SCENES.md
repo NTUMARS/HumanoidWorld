@@ -38,8 +38,6 @@ Archived captures are outside this release.
 | Bellevue house | SuperSplat, Paolo Tosolini, CC BY 4.0 | Whole house; ceiling slightly soft |
 | Trieste council chamber | Same author | Very sharp; large non-domestic hall |
 
-NuRec's dataset card also says "For Release on NVIDIA Platforms Only"; confirm
-before public or commercial redistribution.
 CC BY-NC, CG (InteriorGS) and unlicensed SuperSplat
 scenes are excluded from the accepted benchmark scene library.
 
@@ -196,7 +194,7 @@ below the glass renders black. eai fridge: the lower shelf went from 0.013 to 0.
 brightness (report (not bundled)). This is a per-mesh primvar, not a
 render setting.
 
-Glass holding a refractive liquid (2026-11-06, H2 pour-water,
+Glass holding a refractive liquid (2026-11-06, pour-water,
 evidence (not bundled)):
 - RTPT stops a path after 3 specular/transmission bounces. A camera ray through a solid (not thin-walled) glass holding
   refractive water crosses about six interfaces, so at the default the water and the far wall render black.

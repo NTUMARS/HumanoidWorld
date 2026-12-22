@@ -3,63 +3,25 @@
   "models": {
     "ACT/b1v2_b512_s4000": {
       "repo": "humanoid-benchmark/act",
-      "revision": "8e98779f4ad3a4165ffecabe79ec82ce3a4edc69",
-      "files": {
-        "config.json": {
-          "size": 17390,
-          "git_blob": "cfb96f40c3a55505c994c0febc3747e189b79301"
-        },
-        "model.pt": {
-          "size": 336139627,
-          "sha256": "14239b9e94bcb6ed156433d31a4a4f91937aa48621b8639d06a26b73717a7bb9"
-        },
-        "protocol.json": {
-          "size": 7052,
-          "git_blob": "616cd9790b633f5adfaf70a43b43b0664dc1ba43"
-        }
-      }
+      "files": [
+        "config.json",
+        "model.pt",
+        "protocol.json"
+      ]
     },
     "GR00T_N17/b1v2_b512_s4000": {
       "repo": "humanoid-benchmark/groot",
-      "revision": "c02a6f5dabdf3bf21c6cf9553deef6f54ace5462",
-      "files": {
-        "config.json": {
-          "size": 2219,
-          "git_blob": "5ce3f83712a43c199984d898b5d9ed3ed54d31a6"
-        },
-        "embodiment_id.json": {
-          "size": 2226,
-          "git_blob": "799a3c9a8b4fdb5cc2848809282fb6b58b070034"
-        },
-        "model-00001-of-00002.safetensors": {
-          "size": 4990519232,
-          "sha256": "98bc2bf01a1c09f70430c6358f40451e45d3c317f5c19230bf892206218f38df"
-        },
-        "model-00002-of-00002.safetensors": {
-          "size": 1919980184,
-          "sha256": "ce8e567bd457ecd5298496f9a4d677e470a65ba1037cb6e038e053cd008a756c"
-        },
-        "model.safetensors.index.json": {
-          "size": 104985,
-          "git_blob": "4761851d9515098ac203474f61221a26cd3a98b6"
-        },
-        "processor_config.json": {
-          "size": 26945,
-          "git_blob": "debfcf588fc4b343d95c3a82125c4801daa211ad"
-        },
-        "protocol.json": {
-          "size": 5108,
-          "git_blob": "92099f516a5ac30dc9842b1fc28340fa5766045d"
-        },
-        "statistics.json": {
-          "size": 4313536,
-          "git_blob": "6ac9b2d9314794fafc3a44792e1ce18d057eae4c"
-        },
-        "trainer_state.json": {
-          "size": 56167,
-          "git_blob": "5f61b623279e272e89dc0569e347e2914acc6737"
-        }
-      }
+      "files": [
+        "config.json",
+        "embodiment_id.json",
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "processor_config.json",
+        "protocol.json",
+        "statistics.json",
+        "trainer_state.json"
+      ]
     }
   }
 }

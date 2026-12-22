@@ -1,10 +1,10 @@
 """Build the A10 E (cross-scene) rooms from the pinned Kosmo captures: configs/evaluation/a10_cross_scene_kosmo.json.
 
 The HumanWorld rooms of the original E (configs/evaluation/a10_cross_scene.json) are not distributed; these five
-kosmo_assets environments replace them. Per room this writes a registered scene, as the HumanWorld rooms had:
+Kosmo environments replace them. Per room this writes a registered scene, as the HumanWorld rooms had:
 
 - assets/scenes/project/<id>/visual.usda: the environment's gaussian.usdz (installed under
-  assets/external/kosmo_assets) under its Z-up capture transform (scene.usdc /World/Background), then the floor under
+  assets/external/kosmo) under its Z-up capture transform (scene.usdc /World/Background), then the floor under
   the lane levelled onto z = 0 (plane fit to the floor splats, as the HumanWorld rooms); the recorded lane start and
   heading (capture frame) are carried into the scene frame;
   Kosmo tags its splats display sRGB and the training room's splats are untagged (scene-linear), so every chunk's
@@ -17,10 +17,9 @@ The lane (robot start, heading) of each room is recorded in the matrix; it was f
 (a clear 5 m x 2.4 m straight floor corridor). The alignment box stands 3.05 m ahead of the start and 0.75 m to the
 right, as in the HumanWorld rooms.
 
-    .venv_sim/bin/python -B evaluation/a10_dr/build_kosmo_e.py [--kosmo assets/external/kosmo_assets]
+    .venv_sim/bin/python -B evaluation/a10_dr/build_kosmo_e.py [--kosmo assets/external/kosmo]
 """
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -39,14 +38,6 @@ PARTICLE = 'ParticleField3DGaussianSplat'
 UNTAGGED = 'lin_rec709_scene'
 BOX_AHEAD_M, BOX_RIGHT_M = 3.05, 0.75
 LANE_LENGTH_M, LANE_WIDTH_M = 5.0, 2.4
-
-
-def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, 'rb') as handle:
-        for block in iter(lambda: handle.read(1 << 20), b''):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def write(path, value):
@@ -165,9 +156,9 @@ def build(scene_id, room, kosmo):
     gaussian, scene_usdc = env / 'gaussian.usdz', env / 'scene.usdc'
     if room.get('gaussian'):  # the same capture from another dataset file (008: task-scenes 008fixed.usd)
         gaussian = REPO / room['gaussian']
-    for path, key in ((gaussian, 'gaussian_sha256'), (scene_usdc, 'scene_sha256')):
-        if sha256(path) != room[key]:
-            raise SystemExit(f'{scene_id}: {path} does not match the pinned SHA-256')
+    for path in (gaussian, scene_usdc):
+        if not path.is_file():
+            raise SystemExit(f'{scene_id}: {path} is missing (install the Kosmo rooms first)')
     to_z_up, floor_z = capture_frame(scene_usdc)
     out = REPO / 'assets/scenes/project' / scene_id
     out.mkdir(parents=True, exist_ok=True)
@@ -175,7 +166,7 @@ def build(scene_id, room, kosmo):
     levelling, fit, start = level(floor, floor_z, room['robot_start']['position_xy_m'], room['robot_start']['yaw_deg'])
     chunks = write_visual(out / 'visual.usda', gaussian, to_z_up, levelling)
     asset = dict(id=f'scene:project:{scene_id}', type='scene',
-                 source=f'humanoid-benchmark/kosmo_assets environments/{room["environment"]}@{MATRIX_DATA["revision"]}',
+                 source=f'Kosmo environments/{room["environment"]}@{MATRIX_DATA["revision"]}',
                  license='CC-BY-4.0',
                  status='a10_cross_scene_kosmo',
                  files=dict(visual_usd=str((out / 'visual.usda').relative_to(REPO)),
@@ -221,7 +212,7 @@ def build(scene_id, room, kosmo):
 def main():
     global MATRIX_DATA
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--kosmo', type=Path, default=REPO / 'assets/external/kosmo_assets')
+    parser.add_argument('--kosmo', type=Path, default=REPO / 'assets/external/kosmo')
     parser.add_argument('scenes', nargs='*', help='default: every scene of the matrix')
     args = parser.parse_args()
     MATRIX_DATA = json.loads(MATRIX.read_text())

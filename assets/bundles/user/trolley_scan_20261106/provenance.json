@@ -1,212 +1,47 @@
 {
   "source_archive": "1106_trolley.zip",
   "source_local_path": "D:\\GoogleDownload\\1106_trolley.zip",
-  "archive_sha256": "d7a770e26f9ef63aab014e2eb7258bb8656c9b98d97aa3c48a84b31795795035",
   "files": [
-    {
-      "path": "scan/output/mesh/mesh.ply",
-      "size_bytes": 236374,
-      "sha256": "c6042c0e10e9578e021c979dd9be879faf8864326ccd9f7d0546a214be3210f5"
-    },
-    {
-      "path": "scan/output/mesh/mesh_raw.ply",
-      "size_bytes": 4706656,
-      "sha256": "fe2988527fe8bab9f47bb2e9b2c0158e7b8b0ab80a7ed03b63a0b4aae8a4d734"
-    },
-    {
-      "path": "scan/output/ply-result/cameras.json",
-      "size_bytes": 239,
-      "sha256": "3ad0f1249356e64026e2bac59420ad6c5cc796a555aba789b1fbe84fbb388a4e"
-    },
-    {
-      "path": "scan/output/ply-result/cfg_args",
-      "size_bytes": 45,
-      "sha256": "ae64a58c6ab4e797872b1541532e2b1bc3cc70162bc3f57871afd76457af19de"
-    },
-    {
-      "path": "scan/output/ply-result/point_cloud/iteration_100/environment.ply",
-      "size_bytes": 33413,
-      "sha256": "ce808cb35ef7c55e5d1f4cc0ec14bd3fafdbabd00b308123bb7f1a3a2123a521"
-    },
-    {
-      "path": "scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
-      "size_bytes": 51202391,
-      "sha256": "c89f7092d8e99cf1adb15a80ebc68d79bf0481923318112699a185a1a8ffe851"
-    },
-    {
-      "path": "scan/output/ply-result/point_cloud/iteration_100/point_cloud_1.ply",
-      "size_bytes": 25579923,
-      "sha256": "3f1158e637c3dc8cb1254debeac18245a0a480b03392add56197f0d65cda3971"
-    },
-    {
-      "path": "scan/output/render/234.lcc",
-      "size_bytes": 1788,
-      "sha256": "8bdbbc36f89d7fe686147bff0d00b0f01f3daf067b48e95317c9288a1ac2c53c"
-    },
-    {
-      "path": "scan/output/render/assets/poses.json",
-      "size_bytes": 83466,
-      "sha256": "c099612d7f27d1c9c3bf6515a6a89b2747b9a5db86d13f288ba99e080efe7f5a"
-    },
-    {
-      "path": "scan/output/render/attrs.lcp",
-      "size_bytes": 565,
-      "sha256": "533850887cfce2f088d86a4a6d877794e16fe9155d94dac2e431ec4f9183941e"
-    },
-    {
-      "path": "scan/output/render/collision.lci",
-      "size_bytes": 281680,
-      "sha256": "ac2766594fb85d4a1a53b0a9a7ed0a20aecf7e90bb765b9f6e21a7b497f38762"
-    },
-    {
-      "path": "scan/output/render/data.bin",
-      "size_bytes": 36132000,
-      "sha256": "04662086eea53671ec1416e9633f00dc09c218b528fc31eba1f16cd0225e8afe"
-    },
-    {
-      "path": "scan/output/render/environment.bin",
-      "size_bytes": 15296,
-      "sha256": "f77968da67c19d8e7558f4e9edc3efe07fab72d1208a9226709846dd4d41a4f6"
-    },
-    {
-      "path": "scan/output/render/index.bin",
-      "size_bytes": 36,
-      "sha256": "16430a4171ebedc975d84086667f2a1d91caa786ff9e7aa66c92ff8a4edbf736"
-    },
-    {
-      "path": "scan/output/render/log.txt",
-      "size_bytes": 1429,
-      "sha256": "0b2d700f5642c34eb6e4370e95f71e0fe4a1da6f2d606a49f60db40383b48a53"
-    },
-    {
-      "path": "scan/output/render/report.json",
-      "size_bytes": 635,
-      "sha256": "a170cda3f9256e3f43cf274dd72e131e5f22c5187635c9e0b7ce6cb239a7531f"
-    },
-    {
-      "path": "scan/output/render/thumb.jpg",
-      "size_bytes": 179469,
-      "sha256": "f7797c67465e5aacb17ea1c03f7453f44f2cf8081d12d648793b56d8046321f9"
-    },
-    {
-      "path": "scan/output/render2/234.lcc2",
-      "size_bytes": 19407,
-      "sha256": "ad220781042cce6af1225a2da2013489eb7ee998dcfb4e71bfe6b18ca28e3416"
-    },
-    {
-      "path": "scan/output/render2/data/3dgs/0_0.sog",
-      "size_bytes": 4741388,
-      "sha256": "de074de7b147dadfc9b36d12f9047fe62c68e8b9b6a240ba075ba8e257ba5a8e"
-    },
-    {
-      "path": "scan/output/render2/data/3dgs/0_5_0.sog",
-      "size_bytes": 6862797,
-      "sha256": "76b5b09dec843cafa9f53c4c2ef95b90c48b4a47f6a1c536850edc81a5b9ea01"
-    },
-    {
-      "path": "scan/output/render2/data/3dgs/0_6_0.sog",
-      "size_bytes": 2389797,
-      "sha256": "f27fcbbb75d0f7581796c41ffd961bb3f26e55aedef62e8f35c869c90c1c1db4"
-    },
-    {
-      "path": "scan/output/render2/data/3dgs/env.sog",
-      "size_bytes": 17844,
-      "sha256": "424020014575fe19409bbee7352f911bab94dac9cf9f554aafed088ac751a625"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_0.btree",
-      "size_bytes": 5024,
-      "sha256": "a44554698a2f6a26bf6a3442ce067d02f837a669b0c992b9ad9a4129f58ca107"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_0.ply",
-      "size_bytes": 29690,
-      "sha256": "fe5a904d6eed58033b9428a5672b7234706a9910637e8f99909b7db3dfea5b84"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_1.btree",
-      "size_bytes": 14432,
-      "sha256": "7289801a2a54481e82168d274440b4c5d63d43905ed934e1f8e4e9e36737b52d"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_1.ply",
-      "size_bytes": 67951,
-      "sha256": "dfc47f0fe22d36edbf966a51ca6ce008d8dc00f6f85453c00b2a1166842c77b8"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_2.btree",
-      "size_bytes": 6944,
-      "sha256": "4c261b2d8dfebaf3f1b08125d661fa5d6268bb1db780fcc6ed1de12e093df40a"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_2.ply",
-      "size_bytes": 43573,
-      "sha256": "e65f355c0e05932ff20258dee73b9d16c22d9e3b4c12a41098c521733aa49ef7"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_3.btree",
-      "size_bytes": 19040,
-      "sha256": "ea608933966a40b23ce9f5013a5b7b2c74be7825f31baac3095a39a8fe103d3e"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_3.ply",
-      "size_bytes": 91571,
-      "sha256": "3a64b20fe2494df6e8915a371c51ef06d1e44e351d5382d6f830579a1d99faa1"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_4.btree",
-      "size_bytes": 5152,
-      "sha256": "c6b7c5c0b30c64daa5ea3bc4b561829971422d9c3738ebef02a060e039588044"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_4.ply",
-      "size_bytes": 27691,
-      "sha256": "08b7d0c1913be9fa8de3108a0c559ad42c11010b6ff310fe937513db40422654"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_5.btree",
-      "size_bytes": 2912,
-      "sha256": "a2260f14b7a42477c7f635829026868b71ab941d7ad5ed01835b2cc988fd365d"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_5.ply",
-      "size_bytes": 19779,
-      "sha256": "a599a7a5613dadcb491c2b813e64596f9264dedc87e6278ca48220dc84b16779"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_6.btree",
-      "size_bytes": 3936,
-      "sha256": "463701b6a0bf352e8ac5132616aa4ce6c4cc8338ecec1075aaf01ae961e8da8f"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_6.ply",
-      "size_bytes": 24986,
-      "sha256": "2cc197aed74a2340557f3e39120c42dc6359737d3aaf1d66ec0ecd70e7967c4f"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_7.btree",
-      "size_bytes": 12576,
-      "sha256": "da7213fcebf2ff66bd5a888671110a932c979b4813e2e7962f98cc43dae17724"
-    },
-    {
-      "path": "scan/output/render2/data/mesh/0_7.ply",
-      "size_bytes": 62670,
-      "sha256": "7b49f9552a5a5c644b2f65643d5ea049c34ccc7a57186572cb478fdf10fa6ef5"
-    },
-    {
-      "path": "scan/output/render2/info/poses.json",
-      "size_bytes": 83466,
-      "sha256": "c099612d7f27d1c9c3bf6515a6a89b2747b9a5db86d13f288ba99e080efe7f5a"
-    },
-    {
-      "path": "scan/output/render2/info/report.json",
-      "size_bytes": 635,
-      "sha256": "a170cda3f9256e3f43cf274dd72e131e5f22c5187635c9e0b7ce6cb239a7531f"
-    },
-    {
-      "path": "scan/output/render2/info/thumb.jpg",
-      "size_bytes": 179469,
-      "sha256": "f7797c67465e5aacb17ea1c03f7453f44f2cf8081d12d648793b56d8046321f9"
-    }
+    "scan/output/mesh/mesh.ply",
+    "scan/output/mesh/mesh_raw.ply",
+    "scan/output/ply-result/cameras.json",
+    "scan/output/ply-result/cfg_args",
+    "scan/output/ply-result/point_cloud/iteration_100/environment.ply",
+    "scan/output/ply-result/point_cloud/iteration_100/point_cloud.ply",
+    "scan/output/ply-result/point_cloud/iteration_100/point_cloud_1.ply",
+    "scan/output/render/234.lcc",
+    "scan/output/render/assets/poses.json",
+    "scan/output/render/attrs.lcp",
+    "scan/output/render/collision.lci",
+    "scan/output/render/data.bin",
+    "scan/output/render/environment.bin",
+    "scan/output/render/index.bin",
+    "scan/output/render/log.txt",
+    "scan/output/render/report.json",
+    "scan/output/render/thumb.jpg",
+    "scan/output/render2/234.lcc2",
+    "scan/output/render2/data/3dgs/0_0.sog",
+    "scan/output/render2/data/3dgs/0_5_0.sog",
+    "scan/output/render2/data/3dgs/0_6_0.sog",
+    "scan/output/render2/data/3dgs/env.sog",
+    "scan/output/render2/data/mesh/0_0.btree",
+    "scan/output/render2/data/mesh/0_0.ply",
+    "scan/output/render2/data/mesh/0_1.btree",
+    "scan/output/render2/data/mesh/0_1.ply",
+    "scan/output/render2/data/mesh/0_2.btree",
+    "scan/output/render2/data/mesh/0_2.ply",
+    "scan/output/render2/data/mesh/0_3.btree",
+    "scan/output/render2/data/mesh/0_3.ply",
+    "scan/output/render2/data/mesh/0_4.btree",
+    "scan/output/render2/data/mesh/0_4.ply",
+    "scan/output/render2/data/mesh/0_5.btree",
+    "scan/output/render2/data/mesh/0_5.ply",
+    "scan/output/render2/data/mesh/0_6.btree",
+    "scan/output/render2/data/mesh/0_6.ply",
+    "scan/output/render2/data/mesh/0_7.btree",
+    "scan/output/render2/data/mesh/0_7.ply",
+    "scan/output/render2/info/poses.json",
+    "scan/output/render2/info/report.json",
+    "scan/output/render2/info/thumb.jpg"
   ]
 }

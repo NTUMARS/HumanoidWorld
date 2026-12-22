@@ -58,8 +58,7 @@ exporter writes both panel UVs (`st`, millimetres) and tiled cotton UVs
 ## Provenance and validation
 
 Original asset: [`newton-physics/newton-assets` Style3D directory](https://github.com/newton-physics/newton-assets/tree/a0547548eaa966c2f5478bee496c3cfba1fa98fc/style3d),
-commit `a0547548eaa966c2f5478bee496c3cfba1fa98fc`. The original USD's
-SHA-256 is `301d2e85049be96b2e84a55a094a6da9d4a7c2ef31ad6fc0372bbf9d0673b82e`.
+commit `a0547548eaa966c2f5478bee496c3cfba1fa98fc`.
 The Style3D notice and BSD 3-Clause terms are in `source/style3d/LICENSE`.
 `run_cloth.py` adapts Newton's `example_cloth_style3d.py` and retains its
 Apache-2.0 SPDX notice. The cotton texture and reduced mesh are local

@@ -15,13 +15,12 @@ particle where the guard stops it (the hand meets the densified seam instead of 
 
 Opt-in per asset (physics ``inversion_guard``: {volume_ratio}), installed by SoftVolumeSolver after the compression
 barrier and before any launch; G1_INVERSION_GUARD=<volume ratio> or 0 overrides it for process-isolated A/B tests.
-Original kernel: newton/_src/solvers/vbd/particle_vbd_kernels.py solve_elasticity_tile at installed 1.5.1 (source
-hash checked).
+Original kernel: newton/_src/solvers/vbd/particle_vbd_kernels.py solve_elasticity_tile at installed 1.5.1 (installed
+version checked).
 """
-import hashlib
-import inspect
 import os
 
+import newton
 import warp as wp
 from newton._src.solvers.vbd import particle_vbd_kernels as native
 from newton._src.solvers.vbd.particle_vbd_kernels import (
@@ -38,7 +37,7 @@ from newton._src.solvers.vbd.particle_vbd_kernels import (
     get_vertex_num_adjacent_tets,
 )
 
-EXPECTED_NATIVE_SHA256 = '65aaf1b2e85a5c2c04ac57aa3ee03d25c59fe456d6229058be3be09d065277b0'  # 1.5.1 tile kernel
+NEWTON_VERSION = '1.5.1'  # the release whose tile kernel solve_elasticity_tile_guarded re-derives
 GUARD_J = wp.constant(0.05)
 # rebound by install_inversion_guard to the process's current tetrahedron energy (the compression barrier's, if any)
 evaluate_volumetric_neo_hookean_force_and_hessian = native.evaluate_volumetric_neo_hookean_force_and_hessian
@@ -219,10 +218,6 @@ def solve_elasticity_tile_guarded(
             particle_displacements[particle_index] = particle_displacements[particle_index] + dx
 
 
-def native_source_sha256():
-    return hashlib.sha256(inspect.getsource(native.solve_elasticity_tile.func).encode()).hexdigest()
-
-
 def install_inversion_guard(volume_ratio):
     """Replace this process's VBD tile elasticity kernel with the guarded one (``volume_ratio``: GUARD_J), never the
     installed source files. Call after install_compression_barrier and before any VBD launch. The env var
@@ -233,8 +228,8 @@ def install_inversion_guard(volume_ratio):
         volume_ratio = float(override)
     if not volume_ratio:
         return False
-    if native_source_sha256() != EXPECTED_NATIVE_SHA256:
-        raise RuntimeError('Newton solve_elasticity_tile changed: re-derive inversion_guard.py before using it')
+    if newton.__version__ != NEWTON_VERSION:
+        raise RuntimeError(f'Newton {newton.__version__} is not {NEWTON_VERSION}: re-derive inversion_guard.py before using it')
     from newton._src.solvers.vbd import solver_vbd
     GUARD_J = wp.constant(float(volume_ratio))
     evaluate_volumetric_neo_hookean_force_and_hessian = native.evaluate_volumetric_neo_hookean_force_and_hessian

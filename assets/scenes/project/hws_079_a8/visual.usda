@@ -22,7 +22,7 @@ def Xform "Scene" (
         uniform token[] xformOpOrder = ["xformOp:transform"]
     def Xform "Scan" (
         doc = "Convert negative Y up to Z up. The released splat_cleanup.usdc already registers all 44 scan chunks. Keep Scan free of any additional translation."
-        prepend references = @../../../external/kosmo_assets/environments/03_079_residential_interior/gaussian.usdz@</World/Gaussians>
+        prepend references = @../../../external/kosmo/environments/03_079_residential_interior/gaussian.usdz@</World/Gaussians>
     )
     {
         matrix4d xformOp:transform = ((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))

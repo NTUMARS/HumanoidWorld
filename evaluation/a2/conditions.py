@@ -35,7 +35,7 @@ def prepare(case):
         config['randomization']['L3']['robot'] = dict(xy_m=[0.,0.], yaw_deg=0.)
         scene = case['parameters']['scene']
         lock = E_LOCK
-        if lock['repository']['id'] != 'humanoid-benchmark/kosmo_assets' or scene not in lock['scenes']:
+        if lock['repository']['id'] != 'kosmo' or scene not in lock['scenes']:
             raise ValueError('Unpinned E scene')
         spec = lock['scenes'][scene]
         if (case['parameters']['table_xy_m'] != spec['table_xy_m'] or

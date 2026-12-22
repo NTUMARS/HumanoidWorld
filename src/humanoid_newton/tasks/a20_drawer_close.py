@@ -2,7 +2,7 @@
 
 Configuration: ``configs/tasks/a20_drawer_close.yaml``. A local reconstruction of the collection task's checker for
 policy evaluation; the collection code (expert, screening) is on the collection server only, so ``play_expert``
-raises. The checker follows the expert dataset's own (HF ``humanoid-benchmark/a29-drawer-close-expert-v1``,
+raises. The checker follows the expert dataset's own (the A29 expert data v1,
 ``meta/sim_episodes.jsonl`` ``checker.predicates``):
 
 * ``ordered_drawer_close``: the events hand_on_drawer_front (a hand link touches the top drawer) ->

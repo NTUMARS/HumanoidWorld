@@ -2,8 +2,8 @@
 
     .venv_sim/bin/python evaluation/runners/task_data/a8/tools/fetch_079_scene.py
 
-The scan itself is kosmo_assets environments/03_079_residential_interior/gaussian.usdz (asset group rooms:079, fetched
-by evaluation/run.py --fetch): the same capture and frame as the HF task-scenes scenes_clean/079 the
+The scan itself is Kosmo environments/03_079_residential_interior/gaussian.usdz (installed with the asset library
+at assets/external/kosmo): the same capture and frame as the task-scenes scenes_clean/079 the
 evaluation used (environment rule: rooms only from the 25 kosmo environments). When it is missing, this
 builds the scene's git-ignored splat_cleanup.usdc with table_clean_079.py (the cleared table top) and checks its hidden
 count (22,141 on both the task-scenes and the kosmo capture).
@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 REPO = Path(__file__).resolve().parents[5]
-SCAN = REPO/'assets/external/kosmo_assets/environments/03_079_residential_interior/gaussian.usdz'
+SCAN = REPO/'assets/external/kosmo/environments/03_079_residential_interior/gaussian.usdz'
 SCENE = REPO/'assets/scenes/project/hws_079_a8'
 HIDDEN = 22141  # splats table_clean_079.py hides in the evaluated scene
 

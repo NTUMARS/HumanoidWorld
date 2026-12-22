@@ -1,10 +1,9 @@
 # The shared initial scene of the A3/A7 evaluations: the EAI kitchen (room scan eai_room_fridge_001, its background,
 # ceiling-fixture lighting, the refrigerator, upper/lower/side cabinets and glass doors) exactly as recorded in this
 # published start archive. Each task configuration (configs/tasks/a3.yaml, a7.yaml) adds its own overrides on top
-# (evaluation/task_suites/task_config.py). Pinned: change the revision and SHA-256 together.
+# (evaluation/task_suites/task_config.py). Pinned to a dataset revision.
 id: eai_kitchen_initial_scene
-dataset: humanoid-benchmark/a3-fridge-open-expert-v4
+dataset: a3-fridge-open-expert-v4
 revision: fe89f5b3f2bfbdd59a6101181b87c63eb597506d
 path: sim/start/episode_000000/initial_scene.tar.gz
-sha256: 43e5465cba433cface47268e418ff196bc3acdeccd2aaa90bf2a6d30901168b2
 member: source/execution.json   # its actual_initial_scene

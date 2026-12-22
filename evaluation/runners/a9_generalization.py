@@ -39,7 +39,7 @@ the training randomization (b1's rule: only the component a case changes leaves 
     16.1 x 5.8 / 11.9 x 4.3 cm, its top 4.5 / 5.2 / 3.8 cm above the floor).
   D robot state (50): the initial arm posture (b6's five postures: right / left shoulder forward 30 deg, both elbows
     30 deg, arms out 20 deg, a mixed one), the offsets added to the ready posture (expert.real_arms.start_*).
-  E cross scene (50): five environments of hf://datasets/humanoid-benchmark/kosmo_assets (five of the
+  E cross scene (50): five environments of assets/external/kosmo (five of the
     25), 10 rollouts each, ``E_SCENES``. A visual swap (a9_gen_cameras.py): the room's Gaussians and the
     room's layout objects are hidden, the environment's full capture (gaussian.usdz) is shown at a9's placement
     (tools/generalization/place_kosmo.py -> evaluation/task_suites/a9/kosmo_placements.json: the start area, the walk and
@@ -80,9 +80,9 @@ _B = ([('B', 'robot_position', dict(axis=a, range_m=(.45, .75))) for a in ('+x',
 _C = [('C', 'larger_bin', dict(scale=1.15)), ('C', 'smaller_bin', dict(scale=.85))]
 BIN_BACK_M = .145  # the bin's back from its origin at scale 1 (tools/generalization/scaled_bin.py BACK_M)
 _D = [('D', 'arm_posture', dict(name=n, offsets_deg=o)) for n, o in b6._POSTURES]
-# E: the kosmo_assets environments, placed for a9's footprint by tools/generalization/place_kosmo.py
+# E: the Kosmo environments, placed for a9's footprint by tools/generalization/place_kosmo.py
 KOSMO_PLACEMENTS = Path(__file__).resolve().parents[2]/'evaluation/task_suites/a9/kosmo_placements.json'
-KOSMO_DIR_ENV = 'HB_KOSMO_ASSETS_DIR'  # the local kosmo_assets download at the placement file's revision
+KOSMO_DIR_ENV = 'HB_KOSMO_DIR'  # the local Kosmo captures at the placement file's revision
 
 
 def kosmo_placements():
@@ -255,7 +255,7 @@ def edit_config(config, case):
 
 def render_options(case, scene_dir=None):
     """The live renderer's conditions (a9_gen_cameras.py): A3 floor, A7 camera pitch, E scene (a9's placement);
-    ``scene_dir``: the kosmo_assets download (default $HB_KOSMO_ASSETS_DIR)."""
+    ``scene_dir``: the Kosmo captures (default $HB_KOSMO_DIR)."""
     kind, p = case['kind'], case['params']
     if bin_scale(case) is not None:  # the renderer child loads the same scaled bin as the physics
         return dict(bin_scale=bin_scale(case))
@@ -267,7 +267,7 @@ def render_options(case, scene_dir=None):
                                capture_to_z_up=place['capture_to_z_up'], yaw_deg=place['yaw_deg'],
                                translate_m=[*place['translate_xy_m'], -place['floor_z']], scene_id=p['scene'],
                                start_xy_in_scene=place['start_xy'], heading_in_scene_deg=place['heading_deg'],
-                               revision=doc['revision'], gaussian_sha256=place.get('gaussian_sha256'), keep=[]))
+                               revision=doc['revision'], keep=[]))
     if kind == 'floor_texture':
         return dict(floor=dict(texture=b6.FLOOR_TEXTURES[p['texture']], region_xy=FLOOR_REGION_XY,
                                tile_m=b6.FLOOR_TILE_M))

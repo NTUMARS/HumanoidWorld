@@ -11,7 +11,7 @@ def Xform "Scene"
     uniform token[] xformOpOrder = ["xformOp:transform"]
 
     def Xform "Room" (
-        prepend references = @../../../external/kosmo_assets/environments/11_002_industrial_equipment_room/gaussian.usdz@
+        prepend references = @../../../external/kosmo/environments/11_002_industrial_equipment_room/gaussian.usdz@
     )
     {
         matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 2.220446049250313e-16, -1, 0), (0, 1, 2.220446049250313e-16, 0), (0, 0, 0, 1) )

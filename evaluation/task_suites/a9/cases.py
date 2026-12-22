@@ -43,7 +43,7 @@ def case_by_id(case_id):
 
 
 def kosmo_files(cases):
-    """The kosmo_assets files (path relative to the download, sha256, bytes) the selected E cases render."""
+    """The Kosmo files (paths relative to the download) the selected E cases render."""
     scenes = json.loads(PLACEMENTS.read_text(encoding='utf-8'))['scenes']
     used = sorted({case['variant']['scene'] for case in cases if case['category'] == 'E'})
-    return [(scenes[s]['usd'], scenes[s]['gaussian_sha256'], scenes[s]['gaussian_bytes']) for s in used]
+    return [scenes[s]['usd'] for s in used]

@@ -5,7 +5,7 @@ Asset ID: `object:project:trolley_scan_20261106`. Default prim: `/Trolley`.
 ## Source and coordinates
 
 The original `1106_trolley.zip` and all 41 extracted source files remain unchanged in
-`assets/bundles/user/trolley_scan_20261106/`. `provenance.json` records archive and file SHA-256 hashes.
+`assets/bundles/user/trolley_scan_20261106/`. `provenance.json` lists the archive and files.
 The object is isolated from the laboratory background. The converter fits the ground plane and footprint;
 `build_config.json` records the scan-to-asset transform. Units are metres and kilograms; +Z is up,
 the origin is the floor under the footprint centre, and +X is the long side. The trolley handle is at -X.
@@ -35,14 +35,14 @@ PYTHONPATH=.:src .venv_sim/bin/python infra/assets/build_scan_assets.py \
 ```
 
 Rebuild after changing physical parameters, then repeat validation. Output is `trolley_scan_20261106.usdc`.
-The source archive is never modified. This task asset and its source point cloud are delivered through the HF commit pinned in `assets/box_to_trolley_distribution.json`.
+The source archive is never modified. This task asset is delivered with the asset library (ntumars/HumanoidWorld, `scripts/g1.sh --download`).
 
 ## Validation and use
 
 `validation.json` records Newton 1.5.1 / MuJoCo 3.11.0 CPU probes at 5 ms: drop/rest, contact-friction response,
 finite state under a larger horizontal force, and a paper box settling on the trolley platform.
 These are asset checks, not robot grasp/navigation or real-world parameter qualification.
-Front/back previews are `preview_front.png` and `preview_back.png`; `build_report.json` records the payload hash.
+Front/back previews are `preview_front.png` and `preview_back.png`; `build_report.json` records the payload path.
 
 A future task can add the asset through the existing scene compiler:
 
@@ -62,12 +62,6 @@ Small deck slots and ribs use a solid platform collision approximation. Dark tyr
 
 ## Cross-computer task transfer (2026-11-09)
 
-Restore this asset, previews and the original point cloud used by the builder with:
-
-```bash
-.venv_sim/bin/python infra/assets/install_scene_assets.py \
-  --manifest assets/box_to_trolley_distribution.json --scene eai_room_fridge_001
-```
-
+The asset itself comes with the asset library.
 The full original archive and other extracted scan outputs remain on the source workstation;
-`source_provenance` preserves their checksums. The two point clouds needed for rebuilding are in the task delivery.
+`source_provenance` lists them. The two point clouds needed for rebuilding are in the task delivery.

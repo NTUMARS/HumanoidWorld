@@ -70,7 +70,7 @@ def apply_transmission_budget(stage, product_paths, bounces=TRANSMISSION_BOUNCES
     OVRTX 0.4.1 caps specular / transmission paths with ``maxSpecularAndTransmissionBounces`` (default 3). OVRTX 0.5.1
     removed that attribute (0.5 ignores it): ``maxBounces`` is the budget of every path and
     ``extraSpecularAndTransmissiveBounces`` (default 0) adds to it, so ``maxBounces`` alone gives the same budget.
-    Checked on an H2 pour episode: the glass of water renders as with 0.4.1.
+    Checked on a pour episode: the glass of water renders as with 0.4.1.
     """
     from pxr import Sdf
     for path in product_paths:

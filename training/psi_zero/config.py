@@ -35,7 +35,7 @@ BIAS, NOISE = math.radians(2.0), math.radians(0.25)  # the constants of transfor
 
 
 class HbRepackTransform(sonic.SonicRepackTransform):
-    hb_body_dims: int = 29  # leading joint angles of the state: G1 29, H2 31 (with the head)
+    hb_body_dims: int = 29  # leading joint angles of the state: G1 29
 
     def __call__(self, data: dict[str, Any], **kwargs) -> dict[str, Any]:
         out = super().__call__(data, **kwargs)

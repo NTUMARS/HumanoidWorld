@@ -1,7 +1,7 @@
 {
   "id": "scene:project:kosmo_051_screening_hall",
   "type": "scene",
-  "source": "HF humanoid-benchmark/kosmo_assets@621c7f35 capture KS-IN-CE-S-R0-F1_01_202610081424",
+  "source": "Kosmo capture KS-IN-CE-S-R0-F1_01_202610081424",
   "status": "built_not_robot_validated",
   "files": {
     "visual_usd": "assets/bundles/user/kosmo_051_screening_hall/background.usda",
@@ -17,10 +17,7 @@
     "passed": true,
     "gaussian_points": 3103702,
     "collision_faces": 5125750,
-    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling",
-    "ordered_triangle_sha256": [
-      "80d618692ad10b4694fb666dcf6f0645cda05c599673ebbb78276de696f02120"
-    ]
+    "coordinate_transform": "(x,y,z) -> (x,z,-y); meters; no translation or scaling"
   },
   "coordinate_policy": "Source frame (up -Y) rotated (x, y, z) -> (x, z, -y), then levelled about the origin so the fitted floor plane is horizontal, and shifted so the median floor triangle is at z = 0 (background.usda xformOp:transform); metres, no scaling",
   "floor_fit": {
@@ -62,7 +59,7 @@
   "limitations": [
     "Walls and equipment collide as 2.5D floor-standing boxes from the source collision triangles (gs_scan_collision.py, 5 cm cells): overhangs (pipes, platforms) are solid down to the floor and nothing above 2.2 m collides.",
     "Splat colour is SH degree 0 (view-independent); the scan has no metric survey beyond the source.",
-    "No robot has walked or manipulated in this scene; static H2 display only.",
+    "No robot has walked or manipulated in this scene; static robot display only.",
     "Payloads are git-ignored and not in the pinned HF asset delivery; reinstall by unzipping the task-scenes <id>_usd.zip into the bundle and re-running this script and gs_scan_collision.py."
   ],
   "build": "PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_scene_build.py --id kosmo_051_screening_hall --unzipped assets/bundles/user/kosmo_051_screening_hall/051 --spawn -6.17 -6.88 --spawn-yaw 105.0 --source ... --license ...; then evaluation/runners/gs_scan_collision.py kosmo_051_screening_hall assets/bundles/user/kosmo_051_screening_hall/derived/collision_mesh_source.ply --spawn -6.17 -6.88 --halfspace",

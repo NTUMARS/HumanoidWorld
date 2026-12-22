@@ -161,8 +161,8 @@ def validate_randomization(scene: dict) -> None:
                 type(surface['height_m']) not in (int, float) or
                 not math.isfinite(surface['height_m']) or abs(surface['height_m']-support_z) > 1e-6):
             raise ValueError(f'Surface is outside its physical support: {surface["name"]}')
-    if not names or not cfg.get('source_sha256'):
-        raise ValueError('Placement surfaces and source fingerprints are required')
+    if not names or not cfg.get('source_files'):
+        raise ValueError('Placement surfaces and their source files are required')
     for i, surface in enumerate(cfg['surfaces']):
         for other in cfg['surfaces'][:i]:
             if _intersect_rect(surface['xy_bounds_m'], other['xy_bounds_m']) is not None:
@@ -212,13 +212,9 @@ def _placement_geometry(template, root, verified):
             raise ValueError(f'Invalid placement geometry {key}')
     if not 0 <= geometry['support_sphere_radius_m'] <= .001:
         raise ValueError('Invalid placement support radius')
-    if not geometry['source_sha256']:
-        raise ValueError('Placement geometry requires source fingerprints')
-    for path, digest in geometry['source_sha256'].items():
-        if path not in verified:
-            verified[path] = hashlib.sha256(_inside(Path(root), path).read_bytes()).hexdigest()
-        if verified[path] != digest:
-            raise ValueError(f'Stale placement geometry; remeasure changed source: {path}')
+    if not geometry.get('source_files'):
+        raise ValueError('Placement geometry requires its source files')
+    _record_sources(geometry['source_files'], root, verified, 'placement geometry')
     return geometry
 
 
@@ -236,12 +232,14 @@ class SceneInitializationError(ValueError):
                          f"seed={report['seed']}, {detail}")
 
 
-def _verify_sources(sources, root, verified, description):
-    for path, digest in sources.items():
+def _record_sources(sources, root, verified, description):
+    """Require each source file and record its digest in the report (provenance of this run)."""
+    for path in sources:
         if path not in verified:
-            verified[path] = hashlib.sha256(_inside(Path(root), path).read_bytes()).hexdigest()
-        if verified[path] != digest:
-            raise ValueError(f'Stale {description}; remeasure changed source: {path}')
+            file = _inside(Path(root), path)
+            if not file.is_file():
+                raise FileNotFoundError(f'Missing {description} source: {path}')
+            verified[path] = hashlib.sha256(file.read_bytes()).hexdigest()
 
 
 def _yaw_xy(point, yaw):
@@ -304,9 +302,11 @@ def _reach_profile(task, root, verified):
     margin = profile.get('approach_clearance_m', .02)
     if type(margin) not in (int, float) or not math.isfinite(margin) or margin < 0:
         raise ValueError('Invalid geometric approach clearance')
-    if not profile.get('source_sha256'):
-        raise ValueError('Robot reach profile requires source fingerprints')
-    _verify_sources(profile['source_sha256'], root, verified, 'robot reach profile')
+    if not profile.get('source_files'):
+        raise ValueError('Robot reach profile requires its source file list')
+    for path in profile['source_files']:  # present; their digests go into the report's source_sha256
+        if path not in verified:
+            verified[path] = hashlib.sha256(_inside(Path(root), path).read_bytes()).hexdigest()
     return profile
 
 
@@ -536,7 +536,7 @@ def _resolve_object_initialization(scene: dict, *, task: dict | None = None, see
     minimum = cfg['min_graspable_objects']
     report['actual_count'] = 0
     verified = {}
-    _verify_sources(cfg['source_sha256'], repo_root, verified, 'placement surfaces')
+    _record_sources(cfg['source_files'], repo_root, verified, 'placement surfaces')
     profile = _reach_profile(task, repo_root, verified)
     navigation = reachable_stances(result, task, profile)
     report.update(robot_asset=task['robot_asset'], hand_profile=task['hand'],

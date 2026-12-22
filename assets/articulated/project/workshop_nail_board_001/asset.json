@@ -47,9 +47,9 @@
     "ratchet": {
       "slip_force_n": 10.0,
       "direction": -1.0,
-      "applied_by": "experiment config ratchet_joints (h2_sonic_sharpa_sim.py, humanoid_newton.engine.ratchet_joint)"
+      "applied_by": "experiment config ratchet_joints (humanoid_newton.engine.ratchet_joint)"
     },
-    "model": "Stick-slip: the stiff drive (2e4 N/m, 5 N s/m, 0.1 kg armature) is the wood's elastic hold and its target moves down whenever the drive force exceeds the slip force, 10 N (H2 probe sweeps 2026-11-23: blows of the 0.4 kg hammer at 10 N drove 4-7 mm each, 4 blows in all; 12 N: 2-5 mm, 10 blows; 25 N: under 2 mm per blow and the blows shook the hammer out of the fist). Isolated test at 25 N: gravity 0.02 mm in 2 s, a 10 N press 0.5 mm elastic. MuJoCo frictionloss crept (20 mm in 2 s under gravity) and was replaced. A mechanism model for task logic, not wood mechanics."
+    "model": "Stick-slip: the stiff drive (2e4 N/m, 5 N s/m, 0.1 kg armature) is the wood's elastic hold and its target moves down whenever the drive force exceeds the slip force, 10 N (probe sweeps 2026-11-23: blows of the 0.4 kg hammer at 10 N drove 4-7 mm each, 4 blows in all; 12 N: 2-5 mm, 10 blows; 25 N: under 2 mm per blow and the blows shook the hammer out of the fist). Isolated test at 25 N: gravity 0.02 mm in 2 s, a 10 N press 0.5 mm elastic. MuJoCo frictionloss crept (20 mm in 2 s under gravity) and was replaced. A mechanism model for task logic, not wood mechanics."
   },
   "physics": {
     "board_mass_kg": 0.35,

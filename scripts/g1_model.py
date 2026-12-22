@@ -1,6 +1,7 @@
-"""Select a published G1 checkpoint. Download only on an explicit --fetch."""
+"""Select a published G1 checkpoint. Download only on an explicit --fetch.
+
+Files come from the main branch of each model repository; a check confirms they are present, not their content."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,30 +11,22 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = ROOT / "evaluation/assets/g1-models.lock.json"
+LOCK = ROOT / "evaluation/assets/g1-models.json"
 
 
-def verify(path, record):
-    if not path.is_file() or path.stat().st_size != record["size"]:
-        raise ValueError(f"Missing or wrong size: {path}")
-    if "sha256" in record:
-        digest = hashlib.sha256()
-        expected = record["sha256"]
-    else:
-        digest = hashlib.sha1(b"blob %d\0" % record["size"])
-        expected = record["git_blob"]
+def verify(path):
+    if not path.is_file() or path.stat().st_size == 0:
+        raise ValueError(f"Missing or empty: {path}")
     with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(4 << 20), b""):
-            digest.update(chunk)
-    if digest.hexdigest() != expected:
-        raise ValueError(f"Wrong digest: {path}")
+        if f.read(64).startswith(b"version https://git-lfs.github.com/spec/"):
+            raise ValueError(f"Git LFS pointer, not the file: {path}")
 
 
-def materialize(source, path, record, fetch, local):
+def materialize(source, path, fetch, local):
     if path.exists() or path.is_symlink():
         if path.is_symlink():
             raise ValueError(f"Unexpected link: {path}")
-        verify(path, record)
+        verify(path)
         return
     if not fetch:
         raise ValueError(f"Missing {path}. Use --fetch first.")
@@ -42,16 +35,16 @@ def materialize(source, path, record, fetch, local):
     else:
         from huggingface_hub import hf_hub_download
         origin = Path(hf_hub_download(repo_id=source["repo"], filename=source["filename"],
-                                      revision=source["revision"], cache_dir=str(ROOT / "cache/g1_models/hub")))
+                                      cache_dir=str(ROOT / "cache/g1_models/hub")))
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as temp:
         stage = Path(temp) / "part"
         shutil.copyfile(origin, stage)
-        verify(stage, record)
+        verify(stage)
         try:
             os.link(stage, path)
         except FileExistsError:
-            verify(path, record)
+            verify(path)
 
 
 def provision(group, entry, fetch=False, local=None):
@@ -61,12 +54,12 @@ def provision(group, entry, fetch=False, local=None):
         s = group["shared"]
         downloads.append((s, s, base / s.get("local", s["folder"])))
     for src, selection, target in downloads:
-        for name, record in selection["files"].items():
+        for name in selection["files"]:
             path = target / name
             if not path.resolve().is_relative_to(ROOT):
                 raise ValueError(f"Checkpoint path escapes the repository: {path}")
-            materialize(dict(repo=src["repo"], revision=src["revision"],
-                             filename=(selection["folder"] + "/" + name).lstrip("/")), path, record, fetch, local)
+            materialize(dict(repo=src["repo"], filename=(selection["folder"] + "/" + name).lstrip("/")),
+                        path, fetch, local)
 
 
 def probe(task, policy):
@@ -114,9 +107,9 @@ def main(argv=None):
     p.add_argument("--model", choices=lock)
     p.add_argument("--task")
     p.add_argument("--list", action="store_true")
-    p.add_argument("--fetch", action="store_true", help="Install selected weights, verify existing files")
+    p.add_argument("--fetch", action="store_true", help="Install selected weights, keep files already there")
     p.add_argument("--from-dir", type=Path, help="Read local snapshots at DIR/owner/repo/ instead of the Hub")
-    p.add_argument("--check", action="store_true", help="Verify all selected weight files")
+    p.add_argument("--check", action="store_true", help="Check that all selected weight files are present")
     p.add_argument("--probe", action="store_true", help="Make a single inference with synthetic inputs")
     p.add_argument("--run", action="store_true", help="Forward arguments after -- to scripts/g1.sh")
     p.add_argument("args", nargs=argparse.REMAINDER)
@@ -126,8 +119,7 @@ def main(argv=None):
             if a.model and key != a.model:
                 continue
             for task, entry in group["tasks"].items():
-                print(key, task, group["family"] + "/" + entry["name"],
-                      sum(x["size"] for x in entry["files"].values()), "bytes")
+                print(key, task, group["family"] + "/" + entry["name"], group["repo"] + ":" + entry["folder"])
         return 0
     if not a.model or not a.task or not any((a.fetch, a.run, a.check, a.probe)):
         p.error("Use --list or select --model, --task and --fetch, --check, --probe or --run")
@@ -149,12 +141,12 @@ def main(argv=None):
     os.environ.setdefault("HF_HOME", str(ROOT / "cache/g1_models"))
     os.environ.setdefault("HF_XET_CACHE", str(ROOT / "cache/g1_models/xet"))
     policy = group["family"] + "/" + entry["name"]
-    print(a.task, policy, group["repo"], group["revision"], flush=True)
+    print(a.task, policy, group["repo"], flush=True)
     try:
         provision(group, entry, a.fetch, a.from_dir)
     except (OSError, ValueError, ImportError, RuntimeError) as e:
         p.error(str(e))
-    print("Checkpoint verified.", flush=True)
+    print("Checkpoint files present.", flush=True)
     if a.probe:
         probe(a.task, policy)
     if a.run:

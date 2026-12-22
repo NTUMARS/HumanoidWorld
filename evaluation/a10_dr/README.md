@@ -66,7 +66,7 @@ it over a Unix socket, instead of paying the load per rollout (GR00T loads in 26
 
 Paths default to this checkout and are all overridable:
 `HB_REPO`, `HB_PYTHON`, `HB_DR_OUT`, `HB_DR_SERVERS` (default `$HB_DR_OUT/_srv`, one folder per category), `HB_DR_BASE_CONFIG`,
-plus `HF_HOME` and `HF_TOKEN_FILE` for the backbone cache.
+plus `HF_HOME` for the backbone cache.
 
 Sharing a box: `HB_DR_GPUS` (rollout cards, default `2,3,4,5`; worker w uses the w-th modulo the list),
 `HB_DR_DOMAIN_BASE` (DDS domain of worker 0, default 130; keep every domain in `[100, 200)` and disjoint
@@ -140,7 +140,8 @@ B uses three new optional randomization keys (`runtime/task_randomization.py`): 
 and L3 `min_object_distance_m` (an L1 draw leaving the robot closer than 1.0 m to the trolley is rejected and
 redrawn). Every one of these, the fifth job column, `--eval-conditions` and `scale` default to the old behaviour.
 
-E runs in four kosmo_assets rooms (`configs/evaluation/a10_cross_scene_kosmo.json`; asset group `rooms:a10_e`):
+E runs in four Kosmo rooms, installed with the asset library (`configs/evaluation/a10_cross_scene_kosmo.json`;
+asset group `rooms:a10_e`):
 kosmo_a10_002 (industrial equipment room), kosmo_a10_008 (office break area), kosmo_a10_029 (reception), kosmo_a10_051
 (screening room front aisle), 13/13/12/12 seeds. They replace the ten HumanWorld rooms of the original protocol
 (`configs/evaluation/a10_cross_scene.json`, kept for the record), which are not distributed. The rooms were chosen with

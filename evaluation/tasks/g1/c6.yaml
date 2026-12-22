@@ -3,16 +3,13 @@ id: c6
 robot: g1
 task_config: configs/tasks/c6.yaml
 scene: kosmo_home_crossroom_001
-assets: [runtime_g1, scene:kosmo_home_crossroom_001]
 runner: {kind: task_suites, task: C6}
 budget_s: 120
 reference_policy: FLASH/c6_b512_s12000
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50}
-train:  # v2 of the expert data: frames without any motion are cut (206,853 frames). The reference policy (HF flash
-        # c6-bathroom-door-fetch/b512/step-012000) was trained on v1, the same episodes before the cut (221,805 frames),
-        # which is no longer published
-  dataset: humanoid-benchmark/c6-bathroom-door-fetch
-  revision: 4d1182b2b62d5661db634c3ee6db97316fb03913
+train:  # the expert data for training (evaluation/train.py --task c6): ntumars/HumanoidWorld data/c6-bathroom-door-fetch
+  dataset: ntumars/HumanoidWorld
+  folder: data/c6-bathroom-door-fetch
   episodes: '0:100'
   contract: g1_sonic_dfx6
   baseline: {policy: flash, steps: 12000, batch_size: 512}

@@ -9,8 +9,8 @@ evaluation (plain 50 + generalization 300). Every other argument is b1_policy_ev
       .venv_sim/bin/python evaluation/runners/b1_gen_eval.py --policy GR00T_N17/b1v2_b512_s4000 --seed 210000 --output <dir>
 
 Many rollouts: evaluation/eval_queue.py with --runner 'evaluation/runners/b1_gen_eval.py --policy {policy} --seed {seed}
---task-text {task} --output {output}' and the seeds 210000-210299. E uses the pinned kosmo_assets captures
-under HB_KOSMO_ASSETS_DIR (evaluation/runners/task_data/b1/tools/policy_eval/README.md).
+--task-text {task} --output {output}' and the seeds 210000-210299. E uses the pinned Kosmo captures
+under HB_KOSMO_DIR (evaluation/runners/task_data/b1/tools/policy_eval/README.md).
 """
 import importlib.util
 import os

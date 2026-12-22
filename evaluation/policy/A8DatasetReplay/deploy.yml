@@ -5,7 +5,7 @@ policy_name: A8DatasetReplay
 env: baselines  # evaluation/policy/envs.yaml (numpy, pyarrow); HB_ENV_BASELINES overrides
 action_space: sonic_dfx6
 checkpoints:
-  # HF humanoid-benchmark/a8-microwave-knob, downloaded to cache/datasets/hf_a8/ (docs/a8_evaluation.md#reproduce)
+  # data/a8-microwave-knob of ntumars/HumanoidWorld, placed at cache/datasets/hf_a8/ (docs/a8_evaluation.md#reproduce)
   a8_120_trim: cache/datasets/hf_a8/a8-microwave-knob-trim-expert-v1
 default_checkpoint: a8_120_trim
 config:

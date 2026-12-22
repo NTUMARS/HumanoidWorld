@@ -3,12 +3,10 @@
   "task": "b5",
   "a20_reference": {
     "commit": "008ac32a7986c4eb3ddc41a4dbef3d9414f12687",
-    "path": "configs/examples/basket_generalization_300_scene_lock.json",
-    "sha256": "d868f015fa26676fdf5ddb35ce1559b9e1f806ae6f2ed67ff6089e8145826d6c"
+    "path": "configs/examples/basket_generalization_300_scene_lock.json"
   },
   "historical_b5": {
-    "path": "data/eval/fw_b5_cont2k_1121/generalization/manifest.json",
-    "sha256": "8c1f5f5c090173274ee0470d26b774111d41221ea8063ee12d8b12fa58edb83f"
+    "path": "data/eval/fw_b5_cont2k_1121/generalization/manifest.json"
   },
   "conditions": {
     "lighting": {
@@ -120,7 +118,6 @@
       "appearance": "wood floor",
       "geometry_and_friction": "unchanged",
       "texture": "assets/objects/project/wood_cube_001/textures/wood_cube_001_base_color.png",
-      "texture_sha256": "21f24b7bc21f9a5a3e528783605482783a140be013e041525514f9a87a12fbeb",
       "roughness": 0.7,
       "points_m": [
         [
@@ -2006,7 +2003,6 @@
   },
   "geometry_recipe": {
     "path": "data/eval/fw_b5_cont2k_1121/scaled_chair.py",
-    "sha256": "804360c25788476f89d2d19d023e6549683bb90b13071383c7eb790c34521159",
     "allocation": "Seven A20 scales and the original counts per scale, with distinct scene seeds and robot positions."
   },
   "seed_allocation": "Use one distinct scene seed (200–499) per case, in case-ID order. The seed selects the scene settings.",
@@ -2054,7 +2050,7 @@
     "robot_yaw_deg": -90.0,
     "source": "B5 expert dataset, current training data randomization batch"
   },
-  "scope": "Each case freezes both positions and its category setting. The scene seed determines the layout and the C, D and E variants. E rooms only from the 25 kosmo_assets environments; main's 064 (E001-E010) and 088 (E021-E030) are kosmo 03_079 and 11_002 here, same seeds and starts.",
+  "scope": "Each case freezes both positions and its category setting. The scene seed determines the layout and the C, D and E variants. E rooms only from the 25 Kosmo environments; main's 064 (E001-E010) and 088 (E021-E030) are kosmo 03_079 and 11_002 here, same seeds and starts.",
   "variant_sampling": "A uses five fixed blocks of 20 and their established appearance presets. C and D assign balanced variants by scene-seeded rank. E assigns ten consecutive scene seeds per room. Sample non-B starts inside the training range.",
   "cases": [
     {

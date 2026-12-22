@@ -27,7 +27,7 @@ randomization (L1 microwave, L3 robot start): only the component a case changes 
     L1 randomization kept.
   D robot state (50): the initial arm posture (b6's five postures: right / left shoulder forward 30 deg, both elbows
     bent 30 deg, arms out 20 deg, a mixed one), the offsets added to the task's start upper body before reset's settle.
-  E cross scene (50): the 25 Kosmo environments (HF humanoid-benchmark/kosmo_assets), two
+  E cross scene (50): the 25 Kosmo environments (assets/external/kosmo), two
     rollouts each; the scene's Gaussian capture placed so that the a8 footprint (start area, the walk and the table;
     ``A8_BOX``) stands on clear captured floor (evaluation/runners/task_data/a8/tools/generalization/kosmo_place_a8.py ->
     A8_KOSMO_DIR/placements_kosmo_a8.json). Visual swap: the physics stays the 079 dining room; the renderer hides the 079
@@ -82,7 +82,7 @@ _B = ([('B', 'robot_position', dict(axis=a, range_m=r)) for a, r in (('-x', (.15
                                                                          ('-y', (.07, .12)))])
 _C = [('C', 'larger_microwave', dict(scale=1.15)), ('C', 'smaller_microwave', dict(scale=.85))]
 _D = [('D', 'arm_posture', dict(name=n, offsets_deg=o)) for n, o in b6._POSTURES]
-KOSMO_SCENES = (  # kosmo_assets environments/ (README order)
+KOSMO_SCENES = (  # Kosmo environments/ (README order)
     '01_EAI_single_room_apartment', '02_Kosmo_multi_room_residence', '03_079_residential_interior',
     '04_085_residential_interior', '05_089_residential_interior', '06_081_furnished_residential_interior',
     '07_082_furnished_residential_interior', '08_086_furnished_residential_interior', '09_087_residential_interior',
@@ -114,7 +114,7 @@ QUICK_E_SCENES = tuple(s if s not in NO_PLACEMENT else _SPARE.pop(0) for s in _D
 E_SCENES = QUICK_E_SCENES[:5]
 _E = [('E', 'cross_scene', dict(scene=s)) for s in E_SCENES]
 _REPO = __import__('pathlib').Path(__file__).resolve().parents[2]
-# the built E backgrounds (evaluation/runners/task_data/a8/tools/generalization/kosmo_build_a8.py, from HF kosmo_assets at a pinned
+# the built E backgrounds (evaluation/runners/task_data/a8/tools/generalization/kosmo_build_a8.py, from the Kosmo captures at a pinned
 # revision; git-ignored cache/); override: A8_KOSMO_DIR
 KOSMO_DIR = str(_REPO/'cache/kosmo_a8')
 # the placements (in the repository): {'scenes': {ENV: placement or null}}

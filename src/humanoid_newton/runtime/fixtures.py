@@ -1,4 +1,4 @@
-"""Explicit SIMPLE replay identities and lossless, checksummed episode inputs."""
+"""Explicit SIMPLE replay identities and lossless episode inputs."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -117,31 +117,27 @@ def validate_episode_rows(rows, *, episode: int, fps: float) -> None:
             shapes[key] = values.shape
 
 
-def load_episode(dataset_root: Path, episode: int, *, expected_hashes: dict[str, str] | None = None) -> EpisodeFixture:
+def load_episode(dataset_root: Path, episode: int) -> EpisodeFixture:
     """Read exactly one LeRobot v2 parquet episode, without reindexing/filtering rows.
 
-    expected_hashes maps dataset-relative paths to SHA-256. The checked-in fixture
-    lock is automatically used for the materialized dataset/episode identities.
-    Callers may additionally supply an independently trusted lock.
+    The checked-in fixture list (versions/n5-fixtures.json) names the dataset files
+    each materialized dataset/episode must have; they must be present.
     """
     root = Path(dataset_root).resolve()
     if isinstance(episode, bool) or not isinstance(episode, int) or episode < 0:
         raise ValueError('episode must be a nonnegative integer')
-    expected = dict(expected_hashes or {})
+    required = set()
     lock_path = Path(__file__).resolve().parents[3] / 'versions/n5-fixtures.json'
     if lock_path.exists():
         for item in json.loads(lock_path.read_text()).get('fixtures', []):
             if root.as_posix().endswith('/' + item['dataset_suffix']) and episode == item['episode']:
-                for path, digest in item['sha256'].items():
-                    if path in expected and expected[path] != digest:
-                        raise ValueError(f'Conflicting SHA-256 lock: {path}')
-                    expected[path] = digest
-    for relative, digest in expected.items():
+                required.update(item['files'])
+    for relative in sorted(required):
         path = (root / relative).resolve()
         if not path.is_relative_to(root):
             raise ValueError('Fixture path escapes dataset root')
-        if sha256(path) != digest:
-            raise ValueError(f'SHA-256 mismatch: {path}')
+        if not path.is_file():
+            raise FileNotFoundError(f'Fixture file is missing: {path}')
     info_path, episodes_path = root / 'meta/info.json', root / 'meta/episodes.jsonl'
     info = json.loads(info_path.read_text())
     matches = [item for line in episodes_path.read_text().splitlines() if line.strip()

@@ -33,7 +33,7 @@ The [task configuration](../evaluation/tasks/g1/a2.yaml) uses the native 50 Hz p
 Each observation contains two RGB views and 44 state values. The reference policy executes 16 rows
 per prediction. Each row contains a 64-value SONIC motion token and 12 commanded hand values
 under the `g1_sonic_cmd` contract. The [collection manifest](../evaluation/collection_releases.json)
-pins the reference model and its input files.
+lists the reference model (pinned revision) and its input files.
 
 The [case generator](../evaluation/a2/protocol.py) assigns each of the 350 cases in
 `unique350_v2` its own rollout and policy seeds. A, C, D and E reuse the corresponding plain

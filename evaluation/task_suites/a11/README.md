@@ -10,40 +10,26 @@ namespace, follow [controller networking](../../G1_PAIR.md#controller-network).
 
 Custom checkpoints may use `model.pt`, `model.safetensors` or an indexed set of safetensors shards.
 Use a single format per directory. The [checkpoint digest](../checkpoint_files.py) in the run receipt
-must match every rollout. The reference policy also has a fixed published hash.
+must match every rollout.
 
 The shared G1 evaluation queue runs the ACT checkpoint. The simulator, camera interface,
 snapshot restore logic and dual-table scoring are in this repository. A source archive works without this
-repository's Git history. You do not need a simulator patch, a second benchmark checkout, a controller build,
-an H2 environment or the training dataset.
+repository's Git history. You do not need a simulator patch, a second benchmark checkout, a controller build
+or the training dataset.
 
-## Standalone installation from original sources
+## Installation
 
-Skip this section when using the G1 base snapshot. For a standalone installation, check the
-[host requirements](../../../TESTING.md) first. Authenticate
-with Hugging Face through `hf auth login` or set `HF_TOKEN` in the environment. The account needs read access
-to the [A11 evaluation data](https://huggingface.co/datasets/humanoid-benchmark/a11-cabinet-to-window-table),
-[G1 runtime](https://huggingface.co/datasets/humanoid-benchmark/kosmo_assets),
-[base scan](https://huggingface.co/datasets/humanoid-benchmark/task-scenes) and
-[ACT weights](https://huggingface.co/humanoid-benchmark/act).
+Check the [host requirements](../../../TESTING.md) first. The task's inputs (evaluation data, G1 runtime, base
+scan, start snapshots) are in `assets/tasks/a11/` and the reference ACT weights in
+`assets/models/act/a11-cabinet-to-window-table/` of the public dataset
+[`ntumars/HumanoidWorld`](https://huggingface.co/datasets/ntumars/HumanoidWorld) (main branch, no login).
+`bash scripts/g1.sh --download` installs them into the checkout (`--bundle DIR` for a local copy) and
+`bash scripts/g1.sh --all --check` checks the installation. A11 runs on the standard G1 SONIC executable
+(`target/release`), as every G1 task. No local CUDA toolkit or TensorRT headers are used to compile SONIC.
 
-```bash
-bash install.sh --task a11
-bash install.sh --task a11 --check
-```
-
-The first command installs the standard simulator and controller environments, the ACT environment
-in `cache/a11-act`, and the pinned assets. The standard simulator installer uses Git to obtain the external
-Isaac Lab dependency at a fixed revision. An existing matching checkout can be supplied via
-`ISAACLAB_CHECKOUT`. The G1 bundle provides TensorRT and ONNX Runtime. A11 runs on the standard G1 SONIC
-executable (`target/release`), as every G1 task.
-No local CUDA toolkit or TensorRT headers are used to compile SONIC.
-
-With environments already installed, refresh or verify just the HF assets with
-`.venv_sim/bin/python evaluation/run.py --task a11 --policy ACT/a11_grasp --fetch` or `--check`. The check is offline.
-[assets.py](assets.py) pins revisions and SHA-256 hashes. It checks the controller, model and archives,
-validates the extracted files, and verifies all start snapshots against the published plan.
-Keep the archives in `cache/a11` for revalidation. A conflicting local file stops installation.
+`.venv_sim/bin/python evaluation/run.py --task a11 --policy ACT/a11_grasp --check` verifies the task's files
+offline. [assets.py](assets.py) checks that the controller, model, archives and extracted files are present, and
+verifies all start snapshots against the published plan. Keep the archives in `cache/a11` for revalidation.
 
 ## Run
 

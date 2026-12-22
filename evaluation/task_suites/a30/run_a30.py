@@ -2,11 +2,9 @@
 scene seed and inference seed. --seed, when given (evaluation/eval_queue.py passes the row's), must match the case.
 Every other argument goes to a30_policy_eval.py (--policy, --budget-s, --output, --task-text, ...).
 
-The start state comes from the trimmed training release (HF humanoid-benchmark/a30-umbrella-stand): --start-dataset,
-else $A30_START_DATASET, else datasets/a30-umbrella-stand in the repository; a case refuses to run without it (an
-unset start would quietly fall back to reset's own state and not be the suite's case).
-
-    hf download humanoid-benchmark/a30-umbrella-stand --repo-type dataset --local-dir datasets/a30-umbrella-stand
+The start state is frame 0 of a training episode, from the start table starts.json next to this file (the 150
+episodes of the trimmed training release): --start-dataset, else $A30_START_DATASET, else that table; a case refuses
+to run without it (an unset start would quietly fall back to reset's own state and not be the suite's case).
 
     .venv_sim/bin/python -m evaluation.task_suites.a30.run_a30 --case-id B007 --policy ACT/<checkpoint> --output <dir>
 """
@@ -19,7 +17,7 @@ import sys
 
 from .cases import REPO, case_by_id
 
-START_DATASET = REPO / 'datasets/a30-umbrella-stand'  # hf download humanoid-benchmark/a30-umbrella-stand
+START_DATASET = Path(__file__).with_name('starts.json')  # frame 0 of the 150 training episodes
 
 
 def _pop(argv, flag):
@@ -43,9 +41,8 @@ def main():
     if '--inference-seed' in argv or '--gen-case' in argv:
         raise SystemExit('run_a30: the case fixes the inference seed and the generalization case')
     start = _pop(argv, '--start-dataset') or os.environ.get('A30_START_DATASET') or str(START_DATASET)
-    if not (Path(start) / 'meta/info.json').is_file():
-        raise SystemExit(f'run_a30: no start dataset at {start}: hf download humanoid-benchmark/a30-umbrella-stand '
-                         f'--repo-type dataset --local-dir {START_DATASET.relative_to(REPO)} (or --start-dataset)')
+    if not (Path(start).is_file() or (Path(start) / 'meta/info.json').is_file()):
+        raise SystemExit(f'run_a30: no start table or dataset at {start}')
     sys.path.insert(0, str(REPO / 'evaluation/runners'))
     sys.argv = [str(REPO / 'evaluation/runners/a30_gen_eval.py'), '--seed', str(case['scene_seed']),
                 '--inference-seed', str(case['inference_seed']), '--start-dataset', start, *argv]

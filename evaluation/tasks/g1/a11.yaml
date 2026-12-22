@@ -2,17 +2,16 @@ id: a11
 robot: g1
 scene: task_scan_040
 case_manifest: cache/a11/official.json
-assets: [runtime_g1]
 prepare:  # A11's own pinned HF inputs (room 040 = kosmo 16_040, start snapshots, reference checkpoint) into cache/a11
 - -m evaluation.task_suites.a11.assets
 runner: {kind: task_suites, task: A11, input: cache/a11}
 budget_s: 60
 reference_policy: ACT/a11_grasp
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-train:  # the expert data for training (evaluation/train.py --task a11); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/a11-cabinet-to-window-table
-  revision: a472dfa65083a06a410c62cc2cd93377e05caab0
+train:  # the expert data for training (evaluation/train.py --task a11): ntumars/HumanoidWorld data/a11-cabinet-to-window-table
+  dataset: ntumars/HumanoidWorld
+  folder: data/a11-cabinet-to-window-table
   episodes: '0:100'
   contract: a11_grasp
   baseline: {policy: act, steps: 13000, batch_size: 64}
-  note: "tag V1, the reference checkpoint's dataset (humanoid-benchmark/act a11-cabinet-to-window-table/b64/step-013000); right hand trained on its grasp target"
+  note: "the reference checkpoint's dataset; the right hand trains on its grasp target"

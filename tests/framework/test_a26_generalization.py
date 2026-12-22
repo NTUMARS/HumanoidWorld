@@ -30,7 +30,7 @@ def test_new_assets_are_pinned_to_owner_hf_and_keep_training_switch():
     e=[c for c in cases if c['category']=='E']
     assert Counter(c['kind'] for c in e)=={'a26_kosmo_home_v2':25,'a26_kosmo_office003_v2':25}
     for c in e+[c for c in cases if c['kind']=='distractors']:
-        assert c['parameters']['source_repo']=='humanoid-benchmark/kosmo_assets'
+        assert c['parameters']['source_repo']=='kosmo'
         assert c['parameters']['revision']==revision and len(revision)==40
     assert len(pick(2600051)['parameters']['asset_ids'])==4
 

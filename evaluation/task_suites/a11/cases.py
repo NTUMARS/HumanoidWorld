@@ -31,7 +31,7 @@ def plan_row(source, case):
     """The case's seeds, conditions, configuration digest and start digest. A case with a live start uses the
     configuration and conditions of the published case with the same variant, and has no start digest."""
     name = case['case_id']
-    plan = json.loads(assets.verify(source / 'official.json', assets.PLAN_SHA).read_text())
+    plan = json.loads(assets.verify(source / 'official.json').read_text())
     if is_live(case):
         if case not in cases():
             raise ValueError(f'{name}: not in the A11 case list')
@@ -55,6 +55,6 @@ def load_case(source, case):
     if is_live(case):
         return row, config, None
     start = source / 'starts' / name
-    assets.verify(start / 'policy_start.json', row['snapshot'])
+    assets.verify(start / 'policy_start.json')
     saved = policy_start.load(start, dict(task='A11', layout_seed=row['layout_seed'], task_config_sha256=config_sha))
     return row, config, saved

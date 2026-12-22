@@ -59,7 +59,7 @@ def validate_asset(record: AssetRecord, contract: AssetContract | None, *,
         refs = tuple(AssetFileRef(record.asset_id, name) for name in record.manifest["files"])
     else:
         data = contract.data
-        allowed = {"schema_version", "asset_id", "contract_revision", "source_manifest_sha256",
+        allowed = {"schema_version", "asset_id", "contract_revision",
                    "representations", "coordinate_evidence", "annotations_file", "capabilities",
                    "validation_records", "notes"}
         required = allowed - {"annotations_file"}
@@ -73,8 +73,6 @@ def validate_asset(record: AssetRecord, contract: AssetContract | None, *,
             issue("asset_id_mismatch", "Contract and manifest identities differ", "asset_id")
         if type(data.get("contract_revision")) is not int or data["contract_revision"] < 1:
             issue("invalid_contract_revision", "Expected positive integer revision", "contract_revision")
-        if data.get("source_manifest_sha256") != record.manifest_sha256:
-            issue("manifest_digest_mismatch", "Contract was authored against different manifest bytes", "source_manifest_sha256")
         try:
             refs = representation_refs(contract)
         except (ValueError, TypeError) as exc:

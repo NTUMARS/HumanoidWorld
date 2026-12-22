@@ -28,8 +28,8 @@ training randomization (L1 stand, L3 robot start).
   D robot state (50): the initial arm posture (b6's five postures: right / left shoulder forward 30 deg, both elbows
     bent 30 deg, arms out 20 deg, a mixed one), the offsets added to the task's start upper body before reset's settle
     (the umbrella is put into the right fist from the measured wrist, so it follows the posture).
-  E cross scene (50): 5 Kosmo environments x 10 (``KOSMO_E_SCENES``), from those of HF
-    humanoid-benchmark/kosmo_assets that admit a sensible a30 placement (21 of 25, ``KOSMO_PLACED``): the five best
+  E cross scene (50): 5 Kosmo environments x 10 (``KOSMO_E_SCENES``), from those
+    that admit a sensible a30 placement (21 of 25, ``KOSMO_PLACED``): the five best
     placement scores, 03_079 left out (the 079 capture itself, not another scene). The physics stays the 079 entrance (visual swap,
     b1_gen_cameras.py), so the room is placed to agree with it, not just as another background: its
     furniture and walls where 079 has the shoe cabinet, the walls and the dining table, the robot's path on clear
@@ -79,7 +79,7 @@ _C = [('C', 'taller_stand', dict(scale_z=1.2)), ('C', 'narrower_stand', dict(sca
 SCALED_STANDS = dict(taller_stand='object:project:umbrella_stand_ceramic_001_tall120',
                      narrower_stand='object:project:umbrella_stand_ceramic_001_narrow085')
 _D = [('D', 'arm_posture', dict(name=n, offsets_deg=o)) for n, o in b6._POSTURES]
-KOSMO_SCENES = (  # kosmo_assets environments/ (README order)
+KOSMO_SCENES = (  # Kosmo environments/ (README order)
     '01_EAI_single_room_apartment', '02_Kosmo_multi_room_residence', '03_079_residential_interior',
     '04_085_residential_interior', '05_089_residential_interior', '06_081_furnished_residential_interior',
     '07_082_furnished_residential_interior', '08_086_furnished_residential_interior', '09_087_residential_interior',

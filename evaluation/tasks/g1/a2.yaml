@@ -3,17 +3,16 @@ id: a2
 robot: g1
 task_config: configs/tasks/a2_cup_to_tray.yaml
 scene: eai_room_fridge_001
-assets: [runtime_g1]
 prepare:  # pinned HF model, runtime release and expert-data links (evaluation/collection_releases.json)
 - -m evaluation.collection_install --task A2 --dataset-root cache/collection/datasets --model-root cache/collection/models --policy-python .venvs/baselines/bin/python
 runner: {kind: task_suites, task: A2}
 budget_s: 60
 reference_policy: ACT/a2_reference50
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-train:  # the expert data for training (evaluation/train.py --task a2); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/a2-cup-to-tray
-  revision: ac1e1221dc6bf92894d3666b222c4eec92666d9a
+train:  # the expert data for training (evaluation/train.py --task a2): ntumars/HumanoidWorld data/a2-cup-to-tray
+  dataset: ntumars/HumanoidWorld
+  folder: data/a2-cup-to-tray
   episodes: '0:100'
   contract: g1_sonic_cmd
   baseline: {policy: act, steps: 6000, batch_size: 512, seed: 0}
-  note: "native 50 Hz data; the reference checkpoint's recipe (humanoid-benchmark/a2-cup-to-tray-act v2-3factor-50hz/b512-seed0)"
+  note: "30 Hz; the reference checkpoint was trained on the same episodes at their native 50 Hz"

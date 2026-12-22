@@ -15,7 +15,6 @@ measured (see FRICTION).
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -75,8 +74,7 @@ CONTACT_GAP_M = .005  # detection envelope, no force before touching (the INSPIR
 
 def fingerprint(path: Path) -> dict:
     path = path.resolve(strict=True)
-    return dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                size_bytes=path.stat().st_size)
+    return dict(path=path.relative_to(ROOT).as_posix())
 
 
 def load_ply(path: Path):

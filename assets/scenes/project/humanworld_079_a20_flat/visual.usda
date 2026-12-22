@@ -12,7 +12,7 @@ def Xform "Room"
 
     def Xform "Scan" (
         doc = "Room 079: the retained scan is rotated into Z-up and registered to the original task frame. Robot and object poses, table overlays and collision layers keep their authored coordinates."
-        prepend references = @../../../external/kosmo_assets/environments/03_079_residential_interior/gaussian.usdz@</World/Gaussians>
+        prepend references = @../../../external/kosmo/environments/03_079_residential_interior/gaussian.usdz@</World/Gaussians>
     )
     {
         matrix4d xformOp:transform = ((0.999220427679, 0.038868409997, 0.006912569275, 0), (0.006902116912, 0.000403099698, -0.999976098861, 0), (-0.038870267452, 0.999244256533, 0.000134511143, 0), (6.668452233160, -0.687889912996, -0.102775777113, 1))

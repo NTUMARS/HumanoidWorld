@@ -4,7 +4,7 @@
 seed. B is a fresh heldout draw INSIDE the configured training box, per A18v2.
 """
 from copy import deepcopy
-import hashlib,json
+import json
 from pathlib import Path
 import sys
 import numpy as np
@@ -14,7 +14,6 @@ sys.path.insert(0,str(REPO/'src'))
 FIRST=2600000
 KINDS=('lighting','distractors','floor_texture','colour_cast','overexposure','noise_blur','camera_pitch')
 COUNTS=dict(plain=50,A=100,B=50,C=50,D=50,E=50)
-PDF_SHA256='3dedd39d76e15633771d0de267d14b1a24bc073029e6f936350112f96a5fde4a'
 KOSMO=json.loads((REPO/'configs/examples/a26_kosmo_layouts_v2.json').read_text())
 
 
@@ -43,7 +42,6 @@ def manifest():
             cases.append(row)
     assert len(cases)==len({c['seed'] for c in cases})==350
     return dict(schema='a26_generalization_kosmo_v2',reference='A18 pouring generalization notes (PDF), 2026-11-23 v2',
-        reference_sha256=PDF_SHA256,
         frame_fps=50,budget_s=60,counts=COUNTS,cases=cases,
         pairing='A/C/D/E pair the same plain layout; only rollout/policy and perturbation seeds are globally unique',
         B_definition='New heldout layouts within training ranges; outside-range B is excluded per A18v2')

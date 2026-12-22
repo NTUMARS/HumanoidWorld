@@ -13,7 +13,6 @@ bottom (the project's prop convention); the source origin is its height midpoint
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -35,8 +34,7 @@ CONTACT_GAP_M = .005
 
 def fingerprint(path: Path) -> dict:
     path = path.resolve(strict=True)
-    return dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                size_bytes=path.stat().st_size)
+    return dict(path=path.relative_to(ROOT).as_posix())
 
 
 def hull_directions() -> np.ndarray:

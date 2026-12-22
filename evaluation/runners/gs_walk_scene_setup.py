@@ -109,7 +109,7 @@ def main():
     ap.add_argument('--clearance', type=float, default=0.45)
     ap.add_argument('--walk-seconds', type=float, default=6.0)
     ap.add_argument('--copy', action='store_true', help='copy instead of move the visual payload')
-    ap.add_argument('--mesh', type=Path, help='capture-frame mesh PLY (e.g. the scan mesh_raw.ply) for occupancy')
+    ap.add_argument('--mesh', type=Path, help='capture-frame mesh PLY (e.g. a scan mesh_raw.ply) for occupancy')
     a = ap.parse_args()
     bundle = REPO / 'assets/bundles/user' / a.id
     scene_dir = REPO / 'assets/scenes/project' / a.id

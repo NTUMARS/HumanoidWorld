@@ -7,7 +7,7 @@ policy_name: DatasetReplay
 python: .venv_sim/bin/python
 action_space: sonic_dfx6
 checkpoints:
-  # A1 bread into the microwave: the 100 episodes of humanoid-benchmark/a1-bread-microwave v1 before the stall trim
+  # A1 bread into the microwave: the 100 episodes of the A1 expert data (v1) before the stall trim
   # (data/a1_batches/final_100/lerobot_untrimmed, the `hb export` of final_100/screened); commanded hands (g1_sonic_cmd)
   a1_untrimmed: data/a1_batches/final_100/lerobot_untrimmed
   a1_untrimmed_measured:

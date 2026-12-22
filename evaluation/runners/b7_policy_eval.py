@@ -5,8 +5,8 @@ PSI0/b7black_e20) drives the G1 + INSPIRE in the expert's own simulation instead
 eai_clothes_pick_fine_v20.py, as c6_policy_eval.py does for c6 (its generic helpers come from b6_policy_eval.py and the
 clothes runner eai_clothes_aura_eval.py). One episode per process.
 
-The episode starts as the b7 black v1 expert dataset's episodes did (hf://datasets/humanoid-benchmark/
-b7-black-clothes-hamper-expert-v1 @1bb002ae, 107 episodes; both checkpoints trained on episodes 0-99):
+The episode starts as the b7 black v1 expert dataset's episodes did (107 episodes; both checkpoints trained on
+episodes 0-99):
 - the expert's simulation set-up from the dataset's own command line (meta/sim_episodes.jsonl provenance.argv,
   EXPERT_ARGV), parsed by eai_clothes_pick_fine_v20.py's own parser so every default is the expert's: the cloth
   (eai_cloth_runtime.install with the expert's ClothSet options: hand-cloth friction 1.0, the coarse mesh and VBD
@@ -79,7 +79,7 @@ TASK = 'b7'
 GARMENT, OTHER_GARMENT = 'BlackLinen', 'GreenLinen'
 B7_INSTRUCTION = ('Walk to the clothes stand, take the black garment off the hanger with the right hand and drop it '
                   'into the laundry hamper.')  # meta/tasks.jsonl of the dataset (the robot grasps with the left hand)
-B7_DATASET = ('hf://datasets/humanoid-benchmark/b7-black-clothes-hamper-expert-v1 @1bb002ae (107 episodes, 93,490 '
+B7_DATASET = ('B7 black-clothes expert data v1 (107 episodes, 93,490 '
               'frames, 811-941 frames each; GR00T and Psi0 trained on episodes 0-99, 87,417 frames)')
 # Episode seeds in episode_index order 0-106: meta/sim_episodes.jsonl `seed` at revision 1bb002ae
 B7_SEEDS = (

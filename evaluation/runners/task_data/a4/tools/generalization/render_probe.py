@@ -28,7 +28,7 @@ def main():
     p.add_argument('--gen', default=None)
     p.add_argument('--case', default=None)
     p.add_argument('--frame', default='policy')
-    p.add_argument('--kosmo-dir', default=str(REPO/'data/kosmo_assets'))
+    p.add_argument('--kosmo-dir', default=str(REPO/'data/kosmo'))
     a = p.parse_args()
     import a4_generalization as g
     from a4_gen_cameras import GenGarmentCameras

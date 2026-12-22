@@ -90,7 +90,7 @@ def make_model(policy_name: str):
                 self.start_token = self._start_history(extra['start_history'], Path(cfg['folder']))
 
         def _state_mask(self, threshold):
-            # runtime.BaselinePolicy.state_mask (shared with the H2 adapter); a --norm range checkpoint refuses it (it
+            # runtime.BaselinePolicy.state_mask; a --norm range checkpoint refuses it (it
             # holds its near-constant dims by itself)
             try:
                 dims, fill, info = self.policy.state_mask(threshold)

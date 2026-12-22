@@ -3,8 +3,6 @@
   "description": "LeRobot v2.1 schema of the real G1 + official INSPIRE datasets (GR00T run_data_exporter.py, 41 features), with one owner change (2026-11-03): observation.state and action.wbc hold the 29 body joints followed by the left and right INSPIRE hands (6 each; measured opening in the state, the command in the action) instead of the real layout's 14 zero Dex3 slots, so observation.state + observation.projected_gravity is the policies' state44. All other features and the modality are copied verbatim from the source dataset; eef_fk holds the GR00T URDF chain and the RobotModel clip limits used for observation.eef_state.",
   "source": {
     "dataset": "GR00T-WholeBodyControl/outputs/wb_chaise_pillow_to_bedhead_sonic_v11",
-    "info_json_sha256": "c1655cedec14e78fde1ea053b0f46473e6ad160aac3cf7432d630d987416f4f6",
-    "modality_json_sha256": "02807661a7f55da12ddfd6a099cc6d736944a898d43574900997713aba61ccbe",
     "also_identical_in": ["GR00T-WholeBodyControl/outputs/wb_doll_box_sonic_v11 (features, modality)"],
     "writer": "GR00T-WholeBodyControl gear_sonic/scripts/run_data_exporter.py (Gr00tDataExporter, gear_sonic/data/features_sonic_vla.py, gear_sonic/data/video_writer.py)",
     "lerobot": "git a445d9c9, CODEBASE_VERSION v2.1"
@@ -463,7 +461,6 @@
   },
   "eef_fk": {
     "source_urdf": "GR00T-WholeBodyControl/gear_sonic/data/robot_model/model_data/g1/g1_29dof_with_hand.urdf",
-    "urdf_sha256": "3dcb9c361753f464fa1f0238cdf800af842909628fd153733075607881c12d62",
     "limits_source": "gear_sonic/data/robot_model/supplemental_info/g1/g1_supplemental_info.py (joint_limits)",
     "root_frame": "pelvis",
     "frames": {

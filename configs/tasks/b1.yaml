@@ -2,7 +2,7 @@
 # puts it into the pre-opened microwave, lets go, withdraws and closes the door.
 #
 # This configuration is the one the simulated expert dataset v2 was recorded with (200 episodes,
-# hf://datasets/humanoid-benchmark/b1-riceball-microwave-expert-v2-30hz and -50hz): the layout, the randomization and
+# 30 Hz and 50 Hz exports): the layout, the randomization and
 # the physics below equal every v2 episode's recorded task_config (meta/sim_episodes.jsonl), and
 # env/seed.resolve_episode(b1, seed, [L1, L3]) reproduces each episode's recorded robot start and rice pose. The
 # scripted expert is not part of this task (play_expert raises). The task serves the closed-loop evaluation

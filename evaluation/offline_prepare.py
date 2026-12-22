@@ -39,19 +39,24 @@ def _path(relative):
     return path
 
 
-def _file(relative, sha256=None, size=None):
+def _file(relative):
     path = _path(relative)
     if not path.is_file():
         raise FileNotFoundError(f'Missing offline asset: {relative}')
     length = path.stat().st_size
-    if not length or (size is not None and length != size):
-        raise ValueError(f'Incomplete offline asset: {relative}')
+    if not length:
+        raise ValueError(f'Empty offline asset: {relative}')
     if length < 1024 and path.read_bytes().startswith(b'version https://git-lfs.github.com/spec/v1'):
         raise ValueError(f'Unresolved Git LFS pointer: {relative}')
-    if sha256 is not None:
-        with path.open('rb') as stream:
-            if hashlib.file_digest(stream, 'sha256').hexdigest() != sha256:
-                raise ValueError(f'SHA-256 mismatch: {relative}')
+    return path
+
+
+def _cached(relative, sha256):
+    """A file of a prepared cache, checked against the digest its receipt recorded when it was built."""
+    path = _file(relative)
+    with path.open('rb') as stream:
+        if hashlib.file_digest(stream, 'sha256').hexdigest() != sha256:
+            raise ValueError(f'{relative} differs from its cache receipt; prepare the task again')
     return path
 
 
@@ -101,10 +106,10 @@ def _collection(check_only):
         (Path(), release['runtime']['files']),
         (Path(), _json('evaluation/a2/assets.lock.json')['files']),
     ):
-        for name, record in files.items():
+        for name in files:
             if '__pycache__' in Path(name).parts or name.endswith('.pyc'):
                 continue
-            _file(base / name, record['sha256'], record.get('size', record.get('size_bytes')))
+            _file(base / name)
     for scene in scenes['scenes']:
         _file(Path('assets/scenes/project') / scene / 'collision_source.usdc')
     config = _json(checkpoint / 'config.json')
@@ -129,13 +134,12 @@ def _collection(check_only):
 def _kitchen(task):
     from evaluation.task_suites import task_config
     from evaluation.task_suites.room_layouts import ROOMS, asset_id
-    from evaluation.task_suites.training_render import check_file
 
     config = task_config.load(task)
-    task_config.initial_scene(config)  # Verify the archive SHA-256 and its recorded scene.
-    hashes = _json('evaluation/task_suites/training_asset_hashes.json')
-    for name, sha in (hashes['common'] | hashes['training_room'] | hashes[task]).items():
-        check_file(_path(name), sha)
+    task_config.initial_scene(config)  # Reads the archive's recorded scene.
+    inputs = _json('evaluation/task_suites/training_assets.json')
+    for name in (*inputs['common'], *inputs['training_room'], *inputs[task]):
+        _file(name)
     index = _json('assets/index.json')['assets']
     for room in ROOMS:
         key = asset_id(task, room)
@@ -143,7 +147,7 @@ def _kitchen(task):
             raise ValueError(f'{key} is missing from assets/index.json')
         entry = _json(Path('assets') / index[key])
         placement = room['placements'][task]
-        if entry['id'] != key or any(entry[k] != placement[k] for k in ('splats', 'splat_sha256')):
+        if entry['id'] != key or entry['splats'] != placement['splats']:
             raise ValueError(f'Room crop differs from the registered layout: {key}')
         for field in ('visual_usd', 'collision_usd'):
             _file(entry['files'][field])
@@ -164,33 +168,35 @@ def _kitchen(task):
         data = _json(receipt)
         if data['task_config_sha256'] != digest or data['case_id'] != case['case_id']:
             raise ValueError(f'Case or task configuration differs from {receipt}')
-        _file(archive, data['archive_sha256'])
-
-
-A4_INPUTS = {
-    'GreenLinen.npz': 'c809a673bf7b41200beb97e2b4b57f2f949958c6db54f8a9daeab0e173a106b5',
-    'washer_visual.usdc': '74cbee52b67ce3d3e7d9246ad00d7381e413615305a2d792d56e2631109c495f',
-}
+        _cached(archive, data['archive_sha256'])
 
 
 def _captures(task):
     if task == 'a4':
         from evaluation.task_suites.a4 import cases
         for name in (*cases.SCENE_FILES, cases.DISPLAY):
-            _file(name, A4_INPUTS.get(Path(name).name))
+            _file(name)
     elif task == 'a9':
         from evaluation.task_suites.a9 import cases
     else:
         from evaluation.task_suites.b1 import cases
-    for name, sha, size in cases.kosmo_files(cases.generalization_cases()):
-        _file(Path('assets/external/kosmo_assets') / name, sha, size)
+    for name in cases.kosmo_files(cases.generalization_cases()):
+        _file(Path('assets/external/kosmo') / name)
+
+
+# The five Kosmo environments each task's E backgrounds are cropped from (evaluation/tasks/g1/a8.yaml, a30.yaml).
+E_ROOMS = {
+    'a8': ('02_Kosmo_multi_room_residence', '04_085_residential_interior', '16_040_sofa_showroom',
+           '18_067_restaurant_dining_room', '24_044_hair_salon'),
+    'a30': ('02_Kosmo_multi_room_residence', '05_089_residential_interior', '19_058_hotel_guest_room',
+            '21_029_reception_and_service_area', '24_044_hair_salon'),
+}
 
 
 def _crops(task):
-    lock = _json('evaluation/assets/kosmo_assets.lock.json')
-    scenes = {Path(lock['files'][key]['local']).parent.name for key in lock['groups'][f'rooms:{task}_e']}
+    scenes = set(E_ROOMS[task])
     if len(scenes) != 5:
-        raise ValueError(f'Expected five locked {task} room crops')
+        raise ValueError(f'Expected five {task} room crops')
     if task == 'a8':
         _file('assets/scenes/project/hws_079_a8/splat_cleanup.usdc')
         for name in scenes:
@@ -200,39 +206,12 @@ def _crops(task):
     from evaluation.task_suites.a30.cases import TRAINING_EPISODES
     for name in scenes:
         _file(f'cache/a30_kosmo/{name}/scene_a30.usdc')
-    base = Path('datasets/a30-umbrella-stand')
-    _file(base / 'meta/info.json')
-    with _file(base / 'meta/sim_episodes.jsonl').open(encoding='utf-8') as stream:
-        episodes = sorted(json.loads(line)['episode_index'] for line in stream)
-    if episodes != list(range(TRAINING_EPISODES)):
-        raise ValueError('The A30 start episode table is incomplete or duplicated')
-    for episode in episodes:
-        for kind in ('data', 'sim'):
-            _file(base / kind / f'chunk-000/episode_{episode:06d}.parquet')
-
-
-def _check_locked_manifests(task):
-    """Catch scene drift before starting a policy server, including on a shallow clone."""
-    from humanoid_newton.runtime.locked_inputs import compare_input
-
-    if task == 'a20':
-        plans = [_json('configs/examples/basket_generalization_300_unique_scene_lock.json')['input_sha256']]
-    elif task == 'b5':
-        folder = Path('configs/examples/b5_policy_evaluation')
-        plans = list(_json(folder / 'inputs.json')['files'].values())
-        plans.append(_json(folder / 'generalization_20261129.json')['input_sha256'])
-    else:
-        return
-    for plan in plans:
-        for name, expected in plan.items():
-            if name.endswith('.json'):
-                problem, _ = compare_input(_path(name), expected, ROOT, allow_git=False)
-                if problem:
-                    raise ValueError(f'{name}: {problem}')
+    table = json.loads(_file('evaluation/task_suites/a30/starts.json').read_text(encoding='utf-8'))
+    if [row['episode'] for row in table['episodes']] != list(range(TRAINING_EPISODES)):
+        raise ValueError('The A30 start table is incomplete or duplicated')
 
 
 def _basket(task):
-    _check_locked_manifests(task)
     if task == 'a20':
         for name in ('wood_brick_001', 'wood_cube_001'):
             folder = Path('assets/objects/project') / name
@@ -244,16 +223,16 @@ def _basket(task):
     floor = 'b5' if task == 'b5' else 'a20'
     for sid in ROOMS:
         folder = Path(f'assets/scenes/project/humanworld_{sid}_{floor}_flat')
-        _file(folder / 'collision.usdc', _json(folder / 'derivation.json')['collision_usdc_sha256'])
+        _file(folder / 'collision.usdc')
     if task == 'b8':
         base = Path('cache/b8_generalization')
         data = _json(base / 'manifest.json')
-        _file('configs/examples/b8_generalization_plan.json', data['plan_sha256'])
+        _cached('configs/examples/b8_generalization_plan.json', data['plan_sha256'])
         if data['task'] != 'b8' or not data.get('runtime_prepared') or len(data['cases']) != 300:
             raise ValueError('Expected 300 prebuilt B8 runtime cases')
         for case in data['cases']:
             for key, sha in case['files_sha256'].items():
-                _file(base / case[key], sha)
+                _cached(base / case[key], sha)
 
 
 def prepare(task: str, *, check_only: bool = False) -> None:

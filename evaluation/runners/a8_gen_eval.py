@@ -10,7 +10,7 @@ policy_result.json gets ``generalization`` (the case and what was applied).
 
 Many rollouts: evaluation/eval_queue.py with --runner 'evaluation/runners/a8_gen_eval.py --policy {policy} --seed {seed}
 --task-text {task} --output {output}' and the seeds 910000-910049 920000-920299 (docs/a8_evaluation.md). E (cross
-scene) needs the a8 E backgrounds built from HF kosmo_assets (evaluation/runners/task_data/a8/tools/generalization/kosmo_build_a8.py
+scene) needs the a8 E backgrounds built from the Kosmo captures (evaluation/runners/task_data/a8/tools/generalization/kosmo_build_a8.py
 -> cache/kosmo_a8, or A8_KOSMO_DIR) with the placements in placements_kosmo_a8.json next to it.
 Short test (10 rollouts per item): a8_generalization.quick_runs() (--list-quick prints it),
 --gen-case <CATEGORY/KIND/VARIANT> on 10 seeds each, E as E/cross_scene/quick0..quick9 (QUICK_E_SCENES).

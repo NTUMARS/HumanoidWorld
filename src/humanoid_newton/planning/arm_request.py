@@ -40,15 +40,18 @@ def file_digest(path):
 
 
 def verify_model_files(config, repo_root=REPO_ROOT):
-    """Reject changed planning/native source files before building a solver."""
+    """Reject changed planning model files and missing native source files before building a solver."""
     root = Path(repo_root).resolve()
     for name, relative in config['files'].items():
         if file_digest(_inside(root, relative)) != config['model_sha256'][name]:
             raise ValueError('cuRobo planning model checksum mismatch: '+relative)
-    provenance = _read(_inside(root, config['files']['provenance']))
-    for relative, expected in provenance['source_hashes'].items():
-        if file_digest(_inside(root, relative)) != expected:
-            raise ValueError('cuRobo robot model source checksum mismatch: '+relative)
+    _check_sources(_read(_inside(root, config['files']['provenance'])), root)
+
+
+def _check_sources(provenance, root):
+    for relative in provenance['source_files']:
+        if not _inside(root, relative).is_file():
+            raise FileNotFoundError('cuRobo robot model source file is missing: '+relative)
 
 
 def configure_arm_planner(task, backend='off', *, repo_root=REPO_ROOT):
@@ -68,7 +71,7 @@ def configure_arm_planner(task, backend='off', *, repo_root=REPO_ROOT):
 
 def resolve_arm_planner(repo_root=REPO_ROOT, *, python=None, source_directory=None, check_runtime=True,
                         profile_id='g1_inspire_curobo'):
-    """A registered profile with its model files checked against their provenance (G1 by default).
+    """A registered profile with the source files of its provenance present (G1 by default).
 
     ``python`` and ``source_directory`` override the registered interpreter and cuRobo source checkout (absolute
     paths; a linked git worktree uses the main checkout's environments). ``check_runtime=False`` skips the
@@ -96,9 +99,7 @@ def resolve_arm_planner(repo_root=REPO_ROOT, *, python=None, source_directory=No
     files = {name: asset_file(config.get('robot_asset', 'robot:g1'), fields[name], root)
              for name in ('config', 'urdf', 'provenance')}
     provenance = _read(files['provenance'])
-    for relative, expected in provenance['source_hashes'].items():
-        if file_digest(_inside(root, relative)) != expected:
-            raise ValueError('cuRobo robot model source checksum mismatch: '+relative)
+    _check_sources(provenance, root)
     config['files'] = {name: str(path.relative_to(root)) for name, path in files.items()}
     config['model_sha256'] = {name: file_digest(path) for name, path in files.items()}
     config['collision_scope'] = provenance['collision_scope']

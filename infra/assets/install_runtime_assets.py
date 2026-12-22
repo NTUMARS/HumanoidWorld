@@ -1,7 +1,9 @@
 """Install pinned runtime bundles without Git LFS or overwriting local modifications.
 
-The manifest owns canonical checkout paths, hashes and executable permissions. Archives are verified before
-inspection; extraction never uses extractall or trusts tar paths, links, ownership or permissions.
+The manifest owns canonical checkout paths and executable permissions. A record that pins a size and SHA-256 (the G1
+runtime, assets/runtime_distribution.json) is verified, archives before inspection; a record without them only has
+to be present as a real, non-empty file. Extraction never uses extractall or trusts
+tar paths, links, ownership or permissions.
 """
 
 from __future__ import annotations
@@ -28,17 +30,11 @@ PREFIXES = (("whole_body_controller",), ("assets", "robots", "g1"), ("assets", "
             ("assets", "bundles", "inspire_rh56dfx_official"))
 PROFILE_PREFIXES = {
     "g1": PREFIXES,
-    "h2_sharpa": PREFIXES + (
-        ("cache", "i4h", "assets", "h2_with_sharpa"),
-        ("upstream", "SONIC_unitree_h2", "models"),
-        ("upstream", "SONIC_unitree_h2", "motions"),
-        ("assets", "robots", "h2_sharpa"),
-    ),
 }
 
 
 def delivery_profile(data: dict) -> str:
-    """Legacy manifests retain G1 boundaries; H2 delivery requires an explicit profile."""
+    """Legacy manifests retain G1 boundaries; any other delivery requires an explicit, registered profile."""
     profile = data.get("delivery_profile", "g1")
     if not isinstance(profile, str) or profile not in PROFILE_PREFIXES:
         raise ValueError(f"Unsupported runtime delivery profile: {profile!r}")
@@ -70,8 +66,15 @@ def _bundle_path(value: str, profile: str = "g1") -> PurePosixPath:
     return path
 
 
+def _pinned(record: dict) -> bool:
+    return "sha256" in record
+
+
 def _record(record: dict, name: str, *, mode: bool = False) -> None:
-    if (not isinstance(record, dict) or type(record.get("size_bytes")) is not int
+    if not isinstance(record, dict):
+        raise ValueError(f"Invalid runtime file record: {name}")
+    if ("size_bytes" in record or "sha256" in record) and (
+            type(record.get("size_bytes")) is not int
             or record["size_bytes"] < 0 or not isinstance(record.get("sha256"), str)
             or len(record["sha256"]) != 64
             or any(char not in "0123456789abcdef" for char in record["sha256"])):
@@ -108,11 +111,12 @@ def validate_manifest(data: dict) -> dict:
     if not isinstance(data, dict) or data.get("schema_version") != 1:
         raise ValueError("Unsupported runtime distribution schema")
     profile = delivery_profile(data)
-    repository = data.get("repository", {})
-    if not isinstance(repository, dict):
+    repository = data.get("repository")  # optional: without one, archives come from the asset library only
+    if repository is not None and not isinstance(repository, dict):
         raise ValueError("Invalid runtime repository")
-    revision = repository.get("revision")
-    if (repository.get("type") != "dataset" or not isinstance(repository.get("id"), str)
+    revision = (repository or {}).get("revision")
+    if repository is not None and (
+            repository.get("type") != "dataset" or not isinstance(repository.get("id"), str)
             or not repository["id"] or not isinstance(revision, str) or len(revision) != 40
             or any(char not in "0123456789abcdef" for char in revision)):
         raise ValueError("Runtime repository must have a pinned full commit revision")
@@ -195,8 +199,10 @@ def _write_file(root: Path, name: str, record: dict, stream, profile: str = "g1"
                 size += len(block)
                 digest.update(block)
                 output.write(block)
-        if size != record["size_bytes"] or digest.hexdigest() != record["sha256"]:
+        if _pinned(record) and (size != record["size_bytes"] or digest.hexdigest() != record["sha256"]):
             raise ValueError(f"Runtime member failed SHA-256 verification: {name}")
+        if not _pinned(record) and size == 0:
+            raise ValueError(f"Runtime member is empty: {name}")
         os.chmod(staging, record["mode"])
         target = _target(root, name, profile=profile)
         if _check_local(target, record):
@@ -217,7 +223,8 @@ def _archive_members(archive: tarfile.TarFile, bundle: dict, profile: str = "g1"
             raise ValueError(f"Duplicate runtime archive member: {member.name}")
         members[member.name] = member
         if member.name in bundle["files"]:
-            if not member.isfile() or member.size != bundle["files"][member.name]["size_bytes"]:
+            record = bundle["files"][member.name]
+            if not member.isfile() or (_pinned(record) and member.size != record["size_bytes"]):
                 raise ValueError(f"Invalid regular runtime archive member: {member.name}")
         elif member.name in bundle["symlinks"]:
             if not member.issym() or member.linkname != bundle["symlinks"][member.name]:
@@ -246,6 +253,8 @@ def _get_archive(bundle: dict, repository: dict, root: Path, reuse_roots: tuple[
             return candidate
     if offline:
         return None
+    if repository is None and download is None:
+        raise FileNotFoundError(f"{cache_name}: absent; install the asset library (scripts/g1.sh --download)")
     cached.parent.mkdir(parents=True, exist_ok=True)
     if download is None:
         from huggingface_hub import hf_hub_download
@@ -256,7 +265,7 @@ def _get_archive(bundle: dict, repository: dict, root: Path, reuse_roots: tuple[
     with tempfile.TemporaryDirectory(dir=cached.parent, prefix=".runtime_download_") as directory:
         fetched = Path(download(bundle["path"], repository, Path(directory)))
         if not fetched.resolve().is_relative_to(Path(directory).resolve()) or not matches_file(fetched, bundle):
-            raise ValueError(f"Downloaded runtime archive failed SHA-256 verification: {bundle['path']}")
+            raise ValueError(f"Downloaded runtime archive failed verification: {bundle['path']}")
         cached = _target(root, cache_name, runtime=False)
         if cached.exists() or cached.is_symlink():
             if not matches_file(cached, bundle):
@@ -319,7 +328,7 @@ def install(manifest: dict, root: Path, *, check_only: bool = False, offline: bo
         needed = pending & bundle["files"].keys()
         if not needed:
             continue
-        archive_path = _get_archive(bundle, manifest["repository"], root, reuse_roots, offline, download, counts)
+        archive_path = _get_archive(bundle, manifest.get("repository"), root, reuse_roots, offline, download, counts)
         if archive_path is None:
             continue
         with tarfile.open(archive_path, "r:*") as archive:

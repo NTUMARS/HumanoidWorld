@@ -28,9 +28,7 @@ G1_BODY_JOINTS = (
     'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint')
 SCALARS = ('timestamp', 'frame_index', 'episode_index', 'index', 'task_index')
 # Parts of the action vector the in-training MSE also reports separately
-ACTION_GROUPS = {76: {'motion_token': (0, 64), 'hands': (64, 76)},
-                 75: {'body_target': (0, 31), 'hands': (31, 75)},
-                 82: {'body_target': (0, 31), 'hands': (31, 75), 'planner': (75, 82)}}
+ACTION_GROUPS = {76: {'motion_token': (0, 64), 'hands': (64, 76)}}
 
 
 def read_jsonl(path):
@@ -102,11 +100,6 @@ class Source:
             if tuple(state[:29]) != G1_BODY_JOINTS:
                 raise ValueError(f'{self.dataset.root}: observation.state[0:29] are not the 29 G1 body joints in the '
                                  f'benchmark order: {state[:29]}')
-        else:
-            for column, start, end in (('action.body_target', 0, 31), ('action.hands', 31, 75)):
-                names = column_names(self.features[column], end - start)
-                if names is not None and names != state[start:end]:
-                    raise ValueError(f'{column} names differ from observation.state[{start}:{end}]')
 
     @property
     def frames(self):

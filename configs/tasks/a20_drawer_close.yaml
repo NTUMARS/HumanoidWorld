@@ -1,8 +1,8 @@
 # a20_drawer_close (benchmark A29): walk to the three-drawer cabinet beside the worktop in the eai lab room and push
 # its pulled-out top drawer shut. Local reconstruction for policy evaluation (evaluation/a29_drawer): the collection
 # task (server repo Humanoid_benchmark_a20_drawer_20261120 @ 28db084d, dirty) is not on this machine or on GitHub.
-# Every value below is from the expert dataset's metadata (HF humanoid-benchmark/a29-drawer-close-expert-v1 @
-# faddcdff: README.md, meta/acquisition.json, meta/sim_episodes.jsonl); what that metadata does not give is marked
+# Every value below is from the expert dataset's metadata (the A29 expert data v1: README.md,
+# meta/acquisition.json, meta/sim_episodes.jsonl); what that metadata does not give is marked
 # "not in the dataset". The expert is not ported (play_expert raises); evaluation never calls it.
 schema_version: 2
 id: a20_drawer_close

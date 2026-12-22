@@ -4,8 +4,7 @@ id: a26
 robot: g1
 task_config: configs/tasks/a26_turn_on_light.yaml
 scene: a26_room008
-assets: [runtime_g1, rooms:008fixed]
-prepare:  # pinned HF model, runtime release and expert-data links (evaluation/collection_releases.json)
+prepare:  # pinned model, runtime release and expert-data links (evaluation/collection_releases.json); internal: its sources are not published
 - -m evaluation.collection_install --task A26 --dataset-root cache/collection/datasets --model-root cache/collection/models --policy-python .venvs/baselines/bin/python
 - -m evaluation.a26.build_room008fixed  # the room on 008fixed, the switch splats hidden as in background.usda
 runner: {kind: task_suites, task: A26}
@@ -14,11 +13,3 @@ blocked:
   all: excluded from this release; its 78-value reference-PD action (a26_g1_hybrid78_v1) is not the 76-value SONIC interface of the other G1 tasks
 reference_policy: A26ACT/a26_reference50
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-train:  # the expert data for training (evaluation/train.py --task a26), 50 Hz, 66,598 frames. Its actions are the 76-value SONIC
-        # interface. The runner above drives the robot with 78-value reference-PD actions, so it cannot evaluate a policy
-        # trained on this dataset, and the reference policy was trained on other labels
-  dataset: humanoid-benchmark/a26-turn-on-light
-  revision: 7788e751356847b050e131a76a0b08bcf8fc19dd
-  episodes: '0:100'
-  contract: g1_sonic_cmd
-  baseline: {policy: act}

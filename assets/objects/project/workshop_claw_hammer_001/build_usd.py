@@ -21,7 +21,7 @@ Outputs (repository-relative, overwritten):
   board (articulation root) and a nail on the prismatic joint ``nail_slide`` (axis +Z, from 0 at the start, the head
   35 mm above the board, down to ``-TRAVEL``, the head 5 mm above it). The joint carries a stiff position drive (the
   wood's elastic hold) with armature; the experiment's ``ratchet_joints`` entry moves the drive target down whenever
-  the drive force exceeds ``SLIP_N`` (stick-slip, ``h2_sonic_sharpa_sim.py``): a blow drives the nail in, while a
+  the drive force exceeds ``SLIP_N`` (stick-slip, ``engine.ratchet_joint``): a blow drives the nail in, while a
   resting or pressing hammer and gravity do not. MuJoCo's ``frictionloss`` was tried first and crept (soft friction:
   the 50 g nail sank 20 mm in 2 s under its own weight). A mechanism model for task logic, not wood mechanics.
 

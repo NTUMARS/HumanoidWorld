@@ -142,7 +142,7 @@ def test_groot_view(source, tmp_path):
 
 def test_group_layouts_cover_the_vectors():
     from training.groot.layout import ACTION, STATE
-    for width, groups in [(44, STATE['g1']), (78, STATE['h2_sharpa']), *ACTION.items()]:
+    for width, groups in [(44, STATE['g1']), *ACTION.items()]:
         edges = list(groups.values())
         assert edges[0][0] == 0 and edges[-1][1] == width
         assert all(a[1] == b[0] for a, b in zip(edges, edges[1:]))
@@ -272,16 +272,23 @@ def test_the_download_starts_without_a_pythonpath(tmp_path):
     """`python evaluation/train.py --fetch-only` as a user runs it: only the (stubbed) Hub is outside the checkout."""
     (tmp_path / 'huggingface_hub.py').write_text(
         'from pathlib import Path\n'
+        'class HfApi:\n'
+        '    def dataset_info(self, repo):\n'
+        '        return type("Info", (), {"sha": "0" * 40})\n'
         'def snapshot_download(repo, *, repo_type, revision, local_dir, allow_patterns):\n'
-        '    Path(local_dir).mkdir(parents=True)\n'
+        '    for pattern in allow_patterns:\n'
+        '        name = Path(local_dir) / pattern.replace("*", "info.json")\n'
+        '        name.parent.mkdir(parents=True, exist_ok=True)\n'
+        '        name.write_text("{}")\n'
         '    print("STUB", repo, revision, allow_patterns)\n')
     command = [sys.executable, str(paths.ROOT / 'evaluation/train.py'), '--task', 'a9', '--fetch-only', '--data-dir',
                str(tmp_path / 'a9'), '--fetch-pattern', 'meta/*']
     done = subprocess.run(command, cwd=tmp_path, env=dict(os.environ, PYTHONPATH=str(tmp_path)), text=True,
                           capture_output=True)
     assert done.returncode == 0, done.stderr
-    assert 'STUB humanoid-benchmark/a9-pedal-open' in done.stdout
-    assert (tmp_path / 'a9/.hb_dataset').is_file()
+    assert "STUB ntumars/HumanoidWorld 0000000000000000000000000000000000000000 ['data/a9-pedal-open/meta/*']" in done.stdout
+    assert (tmp_path / 'a9/meta/info.json').is_file()
+    assert (tmp_path / 'a9/.hb_dataset').read_text() == f'ntumars/HumanoidWorld:data/a9-pedal-open meta/*@{"0" * 40}\n'
 
 
 def test_planned_steps():

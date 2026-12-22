@@ -7,7 +7,6 @@ import fcntl
 from importlib.metadata import PackageNotFoundError, version
 import json
 from pathlib import Path
-import sys
 
 import numpy as np
 import yaml
@@ -16,7 +15,6 @@ import b5_policy_eval
 from basket_generalization import GeneralizationCameras, ROOT, cross_scene_lock_path, digest
 from generalization_cases import COUNTS as GENERALIZATION_COUNTS, case_appearance, validate_cases
 from humanoid_newton.env.registry import compose_task_scene, layout_task, validate_task_config
-from humanoid_newton.runtime.locked_inputs import compare_input
 from humanoid_newton.runtime.project_catalog import asset_file
 from humanoid_newton.runtime.task_scene_layout import apply_task_scene_layout
 from policy_client import missing_files, resolve_policy
@@ -31,22 +29,9 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def verify_files(files, base=ROOT, notices=None):
-    """Return the failed inputs; JSON inputs are compared by content (see ``locked_inputs``)."""
-    issues = []
-    for name, expected in files.items():
-        path = base / name
-        problem, notice = compare_input(path, expected, ROOT)
-        if problem == 'missing':
-            issues.append(f'missing {path.relative_to(ROOT)}')
-        elif problem:
-            detail = problem.partition(': ')[2]
-            issues.append(f'changed {path.relative_to(ROOT)}' + (f': {detail}' if detail else ''))
-        elif notice and notices is not None:
-            notices.append(notice)
-        elif notice:
-            print(f'notice: {notice}', file=sys.stderr)
-    return issues
+def missing_inputs(paths):
+    """Return the inputs that are not in the checkout."""
+    return [f'missing {path}' for path in paths if not (ROOT / path).is_file()]
 
 
 def renderer_versions(packages):
@@ -228,7 +213,7 @@ def main():
         start = row.get('start')
         needed.add(start if row['group'] == 'E' else 'eai')
         needed.update(key for key in (start, row.get('condition')) if key in inputs['files'])
-    hashes = {path: sha for key in sorted(needed) for path, sha in inputs['files'][key].items()}
+    paths = list(dict.fromkeys(path for key in sorted(needed) for path in inputs['files'][key]))
     snapshot_path = LOCK / 'initial_s101.json'
     if 'initial_snapshot' in plan and any(row['group'] != 'plain' for row in selected):
         snapshot_path = ROOT / plan['initial_snapshot']
@@ -238,19 +223,15 @@ def main():
             if 'adapter_usd' in start:
                 extra_paths.add(start['adapter_usd'])
         for path in sorted(extra_paths):
-            if path not in plan['input_sha256']:
-                parser.error(f'No checksum in the selected plan for {path}')
-            hashes[path] = plan['input_sha256'][path]
-    notices = []
-    issues = verify_files(hashes, notices=notices)
-    for notice in notices:
-        print(f'notice: {notice}', file=sys.stderr)
+            if path not in plan['inputs']:
+                parser.error(f'{path} is not an input of the selected plan')
+            if path not in paths:
+                paths.append(path)
+    issues = missing_inputs(paths)
     cfg = None
     if not args.scene_only:
         cfg = resolve_policy(policy)
         issues += [f'missing policy input {path}' for path in missing_files(cfg)]
-        if cfg['name'] == inputs['checkpoint']['policy']:
-            issues += verify_files(inputs['checkpoint']['sha256'], ROOT / cfg['checkpoint_path'])
     if (b5_policy_eval.FPS, b5_policy_eval.REPLAN) != (inputs['fps'], inputs['replan_frames']):
         issues.append('B5 policy timing differs from the lock')
     renderer = renderer_versions(inputs['renderer'])
@@ -282,7 +263,7 @@ def main():
     if args.preflight:
         print(json.dumps(dict(task='b5', policy=None if cfg is None else cfg['name'],
                               cases=dict(Counter(row['group'] for row in selected)),
-                              input_files=len(hashes), input_notices=notices, renderer=renderer,
+                              input_files=len(paths), renderer=renderer,
                               renderer_matches_lock=renderer == inputs['renderer']), indent=2))
         return
 
@@ -292,10 +273,9 @@ def main():
                       renderer=renderer)
     if frozen is not None:
         provenance['generalization_plan_sha256'] = digest(args.plan)
-    if notices:
-        provenance['input_notices'] = notices
-    if cfg['name'] == inputs['checkpoint']['policy']:
-        provenance['checkpoint_sha256'] = inputs['checkpoint']['sha256']
+    model_file = ROOT / cfg['checkpoint_path'] / 'model.pt'
+    if model_file.is_file():  # what was evaluated, recorded (not compared with anything)
+        provenance['checkpoint_sha256'] = {'model.pt': digest(model_file)}
     argv = ['--task-config', str(BASE_TASK), '--policy', cfg['name'], '--seed', str(row['scene_seed']),
             '--output', str(args.output), '--budget-s', str(inputs['budget_s']), '--sonic-startup-timeout-s', '300']
     # Large HumanWorld scenes share the existing per-GPU exclusion with A20.

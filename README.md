@@ -12,6 +12,10 @@ https://github.com/user-attachments/assets/25823df9-a67d-4bc4-97eb-c9f2d71b5ec3
 
 ## 📰 News
 
+- **December 20, 2026** — The simulation assets and the expert datasets are now one public Hugging Face dataset,
+  [ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld) (`assets/` and `data/`), with every
+  file stored once. `scripts/g1.sh --download` installs `assets/` from its main branch without a login. The release
+  is G1 only.
 - **December 16, 2026** — Released the G1 evaluation code, the [simulation assets](https://huggingface.co/datasets/ntumars/HumanoidWorld), the expert datasets and the baseline checkpoints on [Hugging Face](https://huggingface.co/humanoid-benchmark).
 - **December 2026** — Released the [Humanoid World paper](https://arxiv.org/abs/2612.11498).
 
@@ -23,8 +27,8 @@ https://github.com/user-attachments/assets/25823df9-a67d-4bc4-97eb-c9f2d71b5ec3
 - 🧭 **Generalization by design** — each task has 350 fixed cases in six categories: plain, appearance (A), layout (B), object geometry (C), initial robot state (D) and scanned rooms (E). 7,650 cases in total.
 - 🌍 **Photorealistic simulation** — Newton physics, Gaussian-splat rooms and USD rendering, with the SONIC whole-body controller in the loop.
 - 🔌 **Closed-loop policy interface** — a policy runs in its own process, receives head and chest images plus proprioception, and returns action chunks.
-- 🧠 **Baselines and data** — expert datasets for every task and checkpoints for ACT, FLASH, ODE, GR00T N1.7, Psi-Zero and FastWAM.
-- 📊 **Reproducible scores** — pinned code, assets and checkpoints; every run reports success rate and coverage.
+- 🧠 **Baselines and data** — [expert datasets](https://huggingface.co/datasets/ntumars/HumanoidWorld/tree/main/data) for every task and checkpoints for ACT, FLASH, ODE, GR00T N1.7, Psi-Zero and FastWAM.
+- 📊 **Reproducible scores** — public code, models and assets (each from its repository's main branch); every run reports success rate and coverage.
 
 ## 📚 Documentation
 
@@ -43,20 +47,45 @@ The [Humanoid World documentation](https://humanoidworld.github.io/doc/) is the 
 
 ## 🚀 Quick Start
 
-```bash
-GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch main https://github.com/NTUMARS/HumanoidWorld.git hb_eval
-GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/datasets/ntumars/HumanoidWorld hw-data
-git -C hw-data lfs install --local
-git -C hw-data checkout --detach af6a8b9f0f5f297ab3a52b12c43d9bff772e2481 && git -C hw-data lfs pull --include "assets/**"
+**Requirements:** Linux x86-64 with glibc 2.35 or newer (Ubuntu 22.04 or newer), an NVIDIA RTX-class GPU with at least
+24 GB of memory and a driver that supports CUDA 13, about 200 GB of free disk, and network access to GitHub, Hugging
+Face, PyPI, the PyTorch wheel index and NVIDIA. No GitHub or Hugging Face login is needed.
+[TESTING.md](TESTING.md) has the full host checklist.
 
+```bash
+# 1. System packages and tools (Ubuntu 22.04)
+sudo apt-get install git git-lfs gcc patch python3-pip vulkan-tools libvulkan1 libgl1 libopengl0 libegl1 \
+  libglib2.0-0 libfontconfig1 libxft2 libxss1 libxext6 libxt6 libsm6 libice6
+pip install -U uv huggingface_hub
+
+# 2. Code
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch main https://github.com/NTUMARS/HumanoidWorld.git hb_eval
 cd hb_eval
-bash scripts/g1.sh --bundle ../hw-data/assets # install the assets and the three environments
+
+# 3. Checks the requirements, then downloads the assets (about 30 GB, to ../hw-assets) and installs the
+#    three Python environments. Run it again to resume.
+bash scripts/g1.sh --download
+
+# 4. Check the installation
+bash scripts/g1.sh --check-network
+bash scripts/g1.sh --all --policy-map evaluation/g1-asset-smoke.json --check
+
+# 5. Download one policy and run one episode
 .venv_sim/bin/python -B scripts/g1_model.py --model ode --task b6 --fetch
 bash scripts/g1.sh --task b6 --policy ODEMLP/b6v6p_s5000 --category plain --n 1 --results results/b6
 ```
 
-See [Install & Download](https://humanoidworld.github.io/doc/install.html) for requirements and
-[Quick Evaluation](https://humanoidworld.github.io/doc/evaluation.html) for full runs.
+The first episode takes several extra minutes while TensorRT builds its engines. `coverage 1/1` in
+`results/b6/diagnostic_summary.json` means the installation works, whether or not the robot succeeded at the task.
+On a machine with several GPUs, choose one with `--gpus 0 --server-gpu 0`.
+
+Next steps:
+
+- [TESTING.md](TESTING.md): step-by-step checks and how to recover from errors
+- [evaluation/G1_PAIR.md](evaluation/G1_PAIR.md): installation details, offline installation and controller network
+- [evaluation/G1_MODELS.md](evaluation/G1_MODELS.md): published checkpoints for each task
+- [evaluation/README.md](evaluation/README.md): full evaluation runs and adding your own policy
+- [training/README.md](training/README.md): training on the expert datasets
 
 ## 🗂️ Repository Structure
 
@@ -70,6 +99,10 @@ src/humanoid_newton/     simulation and rendering
 whole_body_controller/   SONIC whole-body controller
 configs/, assets/        task layouts and asset registry
 ```
+
+The [Hugging Face dataset](https://huggingface.co/datasets/ntumars/HumanoidWorld) holds `assets/` (the 25 environments,
+874 objects, the G1 runtime and the task inputs, installed by `scripts/g1.sh --download`) and `data/` (the expert
+datasets, 100 episodes per task).
 
 ## 📝 Citation
 

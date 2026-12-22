@@ -4,7 +4,7 @@ Registered as `object:project:wire_basket_wood_handle_001`, prepared from the
 owner's `basket.STL`, `basket.STEP` and reference photograph on 2026-11-04.
 The unchanged sources and all generated payloads live in
 [`assets/bundles/user/wire_basket_wood_handle_001/`](../../../bundles/user/wire_basket_wood_handle_001/).
-The manifest pins all three local source files by SHA-256. The two prepared
+The manifest names all three local source files. The two prepared
 runtime USD layers are licensed under CC BY 4.0.
 
 ## Geometry and appearance

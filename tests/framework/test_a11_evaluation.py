@@ -75,14 +75,15 @@ def test_dual_table_rule_and_boundaries():
         score(predicates() + predicates()[:1])
 
 
-def test_asset_conflicts_are_preserved(tmp_path):
+def test_existing_assets_are_preserved(tmp_path):
     target = tmp_path / 'checkpoint'
     target.write_text('different')
-    with pytest.raises(ValueError, match='preserving'):
-        assets._place(tmp_path, 'checkpoint', None, '0' * 64, False)
+    assets._place(tmp_path, 'checkpoint', None, False)
     assert target.read_text() == 'different'
+    with pytest.raises(FileNotFoundError):
+        assets._place(tmp_path, 'missing', None, True)
     with pytest.raises(ValueError, match='Unsafe'):
-        assets._place(tmp_path, '../unexpected', None, '0' * 64, False)
+        assets._place(tmp_path, '../unexpected', None, False)
 
 
 @pytest.mark.skipif(not (assets.CACHE / 'official.json').exists(), reason='requires installed HF evaluation assets')
@@ -103,7 +104,7 @@ def test_all_archived_layouts_and_starts():
         assert json.loads(dumps_line(episode)) == expected
 
 
-def test_receipt_required_for_success(tmp_path, monkeypatch):
+def test_receipt_required_for_success(tmp_path):
     from evaluation.task_suites.a11 import report
 
     case = cases()[0]
@@ -114,24 +115,24 @@ def test_receipt_required_for_success(tmp_path, monkeypatch):
         case=name, group=case['category'], variant=case['variant'], seed=case['scene_seed'],
         layout_seed=case['layout_seed'], inference_seed=case['inference_seed'], snapshot='start',
         config_sha256='config')]))
-    monkeypatch.setattr(assets, 'PLAN_SHA', assets.digest(plan))
     path = tmp_path / policy / name / 'policy_result.json'
     path.parent.mkdir(parents=True)
     with pytest.raises(ValueError, match='Missing A11 run receipt'):
         report.summarize(tmp_path, [case], policy, tmp_path)
-    receipt = dict(task='A11', policy=policy, budget_s=60, cases=[case], checkpoint_sha256=assets.MODEL_SHA)
+    model_sha = '0123456789abcdef' * 4
+    receipt = dict(task='A11', policy=policy, budget_s=60, cases=[case], checkpoint_sha256=model_sha)
     (tmp_path / 'evaluation_protocol.json').write_text(json.dumps(receipt))
     with pytest.raises(ValueError, match='No completed A11 result'):
         report.summarize(tmp_path, [case], policy, tmp_path)
     row = dict(case_id=name, category=case['category'], variant=case['variant'], seed=case['scene_seed'],
                layout_seed=case['layout_seed'], inference_seed=case['inference_seed'], snapshot='start',
                task='A11', policy=policy, status='completed', budget_s=60, sim_time_s=.4, action_fps=30,
-               model_sha256=assets.MODEL_SHA, stop_reason='success', policy_queries=1,
+               model_sha256=model_sha, stop_reason='success', policy_queries=1,
                sonic_acknowledged_periods=20, predicates=predicates(), **score(predicates()),
                execution=dict(queries=1, control_periods=20, control_rate_hz=50, replan_frames=12),
                binding=dict(task='A11', policy=policy, case=name, seed=case['scene_seed'],
                             layout_seed=case['layout_seed'], inference_seed=case['inference_seed'],
-                            checkpoint_sha256=assets.MODEL_SHA, task_config_sha256='config'),
+                            checkpoint_sha256=model_sha, task_config_sha256='config'),
                start=dict(sonic_history='live_settle', max_restored_state_error=0))
     path.write_text(json.dumps(row))
     assert report.summarize(tmp_path, [case], policy, tmp_path)['plain'] == dict(successes=1, total=1)

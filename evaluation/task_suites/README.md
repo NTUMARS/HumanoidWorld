@@ -2,8 +2,8 @@
 
 > **Current G1 entry point.** Use the [two-checkout guide](../G1_PAIR.md) and
 > `bash scripts/g1.sh` for the public suite. The official base snapshot includes A2, A11 and A12
-> weights and the shared A3/A7 kitchen scene. The source downloads and standalone commands below
-> document individual workflows. Skip them when using the standard installation.
+> weights and the shared A3/A7 kitchen scene. The standalone commands below document individual
+> workflows on a checkout installed that way.
 
 See [A11 cabinet to window table](a11/README.md) and [A12 parcel evaluation](parcel/README.md)
 for their case counts, budgets and shared queue commands.
@@ -20,47 +20,27 @@ for ordinary and 92–391 for generalization. Shards and retries preserve those
 assignments. A7 ordinary fixtures use the versioned historical 50 starts.
 E cases preserve robot-to-target relative pose for the sampled initial state.
 
-## Standalone installation from source
+## Installation
 
-1. Install the simulator, assets and standard SONIC using the repository's
-   `install.sh` and the evaluation instructions in `evaluation/README.md`.
-2. Download the A7 cabinet asset from the benchmark asset dataset and generate
-   its evaluation variants:
+Everything the evaluation needs (scenes, the Kosmo environment captures of category E, task inputs, start
+states, the robot runtime, the A2, A11 and A12 models) is in the `assets/` folder of the public dataset
+[`ntumars/HumanoidWorld`](https://huggingface.co/datasets/ntumars/HumanoidWorld) (main branch, no login), one folder per task
+(`assets/tasks/<task>/`). Install it into the checkout and check it:
 
-   ```bash
-   hf download humanoid-benchmark/humanoid-benchmark-assets \
-     assets/articulated/project/lower_cabinets_left_3/b10_right_hinge_100deg.usda \
-     --repo-type dataset --revision 533b2b73817e63ef14c04ec7089912d6bcb3ae5a --local-dir .
-   .venv_sim/bin/python -m evaluation.task_suites.a7.door_geometry
-   ```
-3. Fetch the task's assets, checkpoints and (A3) cases with one command. It
-   reads the task configuration (`configs/tasks/a3.yaml`, `configs/tasks/a7.yaml`,
-   below) and needs read access to the `humanoid-benchmark` organization on the
-   Hugging Face Hub (`hf auth login` or `HF_TOKEN`):
+```bash
+bash scripts/g1.sh --download        # or --bundle DIR with a local copy of the library
+bash scripts/g1.sh --all --check
+```
 
-   ```bash
-   .venv_sim/bin/python -m evaluation.task_suites.prepare --task A3 \
-     --inputs "$INPUTS/a3" --models "$MODELS" --family ode --family flash
-   .venv_sim/bin/python -m evaluation.task_suites.prepare --task A7 \
-     --models "$MODELS" --family groot
-   ```
+Policy checkpoints come from the main branch of the public model repositories (`humanoid-benchmark/act`, `ode`,
+`flash`, `groot`, `psi0`, `fastwam`, `fm-dit`): `scripts/g1_model.py --fetch` downloads them, and the runner does
+so when a task is run with `bash scripts/g1.sh --task <id> --policy <Family>/<checkpoint>`. The A7 cabinet and its
+evaluation variants are git files (`assets/articulated/project/lower_cabinets_left_3/`); the A3/A7 E rooms
+([E_SCENE_TRANSFER.md](E_SCENE_TRANSFER.md)) are part of the library.
 
-   Missing assets come from the pinned asset dataset and must match
-   `training_asset_hashes.json`; files already present are not replaced.
-   Checkpoints land in `$MODELS/<family>/<revision>/<prefix>` as pinned in
-   `checkpoints_20261128.json` (`--family all` for every model). For A3 the 350
-   case archives are compiled into `$INPUTS/a3` from the training dataset's
-   recorded start. A7 runs from its reference in this repository.
-4. Build the E rooms (generalization category E, both tasks) from the pinned
-   Kosmo captures of `humanoid-benchmark/kosmo_assets`
-   (`E_SCENE_TRANSFER.md`); each crop is checked against the committed record:
-
-   ```bash
-   .venv_sim/bin/python -B -m infra.assets.build_eval_kosmo_rooms
-   ```
-5. Register each checkpoint with `register_checkpoint` (below).
-   Use the adapter's own Python and upstream runtime as documented in
-   `evaluation/README.md`. Register checkpoints before starting a batch.
+For the standalone commands below, register each checkpoint with `register_checkpoint` (below) before starting a
+batch. Use the adapter's own Python and upstream runtime as documented in `evaluation/README.md`. `$KOSMO` is the
+folder of the installed Kosmo captures, the `runner.input` of `evaluation/tasks/g1/<task>.yaml`.
 
 ## Task configuration: one shared scene, then each task's settings
 
@@ -68,10 +48,9 @@ The scene is built in two layers (`evaluation/task_suites/task_config.py`):
 
 1. **Shared initial scene**, `configs/tasks/eai_kitchen_initial_scene.yaml`:
    the EAI kitchen (room scan and background, lighting, refrigerator,
-   cabinets, glass doors) as recorded in one published start archive, pinned
-   by dataset revision and SHA-256 (episode 0's
-   `sim/start/.../initial_scene.tar.gz` of
-   `humanoid-benchmark/a3-fridge-open`). A3 and A7 use the same one.
+   cabinets, glass doors) as recorded in one published start archive
+   (episode 0's `sim/start/.../initial_scene.tar.gz` of the A3 training data,
+   installed with the asset library). A3 and A7 use the same one.
 2. **Task configuration**, `configs/tasks/a3.yaml` and `a7.yaml`: only what the
    task changes on top of it.
 
@@ -96,7 +75,7 @@ top of the edited scene. Case receipts and `evaluation_protocol.json` record
 the SHA-256 of the scene fields and the pinned shared scene, and `run_suite`
 refuses A3 cases compiled from a different configuration. On a host without
 Hub access, `HB_INITIAL_SCENE_ARCHIVE=<local copy>` supplies the shared
-archive (its SHA-256 is still checked); `compile_case --source <archive>`
+archive; `compile_case --source <archive>`
 supplies a local recorded start.
 
 ## Reproduce the A7 GR00T baseline
@@ -129,8 +108,8 @@ without loading a model.
 
 ## Reproduce A3
 
-`prepare --task A3 --inputs "$INPUTS/a3"` (install step 3) compiles the case
-archives; `compile_case --suite all --output-dir <dir>` does the same alone.
+`compile_case --suite all --output-dir "$INPUTS/a3"` compiles the 350 case
+archives from the installed start archive.
 
 ```bash
 policy=$(.venv_sim/bin/python -m evaluation.task_suites.register_checkpoint \
@@ -154,20 +133,11 @@ budget is 60 s (expert episodes average 25.8 s after the stall trim). The policy
 dataset's start arms. Details and the case definitions are in
 [the A1 generalization rules](../runners/a1_generalization.py) and [case table](a1/cases_20261212.json).
 
-E renders five kosmo_assets environments, 10 cases each (`a1_generalization.E_SCENES`: 02 home, 11 industrial room,
+E renders five Kosmo environments, 10 cases each (`a1_generalization.E_SCENES`: 02 home, 11 industrial room,
 12 office, 14 market, 20 screening room), at the placements in `a1/kosmo_placements.json`. That file places the 17 of
 the 25 that hold the A1 footprint clear of furniture (its `unplaced`: the seven that do not;
-`01_EAI_single_room_apartment` is the training room). Download the five full captures at the pinned revision:
-
-```bash
-hf download humanoid-benchmark/kosmo_assets --repo-type dataset \
-  --revision dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6 --local-dir "$KOSMO" \
-  --include "environments/02_Kosmo_multi_room_residence/gaussian.usdz" \
-    "environments/11_002_industrial_equipment_room/gaussian.usdz" \
-    "environments/12_003_open_plan_office/gaussian.usdz" \
-    "environments/14_047_fresh_produce_market/gaussian.usdz" \
-    "environments/20_051_tiered_screening_room/gaussian.usdz"
-```
+`01_EAI_single_room_apartment` is the training room). The five captures are installed with the asset library
+(`scripts/g1.sh --download`); `$KOSMO` below is their folder (the `runner.input` of `evaluation/tasks/g1/a1.yaml`).
 
 Put the ACT checkpoint and the baselines Python at the paths of `ACT/a1_b512_s4000` in
 `evaluation/policy/ACT/deploy.yml`, then run from the checkout root:
@@ -206,20 +176,15 @@ registered in `evaluation/policy/`, [evaluation/README.md](../README.md)):
 | --- | --- |
 | Task, runner, suite | this repository (`configs/tasks/a9.yaml`, `src/humanoid_newton/tasks/a9.py`, `evaluation/runners/a9_*.py`, `evaluation/task_suites/a9/`) |
 | Scene `eai_room_fridge_001` and the pedal bin | `bash install.sh --scene eai_room_fridge_001` (the pinned files of `assets/distribution.json`; the bin's MJCF and display are git files). No other asset: C derives its ×1.15 / ×0.85 bins at run time into `cache/scaled_assets` |
-| E environments | five full captures of `humanoid-benchmark/kosmo_assets` (1.85 GB), pinned by `a9/kosmo_placements.json` |
-| Training data (not needed to evaluate) | `humanoid-benchmark/a9-pedal-open` at `37ccc5cd`, the stall-trimmed release |
+| E environments | five Kosmo captures (1.85 GB), installed with the asset library (`scripts/g1.sh --download`), placements in `a9/kosmo_placements.json` |
+| Training data (not needed to evaluate) | `data/a9-pedal-open` of `ntumars/HumanoidWorld`: `evaluation/train.py --task a9 --fetch-only` (no login) |
 
-E renders five kosmo_assets environments, 10 cases each (`a9_generalization.E_SCENES`: 10 residential interior,
+E renders five Kosmo environments, 10 cases each (`a9_generalization.E_SCENES`: 10 residential interior,
 11 industrial room, 12 office, 20 screening room, 25 building-materials showroom), at the placements in
 `a9/kosmo_placements.json`: a visual swap, the bin, the robot and the room's physics stay. That file places the 20 of
 the 25 that hold the A9 footprint clear of furniture (its `unplaced`: the four that do not;
-`01_EAI_single_room_apartment` is the training room). Download the five full captures at the pinned revision (the
-tool compares each SHA-256 with the placement file):
-
-```bash
-uv run --no-project --with huggingface-hub==1.31.0 --python python3 \
-  evaluation/runners/task_data/a9/tools/generalization/fetch_kosmo.py "$KOSMO"
-```
+`01_EAI_single_room_apartment` is the training room). The five captures are installed with the asset library;
+`$KOSMO` below is their folder (the `runner.input` of `evaluation/tasks/g1/a9.yaml`).
 
 Register the policy to test (`$P`: `<Policy>/<checkpoint>` of `evaluation/policy/<Policy>/deploy.yml`, with its
 checkpoint path and Python), then run from the checkout root:
@@ -267,28 +232,14 @@ registered in `evaluation/policy/`, [evaluation/README.md](../README.md)):
 | Task (its evaluation environment: no scripted expert), runner, suite | this repository (`configs/tasks/a4.yaml`, `src/humanoid_newton/tasks/a4.py`, `src/humanoid_newton/engine/home_soft/garment.py`, `evaluation/runners/a4_*.py`, `evaluation/runners/garment_live_cameras.py`, `evaluation/task_suites/a4/`) |
 | Scene `sharpa90_laundry_075`: collision, washer, garment | git files (`assets/scenes/project/sharpa90_laundry_075/`, `assets/articulated/project/sharpa90_laundry_washer_001/`, `assets/objects/project/sharpa90_laundry_garment_001/`) |
 | The drying rack and the A distractors | `bash install.sh` (the pinned files of `assets/distribution.json`, delivered with `eai_room_fridge_001`); the rack's one-garment adapter is a git file |
-| The room's picture | built once per checkout from `humanoid-benchmark/task-scenes` `scenes_clean/075` (237 MB, pinned revision and SHA-256), see below |
-| E environments | five full captures of `humanoid-benchmark/kosmo_assets`, pinned by `a4/kosmo_placements.json` |
+| The room's picture | `assets/bundles/user/sharpa90_laundry_075/background_clean.usdc` (193 MB, git-ignored), installed with the asset library (`scripts/g1.sh --download`) |
+| E environments | five Kosmo captures, installed with the asset library, placements in `a4/kosmo_placements.json` |
 
-Build the room's picture (`assets/bundles/user/sharpa90_laundry_075/background_clean.usdc`, 193 MB, git-ignored;
-the tool compares the download and the built file with their recorded SHA-256):
-
-```bash
-uv run --no-project --with huggingface-hub==1.31.0 --python python3 \
-  evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py --fetch
-PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_data/a4/tools/scene/build_clean_visual.py
-```
-
-E renders five kosmo_assets environments, 10 cases each (`a4_generalization.E_SCENES`: 10 residential interior,
+E renders five Kosmo environments, 10 cases each (`a4_generalization.E_SCENES`: 10 residential interior,
 11 industrial equipment room, 12 open-plan office, 20 tiered screening room, 25 building-materials showroom), at the
 placements in `a4/kosmo_placements.json`: a visual swap, the rack, the garment, the robot and the room's physics stay
-(`17_075_communal_laundry` is the training room and is excluded). Download the five full captures at the pinned
-revision (the tool compares each SHA-256 with the placement file):
-
-```bash
-uv run --no-project --with huggingface-hub==1.31.0 --python python3 \
-  evaluation/runners/task_data/a4/tools/generalization/fetch_kosmo.py "$KOSMO"
-```
+(`17_075_communal_laundry` is the training room and is excluded). The five captures are installed with the asset
+library; `$KOSMO` below is their folder (the `runner.input` of `evaluation/tasks/g1/a4.yaml`).
 
 Register the policy to test (`$P`: `<Policy>/<checkpoint>` of `evaluation/policy/<Policy>/deploy.yml`, with its
 checkpoint path and Python), then run from the checkout root:
@@ -307,11 +258,12 @@ and the captures into `evaluation_protocol.json`. `--input` is only needed when 
 
 ## Reproduce B1
 
-Run from the repository root on a Linux GPU host with the project driver, HF read access and the stock SONIC
-binary. B1 runs at 30 Hz with a 60 s policy budget. Ordinary and A-D use the EAI training apartment
+Run from the repository root on a Linux GPU host with the project driver and the stock SONIC
+binary, after the installation above. B1 runs at 30 Hz with a 60 s policy budget. Ordinary and A-D use the EAI training apartment
 (01 in the Kosmo catalog). E replaces the rendered background only. It uses 02, 11, 12, 14 and 20, ten cases
-each, with the registered training physics and task objects retained. The pinned captures and their world
-transforms come from [the shared placement table](a1/kosmo_placements.json).
+each, with the registered training physics and task objects retained. The captures and their world
+transforms come from [the shared placement table](a1/kosmo_placements.json). `$KOSMO` is the folder of the
+installed captures (the `runner.input` of `evaluation/tasks/g1/b1.yaml`).
 
 ```bash
 bash install.sh --scene eai_room_fridge_001 --task b1
@@ -319,9 +271,8 @@ bash scripts/hb.sh check b1
 export PYTHONPATH="src:evaluation:evaluation/runners:whole_body_controller:whole_body_controller/external_dependencies/unitree_sdk2_python:."
 export HB_SIM_PYTHON="$PWD/.venv_sim/bin/python"
 PY="$HB_SIM_PYTHON"
-KOSMO="$PWD/data/kosmo_assets"
 P=ACT/b1v2_b512_s4000
-"$PY" evaluation/runners/task_data/b1/tools/generalization/place_scenes.py "$KOSMO" --download --receipt data/eval/b1/kosmo.json
+"$PY" evaluation/runners/task_data/b1/tools/generalization/place_scenes.py "$KOSMO" --receipt data/eval/b1/kosmo.json
 "$PY" -m evaluation.task_suites.preflight_assets --task B1 --suite generalization --input "$KOSMO"
 "$PY" -m evaluation.task_suites.b1.checkpoints --policy "$P" --download-root "$PWD/cache/policy_models/hf_b1/act"
 ```

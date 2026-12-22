@@ -211,125 +211,164 @@ class TestG1Bundle(unittest.TestCase):
         self.assertEqual((self.clone / self.name).read_bytes(), self.file.read_bytes())
 
     def native_checkout(self):
-        """The trusted code tree, the downloaded snapshot and the destination are separate."""
+        """The trusted code tree, the downloaded asset library and the destination are separate."""
         patch = mock.patch.object(bundle, "ROOT", self.root)
         patch.start()
         self.addCleanup(patch.stop)
-        self.primary, self.extras = [self.root / name for name in bundle.RELEASE_LOCKS]
-        self.primary.parent.mkdir(parents=True)
-        self.native = self.hub / self.name
-        self.extra_name = "cache/g1_sources/tool"
-        self.extra = self.hub / self.extra_name
+        self.layout = self.root / bundle.LAYOUT
+        self.layout.parent.mkdir(parents=True)
+        self.native = self.hub / "assets/tasks" / self.name
         self.native.parent.mkdir(parents=True)
         self.native.write_bytes(self.file.read_bytes())
+        self.write_layout({"a": [self.name], "runtime_g1": []})
+        # The supplement of an extended snapshot: stored at its checkout path, installed without --base-only.
+        self.extra_name = "cache/g1_sources/tool"
+        self.extra = self.hub / self.extra_name
         self.extra.parent.mkdir(parents=True)
         self.extra.write_bytes(b"test executable")
-        self.record = dict(sha256=hashlib.sha256(self.native.read_bytes()).hexdigest(),
-                           size_bytes=self.native.stat().st_size)
-        other = dict(sha256=hashlib.sha256(self.extra.read_bytes()).hexdigest(),
-                     size_bytes=self.extra.stat().st_size, mode=0o755)
-        self.primary.write_text(json.dumps(dict(schema_version=1, files={self.name: self.record}, tasks={})))
-        self.extras.write_text(json.dumps(dict(schema_version=1, files={self.extra_name: other})))
+        (self.root / bundle.EXTRAS).write_text(json.dumps({"files": {self.extra_name: {"mode": 0o755}}}))
+
+    def write_layout(self, tasks, sources=None, **extra):
+        doc = dict(schema_version=3, repository=dict(id="org/library", type="dataset"),
+                   default_prefix="assets/tasks/", sources=sources or {}, tasks=tasks, **extra)
+        self.layout.write_text(json.dumps(doc))
 
     def test_native_checkout(self):
         self.native_checkout()
-        # A native checkout may contain unrelated HF files. Only the code's lock files count.
+        # The library may hold files no task uses. Only the layout's paths are installed.
         (self.hub / "README.md").write_text("dataset card")
         self.assertEqual(self.command("check")["files"], 2)
+        self.assertEqual(self.command("check", "--base-only")["files"], 1)
         self.assertEqual(self.command("install")["added"], 2)
         self.command("check", "--root", self.clone)
-        self.assertEqual(self.command("install")["added"], 0)
+        result = self.command("install")
+        self.assertEqual((result["added"], result["kept"]), (0, 2))
         for path, bits in ((self.native, 0o644), (self.extra, 0o755)):
-            installed = self.clone / path.relative_to(self.hub)
+            installed = self.clone / (self.name if path == self.native else self.extra_name)
             self.assertEqual(installed.read_bytes(), path.read_bytes())
             self.assertFalse(installed.samefile(path))
             if os.name != "nt":
                 self.assertEqual(bundle.mode(installed), bits)
         self.assertFalse((self.clone / "README.md").exists())
         self.assertFalse(self.index.exists())
-        self.assertFalse((self.hub / "payload").exists())
 
-    def test_native_base_without_supplement(self):
+    def test_native_no_revision_or_checksum(self):
+        """Whatever the library holds now is installed; a file of another size replaces the old one."""
         self.native_checkout()
-        self.extra.unlink()
+        self.command("install", "--base-only")
+        self.native.write_bytes(b"updated upstream")
+        self.command("check", "--base-only", "--root", self.clone, ok=False)
         self.assertEqual(self.command("install", "--base-only")["added"], 1)
-        self.assertEqual(self.command("check", "--base-only", "--root", self.clone)["files"], 1)
-        self.assertFalse((self.clone / self.extra_name).exists())
-        self.native.write_bytes(b"wrong")
+        self.assertEqual((self.clone / self.name).read_bytes(), b"updated upstream")
+        self.command("check", "--base-only", "--root", self.clone)
+        # Same size, other content: still noticed and replaced.
+        self.native.write_bytes(b"UPDATED UPSTREAM")
+        self.command("check", "--base-only", "--root", self.clone, ok=False)
+        self.assertEqual(self.command("install", "--base-only")["added"], 1)
+        self.assertEqual((self.clone / self.name).read_bytes(), b"UPDATED UPSTREAM")
+        big = self.native.with_name("big.bin")
+        data = bytearray(3 * bundle.SAMPLE + 5)
+        big.write_bytes(data)
+        with mock.patch.object(bundle, "SAME_FULL", 1024):
+            name = self.name.rsplit("/", 1)[0] + "/big.bin"
+            self.write_layout({"a": [self.name, name]})
+            self.command("install", "--base-only")
+            data[len(data) // 2] = 1  # a change in the sampled middle MiB
+            big.write_bytes(data)
+            self.assertEqual(self.command("install", "--base-only")["added"], 1)
+
+    def test_native_shared_source(self):
+        """Two checkout paths with the same content read one stored copy of the library."""
+        self.native_checkout()
+        stored = self.hub / "objects/001_shared.usdz"
+        stored.parent.mkdir(parents=True)
+        self.native.rename(stored)
+        sources = {self.name: "objects/001_shared.usdz", "assets/copy/item.usdz": "objects/001_shared.usdz"}
+        self.write_layout({"a": [self.name], "b": ["assets/copy/item.usdz"]}, sources)
+        self.assertEqual(self.command("install", "--base-only")["added"], 2)
+        for name in sources:
+            self.assertEqual((self.clone / name).read_bytes(), stored.read_bytes())
+        self.command("check", "--base-only", "--root", self.clone)
+        sources[self.name] = "../outside"
+        self.write_layout({"a": [self.name]}, sources)
         self.command("check", "--base-only", ok=False)
 
-    def test_native_requires_both_code_locks(self):
+    def test_native_archive_member(self):
+        """A file stored inside a library archive (an environment .usdz) is extracted to its checkout path."""
+        import zipfile
         self.native_checkout()
-        for lock in (self.primary, self.extras):
-            raw = lock.read_bytes()
-            fake = self.hub / lock.relative_to(self.root)
-            fake.parent.mkdir(parents=True, exist_ok=True)
-            fake.write_bytes(raw)
-            lock.unlink()
-            self.command("install", ok=False)
-            lock.write_bytes(raw)
-        self.index.write_text("invalid legacy manifest")
-        self.command("install", ok=False)
-        self.assertFalse(self.clone.exists())
+        archive = self.hub / "assets/environments/001_room/gaussian.usdz"
+        archive.parent.mkdir(parents=True)
+        with zipfile.ZipFile(archive, "w") as zf:
+            zf.writestr("default.usda", b"#usda 1.0\n")
+            zf.writestr("gaussians_0000.usdc", b"PXR-USDC chunk")
+        names = {"assets/scenes/room/gs/default.usda": "default.usda",
+                 "assets/scenes/room/gs/gaussians_0000.usdc": "gaussians_0000.usdc"}
+        members = {n: ["assets/environments/001_room/gaussian.usdz", m] for n, m in names.items()}
+        self.write_layout({"a": [self.name, *names]}, members=members)
+        self.assertEqual(self.command("install", "--base-only")["added"], 3)
+        with zipfile.ZipFile(archive) as zf:
+            for name, member in names.items():
+                self.assertEqual((self.clone / name).read_bytes(), zf.read(member))
+        self.command("check", "--base-only", "--root", self.clone)
+        self.assertEqual(self.command("install", "--base-only")["kept"], 3)
+        members[next(iter(names))][1] = "missing.usdc"
+        self.write_layout({"a": [self.name, *names]}, members=members)
+        self.assertIn("no member missing.usdc", self.command("check", "--base-only", ok=False))
 
-    def test_native_conflicts_and_invalid_locks(self):
+    def test_native_missing_or_pointer_in_library(self):
         self.native_checkout()
-        for fields in ({"mode": 0o755}, {"size_bytes": 1}, {"sha256": "0" * 64}):
-            self.extras.write_text(json.dumps({"files": {self.name: {**self.record, **fields}}}))
-            self.assertIn("Conflicting release locks", self.command("install", ok=False))
-        for name, fields in (("../escape", {}), (self.name + "/child", {}), ("a", {"sha256": "invalid"}),
-                             ("b", {"mode": 0o4777}), ("c", {"type": "symlink"}), ("d", {"size_bytes": True})):
-            self.extras.write_text(json.dumps({"files": {name: {**self.record, **fields}}}))
-            self.command("install", ok=False)
-        self.extras.write_text('{"files": {}, "files": {}}')
-        self.assertIn("Duplicate manifest key", self.command("install", ok=False))
-        self.assertFalse(self.clone.exists())
-        self.extras.write_text(json.dumps({"files": {self.name: dict(self.record, mode=0o644)}}))
-        self.assertEqual(self.command("check")["files"], 1)
-
-    def test_native_verify_before_publish(self):
-        self.native_checkout()
-        good = self.extra.read_bytes()
-        for bad in (good.upper(), bundle.LFS + b"\n"):
-            self.extra.write_bytes(bad)
-            self.command("install", ok=False)
-            self.assertFalse((self.clone / self.name).exists())
-            self.assertEqual(self.extra.read_bytes(), bad)
-        self.extra.write_bytes(good)
-        target = self.clone / self.name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(b"local edit")
+        good = self.native.read_bytes()
+        self.native.write_bytes(bundle.LFS + b"\noid sha256:" + b"0" * 64 + b"\nsize 1\n")
+        self.assertIn("git lfs pull", self.command("install", ok=False))
+        self.assertFalse((self.clone / self.name).exists())
+        self.native.unlink()
         self.command("install", ok=False)
-        self.assertEqual(target.read_bytes(), b"local edit")
-        self.assertFalse((self.clone / self.extra_name).exists())
-        target.write_bytes(bundle.LFS + b"\noid sha256:" + self.record["sha256"].encode()
-                           + b"\nsize " + str(self.record["size_bytes"]).encode() + b"\n")
+        self.native.write_bytes(good)
         self.command("install")
-        self.assertEqual(target.read_bytes(), self.native.read_bytes())
 
-    def test_native_reject_source_and_lock_escape(self):
+    def test_native_replaces_checkout_pointer(self):
         self.native_checkout()
-        self.native.unlink()
-        self.make_link(self.file, self.native)
+        target = self.clone / self.name
+        target.parent.mkdir(parents=True)
+        target.write_bytes(bundle.LFS + b"\noid sha256:" + b"1" * 64 + b"\nsize 6800\n")
+        self.command("check", "--base-only", "--root", self.clone, ok=False)
+        self.assertEqual(self.command("install", "--base-only")["added"], 1)
+        self.assertEqual(target.read_bytes(), self.native.read_bytes())
+        self.extra.unlink()
+        self.assertIn(self.extra_name, self.command("install", ok=False))
+
+    def test_native_layout_only_from_code(self):
+        self.native_checkout()
+        raw = self.layout.read_bytes()
+        fake = self.hub / bundle.LAYOUT
+        fake.parent.mkdir(parents=True)
+        fake.write_bytes(raw)
+        self.layout.unlink()
         self.command("install", ok=False)
-        self.native.unlink()
-        self.native.write_bytes(self.file.read_bytes())
         copy = self.base / "untrusted.json"
-        copy.write_bytes(self.extras.read_bytes())
-        self.extras.unlink()
-        self.make_link(copy, self.extras)
+        copy.write_bytes(raw)
+        self.make_link(copy, self.layout)
         self.command("install", ok=False)
+        self.layout.unlink()
+        for doc in ({"schema_version": 1, "tasks": {}}, {"schema_version": 3, "default_prefix": "t/", "tasks": {}},
+                    {"schema_version": 3, "default_prefix": "t/", "tasks": {"a": ["../escape"]}},
+                    {"schema_version": 2, "tasks": {"a": ["x"]}}):
+            self.layout.write_text(json.dumps(doc))
+            self.command("install", ok=False)
         self.assertFalse((self.clone / self.name).exists())
 
     def test_native_release_inventory(self):
-        if not (bundle.ROOT / bundle.RELEASE_LOCKS[0]).is_file():
+        if not (bundle.ROOT / bundle.LAYOUT).is_file():
             self.skipTest("Run in a HumanoidWorld release to include its inventory")
-        files = bundle.load_native_files()
-        _, aliases = bundle.validate(files)
-        self.assertFalse(aliases)
-        for lock in bundle.RELEASE_LOCKS:
-            for name, record in json.loads((bundle.ROOT / lock).read_bytes())["files"].items():
-                self.assertEqual(files[name], {"type": "file", "mode": 0o644, **record})
+        layout = bundle.library_layout()
+        doc = json.loads((bundle.ROOT / bundle.LAYOUT).read_bytes())
+        self.assertEqual(set(layout), set().union(*doc["tasks"].values()))
+        self.assertNotIn("revision", doc["repository"])
+        for name, source in layout.items():
+            expected = (tuple(doc["members"][name]) if name in doc["members"]
+                        else doc["sources"].get(name, doc["default_prefix"] + name))
+            self.assertEqual(source, expected)
 
     def test_runtime_inventory(self):
         path = Path(__file__).resolve().parents[2] / "assets/runtime_distribution.json"

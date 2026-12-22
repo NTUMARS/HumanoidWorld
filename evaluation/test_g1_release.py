@@ -1,7 +1,6 @@
 """Release contract tests. No GPU, downloaded weights or Hub access required."""
 import ast
 import contextlib
-import hashlib
 import io
 import json
 import os
@@ -138,8 +137,8 @@ class ScanQuality(unittest.TestCase):
             self.assertEqual(render.call_count, 17)
 
 
-# The asset snapshot users download: the assets/ folder of ntumars/HumanoidWorld at this revision.
-PUBLISHED_ASSETS = 'af6a8b9f0f5f297ab3a52b12c43d9bff772e2481'
+# The asset library users download: ntumars/HumanoidWorld, main branch (no revision is pinned).
+ASSET_LIBRARY = {'id': 'ntumars/HumanoidWorld', 'type': 'dataset'}
 
 class PublicRelease(unittest.TestCase):
     @classmethod
@@ -157,13 +156,17 @@ class PublicRelease(unittest.TestCase):
         self.assertEqual(lines[-1].index('plain'), lines[-2].index('category'))
 
     def test_base_snapshot_and_complete_protocol(self):
-        manifest = json.loads((run.ROOT/'evaluation/assets/humanoidworld.lock.json').read_bytes())
-        self.assertEqual(manifest['repository'], {'id': 'ntumars/HumanoidWorld', 'type': 'dataset',
-                                                  'revision': PUBLISHED_ASSETS, 'path': 'assets'})
+        from evaluation.hb_eval import assets
+        manifest = assets.release_lock()
+        self.assertEqual(manifest['repository'], ASSET_LIBRARY)
+        self.assertTrue(all(set(record) in ({'source'}, {'source', 'member'}) for record in manifest['files'].values()))
+        self.assertTrue(all(r['source'].startswith(('assets/', 'data/')) for r in manifest['files'].values()))
+        self.assertTrue(all(r['source'].startswith('assets/environments/') and r['source'].endswith('.usdz')
+                            for r in manifest['files'].values() if 'member' in r))
         self.assertEqual(set(self.specs), set(self.selection))
         self.assertEqual(len(self.specs), 22)
         self.assertEqual(sum(p == 'ACT/asset_probe' for p in self.selection.values()), 19)
-        self.assertEqual(len(manifest['files']), 4505)
+        self.assertEqual(len(manifest["files"]), 4175)
         self.assertEqual(set(manifest['tasks']), set(self.specs) | {'runtime_g1'})
         self.assertEqual(len(manifest['tasks']['runtime_g1']), 33)
         self.assertEqual(set(manifest['files']), set().union(*manifest['tasks'].values()))
@@ -183,14 +186,6 @@ class PublicRelease(unittest.TestCase):
         self.assertEqual(set(base['scenes']), {'eai_room_fridge_001', 'kosmo_home_crossroom_001'})
         self.assertEqual(len(rooms['scenes']), 10)
         self.assertTrue(all(name.startswith('a2_kosmo_') for name in rooms['scenes']))
-
-    def test_archived_inputs_are_content_addressed(self):
-        store = run.ROOT / 'configs/locked_inputs'
-        snapshots = list(store.glob('*.json'))
-        self.assertTrue(snapshots)
-        for path in snapshots:
-            with self.subTest(path=path.name):
-                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), path.stem)
 
     def test_separate_environment_requirements(self):
         install = (run.ROOT / 'scripts/install_g1_pair.sh').read_text()
@@ -244,7 +239,15 @@ class PublicRelease(unittest.TestCase):
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertIn('Missing installation tools:', result.stderr)
             self.assertIn('uv', result.stderr)
+            self.assertIn('apt-get install', result.stderr)
             self.assertNotIn('g1_bundle.py', result.stderr)
+            # The same check runs before a download starts.
+            result = subprocess.run(['bash', 'scripts/g1.sh', '--download', 'library'], cwd=root,
+                                    env={'PATH': str(tools)}, capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn('Missing installation tools:', result.stderr)
+            self.assertNotIn('Downloading', result.stdout)
+            self.assertFalse((root / 'library').exists())
 
     @unittest.skipUnless(sys.platform.startswith('linux'), 'The installer targets Linux')
     def test_prebuilt_wheelhouse_skips_source_compiler_check(self):
@@ -283,29 +286,26 @@ class PublicRelease(unittest.TestCase):
     def test_cleaned_inputs_match_task_locks(self):
         def read(path):
             return json.loads((run.ROOT/path).read_bytes())
-        lock = read('evaluation/assets/humanoidworld.lock.json')
-        files = lock['files']
+        layout = read('evaluation/assets/humanoidworld.layout.json')
+        self.assertEqual(layout['repository'], ASSET_LIBRARY)
         for path in ('README.md', 'TESTING.md', 'evaluation/G1_PAIR.md'):
             text = (run.ROOT/path).read_text()
             self.assertIn('ntumars/HumanoidWorld', text)
-            self.assertIn(PUBLISHED_ASSETS, text)
-        from evaluation.task_suites.a11 import assets
-        for name, digest in assets.INPUTS.items():
-            self.assertEqual(files['cache/a11/'+name]['sha256'], digest)
-        self.assertEqual(files['cache/a11/040_usd.zip']['sha256'], assets.ROOM_SHA)
+            self.assertIn('scripts/g1.sh --download', text)
+            self.assertNotRegex(text, r'HumanoidWorld[^\n]*[0-9a-f]{40}')
+        sources = layout['sources']
+
+        def stored(path):
+            return sources.get(path, layout['default_prefix'] + path)
         for name in ('inputs.zip', 'rooms.zip'):
-            mirror, = (p for p in files if '/a11-cabinet-to-window-table/' in p and p.endswith('/evaluation/'+name))
-            self.assertEqual(files[mirror], files['cache/a11/'+name])
+            mirror, = (p for p in set().union(*layout['tasks'].values())
+                       if '/a11-cabinet-to-window-table/' in p and p.endswith('/evaluation/'+name))
+            self.assertEqual(stored(mirror), stored('cache/a11/'+name))
         spec = read('configs/examples/humanworld_kosmo_e_rooms.json')['rooms']['079']
-        source = files['cache/humanworld_scenes/usd/079/collisions.usdc']
-        self.assertEqual(spec['source_collision_sha256'], source['sha256'])
         for task in ('a20', 'b5'):
             root = f'assets/scenes/project/humanworld_079_{task}_flat/'
             recipe = read(root+'derivation.json')
             self.assertEqual(recipe['source_to_task_scan_row_vector'], spec['source_to_task_scan_row_vector'])
-            self.assertEqual(recipe['source_collision_sha256'], source['sha256'])
-            self.assertEqual(recipe['collision_usdc_sha256'], files[root+'collision.usdc']['sha256'])
-            self.assertEqual(recipe['collision_usdc_bytes'], files[root+'collision.usdc']['size_bytes'])
             self.assertEqual(recipe['placement_check']['intersecting_triangles'], 0)
 
     def test_a8_uses_its_own_dining_room_alignment_once(self):

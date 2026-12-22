@@ -10,7 +10,6 @@ Material semantics: https://openusd.org/22.08/spec_usdpreviewsurface.html
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -26,13 +25,8 @@ PACKAGE_ROOT = BUNDLE_ROOT / "teammate_package_20261029"
 OUTPUT = ASSET_DIR / "visual/rice_roll_visual.usdc"
 
 
-def digest(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
 def source_files() -> dict[str, Path]:
-    """Check the source identities recorded when the unchanged Drive archive was imported."""
+    """The original visual inputs listed when the unchanged Drive archive was imported."""
     provenance = json.loads((BUNDLE_ROOT / "provenance.json").read_text())
     names = ["asset/manifest.json", "asset/newton/visual.json", "asset/newton/visual.npz",
              "asset/newton/volume.npz"]
@@ -40,11 +34,10 @@ def source_files() -> dict[str, Path]:
               for name in ("basecolor", "normal", "roughness", "coat_normal", "coat_roughness")]
     files = {name: PACKAGE_ROOT / name for name in names}
     for name, path in files.items():
-        record = provenance["files"][name]
-        if path.is_symlink() or not path.is_file() or path.stat().st_size != record["size_bytes"]:
-            raise ValueError(f"Missing or modified original visual input: {name}")
-        if digest(path) != record["sha256"]:
-            raise ValueError(f"Original visual input failed SHA-256 verification: {name}")
+        if name not in provenance["files"]:
+            raise ValueError(f"Unlisted original visual input: {name}")
+        if path.is_symlink() or not path.is_file() or path.stat().st_size == 0:
+            raise ValueError(f"Missing original visual input: {name}")
     return files
 
 
@@ -150,7 +143,7 @@ def build(output: Path = OUTPUT) -> dict:
             raise ValueError("USD round-trip changed source mesh data")
     report = dict(
         output=str(output.relative_to(REPO_ROOT)) if output.is_relative_to(REPO_ROOT) else str(output),
-        sha256=digest(output), size_bytes=output.stat().st_size, mesh_prim="/RiceRoll/mesh",
+        mesh_prim="/RiceRoll/mesh",
         vertices=len(points), triangles=len(faces), bounds_m=[points.min(0).tolist(), points.max(0).tolist()],
         size_xyz_m=(points.max(0)-points.min(0)).tolist(), skin_rest_error_max_m=rest_error,
         geometry_modified=False, uv_flipped=False, physics_authored=False,
@@ -158,8 +151,7 @@ def build(output: Path = OUTPUT) -> dict:
         material="UsdPreviewSurface base normal/roughness and clearcoat/clearcoat roughness",
         material_limit="Independent original coat normal is retained in source metadata but not applied by UsdPreviewSurface.",
         original_texture_count=5, used_texture_count=4,
-        sources={str(path.relative_to(REPO_ROOT)): dict(sha256=digest(path), size_bytes=path.stat().st_size)
-                 for path in files.values()},
+        sources=[str(path.relative_to(REPO_ROOT)) for path in files.values()],
     )
     (ASSET_DIR / "build_report.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

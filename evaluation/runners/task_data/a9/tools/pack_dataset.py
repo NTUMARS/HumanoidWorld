@@ -1,4 +1,4 @@
-"""pack_dataset.py: a9's dataset as it is delivered, in the layout of humanoid-benchmark/b6-pedal-bin (v6 at its root,
+"""pack_dataset.py: a9's dataset as it is delivered, in the layout of data/b6-pedal-bin of ntumars/HumanoidWorld (v6 at its root,
 HF revision 555bfe62): the choice of the episodes, then everything that dataset holds beside what `hb export` writes.
 
     P="PYTHONPATH=src .venv_sim/bin/python evaluation/runners/task_data/a9/tools"
@@ -492,7 +492,7 @@ LeRobot v2.1 export for the Unitree G1 with INSPIRE hands (simulation, Newton), 
 (85 deg at the pedal's stop, 45 deg counts as open) and the episode ends with the foot on the pedal and the lid open.
 The training camera streams are ego and chest; the synchronized third-person camera (the robot's left side) is under
 `extras/left` for review. `sim/` holds the replay state on the same episode and frame indexes. The layout, the
-features and the metadata files are those of `humanoid-benchmark/b6-pedal-bin` (v6).
+features and the metadata files are those of `data/b6-pedal-bin` of ntumars/HumanoidWorld (v6).
 
 Instruction: "{rows[0]['instruction']}"
 

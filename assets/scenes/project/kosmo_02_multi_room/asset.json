@@ -1,13 +1,13 @@
 {
   "id": "scene:project:kosmo_02_multi_room",
   "type": "scene",
-  "source": "humanoid-benchmark/kosmo_assets",
+  "source": "kosmo",
   "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
   "folder": "environments/02_Kosmo_multi_room_residence",
-  "source_sha256": {
-    "mesh.usdz": "4012351d3d77a7844472477ee994c1d8be489a3004f99e5693fbe4658f58be66",
-    "gaussian.usdz": "e8491ec88489046fb520789cc3fd5fb14c23dbab95dea3478c0b18cb67f9ae4d"
-  },
+  "source_files": [
+    "mesh.usdz",
+    "gaussian.usdz"
+  ],
   "source_xyz_to_world_row_matrix": [
     [
       0.3338068592337709,

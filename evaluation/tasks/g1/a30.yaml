@@ -3,17 +3,15 @@ id: a30
 robot: g1
 task_config: configs/tasks/a30.yaml
 scene: hws_079
-assets: [runtime_g1, objects:a30_umbrella, rooms:079, rooms:a30_e]
-prepare:  # the start states (the training release's meta + episode tables), then the E scenes cropped from the installed kosmo captures into cache/a30_kosmo (A30_KOSMO_DIR default)
-- evaluation/train.py --task a30 --fetch-only --data-dir datasets/a30-umbrella-stand --fetch-pattern meta/* --fetch-pattern data/* --fetch-pattern sim/*
-- evaluation/runners/task_data/a30/tools/generalization/kosmo_scenes.py assets/external/kosmo_assets cache/a30_kosmo 19_058_hotel_guest_room 21_029_reception_and_service_area 05_089_residential_interior 24_044_hair_salon 02_Kosmo_multi_room_residence
+prepare:  # the E scenes cropped from the installed kosmo captures into cache/a30_kosmo (A30_KOSMO_DIR default); the start states are evaluation/task_suites/a30/starts.json
+- evaluation/runners/task_data/a30/tools/generalization/kosmo_scenes.py assets/external/kosmo cache/a30_kosmo 19_058_hotel_guest_room 21_029_reception_and_service_area 05_089_residential_interior 24_044_hair_salon 02_Kosmo_multi_room_residence
 runner: {kind: task_suites, task: A30, input: null}
 budget_s: 30
 reference_policy: ACT/a30c13_s150
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-train:  # the expert data for training (evaluation/train.py --task a30); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/a30-umbrella-stand
-  revision: d54c3ab8e52e8cb0ac24e74e8bb2286e57908d59
+train:  # the expert data for training (evaluation/train.py --task a30): ntumars/HumanoidWorld data/a30-umbrella-stand
+  dataset: ntumars/HumanoidWorld
+  folder: data/a30-umbrella-stand
   episodes: '0:100'
   contract: g1_sonic_cmd
   baseline: {policy: act, steps: 4000, batch_size: 512, seed: 0}

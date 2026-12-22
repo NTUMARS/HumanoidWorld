@@ -4,7 +4,7 @@ policy_name: A30DatasetReplay
 env: baselines  # evaluation/policy/envs.yaml (numpy, pyarrow); HB_ENV_BASELINES overrides
 action_space: sonic_dfx6
 checkpoints:
-  a30c13_s150: datasets/a30-umbrella-stand  # hf download humanoid-benchmark/a30-umbrella-stand --repo-type dataset --local-dir datasets/a30-umbrella-stand
+  a30c13_s150: datasets/a30-umbrella-stand  # data/a30-umbrella-stand of ntumars/HumanoidWorld, placed at datasets/a30-umbrella-stand
 default_checkpoint: a30c13_s150
 config:
   lead: 1

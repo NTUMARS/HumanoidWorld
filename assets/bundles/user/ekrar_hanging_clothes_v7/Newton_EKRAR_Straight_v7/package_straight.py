@@ -2,7 +2,7 @@
 import os
 os.environ['PXR_WORK_THREAD_LIMIT']='1'
 from pathlib import Path
-import json,hashlib,zipfile
+import json,zipfile
 from pxr import Usd,Sdf
 ROOT=Path(__file__).resolve().parent
 
@@ -35,14 +35,12 @@ def main():
             if attr.GetTypeName()==Sdf.ValueTypeNames.Asset:
                 value=attr.Get()
                 if value and value.path:assert value.resolvedPath,(prim.GetPath(),value)
-    manifest={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
-    mf=ROOT/'straight_package_sha256.json';mf.write_text(json.dumps(manifest,indent=2),encoding='utf8');files.append(mf)
     output=ROOT/'Newton_EKRAR_OriginalScan_StraightHang_v7.zip';prefix='Newton_EKRAR_Straight_v7/'
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for p in files:z.write(p,prefix+p.relative_to(ROOT).as_posix())
     with zipfile.ZipFile(output) as z:
         assert z.testzip() is None
-        for name,digest in manifest.items():assert hashlib.sha256(z.read(prefix+name)).hexdigest()==digest
+        for p in files:assert z.read(prefix+p.relative_to(ROOT).as_posix())==p.read_bytes()
     print('V7_PACKAGE_VERIFIED',str(output),output.stat().st_size,len(files),'files',flush=True)
 
 if __name__=='__main__':main()

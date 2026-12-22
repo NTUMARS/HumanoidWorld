@@ -182,7 +182,7 @@ class BaselinePolicy:
         """(past_actions, history_valid) of a query, with the episode-start row of a 'frame0' FLASH (flash.py) when
         no row is valid: one valid row, first_history_row of the query's physical state (history_rows replicates it,
         as training does at an episode's first frame). Unchanged otherwise ('zero' FLASH, other policies, a query
-        that has an executed row, e.g. the H2 runner's --first-history state row)."""
+        that has an executed row)."""
         if self.name != 'flash' or self.model.first_history_source is None:
             return past_actions, history_valid
         if past_actions is not None and history_valid is not None and                 (np.asarray(history_valid, np.float32).reshape(-1) > 0.5).any():

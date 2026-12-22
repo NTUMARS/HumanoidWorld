@@ -41,16 +41,11 @@ keep the license of their source.
 | `elastic_tennis_ball_001` | [HQ PBR Tennis Ball](https://opengameart.org/content/hq-pbr-tennis-ball) by Lucian Pavel | CC0 |
 | `rice_roll_drive_001`, `rice_roll_drive_rigid_001` (coat normal map only) | TextureCan Others0016 | CC0 |
 
-The following assets are not covered by CC BY 4.0. The terms of their source apply.
-
-| Assets | Creator and source | Terms |
-| --- | --- | --- |
-
 ## Scope of the cleaned asset release
 
 Original HumanoidWorld benchmark assets are licensed under [CC BY 4.0](LICENSE-ASSETS.md).
 The release combines this Git tree with the cleaned snapshot listed in the
-[asset manifest](evaluation/assets/humanoidworld.lock.json). Individual source
+[asset layout](evaluation/assets/humanoidworld.layout.json). Individual source
 records identify original creators and third-party components.
 
 | Asset records | Release notes |
@@ -61,13 +56,3 @@ records identify original creators and third-party components.
 | [Laundry room](assets/scenes/project/sharpa90_laundry_075/asset.json), [washer](assets/articulated/project/sharpa90_laundry_washer_001/asset.json) and [garment](assets/objects/project/sharpa90_laundry_garment_001/asset.json) | Keep the original source and reconstruction notes with each component. |
 | [Large carton](assets/objects/project/big_box_scan_20261106/asset.json), [small carton](assets/objects/project/small_box_scan_001/asset.json), [cart](assets/objects/project/trolley_scan_20261106/asset.json) and [platform trolley](assets/articulated/project/scan_platform_trolley_1106/asset.json) | Use the updated labels, body and wheel surfaces and the matching A11 input archives. |
 | [Room 079](configs/examples/humanworld_kosmo_e_rooms.json) | The retained capture uses a different coordinate frame. A8, A30, A20 and B5 register the visual layers into the task frame. A20 and B5 also use rebuilt collision layers. |
-
-## Bundled Tong indoor room
-
-The imported room is an exception to the older external-assets overview above.
-`assets/bundles/tong_indoor_room/` contains the user-supplied scene and its G1/MDL
-payloads via Git LFS. Its bundle README (`assets/bundles/tong_indoor_room/README.md`, in the tag `archive/home-scenes-20261028`)
-and `provenance.json` identify the files and their origin. Preserve Unitree's
-BSD-3-Clause model notice, the policy-specific license, and NVIDIA/MaterialX
-material notices at their original bundle locations. This import adds no
-blanket license to the author's room or reference image.

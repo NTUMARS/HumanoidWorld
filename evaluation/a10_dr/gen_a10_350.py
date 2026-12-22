@@ -227,7 +227,7 @@ def build_d():
 
 # ---------------------------------------------------------------- E: cross-scene (50)
 E_TROLLEY_DISTANCE_M = 1.5   # robot -> trolley origin along the robot's heading, as in the base layout
-# The released E: five kosmo_assets rooms, 10 seeds each (build_kosmo_e.py). The original HumanWorld matrix,
+# The released E: five Kosmo rooms, 10 seeds each (build_kosmo_e.py). The original HumanWorld matrix,
 # configs/evaluation/a10_cross_scene.json (10 rooms x 5 seeds), is kept for the record; its rooms are not distributed.
 E_MATRIX = 'configs/evaluation/a10_cross_scene_kosmo.json'
 

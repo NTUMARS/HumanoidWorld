@@ -3,7 +3,7 @@
     defaultPrim = "kosmo_051_screening_hall"
     metersPerUnit = 1
     upAxis = "Z"
-    doc = "Splats: humanoid-benchmark/kosmo_assets environments/20_051_tiered_screening_room/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
+    doc = "Splats: Kosmo environments/20_051_tiered_screening_room/gaussian.usdz (identical to the task-scenes source). Built by evaluation/runners/task_scene_build.py: source (up -Y) -> Z-up, floor levelled to z = 0"
 )
 
 def Xform "kosmo_051_screening_hall"
@@ -12,7 +12,7 @@ def Xform "kosmo_051_screening_hall"
     uniform token[] xformOpOrder = ["xformOp:transform"]
 
     def Xform "Gaussians" (
-        prepend references = @../../../external/kosmo_assets/environments/20_051_tiered_screening_room/gaussian.usdz@</World/Gaussians>
+        prepend references = @../../../external/kosmo/environments/20_051_tiered_screening_room/gaussian.usdz@</World/Gaussians>
     )
     {
     }

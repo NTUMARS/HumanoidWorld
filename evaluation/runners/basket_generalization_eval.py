@@ -73,7 +73,7 @@ def missing_case_inputs(plan, case, plan_path):
     elif condition == 'cross_scene':
         sid = case['scene']
         required.append(plan_path.parent / plan['scene_definitions'][sid])
-        required.append(REPO / f'cache/humanworld_scenes/usd/{sid}/collisions.usdc')  # collision source; splats from kosmo_assets
+        required.append(REPO / f'cache/humanworld_scenes/usd/{sid}/collisions.usdc')  # collision source; splats from Kosmo
         assets = REPO / f'assets/scenes/project/humanworld_{sid}_a20_flat'
         required.extend(assets / name for name in ('visual.usda', 'collision.usdc', 'derivation.json'))
     elif condition == 'floor_texture':
@@ -118,9 +118,8 @@ def main():
     if args.preflight:
         policies = [args.policy] if args.policy else plan['models']
         missing_policies = {name: missing_policy_inputs(name) for name in policies}
-        notices = []
         if unique:
-            problems = input_problems(plan, REPO, notices)
+            problems = input_problems(plan, REPO)
             if not problems:
                 config = plan['locked_task_config']
                 validate_task_config(config, TASK, source=str(args.plan))
@@ -130,7 +129,7 @@ def main():
                     if profile != plan['locked_profile']:
                         problems.append(f'{key}: resolved physics profile differs from the lock')
             report = dict(plan=str(args.plan), cases=dict(Counter(cases[key]['class'] for key in selected)),
-                          missing_or_changed=problems, input_notices=notices, input_files=len(plan['input_sha256']),
+                          missing=problems, input_files=len(plan['inputs']),
                           policies=missing_policies)
         else:
             locked_missing = input_problems(plan, REPO) if 'locked_starts' in plan else None

@@ -38,7 +38,7 @@ TASK_TEXT['A30'] = ' '.join(yaml.safe_load((REPO / 'configs/tasks/a30.yaml').rea
 # expert episodes take 6-9 s). A4: 60 s too (its expert episodes take about 12 s).
 DEFAULT_BUDGET_S = {'A11':60,'A12':30,'A3':30,'A7':30,'A1':60,'A9':60,'A4':60,'B1':60,'A30':30,'A2':60,'A26':60,'C6':120}
 # Tasks whose rollouts run the task's own evaluation script (evaluation/runners/<task>_gen_eval.py --case-id: a1/cases.py,
-# a9/cases.py, a4/cases.py, b1/cases.py RUNNER) with the kosmo_assets download as --input for their E cases.
+# a9/cases.py, a4/cases.py, b1/cases.py RUNNER) with the Kosmo captures as --input for their E cases.
 RUNNER_TASKS = ('A1', 'A9', 'A4', 'B1', 'C6')
 
 
@@ -87,7 +87,7 @@ def main():
     parser.add_argument('--task-protocol', help='A2: unique350_v2 (default) or published e10_v1; A26: switchonly_v3')
     parser.add_argument('--out', '--output', type=Path, required=True)
     parser.add_argument('--input', type=Path, help='A3 compiled cases, the A7 recorded source directory, or the '
-                        'A1 / A9 / A4 / B1 kosmo_assets download (needed for their E cases), A11 inputs, or the A12 '
+                        'A1 / A9 / A4 / B1 Kosmo captures (needed for their E cases), A11 inputs, or the A12 '
                         'asset directory')
     parser.add_argument('--task-config', type=Path,
                         help='A3/A7 task configuration (default configs/tasks/a3.yaml or a7.yaml); A3 cases must be '
@@ -161,7 +161,7 @@ def main():
             from .sonic_runtime import require_standard_sonic
 
             if args.input is None and any(case['category'] == 'E' for case in cases):
-                raise ValueError(f'{args.task} E cases need --input: the kosmo_assets download '
+                raise ValueError(f'{args.task} E cases need --input: the Kosmo captures '
                                  '(evaluation/task_suites/README.md)')
             source = args.input.resolve(strict=True) if args.input is not None else None
             require_standard_sonic()

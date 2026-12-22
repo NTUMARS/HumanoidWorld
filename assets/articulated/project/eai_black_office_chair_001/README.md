@@ -13,7 +13,7 @@ PXR_WORK_THREAD_LIMIT=1 .venv_sim/bin/python infra/assets/office_chair_adapter.p
 
 The shared `articulated_usd` scene loader consumes the adapter. No source
 `ChairDynamics` instance, separate solver, mouse force or extra floor runs in a
-task. Source dependencies and adapter SHA-256 are in `adapter_provenance.json`.
+task. Source dependencies are listed in `adapter_provenance.json`.
 Runtime startup never generates the asset.
 
 The articulation contains 17 bodies, 16 passive hinges and a floating base

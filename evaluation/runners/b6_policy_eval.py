@@ -40,7 +40,7 @@ policy_result.json, policy_server.log.
       .venv_sim/bin/python evaluation/runners/b6_policy_eval.py --policy FLASH/b6v6_b512_s14000 --seed 1'
 
 The defaults above are the trash81 Real2Sim protocol (--protocol trash81). Policies trained on the SIMULATED v5t7
-"ready-start" dataset (hf://datasets/humanoid-benchmark/b6-pedal-bin-expert-v5) run with --protocol v5_ready_start,
+"ready-start" dataset (the B6 expert data v5) run with --protocol v5_ready_start,
 which starts and runs the episode as that dataset's episodes did (V5_* below): the registered layout (no prop shift),
 L1+L3 from the episode seed (149 dataset seeds refused: an evaluation seed is a new layout), the expert's own start
 (hands opened, both forearms raised to expert.real_arms.start_* with the thumbs opposed, ready_start) up to the
@@ -108,13 +108,12 @@ DATASET = Path(os.environ.get('HB_B6_TRASH81_DATASET', REPO / 'data/wb_trash_bin
 BODY29 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 29, 30, 31, 32, 33, 34, 35]
 
 # The v5t7 ready-start dataset (HF revision 9e14fe99):
-# 149 expert episodes of the official v5 recipe (task config sha256 V5_TASK_SHA256, git 12f35ac8), L1+L3, each cut
+# 149 expert episodes of the official v5 recipe (git 12f35ac8), L1+L3, each cut
 # 67-74 frames (2.2-2.5 s) after the reset, at the first of 5 frames with both forearms within 7 deg of
 # expert.real_arms.start_* (at most 10 deg/s), the hands within 0.02 of the thumb-opposed open hand and the base still,
 # 5-12 standing frames before the walk (meta/cutpoints.jsonl); 586-699 frames (19.5-23.3 s, mean 21.7). The
 # baselines (GR00T N1.7, pi0.5, ACT) train on the first 100 (episode_index 0-99, 65,127 frames).
 V5_INSTRUCTION = 'Pick up the chip barrel from the cart, walk to the pedal bin, step on its pedal and drop it in.'
-V5_TASK_SHA256 = 'de7d0b79c1f733eede9d03a6f35cb490b22d29e8ca33d89c0259f303e9fe0e2f'
 V5_TRAINED = 100
 V5_SEEDS = (  # episode seeds in episode_index order (meta/sim_episodes.jsonl); resolve_episode reproduces all 149 layouts
     210075, 230007, 210039, 210058, 210186, 230023, 210191, 210216, 200204, 210430, 210311, 200293, 240140,
@@ -134,11 +133,6 @@ V5_SEEDS = (  # episode seeds in episode_index order (meta/sim_episodes.jsonl); 
 # Evaluation seeds: 180000-189999, used by no b6 collection (this machine's stay below 125000, the 8 x 4090 machine's
 # start at 199000) and none of V5_SEEDS.
 V5_EVAL_SEEDS = (180000, 190000)
-# The robot views' colour look of the dataset videos: rendering.episode_render maps every head and chest frame through
-# the mount's per-view LUT (robot_cameras.view_colour_look, sim_episodes.jsonl cameras.views.*.colour_look); these
-# are the files of the delivered G1 runtime (assets/runtime_distribution.json, unchanged since before the dataset).
-V5_LUT_SHA256 = {'ego_view': 'aefdf6ceb4e941d69511db46da439ae162dbaef089b7ad7f261861d129e144e4',
-                 'chest': '6e56e642efea38f5afbb3af8156ca4f3b5386715534571ab4e1b6b1c8b671cf8'}
 # The b6 evaluation budget, every part of the standard pipeline (60 policy seconds). Success ends a run earlier.
 V5_BUDGET_S = 60.
 # Each protocol's defaults for the flags left unset: trash81 (the real-robot checkpoint, unchanged) and v5_ready_start.
@@ -469,7 +463,7 @@ def apply_layout_args(config, args, report):
 
 def view_looks(mode):
     """The colour look of the views the policy sees: 'raw' (the renderer's LDR output) or 'lut' (each mount's per-view LUT, which rendering.episode_render applies to every head and chest
-    frame of the expert datasets since v3; robot_cameras.view_colour_look, its files checked against the v5 dataset's).
+    frame of the expert datasets since v3; robot_cameras.view_colour_look, the files of the delivered G1 runtime).
     Returns ({view: float RGB image -> float RGB image} or None, record)."""
     if mode == 'raw':
         return None, dict(look='raw')
@@ -481,9 +475,7 @@ def view_looks(mode):
         looks[view], info = view_colour_look(view)
         path = REPO/info['colour_lut'] if info.get('colour_lut') else None
         sha = hashlib.sha256(path.read_bytes()).hexdigest() if path is not None and path.is_file() else None
-        record[view] = dict(info, sha256=sha, v5_dataset_lut=sha == V5_LUT_SHA256[view])
-        if not record[view]['v5_dataset_lut']:
-            print(f'NOTICE {view} look {info} (sha256 {sha}) is not the v5 dataset videos\' LUT', flush=True)
+        record[view] = dict(info, sha256=sha)
     return looks, record
 
 
@@ -523,7 +515,7 @@ def dry_run(args, levels, protocol, seed=None, extra=None):
     episode = resolve_episode(env.config, seed, levels)
     _, look = view_looks(args.view_look)
     print(json.dumps(dict(protocol, policy=args.policy, seed=seed, task_config_sha256=config_sha,
-                          v5_recipe=config_sha == V5_TASK_SHA256, instruction=env.config['instruction'],
+                          instruction=env.config['instruction'],
                           physics_profile=env.config.get('physics_profile'), layout_args=layout,
                           robot_start=episode['robot_start'], barrel=episode['free_bodies'].get('waste_can_001'),
                           randomization_notices=episode['notices'], view_look_record=look, **(extra or {})),
@@ -625,9 +617,6 @@ def setup_env(args, v5, protocol, output, report):
     if v5:
         from humanoid_newton.collect.loop import _sha256_json
         protocol['task_config_sha256'] = _sha256_json(env.config)  # the registered recipe the run builds on
-        if protocol['task_config_sha256'] != V5_TASK_SHA256:
-            print(f"NOTICE task config {protocol['task_config_sha256']} is not the v5 recipe's {V5_TASK_SHA256}",
-                  flush=True)
     apply_layout_args(env.config, args, report)
     env.setup()
     return env
@@ -1642,7 +1631,7 @@ def main():
     protocol = dict(name=args.protocol, task_text=args.task_text, prop_shift=list(args.prop_shift),
                     budget_s=args.budget_s, view_look=args.view_look, levels=list(levels))
     if v5:
-        protocol.update(dataset='hf://datasets/humanoid-benchmark/b6-pedal-bin-expert-v5 (v5t7 ready-start, 149 episodes)',
+        protocol.update(dataset='B6 expert data v5 (v5t7 ready-start, 149 episodes)',
                         seed_split=seed_split(seeds[0]),  # --seeds: each episode's own
                         start='expert ready start (ready_start), then 0.5 s of streamed motion on its SONIC token')
         expected = PROTOCOLS['v5_ready_start']

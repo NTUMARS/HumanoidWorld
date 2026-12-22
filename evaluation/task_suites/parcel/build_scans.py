@@ -1,6 +1,5 @@
-"""Compile visual and static collision geometry together from the pinned kosmo_assets archives."""
+"""Compile visual and static collision geometry together from the Kosmo capture archives (pinned revision)."""
 
-import hashlib
 import json
 import sys
 import zipfile
@@ -19,10 +18,9 @@ assert len(rooms) == 5
 def build(root, folder, key):
     spec = rooms[key]
     scene = spec['scene']
-    for file, expected in spec['source_sha256'].items():
-        with (folder / file).open('rb') as src:
-            if hashlib.file_digest(src, 'sha256').hexdigest() != expected:
-                raise ValueError(f'{scene}/{file} differs from the verified source')
+    for file in spec['source_files']:
+        if not (folder / file).is_file():
+            raise FileNotFoundError(f'{scene}/{file} is missing from {folder}')
     dest = root / 'assets/scenes/project' / scene
     dest.mkdir(parents=True, exist_ok=True)
     matrix = np.asarray(spec['source_xyz_to_world_row_matrix'], dtype=np.float64)

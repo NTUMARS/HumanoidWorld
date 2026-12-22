@@ -101,7 +101,7 @@ upstream/
 /examples/eai_door_pull/*.tar.gz
 /examples/eai_door_pull/previews/
 
-# Evaluation assets fetched from humanoid-benchmark/kosmo_assets outside its assets/ tree (evaluation/hb_eval/assets.py)
+# The Kosmo captures of the asset library, installed outside its assets/ tree (evaluation/assets/humanoidworld.layout.json)
 /assets/external/
 
 # Evaluation repository: rollout evidence written by `hb check/smoke` next to the task data
@@ -135,7 +135,7 @@ upstream/
 /assets/objects/project/ceramic_tumbler_001/ceramic_tumbler_001.usda
 /debug/reports/a2_a26_repro_20261212/
 
-# Hugging Face downloads kept in the checkout (evaluation/hb_eval/hub.py; installed from HumanoidWorld_assets)
+# Hugging Face downloads kept in the checkout (evaluation/hb_eval/hub.py; installed from the asset library)
 /assets/hf/
 /whole_body_controller/gear_sonic_deploy/.engine-startup.lock
 

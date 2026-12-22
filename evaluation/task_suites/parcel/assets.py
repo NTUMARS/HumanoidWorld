@@ -1,6 +1,6 @@
-"""Install the pinned A12 evaluation inputs for the G1 release."""
+"""Install the A12 evaluation inputs of the G1 release: the asset library holds them (pinned revisions; files are only
+checked to be present, and archives extracted)."""
 
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -11,36 +11,29 @@ import tempfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-DATA = 'humanoid-benchmark/a12-parcel-through-bedroom-door'
-DATA_REV = '764beca50b375fa00c1cfde43a31ab6760618a8a'
-ACT = 'humanoid-benchmark/act'
-ACT_REV = '1704ddef0d826617ba958d7408a6580be1b06911'
-STEP = 'a12-parcel-through-bedroom-door/b64/step-005000'
-INPUT_SHA = '73c45243f0de233b91cea18a15e261484db670181eb858f2fa5d578ac90480d9'
-MODEL_SHA = '71231fec6fdd1e1b4ebe95cb029ff6f28fdc4cf725149a79241ed07117942b58'
-ROOM_SHA = '6f79d98482158ceb31715749e605d978dd92a94129602b98c545a20e1951b4d2'
-ROOM_REV = '0d0cd9906d3f5280b9147da6006f0ffedbe711cf'
+DATA_REV = '764beca50b375fa00c1cfde43a31ab6760618a8a'  # the task's evaluation inputs
+ACT_REV = '1704ddef0d826617ba958d7408a6580be1b06911'  # humanoid-benchmark/act, a12-parcel-through-bedroom-door/b64/step-005000
+CHECKPOINT = ('config.json', 'protocol.json', 'model.pt')
+LFS_POINTER = b'version https://git-lfs.github.com/spec/v1'
 
 
-def digest(path):
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+def present(path):
+    """A real file, not a Git LFS pointer."""
+    if not path.is_file():
+        return False
+    size = path.stat().st_size
+    return not (size < 1024 and path.read_bytes().startswith(LFS_POINTER))
 
 
-def verify(path, expected):
-    if digest(path) != expected:
-        raise ValueError(f'Unexpected SHA-256 for {path.name}')
+def verify(path):
+    if not present(path) or not path.stat().st_size:
+        raise FileNotFoundError(f'Missing A12 input: {path}')
     return path
 
 
-CONFIG_SHA = 'e86db6b31911db8beadcb9867a44244f87617bf3cd687fef7b48166a99b2416c'
-PROTOCOL_SHA = 'da93e35caee275ba2ca5ed103910d84969a8dea5b2f4150871d5e75c9cdf3f1f'
-CHECKPOINT = {'config.json': CONFIG_SHA, 'protocol.json': PROTOCOL_SHA, 'model.pt': MODEL_SHA}
-
-
 def verify_checkpoint(folder):
-    for name, sha in CHECKPOINT.items():
-        verify(folder / name, sha)
+    for name in CHECKPOINT:
+        verify(folder / name)
 
 
 def _target(root, relative):
@@ -50,13 +43,13 @@ def _target(root, relative):
     return target
 
 
-def _place(target, stream, expected):
+def _place(target, stream):
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         file = Path(tmp) / 'payload'
         with file.open('wb') as out:
             shutil.copyfileobj(stream, out)
-        os.replace(verify(file, expected), target)
+        os.replace(file, target)
 
 
 def _archives(root, check_only):
@@ -71,22 +64,21 @@ def _archives(root, check_only):
                     continue
                 folder = 'cache/a12' if name.startswith('starts/') else base
                 target = _target(root, Path(folder) / name)
+                if present(target):
+                    continue  # an existing file is kept
+                if check_only:
+                    raise FileNotFoundError(f'Missing A12 input: {target}')
                 with archive.open(entry) as stream:
-                    expected = hashlib.file_digest(stream, 'sha256').hexdigest()
-                if check_only or target.exists():
-                    verify(target, expected)
-                else:
-                    with archive.open(entry) as stream:
-                        _place(target, stream, expected)
+                    _place(target, stream)
 
 
 def _scans(root, check_only):
     files = json.loads((HERE / 'compiled.json').read_text())
     missing = {}
-    for name, sha in files.items():
+    for name in files:
         dest = _target(root, name)
-        if check_only or dest.exists():
-            verify(dest, sha)
+        if check_only or present(dest):
+            verify(dest)
         else:
             key = Path(name).parts[3].split('_')[1]
             missing.setdefault(key, []).append(name)
@@ -94,39 +86,31 @@ def _scans(root, check_only):
         return
     with tempfile.TemporaryDirectory(dir=root / 'cache/a12') as tmp:
         subprocess.run([sys.executable, str(HERE / 'build_scans.py'), tmp,
-                        str(root / 'assets/external/kosmo_assets'), *sorted(missing)],
+                        str(root / 'assets/external/kosmo'), *sorted(missing)],
                        env=dict(os.environ, PXR_WORK_THREAD_LIMIT='1'), check=True)
         for names in missing.values():
             for name in names:
                 dest = _target(root, name)
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(verify(Path(tmp) / name, files[name]), dest)
+                os.replace(verify(Path(tmp) / name), dest)
 
 
 def install(root, *, check_only=False, offline=False, reuse_from=()):
-    """The common installer has already verified the G1 runtime and the kosmo_assets group."""
+    """The asset library installs the inputs, the room archive and the checkpoint under cache/a12 and the Kosmo
+    captures the scans are compiled from."""
     root = root.resolve()
-    files = [
-        (DATA, DATA_REV, 'evaluation/inputs.zip', 'inputs.zip', INPUT_SHA),
-        ('humanoid-benchmark/task-scenes', ROOM_REV, 'scenes/081/081_usd.zip', '081_usd.zip', ROOM_SHA),
-        *((ACT, ACT_REV, f'{STEP}/{name}', f'checkpoint/{name}', sha) for name, sha in CHECKPOINT.items()),
-    ]
-    for repo, revision, name, local, sha in files:
+    for local in ('inputs.zip', '081_usd.zip', *(f'checkpoint/{name}' for name in CHECKPOINT)):
         relative = Path('cache/a12') / local
         dest = _target(root, relative)
-        if check_only or dest.exists():
-            verify(dest, sha)
+        if check_only or present(dest):
+            verify(dest)
             continue
-        source = next((r / relative for r in reuse_from if (r / relative).is_file()
-                       and digest(r / relative) == sha), None)
+        source = next((r / relative for r in reuse_from if present(r / relative)), None)
         if source is None:
-            if offline:
-                raise FileNotFoundError(relative)
-            from evaluation.hb_eval.hub import hf_hub_download
-            source = Path(hf_hub_download(repo, name, revision=revision,
-                                          repo_type='model' if repo == ACT else 'dataset'))
+            raise FileNotFoundError(f'{relative}: install the asset library (scripts/g1.sh --download)')
         with source.open('rb') as stream:
-            _place(dest, stream, sha)
+            _place(dest, stream)
+        verify(dest)
     _archives(root, check_only)
     _scans(root, check_only)
     return dict(data=DATA_REV, checkpoint=ACT_REV, controller='standard')  # target/release, the G1 runtime's

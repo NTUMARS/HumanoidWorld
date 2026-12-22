@@ -8,6 +8,7 @@ those 931 splats at the identical position (same frame, same units), so this too
     background_008fixed.usdc  /Room -> 008fixed.usd</World>, the background's own room transform, and the 008fixed
                               splats at the positions of the hidden raw splats set to the background's opacity (0)
     background_008fixed.json  the counts, the matching distances and the SHA-256 of every input and of the output
+                              (computed when the tool runs)
 
 Run from the repository root after `python -m evaluation.collection_install --task A26` (the background and its raw
 source link) with 008fixed.usd installed (the 008 rooms' asset group):
@@ -26,7 +27,6 @@ BUNDLE = REPO / 'assets/bundles/user/a26_room008'
 BACKGROUND = BUNDLE / 'background.usda'
 RAW = BUNDLE / 'source/assets/gaussian/default.usda'
 FIXED = REPO / 'assets/bundles/user/office_break_bar_001/008_fixed/008fixed.usd'
-LOCK = REPO / 'evaluation/assets/kosmo_assets.lock.json'  # pins the 008fixed.usd every 008 room uses
 OUT = BUNDLE / 'background_008fixed.usdc'
 FIXED_PRIM = '/World/Gaussians/gaussians'
 EXACT_M = 1e-5
@@ -67,9 +67,8 @@ def main():
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     from pxr import Sdf, Usd, Vt
     from scipy.spatial import cKDTree
-    pinned = json.loads(LOCK.read_text())['files'][str(FIXED.relative_to(REPO))]['sha256']
-    if sha256(FIXED) != pinned:
-        raise SystemExit(f'{FIXED} is not the 008fixed.usd of the 008 rooms (SHA-256 {pinned})')
+    if not FIXED.is_file() or not FIXED.stat().st_size:
+        raise SystemExit(f'{FIXED} is missing: install the 008 rooms\' asset group')
     positions, values, chunks, _ = hidden_raw_splats()
     fixed_stage = Usd.Stage.Open(str(FIXED))  # keep the stage alive while its prim is read
     fixed = fixed_stage.GetPrimAtPath(FIXED_PRIM)

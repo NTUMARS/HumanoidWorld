@@ -4,8 +4,9 @@
 The inclusion list has one repository-relative path per line. A directory selects
 all its descendants. Omit comments and blank lines or prefix comments with '#'.
 Create writes g1-bundle.json and payload/<path> for regular files only. Check
-and install also accept a HumanoidWorld_assets checkout with the pair extras
-at their repository-relative paths, pinned by both locks in this code checkout.
+and install also accept a local copy of the asset library ntumars/HumanoidWorld
+(main branch, no g1-bundle.json): evaluation/assets/humanoidworld.layout.json says
+where each of its files goes in the checkout. No revision or checksum is pinned.
 Use --link only for immutable local rehearsals. Hard links share an inode, so
 editing either copy in place would change both. Normal copies are independent.
 """
@@ -25,10 +26,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "g1-bundle.json"
-RELEASE_LOCKS = (
-    "evaluation/assets/humanoidworld.lock.json",
-    "evaluation/assets/g1-pair-extras.lock.json",
-)
+LAYOUT = "evaluation/assets/humanoidworld.layout.json"
+# Optional supplement of an extended snapshot (scripts/g1.sh --with-extras), stored at its checkout paths.
+EXTRAS = "evaluation/assets/g1-pair-extras.lock.json"
 CHUNK = 4 * 1024 * 1024
 LFS = b"version https://git-lfs.github.com/spec/v1"
 PYTHON_LIB = "whole_body_controller/runtime/python/lib/python3.12/"
@@ -340,25 +340,6 @@ def load_bundle(bundle, caches):
     return doc
 
 
-def load_native_files(*, base_only=False):
-    """Read the selected locks from trusted code, independently of the downloaded files."""
-    files = {}
-    for lock in (RELEASE_LOCKS[:1] if base_only else RELEASE_LOCKS):
-        doc = read_manifest(read_source(safe_path(ROOT, lock), ()))
-        refuse(not isinstance(doc, dict) or not isinstance(doc.get("files"), dict)
-               or type(doc.get("schema_version", 1)) is not int or doc.get("schema_version", 1) != 1,
-               f"Unsupported release lock: {lock}")
-        refuse(lock == RELEASE_LOCKS[0] and not doc["files"], f"Empty release lock: {lock}")
-        for name, record in doc["files"].items():
-            refuse(not isinstance(record, dict) or set(record) - {"sha256", "size_bytes", "mode"}
-                   or type(record.get("size_bytes")) is not int or type(record.get("mode", 0o644)) is not int
-                   or not isinstance(record.get("sha256"), str), f"Invalid file record in {lock}: {name}")
-            normalized = {"type": "file", "mode": 0o644, **record}
-            refuse(name in files and files[name] != normalized, f"Conflicting release locks: {name}")
-            files[name] = normalized
-    return files
-
-
 def verify(path, rec, out=None):
     size, digest = scan(path, out, publishing=False)
     refuse((size, digest) != (rec["size_bytes"], rec["sha256"]),
@@ -491,16 +472,190 @@ def create(args, caches):
     report("create", files, len(added), linked)
 
 
+def library_layout(*, extras=False):
+    """Checkout path -> path in the asset library, from evaluation/assets/humanoidworld.layout.json.
+
+    A source is a library path, or (archive, member) for a file stored inside a library archive (an environment
+    .usdz is a zip archive). The layout names no revision and no checksums: the library's current files are
+    installed as they are. With ``extras``, the supplement's paths are added, each stored at its own path."""
+    doc = read_manifest(read_source(safe_path(ROOT, LAYOUT), ()))
+    refuse(not isinstance(doc, dict) or doc.get("schema_version") != 3
+           or not isinstance(doc.get("tasks"), dict) or not isinstance(doc.get("sources", {}), dict)
+           or not isinstance(doc.get("members", {}), dict)
+           or not isinstance(doc.get("default_prefix"), str) or not doc["default_prefix"].endswith("/"),
+           f"Unsupported asset layout: {LAYOUT}")
+    sources, members, prefix = doc.get("sources", {}), doc.get("members", {}), doc["default_prefix"]
+    paths = sorted({p for names in doc["tasks"].values() for p in names})
+    refuse(not paths, f"Empty asset layout: {LAYOUT}")
+    layout = {}
+    for p in paths:
+        if p in members:
+            pair = members[p]
+            refuse(not isinstance(pair, list) or len(pair) != 2, f"Unsupported archive member for {p}")
+            layout[valid_name(p)] = (valid_name(pair[0]), valid_name(pair[1]))
+        else:
+            layout[valid_name(p)] = valid_name(sources.get(p, prefix + p))
+    if extras:
+        supplement = read_manifest(read_source(safe_path(ROOT, EXTRAS), ()))
+        refuse(not isinstance(supplement, dict) or not isinstance(supplement.get("files"), dict),
+               f"Unsupported supplement list: {EXTRAS}")
+        for name in supplement["files"]:
+            refuse(layout.get(valid_name(name), name) != name, f"Conflicting supplement path: {name}")
+            layout[name] = name
+    return layout
+
+
+def file_mode(name):
+    """Executables of the supplement keep their mode; every other file is installed 0644."""
+    if getattr(file_mode, "root", None) != ROOT:
+        path = ROOT / EXTRAS
+        doc = json.loads(path.read_bytes()) if path.is_file() else {"files": {}}
+        file_mode.modes = {n: r.get("mode", 0o644) for n, r in doc["files"].items() if isinstance(r, dict)}
+        file_mode.root = ROOT
+    bits = file_mode.modes.get(name, 0o644)
+    refuse(type(bits) is not int or not 0 <= bits <= 0o777, f"Invalid permissions: {name}")
+    return bits
+
+
+def library_file(bundle, source, caches, checked):
+    path = read_source(safe_path(bundle, source, checked), caches)
+    with path.open("rb") as stream:
+        refuse(stream.read(len(LFS)) == LFS,
+               f"Git LFS pointer in the asset library (run git lfs pull there): {source}")
+    return path
+
+
+def archive_member(bundle, source, caches, checked, scratch):
+    """One file stored inside a library archive, extracted once into scratch."""
+    import zipfile
+    archive, member = source
+    target = Path(scratch) / hashlib.sha256("\0".join(source).encode()).hexdigest()
+    if not target.exists():
+        with zipfile.ZipFile(library_file(bundle, archive, caches, checked)) as zf:
+            try:
+                src = zf.open(member)
+            except KeyError:
+                raise ValueError(f"{archive}: no member {member}") from None
+            with src, target.open("xb") as dst:
+                for block in iter(lambda: src.read(CHUNK), b""):
+                    dst.write(block)
+    return target
+
+
+def is_pointer(path):
+    if path.stat().st_size > 1024:
+        return False
+    with path.open("rb") as stream:
+        return stream.read(len(LFS)) == LFS
+
+
+SAME_FULL = 8 * 1024**2  # files up to this size are compared byte for byte
+SAMPLE = 1024**2
+
+
+def zipfile_error():
+    import zipfile
+    return zipfile.BadZipFile
+
+
+def same_content(a, b, size):
+    """Whether two files of the same size match: every byte up to SAME_FULL, else the first, middle and
+    last MiB (an updated library file of the same size is then still noticed and reinstalled)."""
+    if a.samefile(b):
+        return True
+    with a.open("rb") as x, b.open("rb") as y:
+        if size <= SAME_FULL:
+            return x.read() == y.read()
+        for offset in (0, (size - SAMPLE) // 2, size - SAMPLE):
+            x.seek(offset); y.seek(offset)
+            if x.read(SAMPLE) != y.read(SAMPLE):
+                return False
+    return True
+
+
+def install_library(args, caches):
+    """Place every file of the layout from a local copy of the asset library into the checkout.
+
+    A checkout file that is missing, a Git LFS pointer, or different from the library's copy (size, or content
+    as same_content compares it) is (re)written; a matching file is kept. Check requires every file present,
+    not a pointer and matching."""
+    bundle, root = args.bundle, args.root
+    checking = args.command == "check"
+    if checking and root is not None and not root.exists():
+        print("Installation root does not exist. Checking the asset library only.", file=sys.stderr)
+        root = None
+    layout = library_layout(extras=not args.base_only)
+    if not checking:
+        root.mkdir(parents=True, exist_ok=True)
+    checked, ready = set(), set()
+    added = kept = total = 0
+    problems = []
+    stage_dir = None if checking else tempfile.TemporaryDirectory(dir=root, prefix=".library-install-")
+    scratch = tempfile.TemporaryDirectory(dir=root, prefix=".library-members-")
+    try:
+        for name, source in layout.items():
+            try:
+                if isinstance(source, tuple):
+                    origin = archive_member(bundle, source, caches, checked, scratch.name)
+                else:
+                    origin = library_file(bundle, source, caches, checked)
+            except (OSError, ValueError, zipfile_error()) as error:
+                label = " in ".join(reversed(source)) if isinstance(source, tuple) else source
+                problems.append(str(error) if isinstance(error, ValueError) else f"{label}: {error}")
+                continue
+            size = origin.stat().st_size
+            total += size
+            if root is None:
+                continue
+            target = safe_path(root, name)
+            meta = info(target)
+            refuse(meta is not None and not stat.S_ISREG(meta.st_mode), f"Unsafe destination: {name}")
+            current = (meta is not None and meta.st_size == size and not is_pointer(target)
+                       and same_content(origin, target, size))
+            if checking:
+                if meta is None or is_pointer(target):
+                    problems.append(f"Missing local file: {name}")
+                elif not current:
+                    problems.append(f"Local file differs from the asset library: {name}")
+                continue
+            if current:
+                kept += 1
+                continue
+            stage = Path(stage_dir.name) / str(added)
+            bits = file_mode(name)
+            if not hardlink(origin, stage, args.link and mode(origin) == bits):
+                with origin.open("rb") as src, stage.open("xb") as dst:
+                    for block in iter(lambda: src.read(CHUNK), b""):
+                        dst.write(block)
+                os.chmod(stage, bits)
+            if target.parent not in ready:
+                safe_path(root, name)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                ready.add(target.parent)
+            os.replace(stage, target)
+            added += 1
+    finally:
+        scratch.cleanup()
+        if stage_dir is not None:
+            stage_dir.cleanup()
+    if problems:
+        for line in problems[:20]:
+            print(line, file=sys.stderr)
+        raise ValueError(f"{len(problems)} of {len(layout)} asset files are not ready"
+                         + ("" if len(problems) <= 20 else " (first 20 listed)"))
+    print(json.dumps(dict(command=args.command, library=str(bundle), files=len(layout), bytes=total,
+                          added=added, kept=kept)))
+
+
 def install_or_check(args, caches):
     bundle = args.bundle
     # lstat distinguishes an absent legacy index from a broken or unsafe link.
     if info(bundle / INDEX) is None:
-        files = load_native_files(base_only=args.base_only)
-        prefix = ""
-    else:
-        refuse(args.base_only, "--base-only requires a native HumanoidWorld_assets snapshot")
-        files = load_bundle(bundle, caches)["files"]
-        prefix = "payload/"
+        return install_library(args, caches)
+    refuse(args.base_only, "--base-only requires a native asset repository snapshot")
+    sources = {}
+    files = load_bundle(bundle, caches)["files"]
+    prefix = "payload/"
     directories, aliases = validate(files)
     root = args.root
     checking = args.command == "check"
@@ -535,7 +690,7 @@ def install_or_check(args, caches):
         for name, rec in files.items():
             if rec["type"] != "file":
                 continue
-            source = read_source(safe_path(bundle, prefix + name, checked), caches)
+            source = read_source(safe_path(bundle, prefix + sources.get(name, name), checked), caches)
             if name in missing:
                 stage = Path(tmp) / str(len(added))
                 linked += write_new(source, stage, rec, args.link, creating=False)
@@ -577,7 +732,7 @@ def main(argv=None):
         p.add_argument("--bundle", type=Path, required=True, help="Local HF checkout or snapshot directory")
         if command != "create":
             p.add_argument("--base-only", action="store_true",
-                           help="Require only the published HumanoidWorld_assets files")
+                           help="Install only the asset library's files, not the supplement of an extended snapshot")
         p.add_argument("--hf-cache", type=Path, action="append", default=[],
                        help="Additional trusted Hub cache root containing datasets--*/blobs/ or models--*/blobs/")
         if command == "create":

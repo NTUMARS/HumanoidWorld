@@ -3,7 +3,7 @@
 Two layers, as the project's task-config interface (``configs/tasks/<task>.yaml``):
 
 1. The shared initial scene, ``configs/tasks/eai_kitchen_initial_scene.yaml``: the EAI kitchen as recorded in a
-   published start archive (pinned dataset revision and SHA-256): room scan and background, lighting, the refrigerator,
+   published start archive (pinned dataset revision): room scan and background, lighting, the refrigerator,
    cabinets and glass doors. A3 and A7 use the same one.
 2. The task configuration, ``configs/tasks/a3.yaml`` / ``a7.yaml``: what the task changes on top of it.
    - ``scene_id``: the task's scene name.
@@ -18,8 +18,7 @@ The evaluation builds every case's scene as shared scene + task overrides, so ed
 evaluation protocol record ``sha256`` (the scene fields and the pinned shared scene); run_suite refuses A3 cases
 compiled from another configuration.
 
-``HB_INITIAL_SCENE_ARCHIVE`` may name a local copy of the shared scene's archive (hosts without Hub access); its
-SHA-256 is still checked.
+``HB_INITIAL_SCENE_ARCHIVE`` may name a local copy of the shared scene's archive (hosts without Hub access).
 """
 from __future__ import annotations
 
@@ -52,16 +51,20 @@ def load(task: str, path: Path | None = None) -> dict:
     return config
 
 
+def _as_hashed(value):
+    """A pinned dataset entry as the published case receipts hashed it: its dataset named with the organization of the
+    benchmark's repositories (the configuration names it without)."""
+    if isinstance(value, dict) and isinstance(value.get('dataset'), str) and '/' not in value['dataset']:
+        from evaluation.hb_eval.hub import ORGANIZATION
+        return dict(value, dataset=f"{ORGANIZATION}/{value['dataset']}")
+    return value
+
+
 def sha256(task: str, path: Path | None = None) -> str:
     """SHA-256 of what decides the cases (scene fields and the pinned shared scene), not of comments or downloads."""
     config = load(task, path)
-    scene = {key: config.get(key) for key in SCENE_KEYS}
+    scene = {key: _as_hashed(config.get(key)) for key in SCENE_KEYS}
     return hashlib.sha256(json.dumps(scene, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-
-
-def _file_sha256(path: Path) -> str:
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def _published(entry: dict, local: str | None = None, cache_dir: Path | None = None) -> Path:
@@ -77,10 +80,8 @@ def _published(entry: dict, local: str | None = None, cache_dir: Path | None = N
 
         path = Path(hf_hub_download(entry['dataset'], entry['path'], repo_type='dataset', revision=entry['revision'],
                                     cache_dir=cache_dir))
-    digest = _file_sha256(path)
-    if digest != entry['sha256']:
-        raise ValueError(f'{path}: SHA-256 {digest}, expected {entry["sha256"]} '
-                         f'({entry["dataset"]}@{entry["revision"]}/{entry["path"]})')
+    if not path.is_file():
+        raise FileNotFoundError(f'{path} ({entry["dataset"]}@{entry["revision"]}/{entry["path"]})')
     return path
 
 
@@ -100,7 +101,7 @@ def initial_state(config: dict, cache_dir: Path | None = None) -> Path:
         return REPO / state['repository_path']
     shared = config['initial_scene']
     local = os.environ.get('HB_INITIAL_SCENE_ARCHIVE') if all(
-        state.get(k) == shared.get(k) for k in ('dataset', 'revision', 'path', 'sha256')) else None
+        state.get(k) == shared.get(k) for k in ('dataset', 'revision', 'path')) else None
     return _published(state, local, cache_dir)
 
 

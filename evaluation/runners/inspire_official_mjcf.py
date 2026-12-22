@@ -12,7 +12,6 @@ pad) are merged into their moving parent body. The hand-base collision and the f
     PYTHONPATH="$TMPDIR/coacd_lib" .venv_sim/bin/python evaluation/runners/inspire_official_mjcf.py VENDOR_URDF_DIR
 """
 import argparse
-import hashlib
 import json
 import re
 import shutil
@@ -97,7 +96,7 @@ FINGER_DEFAULT_FITTED = '    <default class="finger_motor">\n      <joint dampin
 
 
 def refresh_reach_profile():
-    """Re-measure the right-hand reach profile on TARGET and fingerprint every file it loads (asset.json)."""
+    """Re-measure the right-hand reach profile on TARGET and list every file it loads (asset.json)."""
     path = REPO / 'assets/robots/g1/asset.json'
     asset = json.loads(path.read_text())
     target = str(TARGET.relative_to(REPO))
@@ -116,8 +115,7 @@ def refresh_reach_profile():
     text = TARGET.read_text()
     meshdir = TARGET.parent / re.search(r'meshdir="([^"]+)"', text).group(1)
     files = sorted({str((meshdir / f).resolve().relative_to(REPO)) for f in re.findall(r'<mesh [^>]*file="([^"]+)"', text)})
-    digest = lambda f: hashlib.sha256((REPO / f).read_bytes()).hexdigest()
-    profile['source_sha256'] = {target: digest(target), **{f: digest(f) for f in files}}
+    profile['source_files'] = [target, *files]
     path.write_text(json.dumps(asset, indent=2, ensure_ascii=False) + '\n')
     return profile['wrist_to_reference_m']
 
@@ -457,10 +455,10 @@ def main():
     parser.add_argument('vendor_dir', type=Path, nargs='?')
     parser.add_argument('--inspire-dfx-motors-only', action='store_true',
                         help='Apply INSPIRE_DFX_MOTORS and the stiff hand constraints to the existing TARGET and refresh '
-                             'the reach profile fingerprints')
+                             'the reach profile source list')
     parser.add_argument('--finger-collision-only', action='store_true',
                         help='Decompose the existing TARGET\'s finger and thumb shell collisions with CoACD and refresh the '
-                             'reach profile fingerprints')
+                             'reach profile source list')
     parser.add_argument('--finger-inset-only', action='store_true',
                         help='Erode the existing TARGET\'s INSET_FINGERS collision pieces in place (inset_pieces)')
     parser.add_argument('--rev-1-0-body-only', action='store_true',
@@ -517,7 +515,7 @@ def main():
     mesh_dir = model_dir / MESH_SUBDIR / 'meshes'
     (mesh_dir / 'collision').mkdir(parents=True, exist_ok=True)
     text = SOURCE.read_text()
-    assets, equalities, report = [], [], {'source_mjcf_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest()}
+    assets, equalities, report = [], [], {}
     for side, tag in (('left', 'L'), ('right', 'R')):
         package = args.vendor_dir / f'RH56DFX_{tag}_with_Wrist'
         root = ET.parse(package / 'urdf' / f'RH56DFX_{tag}_with_Wrist.urdf').getroot()

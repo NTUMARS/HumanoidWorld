@@ -24,7 +24,7 @@ bash scripts/g1.sh --task a3 --policy PSI0/a3_v4_cmd_s11000 --category plain --n
 
 ## Supported checkpoints
 
-The registry selects one checkpoint per task. The pinned file inventory and exact upstream paths are in [g1-models.lock.json](../../assets/g1-models.lock.json). Use [deploy.yml](deploy.yml) to inspect the task instructions and steps. Always specify a task and checkpoint.
+The registry selects one checkpoint per task. The file list and exact repository paths are in [g1-models.json](../../assets/g1-models.json). Use [deploy.yml](deploy.yml) to inspect the task instructions and steps. Always specify a task and checkpoint.
 
 | Training hand labels | Task IDs |
 |---|---|

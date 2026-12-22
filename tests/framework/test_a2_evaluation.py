@@ -114,7 +114,7 @@ class ProtocolTests(unittest.TestCase):
                 self.assertEqual(r['layout_seed'], 1000+r['index']%50)
             if r['category'] == 'E':
                 self.assertIn(r['kind'], SCENES)
-                self.assertEqual(r['parameters']['asset_repository'], 'humanoid-benchmark/kosmo_assets')
+                self.assertEqual(r['parameters']['asset_repository'], 'kosmo')
 
 
 if __name__ == '__main__':

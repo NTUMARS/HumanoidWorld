@@ -1,7 +1,7 @@
 # GR00T N1.7 for the G1 evaluation
 
 Use a full model from [humanoid-benchmark/groot](https://huggingface.co/humanoid-benchmark/groot/tree/4a716e4d15cd3f3c59311ba4d8dcef56a4ce8cd3).
-The registered task folders and file hashes are in [the model lock](../../assets/g1-models.lock.json).
+The registered task folders and file hashes are in [the model lock](../../assets/g1-models.json).
 [deploy.yml](deploy.yml) selects each task's prompt, training step and local model directory.
 A model registration records compatibility checks and provenance. Measure rollout performance separately.
 
@@ -106,6 +106,6 @@ Use each checkpoint's own `protocol.json` when documenting a comparison.
   64 SONIC values, 6 left-hand values and 6 right-hand values. A4, A12 and B17 use commanded hand
   targets. Other selected models use the measured hand convention. The policy server pads short chunks
   only after validating the adapter output. No action history or earlier video frames are required.
-- H2, joint47, hybrid 78-column controllers and head-only AURA packages are outside this adapter's scope.
+- joint47, hybrid 78-column controllers and head-only AURA packages are outside this adapter's scope.
   The task text, model folder identity, training step, cameras, modality order, normalization dimensions,
   checkpoint shapes and finite action values are checked before or during inference.

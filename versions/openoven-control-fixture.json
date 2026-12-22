@@ -6,9 +6,7 @@
   "source_archive": {
     "path": "simple-teleop/G1WholebodyOpenOvenTeleop-v0.zip",
     "bytes": 177358507,
-    "advertised_lfs_sha256": "efc7fd1a993ac2a800188188cb25febabc31b3f01e677001e7625e12612966cc",
     "full_archive_downloaded": false,
-    "full_archive_sha256_locally_verified": false,
     "source_url": "https://huggingface.co/datasets/USC-PSI-Lab/psi-data/resolve/92da00fe58b90ecfaaa30a096ff6b9b9090feb26/simple-teleop/G1WholebodyOpenOvenTeleop-v0.zip"
   },
   "selected_episode": {
@@ -31,11 +29,8 @@
       96487872,
       97064866
     ],
-    "parquet_payload_sha256": "90ea91d78578e5cafeabd119d6e70f4612f3e6db3d6da666d50b8abbc8537d23",
     "parquet_extracted": {
       "path": "members/teleop2/G1WholebodyOpenOvenTeleop-v0/level-0/data/chunk-000/episode_000000.parquet",
-      "bytes": 656511,
-      "sha256": "a0c29d87549e1f70558dcb39ed08db46418080501e8e798e22250dee205eb14b",
       "crc32": "14066727"
     },
     "parquet_crc32_locally_verified": true,
@@ -46,11 +41,11 @@
     "is_postprocess": false
   },
   "data_relative_path": "demos/simple-teleop/G1WholebodyOpenOvenTeleop-v0/level-0",
-  "files_sha256": {
-    "meta/info.json": "f3db4768ae9f1ba7b8cc95bb827cc1677d3ba5544eb557444f6f3a19e3c48746",
-    "meta/episodes.jsonl": "cffb222d209c5da3f621b371cc943eacbad597eab3b12d840e9894a3fafd9317",
-    "data/chunk-000/episode_000000.parquet": "a0c29d87549e1f70558dcb39ed08db46418080501e8e798e22250dee205eb14b"
-  },
+  "files": [
+    "meta/info.json",
+    "meta/episodes.jsonl",
+    "data/chunk-000/episode_000000.parquet"
+  ],
   "episode_index": 0,
   "source_frames": 599,
   "fps": 50,

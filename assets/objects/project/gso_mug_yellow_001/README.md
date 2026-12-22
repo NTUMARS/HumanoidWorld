@@ -3,7 +3,7 @@
 `object:project:gso_mug_yellow_001` is a rigid mug built from the Google Scanned Objects photo scan `Room_Essentials_Mug_White_Yellow`
 ([Gazebo Fuel](https://fuel.gazebosim.org/1.0/GoogleResearch/models/Room_Essentials_Mug_White_Yellow)). A white stoneware mug glazed yellow outside, with a white band and a white interior, chosen as the second mug next to the white one (the green mug is 128 mm across, oversized next to the tray).
 
-The original archive is kept unchanged in `source/` (sha256 in `source/provenance.json`). The shared converter is
+The original archive is kept unchanged in `source/` (recorded in `source/provenance.json`). The shared converter is
 `infra/assets/build_gso_mug.py`; rebuild with:
 
 ```bash

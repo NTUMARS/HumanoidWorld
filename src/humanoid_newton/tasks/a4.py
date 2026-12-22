@@ -1,6 +1,6 @@
 """a4: take the hanging garment down from the drying rack by the window; scene sharpa90_laundry_075.
 
-Task A4 "take down the hanging garment" (HF humanoid-benchmark/task-scenes tasks.csv). Configuration
+Task A4 "take down the hanging garment" (task-scenes tasks.csv). Configuration
 ``configs/tasks/a4.yaml``; the task's page: ``evaluation/runners/task_data/a4/README.md``.
 
 A task of its own (``class a4(TaskEnv)``, no other task's class or module behind it). This file is the task's

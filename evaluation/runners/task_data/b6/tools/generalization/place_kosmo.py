@@ -1,5 +1,5 @@
-"""place_kosmo.py KOSMO_DIR OUT_JSON --task b6|b7: the b6 / b7 E cross-scene placements in the kosmo_assets
-environments (E rooms only from the 25 environments of hf://datasets/humanoid-benchmark/kosmo_assets,
+"""place_kosmo.py KOSMO_DIR OUT_JSON --task b6|b7: the b6 / b7 E cross-scene placements in the Kosmo
+environments (E rooms only from the 25 environments of assets/external/kosmo,
 in place of main's Sharpa scenes sharpa11_20261107, which are not among them). Writes OUT_JSON
 (evaluation/runners/task_data/b6/kosmo_placements_<task>.json), read by b6_generalization / b7_generalization
 render_options. The A1 tool (main debug/tasks/a1_bread_microwave/tools/generalization/place_kosmo.py) with the b6 / b7
@@ -23,10 +23,9 @@ stays the task's room):
 
 EXCLUDE: 01_EAI_single_room_apartment, the training room itself.
 
-    .venv_sim/bin/python evaluation/runners/task_data/b6/tools/generalization/place_kosmo.py <kosmo_assets dir> \\
+    .venv_sim/bin/python evaluation/runners/task_data/b6/tools/generalization/place_kosmo.py <kosmo dir> \\
         evaluation/runners/task_data/b6/kosmo_placements_b6.json --task b6
 """
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -34,7 +33,7 @@ import sys
 
 import numpy as np
 
-REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'  # humanoid-benchmark/kosmo_assets main
+REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'  # of the Kosmo captures
 EXCLUDE = ('01_EAI_single_room_apartment',)
 TASKS = dict(
     b6=dict(nominal=(-3.075, -2.10), yaw=172.0, box=((-5.65, -2.55), (-2.65, -0.95)), view=((-8.5, -5.65), (-3.5, 0.5))),
@@ -165,14 +164,6 @@ def place(points, normals_z):
     return result
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as stream:
-        for block in iter(lambda: stream.read(8 << 20), b''):
-            h.update(block)
-    return h.hexdigest()
-
-
 def main():
     import argparse
     global NOMINAL, NOMINAL_YAW, BOX, VIEW_BOX
@@ -204,12 +195,10 @@ def main():
             unplaced[d.name] = dict(footprint_obstacle_points=p['footprint_obstacle_points'],
                                     footprint_floor=p['footprint_floor'])
             continue
-        gaussian = root/'environments'/d.name/'gaussian.usdz'
         scenes[d.name] = dict(p, usd=f'environments/{d.name}/gaussian.usdz', prim='/World/Gaussians',
                               capture_to_z_up=matrix.round(9).tolist(), floor_z=round(floor_z, 4),
-                              gaussian_sha256=sha256(gaussian), gaussian_bytes=gaussian.stat().st_size,
                               mesh_triangles=tris)
-    doc = dict(source='hf://datasets/humanoid-benchmark/kosmo_assets', revision=REVISION, excluded=list(EXCLUDE),
+    doc = dict(source='kosmo', revision=REVISION, excluded=list(EXCLUDE),
                tool='evaluation/runners/task_data/b6/tools/generalization/place_kosmo.py', task=args.task,
                footprint_xy_m=BOX, nominal_start=[*NOMINAL.tolist(), NOMINAL_YAW], scenes=scenes, unplaced=unplaced)
     out.parent.mkdir(parents=True, exist_ok=True)

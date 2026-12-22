@@ -2,7 +2,7 @@
 
 The complete video shows the about 2 s of holding the pedal in full; the delivered version has the
 long standstill at the end cut, handled as the start is (the 5 s of stable standing are before the first frame, 10
-standing frames are kept). The audit against humanoid-benchmark/b6-pedal-bin found the whole body still for 1 s and
+standing frames are kept). The audit against data/b6-pedal-bin of ntumars/HumanoidWorld found the whole body still for 1 s and
 more at the end of 101 of 111 passes (median 2.07 s), where b6's episodes end in motion and no pause over 1 s is allowed
 anywhere.
 

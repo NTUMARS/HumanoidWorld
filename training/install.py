@@ -5,8 +5,9 @@
     python training/install.py fastwam --skip weights
 
 Needs `git` and `uv`, Linux x86-64 and an NVIDIA driver for CUDA 12.8 (Psi-Zero: the CUDA version of its lock file).
-Versions and revisions are in training/upstream.lock.json. Hugging Face credentials are read from HF_TOKEN or an
-earlier `hf auth login`. Each step is skipped when it is already done, so the command can be repeated.
+Versions and revisions are in training/upstream.lock.json. Gated third-party base weights (NVIDIA Cosmos for GR00T)
+need a Hugging Face token with access to them in HF_TOKEN. Each step is skipped when it is already done, so the
+command can be repeated.
 """
 from __future__ import annotations
 

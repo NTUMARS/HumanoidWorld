@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def inspect_a1(cases, root=ROOT, source=None):
     """A1: the bread and its scaled copies' tracked files, the base visual the scaled visuals are built from, and for E
-    cases each kosmo environment's capture in ``source`` (the kosmo_assets download) at the pinned size."""
+    cases each kosmo environment's capture in ``source`` (the Kosmo captures)."""
     import json
     from .a1.cases import kosmo_files
     problems = []
@@ -31,20 +31,20 @@ def inspect_a1(cases, root=ROOT, source=None):
         problems.append(f"A1: the bread visual is missing (install.sh installs it): {visual}")
     files = kosmo_files(cases)
     if files and source is None:
-        problems.append("A1: E cases need the kosmo_assets download (run_suite.py --input)")
-    for relative, _, size in (files if source is not None else ()):
+        problems.append("A1: E cases need the Kosmo captures (run_suite.py --input)")
+    for relative in (files if source is not None else ()):
         path = Path(source) / relative
         if not path.is_file():
             problems.append(f"A1: kosmo capture missing: {path}")
-        elif path.stat().st_size != size:
-            problems.append(f"A1: kosmo capture differs from the pinned revision (size): {path}")
+        elif not path.stat().st_size:
+            problems.append(f"A1: kosmo capture is empty: {path}")
     return problems
 
 
 def inspect_a9(cases, root=ROOT, source=None):
     """A9: the registered pedal bin's physics and display files (C derives its scaled bins from them at run time; no
     other asset file belongs to the task), and for E cases each kosmo environment's capture in ``source`` (the
-    kosmo_assets download) at the pinned size."""
+    Kosmo captures)."""
     from .a9.cases import BIN_ASSET, kosmo_files
     problems = []
     index = json.loads((root / "assets/index.json").read_text(encoding="utf-8"))["assets"]
@@ -58,20 +58,20 @@ def inspect_a9(cases, root=ROOT, source=None):
                 problems.append(f"A9: the pedal bin's {field} is missing: {path}")
     files = kosmo_files(cases)
     if files and source is None:
-        problems.append("A9: E cases need the kosmo_assets download (run_suite.py --input)")
-    for relative, _, size in (files if source is not None else ()):
+        problems.append("A9: E cases need the Kosmo captures (run_suite.py --input)")
+    for relative in (files if source is not None else ()):
         path = Path(source) / relative
         if not path.is_file():
             problems.append(f"A9: kosmo capture missing: {path}")
-        elif path.stat().st_size != size:
-            problems.append(f"A9: kosmo capture differs from the pinned revision (size): {path}")
+        elif not path.stat().st_size:
+            problems.append(f"A9: kosmo capture is empty: {path}")
     return problems
 
 
 def inspect_a4(cases, root=ROOT, source=None):
     """A4: the laundry room's git files (collision, washer, garment, the rack's one-garment adapter), its display file
     (built once per checkout from the cleaned scan on Hugging Face), the registered drying rack's package, and for E
-    cases each kosmo environment's capture in ``source`` (the kosmo_assets download) at the pinned size."""
+    cases each kosmo environment's capture in ``source`` (the Kosmo captures)."""
     from .a4.cases import DISPLAY, RACK_ASSET, SCENE_FILES, kosmo_files
     problems = []
     for relative in SCENE_FILES:
@@ -90,18 +90,18 @@ def inspect_a4(cases, root=ROOT, source=None):
                 problems.append(f"A4: the drying rack's {field} is missing: {root / relative} (bash install.sh)")
     files = kosmo_files(cases)
     if files and source is None:
-        problems.append("A4: E cases need the kosmo_assets download (run_suite.py --input)")
-    for relative, _, size in (files if source is not None else ()):
+        problems.append("A4: E cases need the Kosmo captures (run_suite.py --input)")
+    for relative in (files if source is not None else ()):
         path = Path(source) / relative
         if not path.is_file():
             problems.append(f"A4: kosmo capture missing: {path}")
-        elif path.stat().st_size != size:
-            problems.append(f"A4: kosmo capture differs from the pinned revision (size): {path}")
+        elif not path.stat().st_size:
+            problems.append(f"A4: kosmo capture is empty: {path}")
     return problems
 
 
 def inspect_b1(cases, root, source):
-    """Check base assets before the runner prepares C copies. The runtime receipt also hashes every E capture."""
+    """Check base assets before the runner prepares C copies, and for E cases each kosmo capture in ``source``."""
     from .b1.cases import kosmo_files
 
     problems = []
@@ -120,12 +120,12 @@ def inspect_b1(cases, root, source):
                 problems.append(f'B1: missing {asset} {field}. Run bash install.sh --scene eai_room_fridge_001 --task b1')
     captures = kosmo_files(cases)
     if captures and source is None:
-        problems.append('B1: E cases need the kosmo_assets root (--input)')
+        problems.append('B1: E cases need the Kosmo captures root (--input)')
     elif captures:
-        for name, _, size in captures:
+        for name in captures:
             path = Path(source)/name
-            if not path.is_file() or path.stat().st_size != size:
-                problems.append(f'B1: missing or incomplete Kosmo capture: {path}')
+            if not path.is_file() or not path.stat().st_size:
+                problems.append(f'B1: missing or empty Kosmo capture: {path}')
     return problems
 
 
@@ -229,7 +229,7 @@ def require_cases(task, cases, root=ROOT, source=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", required=True, choices=("A3", "A7", "A1", "A9", "A4", "B1", "C6"))
-    parser.add_argument("--input", type=Path, help="A1 / A9 / A4 / B1: the kosmo_assets download (E cases)")
+    parser.add_argument("--input", type=Path, help="A1 / A9 / A4 / B1: the Kosmo captures (E cases)")
     parser.add_argument("--suite", required=True, choices=("ordinary", "generalization"))
     parser.add_argument("--category", choices=list("ABCDE"))
     args = parser.parse_args()

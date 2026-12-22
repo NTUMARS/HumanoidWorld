@@ -3,7 +3,6 @@ id: a20
 robot: g1
 task_config: configs/tasks/example_transfer_basket.yaml
 scene: eai_room_fridge_001
-assets: [runtime_g1, scene:eai_room_fridge_001, task:example_transfer_basket, a20_evaluation, rooms:a20b5_e]
 runner:
   kind: queue
   plain: evaluation/runners/basket_policy_eval.py --policy {policy} --seed {seed} --output {output}
@@ -12,13 +11,13 @@ seeds: {plain: 100, generalization: 200}
 budget_s: 60
 reference_policy: ACT/a20_b512_s4000
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-prepare:  # E rooms 003 / 080 / 085 / 079 / 002, all kosmo_assets scans (the original 064 / 088 cases E001-E010 / E021-E030 moved to 079 / 002): kosmo splats (assets/scenes/project/humanworld_<id>_*_flat/visual.usda), collision layers rebuilt from each scan's collisions.usdc
+prepare:  # E rooms 003 / 080 / 085 / 079 / 002, all Kosmo scans (the original 064 / 088 cases E001-E010 / E021-E030 moved to 079 / 002): kosmo splats (assets/scenes/project/humanworld_<id>_*_flat/visual.usda), collision layers rebuilt from each scan's collisions.usdc
 - {categories: [A, B, C, D, E], run: evaluation/lfs_pull.py assets/objects/project/wood_brick_001 assets/objects/project/wood_cube_001}  # the lock's distractor blocks
-- evaluation/runners/fetch_humanworld_collisions.py  # every category: each case verifies all 382 inputs of the plan, these collision layers included
+- evaluation/runners/fetch_humanworld_collisions.py  # every category: each case checks that all inputs of the plan exist, these collision layers included
 - evaluation/runners/basket_generalization_scenes.py --collision-only --task all
-train:  # the expert data for training (evaluation/train.py --task a20); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/a20-basket-transfer
-  revision: e09c829e773bc2267744373a3cf6d23066f0f199
+train:  # the expert data for training (evaluation/train.py --task a20): ntumars/HumanoidWorld data/a20-basket-transfer
+  dataset: ntumars/HumanoidWorld
+  folder: data/a20-basket-transfer
   episodes: '0:100'
   contract: g1_sonic_dfx6
   baseline: {policy: act, steps: 4000, batch_size: 512, seed: 0}

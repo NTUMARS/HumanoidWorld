@@ -1,7 +1,7 @@
 # Test G1 on a clean machine
 
 Run the checks below from the code checkout, starting with an empty results directory. Keep the code and the
-matching asset snapshot in separate sibling directories. The examples call the snapshot `../hw-data/assets`.
+matching asset snapshot in separate sibling directories. The examples call the snapshot `../hw-assets`.
 A passing file check establishes that the inputs are present. Only a rollout exercises the complete simulator,
 controller, renderer and policy server together.
 
@@ -13,8 +13,17 @@ controller, renderer and policy server together.
   the queue's default 32 GiB available-memory gate.
 - Install Bash 4.3 or newer, Python 3.10 or newer, Git, Git LFS, GCC, `uv`, `ldd`, `sha256sum`, `patch` and `tar`. Provide the Vulkan
   loader and NVIDIA ICD, OpenGL, X11 libraries, libXft and libXss. Install `vulkaninfo` to check Vulkan.
-- Follow the [checkout instructions](evaluation/G1_PAIR.md#get-the-two-checkouts). Authenticate with Hugging Face
-  before fetching the dataset and materialize its LFS files. The installer handles the remaining code pointers.
+  On Ubuntu 22.04:
+
+  ```bash
+  sudo apt-get install git git-lfs gcc patch python3-pip vulkan-tools libvulkan1 libgl1 libopengl0 libegl1 \
+    libglib2.0-0 libfontconfig1 libxft2 libxss1 libxext6 libxt6 libsm6 libice6
+  pip install -U uv huggingface_hub
+  ```
+
+  `scripts/g1.sh --download` checks these tools and libraries first and lists everything that is missing.
+- Follow the [checkout instructions](evaluation/G1_PAIR.md#get-the-two-checkouts). `scripts/g1.sh --download`
+  fetches the asset library with real files (no Git LFS step, no Hugging Face login). The installer replaces the code checkout's own Git LFS pointers.
 - Allow first-time setup to fetch Isaac Lab from GitHub and packages from Python, PyTorch and NVIDIA sources.
   For a disconnected host, use [a wheelhouse and the pinned Isaac Lab source](evaluation/G1_PAIR.md#offline-installation).
 - Check that the host allows loopback connections and the checkout's cache supports file locks (`flock`).
@@ -33,23 +42,33 @@ bash scripts/install_g1_pair.sh --check-tools
 git rev-parse HEAD
 ```
 
-## 2. Verify the snapshot and install
+## 2. Download the assets and install
 
-Use the `assets/` folder of [ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld)
-at `af6a8b9f0f5f297ab3a52b12c43d9bff772e2481`. The [base lock](evaluation/assets/humanoidworld.lock.json)
-pins 4,505 files including 33 runtime archives. Check that the Git revision printed below matches the pin.
+The assets come from the `assets/` folder of
+[ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld), main branch, like other simulation
+benchmarks: no revision or checksum is pinned. The repository has two top folders: `data/` holds the collected
+expert datasets (for training; the installer does not download them) and `assets/` holds the 25 environments, the
+object library, the G1 runtime, the policy checkpoints and the task assets (one folder per task under
+`assets/tasks/`). The [layout](evaluation/assets/humanoidworld.layout.json) says where each of the 4,176 files the
+tasks need, including 33 runtime archives, goes in this checkout. A task file that is
+also part of an environment is extracted from that environment's archive, and setup builds 15 collision layers
+from the installed environments and scans (`scripts/g1_derive.py`, CPU, byte-identical to the evaluated files).
+The repository is public: no login is needed.
 
 ```bash
-git -C ../hw-data rev-parse HEAD
-python3 -B scripts/g1_bundle.py check --base-only --bundle ../hw-data/assets
-bash scripts/g1.sh --bundle ../hw-data/assets
+bash scripts/g1.sh --download            # download to ../hw-assets, then install
+python3 -B scripts/g1_bundle.py check --bundle ../hw-assets --root .
 bash scripts/g1.sh --list
 bash scripts/g1.sh --all --policy-map evaluation/g1-asset-smoke.json --check
 bash scripts/g1.sh --check-network
 ```
 
-- Resolve any missing files, unresolved dataset LFS pointers or checksum mismatches before continuing.
-  The installer repeats the integrity check, restores assets, builds the environments and checks task inputs.
+- `--download` resumes an interrupted download; run it again to pick up files updated on the Hub. With a copy
+  already on disk (for example `git clone` of the dataset followed by `git lfs pull`), use
+  `bash scripts/g1.sh --bundle ../hw-assets` instead.
+- Resolve any missing files or unresolved dataset LFS pointers before continuing. The installer copies a file
+  when it is missing, still a Git LFS pointer or of another size than the library's copy, builds the
+  environments and checks task inputs.
 - Run `bash scripts/install_g1_pair.sh --check` to repeat the dependency checks. The controller and simulator
   must load the CycloneDDS library from this checkout. Run `bash whole_body_controller/run.sh check` for
   the controller models and native libraries alone.
@@ -60,7 +79,7 @@ bash scripts/g1.sh --check-network
   availability and write access to `cache/g1_local/xdg/hb_controller_leases/`. An explicitly configured
   private wrapper should instead print `Private loopback network ready.`
 - The optional [supplemental policy map](evaluation/g1-smoke-policies.json) requires additional weights.
-  Use `bash scripts/g1.sh --with-extras --bundle ../hw-data-extended` only with a matching extended snapshot.
+  Use `bash scripts/g1.sh --with-extras --bundle ../hw-assets-extended` only with a matching extended snapshot.
 
 ## 3. Check the first camera frames
 
@@ -126,7 +145,6 @@ diagnostic aliases, `ACT/asset_probe` and `ACT/interface_check`.
 The complete G1 selection plans 7,650 cases. Every planned case runs, whatever the results so far. Infrastructure errors
 can still leave a partial report. A11 and A12 use a live SONIC settle, so starts can differ from older archived
 controller results.
-H2 remains outside this G1 release.
 
 ## Read a report and recover from errors
 
@@ -168,4 +186,4 @@ bash scripts/test_g1.sh
 - The adapters of the large models were checked on CPU against the pinned upstream code with a small synthetic dataset.
   `training/install.py` and a complete multi-GPU run of this version still have to be tested; the published checkpoints
   come from our internal version of the same code.
-- The task datasets are private for now, so `HF_TOKEN` needs access to them.
+- The training data comes from the `data/` folder of the public dataset `ntumars/HumanoidWorld`; no login is needed.

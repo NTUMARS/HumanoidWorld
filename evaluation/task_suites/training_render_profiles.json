@@ -2,7 +2,6 @@
   "A3": {
     "dataset": "a3-fridge-open-expert-v4",
     "records": 83,
-    "metadata_sha256": "541c8089fddcbf6892e72924e661f609e936340d07aacf922dd7a413b96b89c1",
     "views": {
       "ego_view": {
         "mount": "head",
@@ -188,14 +187,12 @@
     "background_profile": {
       "background_asset": "scene:project:eai_room_fridge_001",
       "background_field": "visual_usd",
-      "sha256": "027a5b778cd5c3d4a2f1c09d840ae4d473d5e5c43389fae699cd5b56813ad29b",
       "overlay_layers": [
         {
-          "path": "assets/bundles/user/eai_room_fridge_001/a3a7_carpet_floor_overlay_v1.usdc",
-          "sha256": "4fd7fbd6f6fed584bea3ad587b40b858354941f9dad19cc21afd419f91609d41"
+          "path": "assets/bundles/user/eai_room_fridge_001/a3a7_carpet_floor_overlay_v1.usdc"
         }
       ],
-      "note": "the shared EAI background plus the carpet floor colour of the training renders: composes to visual_carpet_v1_usd (sha256 781549729fae38f907aca3ec2745ff62b674451f9f4e2b4c0eac4f589ff93725, github db3aa481, hf cb5420a7) attribute for attribute (evaluation/task_suites/build_carpet_overlay.py)"
+      "note": "the shared EAI background plus the carpet floor colour of the training renders: composes to visual_carpet_v1_usd attribute for attribute (evaluation/task_suites/build_carpet_overlay.py)"
     },
     "visibility_profile": {
       "revision": "b4_b10_handle_visibility_20261113",
@@ -230,15 +227,14 @@
     },
     "camera_look": {
       "revision": "867ecc3103fb75002adc1c19632119032af54a40",
-      "files": {
-        "assets/robots/g1/camera_look/chest_lut.npz": "6e56e642efea38f5afbb3af8156ca4f3b5386715534571ab4e1b6b1c8b671cf8",
-        "assets/robots/g1/camera_look/ego_view_lut.npz": "aefdf6ceb4e941d69511db46da439ae162dbaef089b7ad7f261861d129e144e4"
-      },
+      "files": [
+        "assets/robots/g1/camera_look/chest_lut.npz",
+        "assets/robots/g1/camera_look/ego_view_lut.npz"
+      ],
       "chest_uses_head_color_mapping": true
     },
     "robot_display": {
-      "file": "g1_inspire_display.usdc",
-      "sha256": "808cada206cdc60745b7d380b3aa87c25bc71ea086597b39ee3656b669ca55d2"
+      "file": "g1_inspire_display.usdc"
     },
     "motor_gain_scales": {
       "kp": "4,10=1.5",
@@ -248,7 +244,6 @@
   "A7": {
     "dataset": "a7-cabinet-close-expert-v4",
     "records": 85,
-    "metadata_sha256": "1961661aa2b65c051b7fc23ed0935ad18208b2b3430f7c5a540687bbd941889c",
     "views": {
       "ego_view": {
         "mount": "head",
@@ -434,14 +429,12 @@
     "background_profile": {
       "background_asset": "scene:project:eai_room_fridge_001",
       "background_field": "visual_usd",
-      "sha256": "027a5b778cd5c3d4a2f1c09d840ae4d473d5e5c43389fae699cd5b56813ad29b",
       "overlay_layers": [
         {
-          "path": "assets/bundles/user/eai_room_fridge_001/a3a7_carpet_floor_overlay_v1.usdc",
-          "sha256": "4fd7fbd6f6fed584bea3ad587b40b858354941f9dad19cc21afd419f91609d41"
+          "path": "assets/bundles/user/eai_room_fridge_001/a3a7_carpet_floor_overlay_v1.usdc"
         }
       ],
-      "note": "the shared EAI background plus the carpet floor colour of the training renders: composes to visual_carpet_v1_usd (sha256 781549729fae38f907aca3ec2745ff62b674451f9f4e2b4c0eac4f589ff93725, github db3aa481, hf cb5420a7) attribute for attribute (evaluation/task_suites/build_carpet_overlay.py)"
+      "note": "the shared EAI background plus the carpet floor colour of the training renders: composes to visual_carpet_v1_usd attribute for attribute (evaluation/task_suites/build_carpet_overlay.py)"
     },
     "visibility_profile": {
       "revision": "b4_b10_handle_visibility_20261113",

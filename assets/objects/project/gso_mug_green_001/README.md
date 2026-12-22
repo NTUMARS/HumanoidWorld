@@ -3,7 +3,7 @@
 `object:project:gso_mug_green_001` is a rigid mug built from the Google Scanned Objects photo scan `Cole_Hardware_Mug_Classic_Blue`
 ([Gazebo Fuel](https://fuel.gazebosim.org/1.0/GoogleResearch/models/Cole_Hardware_Mug_Classic_Blue)). The GSO model is named "Classic Blue", but the glaze is teal-green. It is a wide mug: 128 mm across, 94 mm tall.
 
-The original archive is kept unchanged in `source/` (sha256 in `source/provenance.json`). The shared converter is
+The original archive is kept unchanged in `source/` (recorded in `source/provenance.json`). The shared converter is
 `infra/assets/build_gso_mug.py`; rebuild with:
 
 ```bash

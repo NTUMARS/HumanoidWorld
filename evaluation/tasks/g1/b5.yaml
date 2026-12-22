@@ -3,7 +3,6 @@ id: b5
 robot: g1
 task_config: configs/examples/b5_policy_evaluation/base_task.yaml
 scene: eai_room_fridge_001
-assets: [runtime_g1, scene:eai_room_fridge_001, rooms:a20b5_e, objects:b5_basket]
 runner:
   kind: queue_cases
   list: evaluation/runners/b5_cohort_eval.py --plan configs/examples/b5_policy_evaluation/generalization_20261129.json --list --cohort {cohort}
@@ -11,12 +10,12 @@ runner:
 budget_s: 60
 reference_policy: ACT/b5_b512_s4000
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-prepare:  # E rooms 003 / 080 / 085 / 079 / 002, all kosmo_assets scans (the original 064 / 088 cases E001-E010 / E021-E030 moved to 079 / 002): kosmo splats (assets/scenes/project/humanworld_<id>_*_flat/visual.usda), collision layers rebuilt from each scan's collisions.usdc
+prepare:  # E rooms 003 / 080 / 085 / 079 / 002, all Kosmo scans (the original 064 / 088 cases E001-E010 / E021-E030 moved to 079 / 002): kosmo splats (assets/scenes/project/humanworld_<id>_*_flat/visual.usda), collision layers rebuilt from each scan's collisions.usdc
 - {categories: [E], run: evaluation/runners/fetch_humanworld_collisions.py}
 - {categories: [E], run: evaluation/runners/basket_generalization_scenes.py --collision-only --task all}
-train:  # the expert data for training (evaluation/train.py --task b5); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/A22-chair-push
-  revision: b85b7e9f67cba0fe1fae8d65e73334bcd864b9a4
+train:  # the expert data for training (evaluation/train.py --task b5): ntumars/HumanoidWorld data/a22-chair-push
+  dataset: ntumars/HumanoidWorld
+  folder: data/a22-chair-push
   episodes: '0:100'
   contract: g1_sonic_dfx6
   baseline: {policy: act, steps: 4000, batch_size: 512, seed: 0}

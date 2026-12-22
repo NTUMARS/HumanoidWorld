@@ -6,8 +6,7 @@ and passive articulated collision model. `trolley_cutout.ply` retains the source
 17-property Gaussian format after rigid alignment. Units are metres, Z is up,
 and +X points from the handle along the deck toward the front wheels.
 
-The source is `assets/objects/project/1106_trolley.zip`, SHA-256
-`d7a770e26f9ef63aab014e2eb7258bb8656c9b98d97aa3c48a84b31795795035`.
+The source is `assets/objects/project/1106_trolley.zip`.
 Of 752,963 source Gaussians, 88,382 remain. Selection indices and body assignments
 are in `source_selection.npz`. Scale is exactly 1: position and covariance
 orientation receive only the proper rigid transform in `scan_fit.json`;

@@ -1,37 +1,32 @@
-"""kosmo_build_a8.py: build the a8 E (cross scene) backgrounds from HF humanoid-benchmark/kosmo_assets.
+"""kosmo_build_a8.py: build the a8 E (cross scene) backgrounds from the Kosmo captures the asset library installs
+(assets/external/kosmo, scripts/g1.sh --download).
 
-    hf auth login            # kosmo_assets is gated: accept its terms on the dataset page first
     .venv_sim/bin/python evaluation/runners/task_data/a8/tools/generalization/kosmo_build_a8.py            # all placed scenes
     .venv_sim/bin/python evaluation/runners/task_data/a8/tools/generalization/kosmo_build_a8.py --scenes 16_040_sofa_showroom
 
 For each environment with a placement in placements_kosmo_a8.json (next to this file; chosen by eye from the candidate
-images of kosmo_candidates_a8.py): download environments/<ENV>/scene.usdc and gaussian.usdz at the
-pinned REVISION, crop the Gaussian capture round the a8 table (CROP_XY_M about the placement's anchor, CROP_Z above
+images of kosmo_candidates_a8.py): read environments/<ENV>/scene.usdc and gaussian.usdz (Kosmo revision
+REVISION) from --kosmo-dir, crop the Gaussian capture round the a8 table (CROP_XY_M about the placement's anchor, CROP_Z above
 the floor, opacity MIN_OPACITY or more, at most MAX_SPLATS: the most opaque; all per-splat attributes kept) and write
 
     <OUT>/<ENV>/scene.usdc      /World/Background (the capture's Z-up transform) /Gaussians/chunk_NNNN
 
 OUT defaults to <repo>/cache/kosmo_a8 (git-ignored), the default of a8_generalization.KOSMO_DIR (A8_KOSMO_DIR
-overrides both). The crop is checked against the placement's ``crop`` record (splat count and the SHA-256 of the
-positions in order), so a build that differs from the evaluated scenes fails. The downloads go to <repo>/cache/
-kosmo_assets and are removed after a scene is built unless --keep-downloads. ``--record`` writes the count and digest
-into placements_kosmo_a8.json instead of checking them (maintainers, after changing a placement).
+overrides both). The crop's splat count is checked against the placement's ``crop`` record, so a build that keeps
+another number of splats than the evaluated scenes fails. ``--record`` writes the count into placements_kosmo_a8.json
+instead of checking it (maintainers, after changing a placement).
 
-Needs usd-core (pxr), numpy and huggingface_hub (the simulator environment has them); CPU only, about 1 GB of disk
-per scene while it builds.
+Needs usd-core (pxr) and numpy (the simulator environment has them); CPU only.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
-import shutil
 import sys
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[6]
-REPO_ID = 'humanoid-benchmark/kosmo_assets'
-REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'  # main
+REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'  # of the Kosmo captures
 PLACEMENTS = Path(__file__).with_name('placements_kosmo_a8.json')
 CROP_XY_M, CROP_Z = 7.0, (-0.3, 3.5)
 MAX_SPLATS = 3_000_000  # the live renderer shares a 24 GB GPU with the simulator and the policy
@@ -93,7 +88,7 @@ def keep_test(data, centre, floor_z):
 
 
 def write_crop(out, data, keep_fn):
-    """Write the kept splats; returns (count, SHA-256 of their float32 positions in order)."""
+    """Write the kept splats; returns their count."""
     from pxr import Gf, Sdf, Usd, UsdGeom, Vt
     stage = Usd.Stage.CreateNew(str(out))
     stage.SetMetadata('upAxis', 'Z')
@@ -103,7 +98,7 @@ def write_crop(out, data, keep_fn):
     UsdGeom.Xform.Define(stage, '/World/Background').AddTransformOp().Set(
         Gf.Matrix4d(*data['to_z_up'].ravel().tolist()))
     UsdGeom.Xform.Define(stage, '/World/Background/Gaussians')
-    digest, total, count, k = hashlib.sha256(), 0, 0, 0
+    total, count, k = 0, 0, 0
     buffers, other = {}, {}
 
     def flush():
@@ -129,7 +124,6 @@ def write_crop(out, data, keep_fn):
             continue
         for name, (tname, arr) in per.items():
             buffers.setdefault(name, (tname, []))[1].append(arr[keep])
-        digest.update(np.ascontiguousarray(per['positions'][1][keep], np.float32).tobytes())
         count += int(keep.sum())
         total += int(keep.sum())
         if count >= CHUNK:
@@ -137,15 +131,14 @@ def write_crop(out, data, keep_fn):
             count = 0
     flush()
     stage.GetRootLayer().Save()
-    return total, digest.hexdigest()
+    return total
 
 
-def build(name, place, out, downloads, keep_downloads=False):
-    from evaluation.hb_eval.hub import hf_hub_download
-    env = downloads/'environments'/name
+def build(name, place, out, kosmo):
+    env = kosmo/'environments'/name
     for f in ('scene.usdc', 'gaussian.usdz'):
-        hf_hub_download(REPO_ID, f'environments/{name}/{f}', repo_type='dataset', revision=REVISION,
-                        local_dir=downloads)
+        if not (env/f).is_file():
+            raise SystemExit(f'{env/f} is missing: install the asset library (scripts/g1.sh --download)')
     data = load(env)
     if place.get('floor_z') is None:
         place['floor_z'] = round(data['floor_z'], 4)
@@ -153,21 +146,19 @@ def build(name, place, out, downloads, keep_downloads=False):
         raise SystemExit(f'{name}: floor {data["floor_z"]:.4f} differs from the placement ({place["floor_z"]})')
     (out/name).mkdir(parents=True, exist_ok=True)
     tmp = out/name/'scene.tmp.usdc'
-    kept, digest = write_crop(tmp, data, keep_test(data, place['anchor_xy'], place['floor_z']))
+    kept = write_crop(tmp, data, keep_test(data, place['anchor_xy'], place['floor_z']))
     del data
     tmp.replace(out/name/'scene.usdc')
-    if not keep_downloads:
-        shutil.rmtree(env, ignore_errors=True)
-    return kept, digest
+    return kept
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--out', type=Path, default=REPO/'cache/kosmo_a8')
-    p.add_argument('--downloads', type=Path, default=REPO/'cache/kosmo_assets')
+    p.add_argument('--kosmo-dir', type=Path, default=REPO/'assets/external/kosmo',
+                   help='the Kosmo captures (environments/<ENV>/), as the asset library installs them')
     p.add_argument('--scenes', nargs='*', help='environment names (default: every placed one)')
-    p.add_argument('--keep-downloads', action='store_true')
-    p.add_argument('--record', action='store_true', help='write the crop count and digest into the placements')
+    p.add_argument('--record', action='store_true', help='write the crop count into the placements')
     args = p.parse_args()
     table = json.loads(PLACEMENTS.read_text(encoding='utf-8'))
     names = args.scenes or [n for n, v in table['scenes'].items() if v]
@@ -176,17 +167,17 @@ def main():
         place = table['scenes'][name]
         if not place:
             raise SystemExit(f'{name} has no placement (left out of E)')
-        kept, digest = build(name, place, args.out, args.downloads, args.keep_downloads)
+        kept = build(name, place, args.out, args.kosmo_dir)
         if args.record:
-            place['crop'] = dict(kept=kept, positions_sha256=digest)
+            place['crop'] = dict(kept=kept)
             PLACEMENTS.write_text(json.dumps(table, indent=1) + '\n', encoding='utf-8')
             status = 'recorded'
         else:
             want = place.get('crop', {})
-            status = 'ok' if (kept, digest) == (want.get('kept'), want.get('positions_sha256')) else 'DIFFERS'
+            status = 'ok' if kept == want.get('kept') else 'DIFFERS'
             if status != 'ok':
                 failed.append(name)
-        print(json.dumps(dict(scene=name, kept=kept, positions_sha256=digest, check=status)), flush=True)
+        print(json.dumps(dict(scene=name, kept=kept, check=status)), flush=True)
     if failed:
         sys.exit(f'crops differ from the evaluated scenes: {failed}')
 

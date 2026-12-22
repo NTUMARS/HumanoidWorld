@@ -6,11 +6,7 @@ the registered GR00T / Psi0 checkpoints were trained on:
 - `g1_sonic_dfx6` (G1 + INSPIRE, the evaluation/README.md interface; ego_view, chest): state44 =
   `observation.state[0:29]` body, measured `observation.inspire_{left,right}_hand_state`,
   `observation.projected_gravity`; action76 (`sonic_dfx6`) = `action.motion_token` 64 and the measured DFX6 of the
-  same row (row 0 = the current opening);
-- `h2_sharpa` (H2 + Sharpa, evaluation/runners/h2_sharpa_policy_eval.py; head, chest): state78 = `observation.state` 75,
-  `observation.projected_gravity` 3; action75 = `action.body_target` 31, `action.hands` 44 (absolute targets);
-- `h2_sharpa_planner` (H2 + Sharpa a14 v2, h2_policy_planner_eval.py; head, chest): state78; action82 = action75 +
-  `action.planner` 7.
+  same row (row 0 = the current opening).
 
 Frames: every camera's video is decoded once (PyAV), each frame resized with `resize_frame` (OpenCV INTER_AREA, the
 same function the policy runtime applies to live frames) and stored as a uint8 memory map in a cache directory keyed by
@@ -73,10 +69,7 @@ _G1_HANDS = (('observation.inspire_left_hand_state', 0, 6), ('observation.inspir
 # states (a closing hand stops on the object while its command keeps closing: b6 holds 0.13-0.34 tighter).
 _G1_HAND_CMDS = (('teleop.inspire_left_hand_cmd', 0, 6), ('teleop.inspire_right_hand_cmd', 0, 6))
 _G1_STATE = (('observation.state', 0, 29), *_G1_HANDS, ('observation.projected_gravity', 0, 3))
-_H2_STATE = (('observation.state', 0, 75), ('observation.projected_gravity', 0, 3))
-_H2_ACTION = (('action.body_target', 0, 31), ('action.hands', 0, 44))
-# body_dims: G1 observation.state[0:29] are the 29 body joints; H2 observation.state[0:31] are legs 6+6, waist 3,
-# head 2, arms 7+7 (docs/unitree_h2_sharpa.md), then the Sharpa hands.
+# body_dims: G1 observation.state[0:29] are the 29 body joints.
 CONTRACTS = {c.name: c for c in (
     Contract('g1_sonic_dfx6', 'g1', ('ego_view', 'chest'), _G1_STATE,
              (('action.motion_token', 0, 64), *_G1_HANDS), action_space='sonic_dfx6', body_dims=29),
@@ -89,9 +82,6 @@ CONTRACTS = {c.name: c for c in (
              (('action.motion_token', 0, 64), ('observation.inspire_left_hand_state', 0, 6),
               ('action.inspire_right_hand_target', 0, 6)), action_space='sonic_dfx6', body_dims=29,
              history=(('action.motion_token', 0, 64), *_G1_HANDS)),
-    Contract('h2_sharpa', 'h2_sharpa', ('head', 'chest'), _H2_STATE, _H2_ACTION, body_dims=31),
-    Contract('h2_sharpa_planner', 'h2_sharpa', ('head', 'chest'), _H2_STATE,
-             (*_H2_ACTION, ('action.planner', 0, 7)), body_dims=31),
 )}
 
 
@@ -259,8 +249,7 @@ def first_history_layout(contract: Contract, features: dict) -> list:
     frame, or -1 for a LATENT_COLUMNS value: the sources of FLASH's frame-0 history row (flash.first_history_row).
 
     A history column that is itself a state column (the measured G1 DFX6, state44[29:41]) maps onto it; any other
-    (the H2 action75 targets body_target31 | hands44) is matched by joint name (meta/info.json `names`) to exactly one
-    state value (H2: observation.state75; the matching of evaluation/runners/h2_sharpa_policy_eval.py `state_to_action`).
+    is matched by joint name (meta/info.json `names`) to exactly one state value.
     A value with no unique match is an error: pass --flash first_history='"zero"' to train without it."""
     state_index, offset = {}, 0
     for column, start, end in contract.state:

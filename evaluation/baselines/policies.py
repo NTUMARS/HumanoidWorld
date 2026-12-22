@@ -92,7 +92,7 @@ ENCODER_POLICIES = ('flash', *ODE_POLICIES)
 # - dropout 0.3 on the field's hidden units, one mask per sample for the whole chunk, the body output only
 #   (field_dropout_pose: the hands come from a pass without dropout; toolhang README, Square 73 -> 93);
 # - the start perturbation (training): with probability perturb_prob a chunk's body start moves by N(0, perturb_std)
-#   (physical units; H2 / G1 joint targets in rad, 0.03 as ODE Policy's joint-space ManiSkill runs) and the targets by
+#   (physical units; joint targets in rad, 0.03 as ODE Policy's joint-space ManiSkill runs) and the targets by
 #   that offset x perturb_decay^k at row k (section 31: drowns the field's "copy my own lead" shortcut).
 # Not taken over: the side head (off in the latest ManiSkill runs, section 35), the RK4 / 1732-wide field of the
 # earlier configs, the 2-frame observation (the benchmark reads one frame; ODE Policy section 29 recommends one).
@@ -167,7 +167,7 @@ class PolicyConfig:
     kl_weight: float = 10.0
     # ODE policies (G1 port, configs/g1.yaml head: width 512, 4 FiLM layers, cond 512, field_scale 1). ode_body_dim:
     # the leading action columns integrated as the ODE state, the rest decoded from the condition (G1: the token 64 and
-    # the DFX6 12; train.py sets it to the contract's first action group, H2: body_target 31). ODE-DiT: ODE Policy's
+    # the DFX6 12; train.py sets it to the contract's first action group). ODE-DiT: ODE Policy's
     # DiT field, 512 wide, 4 blocks, 8 heads, 4 tokens (ode_dit.yaml).
     ode_body_dim: int | None = None
     ode_width: int = 512

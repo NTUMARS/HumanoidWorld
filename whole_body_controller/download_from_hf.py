@@ -126,7 +126,7 @@ def parse_args():
     parser.add_argument(
         "--token",
         default=None,
-        help="Hugging Face token (or set HF_TOKEN env var / run `hf auth login`)",
+        help="Hugging Face token (default: the HF_TOKEN environment variable; the repository is public)",
     )
     return parser.parse_args()
 

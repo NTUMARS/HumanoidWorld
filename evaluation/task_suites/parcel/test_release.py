@@ -101,14 +101,11 @@ class ParcelRelease(unittest.TestCase):
 
     def test_room_sources(self):
         root = Path(__file__).resolve().parents[3]
-        lock = json.loads((root / 'evaluation/assets/kosmo_assets.lock.json').read_text())
+        layout = json.loads((root / 'evaluation/assets/humanoidworld.layout.json').read_text())
         spec = json.loads(Path(__file__).with_name('scenes.json').read_text())
-        self.assertEqual(lock['repository']['id'], spec['repository'])
         for room in spec['scenes']:
-            for name, digest in room['source_sha256'].items():
-                path = room['folder'] + '/' + name
-                self.assertIn(path, lock['groups']['task:a12'])
-                self.assertEqual(lock['files'][path]['sha256'], digest)
+            for name in room['source_files']:
+                self.assertIn('assets/external/kosmo/' + room['folder'] + '/' + name, layout['tasks']['a12'])
 
     def test_scene_impact(self):
         impact = SceneImpact()

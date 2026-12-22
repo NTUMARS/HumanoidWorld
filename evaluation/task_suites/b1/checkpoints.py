@@ -2,30 +2,21 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 MANIFEST = Path(__file__).with_name('checkpoints.json')
-G1_LOCK = MANIFEST.parents[2] / 'assets/g1-models.lock.json'
+G1_LOCK = MANIFEST.parents[2] / 'assets/g1-models.json'
 DATA = json.loads(MANIFEST.read_text(encoding='utf-8'))
 MODELS = DATA['models']
 
 
 def verify(folder, model):
-    """Large files are pinned by LFS SHA-256. Small files are pinned by Git blob ID."""
-    for filename, meta in model['files'].items():
+    """Every listed file is present and not empty (the files come from the repository's main branch)."""
+    for filename in model['files']:
         path = folder/filename
-        if not path.is_file() or path.stat().st_size != meta['size']:
-            raise ValueError(f'Missing or incomplete B1 checkpoint file: {path}')
-        if 'sha256' in meta:
-            with path.open('rb') as stream:
-                ok = hashlib.file_digest(stream, 'sha256').hexdigest() == meta['sha256']
-        else:
-            header = f"blob {meta['size']}\0".encode()
-            ok = hashlib.sha1(header + path.read_bytes()).hexdigest() == meta['git_blob']
-        if not ok:
-            raise ValueError(f'B1 checkpoint file differs from {model["revision"]}: {path}')
+        if not path.is_file() or path.stat().st_size == 0:
+            raise ValueError(f'Missing or empty B1 checkpoint file: {path}')
 
 
 def rollout_receipt(policy, folder):
@@ -34,10 +25,7 @@ def rollout_receipt(policy, folder):
         entry = group['tasks'].get('b1')
         if not entry or policy != f"{group['family']}/{entry['name']}":
             continue
-        # The older GR00T manifest also includes training state, which is absent
-        # from the inference snapshot. Bind the receipt to the deployed revision.
-        model = dict(repo=group['repo'], revision=group['revision'],
-                     prefix=entry['folder'], files=entry['files'])
+        model = dict(repo=group['repo'], prefix=entry['folder'], files=entry['files'])
         verify(folder, model)
         if 'shared' in group:
             shared = group['shared']
@@ -60,13 +48,11 @@ def inspect(policy, download_root=None):
     else:
         from evaluation.hb_eval.hub import snapshot_download
         folder = download_root/prefix
-        existing = {name: info for name, info in model['files'].items() if (folder/name).exists()}
-        verify(folder, dict(files=existing))
-        missing = [f'{prefix}/{name}' for name in model['files'] if name not in existing]
+        missing = [f'{prefix}/{name}' for name in model['files'] if not (folder/name).exists()]
         if missing:
-            snapshot_download(model['repo'], revision=model['revision'], local_dir=download_root, allow_patterns=missing)
+            snapshot_download(model['repo'], local_dir=download_root, allow_patterns=missing)
     verify(folder, model)
-    return dict(repo=model['repo'], revision=model['revision'], prefix=prefix, files=model['files'])
+    return dict(repo=model['repo'], prefix=prefix, files=model['files'])
 
 
 if __name__ == '__main__':

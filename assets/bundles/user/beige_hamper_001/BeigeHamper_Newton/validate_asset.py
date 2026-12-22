@@ -1,7 +1,7 @@
 from runtime_setup import configure
 configure()
 from pathlib import Path
-import json, hashlib, time
+import json, time
 import numpy as np
 from pxr import Usd, UsdGeom, UsdPhysics
 import newton, warp as wp, mujoco
@@ -21,8 +21,8 @@ def verify_data():
         assert scene[ids].tobytes()==raw.tobytes()
     assert np.array_equal(np.array(g.GetAttribute('positions').Get()),original[:,:3])
     assert np.array_equal(np.array(g.GetAttribute('radiance:sphericalHarmonicsCoefficients').Get()),original[:,6:9])
-    expected=json.loads((ROOT/'manifest.json').read_text())['original_record_sha256']
-    assert hashlib.sha256(raw.tobytes()).hexdigest()==expected
+    _,_,original_records=read_ply(ROOT/'hamper_original.ply')
+    assert np.array(original_records).tobytes()==raw.tobytes()
     assert UsdGeom.GetStageMetersPerUnit(s)==1 and UsdGeom.GetStageUpAxis(s)=='Z'
     assert len(g.GetAttribute('positions').Get())==40200
     variants=g.GetVariantSets().GetVariantSet('scanAppearance')
@@ -49,7 +49,7 @@ def verify_data():
     assert builder.body_count==1
     gaussians=[v for v in builder.shape_source if isinstance(v,newton.Gaussian)]
     assert len(gaussians)==3 and sorted(v.count for v in gaussians)==[15002,20256,40200]
-    report={'raw_record_bitwise_equal':True,'compared_to_full_source_scene':source_available,'raw_sha256':hashlib.sha256(raw.tobytes()).hexdigest(),
+    report={'raw_record_bitwise_equal':True,'compared_to_full_source_scene':source_available,
             'usd_native_source_gaussian_count':len(ids),'newton_imported_source_gaussian_count':40200,
             'newton_imported_completion_gaussian_count':35258,'newton_imported_total_gaussian_count':75458,
             'completion_separate_and_reversible':True,

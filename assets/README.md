@@ -28,15 +28,15 @@ these files. This does not replace every original SIMPLE asset manager.
 - `robots/`, `scenes/`, `objects/`, `articulated/`, `sensors/`, `models/`:
   categorized manifests, not duplicate payloads.
 - `bundles/`: imported USD/MJCF, meshes, textures and source files.
-- The `assets/` folder of [ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld)
-  contains the cleaned scene payloads and G1 runtime. The [release lock](../evaluation/assets/humanoidworld.lock.json)
-  lists the files and their exact SHA-256 hashes.
+- [ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld)
+  contains the cleaned scene payloads and G1 runtime. The [layout](../evaluation/assets/humanoidworld.layout.json)
+  says where each file goes in the checkout.
 - Some robot/model files remain under `whole_body_controller/`; HSSD remains in
   its existing cache. Do not move payloads without checking internal references.
 - Index manifest paths are relative to `assets/`; manifest `files` paths are
   relative to the repository root. Resolution does not depend on terminal cwd.
-- Vendor parameter/build JSON and `provenance.json` describe source data and
-  hashes; they are not daily operator configuration.
+- Vendor parameter/build JSON and `provenance.json` describe source data; they
+  are not daily operator configuration.
 
 ## Imported assets
 
@@ -44,8 +44,8 @@ The [standalone pedal bin](articulated/junpeng/garbage_bin/README.md) packages
 the later `g1_kitchen` 30-degree pedal / 100-degree lid linkage with a fixed base.
 Its isolated MuJoCo and Newton CPU press/release checks are reproducible from
 the asset directory; robot stepping in a furnished scene remains a separate check.
-Tong's indoor room (`assets/bundles/tong_indoor_room/`, compiler `tong_room_v1`, task
-`indoor_room_walk`) was archived on 2026-10-28; it is in the tag `archive/home-scenes-20261028`.
+Tong's indoor room (compiler `tong_room_v1`, task `indoor_room_walk`) was archived on 2026-10-28 and is not
+part of this release.
 
 Preserve stable IDs, internal asset references, source metadata and license notices.
 
@@ -61,13 +61,12 @@ bash scripts/hb.sh check walk_to_target
 ```
 
 Checks cover configuration/entry files, not full dependencies, dynamics, image
-quality or redistribution rights. They do not download missing payloads.
+quality. They do not download missing payloads.
 
 ## Optional offline metadata
 
 Selected existing manifests now have a sibling `asset_contract.json`. It records
-the original manifest digest, actual representations, coordinate evidence and
-separate capability statuses. Cup/bin `annotations.json` files contain local
+the actual representations, coordinate evidence and separate capability statuses. Cup/bin `annotations.json` files contain local
 body reference frames and pending interaction calibration.
 
 These optional companion files alone do not change runtime asset selection.
@@ -94,7 +93,6 @@ flag. See [asset coverage](../evaluation/assets/MISSING.md).
 Register new assets under the existing categories, using descriptive
 `snake_case` keys and preserving external IDs. Check source, license, units,
 up axis, materials, collision and articulation separately. Use one payload with multiple entry fields when assets share files.
-The owner confirmed permission to publish the cleaned assets on 2026-12-15.
 The [release notices](../THIRD_PARTY_NOTICES.md#scope-of-the-cleaned-asset-release)
 distinguish these files from the original scans and older import records.
 Keep the component notices with the assets.
@@ -126,8 +124,7 @@ palm-sized textured toy with standalone rigid collision proxies for initial
 one-handed grasp experiments.
 
 The home_003 house with open garage (a static USD scene of the `home_v1` compiler) was archived with
-the other home scenes on 2026-10-28: `assets/scenes/project/home_003/` in the tag
-`archive/home-scenes-20261028`.
+the other home scenes on 2026-10-28 and is not part of this release.
 
 ## Complete catalog and physical types
 

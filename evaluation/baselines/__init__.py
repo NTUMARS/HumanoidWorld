@@ -6,8 +6,7 @@ FM-DiT, DP and ACT are ported from DextraVerse's imitation-learning core (`dextr
 DextraVerse FM-DiT) from NTUMARS/FLASH-Policy @ f47e490 (`flash.py`), ODE-MLP and
 ODE-DiT after ODE Policy's G1 port (github.com/NTUMARS/ODE-POLICY real-g1; networks in ode_nets.py), each in its
 authors' own configuration; torch only. `train.py` trains one on a task's LeRobot v2.1 expert dataset through a robot
-contract (`data.CONTRACTS`: G1 state44/action76 or H2 state78/action75); `runtime.BaselinePolicy` serves a checkpoint
-to the G1 evaluation adapters (`evaluation/policy/{FMDiT,FMDiT_FLASH,DP,ACT,FLASH,ODEMLP,ODEDiT}/model.py`, via `adapters.py`) and
-to the H2 adapter
-(`evaluation/runners/h2_policy_adapters/baseline.py`). Usage and the environment: evaluation/README.md#baselines.
+contract (`data.CONTRACTS`: G1 state44/action76); `runtime.BaselinePolicy` serves a checkpoint
+to the G1 evaluation adapters (`evaluation/policy/{FMDiT,FMDiT_FLASH,DP,ACT,FLASH,ODEMLP,ODEDiT}/model.py`, via
+`adapters.py`). Usage and the environment: evaluation/README.md#baselines.
 """

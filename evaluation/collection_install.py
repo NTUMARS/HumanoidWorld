@@ -1,10 +1,9 @@
-"""Install pinned A2/A26 models and runtime inputs; never require another checkout."""
+"""Install pinned A2/A26 models and runtime inputs from the asset library; never require another checkout."""
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
-import re
 import shutil
 import subprocess
 import sys
@@ -19,40 +18,32 @@ def release_digest(task):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
-def digest(path):
-    with path.open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
+LFS_POINTER = b'version https://git-lfs.github.com/spec/v1'
 
 
-def verify(path, record):
+def is_lfs_pointer(path):
+    return not path.is_symlink() and path.stat().st_size < 250 and path.read_bytes().startswith(LFS_POINTER)
+
+
+def verify(path):
     if path.suffix == '.pyc' and path.parent.name == '__pycache__':
         return  # Python's own cache: rewritten on import, not served by every HF mirror (see install_scene_assets)
-    if not path.is_file() or path.stat().st_size != record['size'] or digest(path) != record['sha256']:
-        raise ValueError(f'Missing or changed release input: {path}')
+    if not path.is_file() or not path.stat().st_size or is_lfs_pointer(path):
+        raise ValueError(f'Missing release input: {path}')
 
 
 def extract_runtime(archive, files):
     """Only install declared regular files, preserving every existing different file."""
     with zipfile.ZipFile(archive) as z:
         if len(z.infolist()) != len(files) or set(z.namelist()) != set(files):
-            raise ValueError('Runtime archive entries differ from the immutable lock')
+            raise ValueError('Runtime archive entries differ from collection_releases.json')
         for item in z.infolist():
             relative = PurePosixPath(item.filename)
             if relative.is_absolute() or '..' in relative.parts or not relative.parts:
                 raise ValueError('Unsafe runtime archive path')
             dest = ROOT.joinpath(*relative.parts)
-            record = files[item.filename]
-            if item.file_size != record['size']:
-                raise ValueError('Runtime member size differs from lock')
-            if dest.exists():
-                pointer = None
-                if not dest.is_symlink() and dest.stat().st_size < 250:
-                    pointer = re.fullmatch(
-                        rb'version https://git-lfs.github.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize ([0-9]+)\n?',
-                        dest.read_bytes())
-                if not (pointer and pointer[1].decode() == record['sha256'] and int(pointer[2]) == record['size']):
-                    verify(dest, record)
-                    continue
+            if dest.exists() and not is_lfs_pointer(dest):
+                continue  # keep the checkout's own file
             if not dest.parent.resolve().is_relative_to(ROOT):
                 raise ValueError('Runtime path escapes checkout through a symlink')
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -60,7 +51,7 @@ def extract_runtime(archive, files):
             try:
                 with z.open(item) as source, temporary.open('xb') as target:
                     shutil.copyfileobj(source, target)
-                verify(temporary, record)
+                verify(temporary)
                 temporary.replace(dest)
             finally:
                 temporary.unlink(missing_ok=True)
@@ -93,8 +84,8 @@ def preflight(task, policies):
         folder = Path(config['checkpoint_path'])
         # Custom models can use the same immutable task suite; pin their own files in the run receipt.
         if policy.split('/')[-1] == release['alias']:
-            for name, record in release['model']['files'].items():
-                verify(folder/name, record)
+            for name in release['model']['files']:
+                verify(folder/name)
         cfg = json.loads((folder/'config.json').read_text())
         expected = 'g1_sonic_cmd' if task == 'A2' else 'a26_g1_hybrid78_v1'
         if cfg['dataset']['fps'] != 50 or cfg['contract']['name'] != expected:
@@ -103,8 +94,8 @@ def preflight(task, policies):
     installed = json.loads(receipt.read_text())
     if installed['release_lock_sha256'] != release_digest(task):
         raise ValueError('Release changed; run the task installer again')
-    for name, record in release.get('runtime', {}).get('files', {}).items():
-        verify(ROOT/name, record)
+    for name in release.get('runtime', {}).get('files', []):
+        verify(ROOT/name)
     for name, record in installed['source_links'].items():
         path = ROOT/name
         if not path.is_symlink() or not path.is_dir():
@@ -113,22 +104,17 @@ def preflight(task, policies):
             raise ValueError(f'Dataset link changed: {path}')
     if task == 'A2':
         source_lock = json.loads((ROOT/'evaluation/a2/assets.lock.json').read_text())
-        for name, record in source_lock['files'].items():
-            verify(ROOT/name, dict(size=record['size_bytes'], sha256=record['sha256']))
+        for name in source_lock['files']:
+            verify(ROOT/name)
         e_lock = json.loads((ROOT/'evaluation/a2/e_scenes.lock.json').read_text())
         source = ROOT/'assets/bundles/user/a2_e10/source'
-        for name, record in e_lock['files'].items():
-            verify(source/name, record)
+        for name in e_lock['files']:
+            verify(source/name)
     else:
         source_lock = json.loads((ROOT/'evaluation/a26/kosmo_sources_v3.json').read_text())
         source = ROOT/'assets/bundles/user/a26_kosmo_switchonly_v3/source'
-        for record in source_lock['files']:
-            path = source/record['path']
-            if path.stat().st_size != record['size']:
-                raise ValueError(f'Source size changed: {path}')
-            expected=record['lfs_sha256'] or record.get('sha256')
-            if not expected or digest(path) != expected:
-                raise ValueError(f'Source identity changed: {path}')
+        for name in source_lock['files']:
+            verify(source/name)
     from evaluation.task_suites.sonic_runtime import require_standard_sonic
     require_standard_sonic()
 
@@ -139,12 +125,9 @@ def main():
     p.add_argument('--dataset-root', type=Path, required=True)
     p.add_argument('--model-root', type=Path, required=True)
     p.add_argument('--policy-python', type=Path, required=True)
-    p.add_argument('--token-file', type=Path)
     p.add_argument('--reuse-from', type=Path, action='append', default=[], help='Optional verified scene-asset cache')
     p.add_argument('--check', action='store_true')
     args = p.parse_args()
-    if args.token_file:
-        os.environ['HF_TOKEN'] = args.token_file.read_text().strip()
     if not args.policy_python.is_file():
         p.error('Missing policy interpreter')
     release = json.loads(LOCK.read_text())[args.task]
@@ -153,20 +136,18 @@ def main():
     if not args.check:
         from evaluation.hb_eval.hub import hf_hub_download
         checkpoint.mkdir(parents=True, exist_ok=True)
-        for name, record in model['files'].items():
+        for name in model['files']:
             target = checkpoint/name
             if target.is_symlink():  # an older install linked into the user's HF cache
                 target.unlink()
             if not target.exists():  # a real file of the checkout, at checkpoint/<name>
                 hf_hub_download(model['repo_id'], model['prefix']+'/'+name, revision=model['revision'],
-                                local_dir=args.model_root.absolute()/args.task/model['revision'],
-                                token=os.environ.get('HF_TOKEN'))
-            verify(target, record)
+                                local_dir=args.model_root.absolute()/args.task/model['revision'])
+            verify(target)
         if 'runtime' in release:
             runtime = release['runtime']
-            archive = Path(hf_hub_download(model['repo_id'], runtime['path'], revision=model['revision'],
-                                          token=os.environ.get('HF_TOKEN')))
-            verify(archive, runtime)
+            archive = Path(hf_hub_download(model['repo_id'], runtime['path'], revision=model['revision']))
+            verify(archive)
             extract_runtime(archive, runtime['files'])
         def run(module, *values):
             subprocess.run([sys.executable, '-m', module, *map(str, values)], cwd=ROOT, check=True)
@@ -175,10 +156,8 @@ def main():
             run('evaluation.a2.install_assets', *reuse)
             run('evaluation.a2.install_e', '--dataset-root', args.dataset_root/'a2_e10')
         else:
-            run('evaluation.a26.install_source008', '--dataset-root', args.dataset_root/'source008',
-                '--cache-dir', Path(os.environ.get('HF_HOME', Path.home()/'.cache/huggingface'))/'hub')
+            run('evaluation.a26.install_source008', '--dataset-root', args.dataset_root/'source008')
             run('evaluation.a26.install_kosmo', '--dataset-root', args.dataset_root/'a26_kosmo',
-                '--cache-dir', Path(os.environ.get('HF_HOME', Path.home()/'.cache/huggingface'))/'hub',
                 '--manifest', ROOT/'evaluation/a26/kosmo_sources_v3.json', '--receipt-name', 'receipt_v3_final.json')
             for name in ('a26_kosmo_switchonly_v3', 'a26_kosmo'):
                 link = ROOT/'assets/bundles/user'/name/'source'

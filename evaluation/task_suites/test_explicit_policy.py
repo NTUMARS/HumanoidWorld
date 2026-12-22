@@ -5,9 +5,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 
-from .a11 import assets as a11_assets, report as a11
+from .a11 import report as a11
 from .parcel import report as a12
 
 
@@ -45,9 +44,7 @@ class ExplicitPolicyReport(unittest.TestCase):
         plan.write_text(json.dumps([dict(case=self.case['case_id'], group='plain', variant='training_layout',
                                          seed=1, layout_seed=2, inference_seed=3,
                                          snapshot=digest(b'start'), config_sha256=digest(b'config'))]))
-        # The synthetic plan is still read and hash-checked by the production verifier.
-        self.enterContext(patch.object(a11_assets, 'PLAN_SHA', digest(plan.read_bytes())))
-        self.releases = {'A11': ('ACT/a11_grasp', a11.MODEL_SHA), 'A12': ('ACT/a12_step5000', a12.MODEL_SHA)}
+        self.releases = {'A11': 'ACT/a11_grasp', 'A12': 'ACT/a12_step5000'}
 
     def fixture(self, task, policy='UserPolicy/step1', sha=None):
         sha = sha or digest(b'custom model.pt')
@@ -76,16 +73,11 @@ class ExplicitPolicyReport(unittest.TestCase):
             return a11.summarize(self.root, [self.case], policy, source=self.root)
         return a12.summarize(self.root, [self.case], policy)
 
-    def test_custom_and_published_checkpoints(self):
-        for task, (official, sha) in self.releases.items():
-            for data in (self.fixture(task), self.fixture(task, official, sha)):
+    def test_custom_and_reference_checkpoints(self):
+        for task, official in self.releases.items():
+            for data in (self.fixture(task), self.fixture(task, official)):
                 with self.subTest(task=task, policy=data[1]['policy']):
                     self.assertEqual(self.summarize(*data)['all'], dict(successes=1, total=1))
-
-    def test_official_policy_stays_pinned_even_if_receipt_and_result_agree(self):
-        for task, (official, _) in self.releases.items():
-            with self.subTest(task=task), self.assertRaisesRegex(ValueError, 'published SHA-256'):
-                self.summarize(*self.fixture(task, official))
 
     def test_missing_or_wrong_receipt(self):
         for task in self.releases:
@@ -120,6 +112,6 @@ class ExplicitPolicyReport(unittest.TestCase):
         receipt, result = self.fixture('A11')
         with self.assertRaises(ValueError):
             self.summarize(receipt, dict(result, model_sha256=digest(b'other')))
-        (self.root / 'official.json').write_text('[]')
-        with self.assertRaisesRegex(ValueError, 'Unexpected SHA-256'):
+        (self.root / 'official.json').unlink()
+        with self.assertRaises(FileNotFoundError):
             self.summarize(receipt, result)

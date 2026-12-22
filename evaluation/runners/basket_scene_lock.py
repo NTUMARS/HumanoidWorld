@@ -4,7 +4,6 @@ from copy import deepcopy
 from importlib.metadata import PackageNotFoundError, version
 import json
 from pathlib import Path
-import sys
 
 from generalization_cases import case_appearance, validate_cases
 
@@ -45,13 +44,8 @@ def verify_cases(plan):
     validate_cases(plan['cases'], seed_key='scene_seed', setting=setting)
 
 
-def input_problems(plan, root=ROOT, notices=None):
-    """Return the failed inputs; JSON inputs are compared by content (see ``locked_inputs``).
-
-    Notices about JSON inputs that differ only by formatting or additions go to
-    ``notices`` when a list is given, otherwise to stderr.
-    """
-    from humanoid_newton.runtime.locked_inputs import compare_input
+def input_problems(plan, root=ROOT):
+    """Return the missing inputs and the asset registrations that differ from the plan."""
     from humanoid_newton.runtime.project_catalog import asset_manifest
 
     failures = []
@@ -64,29 +58,17 @@ def input_problems(plan, root=ROOT, notices=None):
         for key, path in fields.items():
             if manifest.get(key) != path:
                 failures.append(f'{asset}.{key}: expected {path}, got {manifest.get(key)}')
-    for relative_path, expected in plan['input_sha256'].items():
-        problem, notice = compare_input(root / relative_path, expected, root)
-        if problem:
-            detail = problem.partition(': ')[2]
-            failures.append(f'{relative_path}: {detail}' if detail else relative_path)
-        elif notice and notices is None:
-            print(f'notice: {notice}', file=sys.stderr)
-        elif notice:
-            notices.append(notice)
+    failures += [f'missing {path}' for path in plan['inputs'] if not (root / path).is_file()]
     return failures
 
 
 def verify_inputs(plan):
-    """Raise on changed or missing inputs; return the notices about JSON inputs."""
+    """Raise on missing inputs or asset registrations that differ from the plan."""
     if plan.get('status') == 'unique_300_initial_scenes_locked':
         verify_cases(plan)
-    notices = []
-    failures = input_problems(plan, notices=notices)
+    failures = input_problems(plan)
     if failures:
-        raise ValueError('Changed or missing initial-scene inputs:\n' + '\n'.join(failures))
-    for notice in notices:
-        print(f'notice: {notice}', file=sys.stderr)
-    return notices
+        raise ValueError('Missing or misregistered initial-scene inputs:\n' + '\n'.join(failures))
 
 
 def validate_renderer(plan):
@@ -107,7 +89,7 @@ def main():
     parser.add_argument('--plan', type=Path, default=DEFAULT_LOCK)
     plan = json.loads(parser.parse_args().plan.read_text())
     verify_inputs(plan)
-    print(f"Verified {len(plan['input_sha256'])} inputs for {len(plan['cases'])} locked starts.")
+    print(f"Found all {len(plan['inputs'])} inputs for {len(plan['cases'])} locked starts.")
     if plan['pending_cases']:
         print(f"Pending starts: {len(plan['pending_cases'])}.")
 

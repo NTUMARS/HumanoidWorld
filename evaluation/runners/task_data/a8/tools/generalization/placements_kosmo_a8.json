@@ -1,6 +1,6 @@
 {
  "about": "a8 E (cross scene) placements, chosen by eye from kosmo_candidates_a8.py images (no door, passage or entrance blocked; the robot, the microwave and the 079 table keep their training relative pose, the scene floor at z 0). anchor_xy: the microwave centre in the scene (its Z-up frame, metres); heading_deg: the robot heading there; floor_z: the scene floor. null: no reasonable placement (left out of E). kosmo_build_a8.py builds the scenes (crop: their splat count and positions digest, checked on every build). E uses the first 5 placed scenes of a8_generalization.QUICK_E_SCENES (E_SCENES); the other placements are kept for reference.",
- "repo": "humanoid-benchmark/kosmo_assets",
+ "repo": "kosmo",
  "revision": "dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6",
  "scenes": {
   "16_040_sofa_showroom": {
@@ -22,8 +22,7 @@
    "candidate": 0,
    "mode": "against_wall",
    "crop": {
-    "kept": 3000000,
-    "positions_sha256": "e200372c588da514a14b29cf6a732e9dd50edf5cfb82ee780244700b8b4fde89"
+    "kept": 3000000
    }
   },
   "02_Kosmo_multi_room_residence": {
@@ -47,8 +46,7 @@
    "candidate": 2,
    "mode": "against_wall",
    "crop": {
-    "kept": 3000000,
-    "positions_sha256": "070f3dd8d21848e5ffc644d95e631f353fcda09dee134e8dedaa0279da15f2c2"
+    "kept": 3000000
    }
   },
   "04_085_residential_interior": {
@@ -72,8 +70,7 @@
    "candidate": 1,
    "mode": "against_wall",
    "crop": {
-    "kept": 2835798,
-    "positions_sha256": "d534893ca78ef5c09353618f10ad90830cccc566e0ee17afde5485ec83a1facb"
+    "kept": 2835798
    }
   },
   "24_044_hair_salon": {
@@ -98,8 +95,7 @@
    "candidate": 0,
    "mode": "against_wall",
    "crop": {
-    "kept": 2689858,
-    "positions_sha256": "8e2a332bd6c1653ce74476dcd36a1dea3852972375f8967f25e6736400edd407"
+    "kept": 2689858
    }
   },
   "18_067_restaurant_dining_room": {
@@ -123,8 +119,7 @@
    "candidate": 3,
    "mode": "against_wall",
    "crop": {
-    "kept": 3000000,
-    "positions_sha256": "ce47e50f621baf1847a5020dba50c079630741b9c8f263043ccc4a1a13032b2a"
+    "kept": 3000000
    }
   },
   "15_041_multi_level_commercial_space": {
@@ -146,8 +141,7 @@
    "candidate": 2,
    "mode": "against_wall",
    "crop": {
-    "kept": 3000000,
-    "positions_sha256": "d5f3d5162f206cf635079fae17c7edd68e70b2ca181a250fc1754468cc678ccd"
+    "kept": 3000000
    }
   },
   "05_089_residential_interior": {
@@ -171,8 +165,7 @@
    "candidate": 0,
    "mode": "against_wall",
    "crop": {
-    "kept": 3000000,
-    "positions_sha256": "af47722a0e0ff21fe4ad07f46ddb9729d7cebc24d3202a73077dec0208fd2bb5"
+    "kept": 3000000
    }
   },
   "14_047_fresh_produce_market": {
@@ -194,8 +187,7 @@
    "candidate": 2,
    "mode": "against_wall",
    "crop": {
-    "kept": 3000000,
-    "positions_sha256": "d2191e823c3b764d81f25d60770de894cdfbd092bb5268cea29266ccbeaa182f"
+    "kept": 3000000
    }
   },
   "08_086_furnished_residential_interior": null,
@@ -221,8 +213,7 @@
    "candidate": 6,
    "mode": "against_wall",
    "crop": {
-    "kept": 3000000,
-    "positions_sha256": "6cc676e743cf0b54d771d952cea8e7816bc85277853a1db9aa7220e462b7b3b3"
+    "kept": 3000000
    }
   },
   "13_008_office_break_area": {
@@ -246,8 +237,7 @@
    "candidate": 3,
    "mode": "against_wall",
    "crop": {
-    "kept": 1445012,
-    "positions_sha256": "cb3f14a6bb99eb8876bf8ee2e80c2bbc606e7e2a6f806c3bb446dafcb4d6bfa0"
+    "kept": 1445012
    }
   }
  }

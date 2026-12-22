@@ -28,7 +28,7 @@ Point sources:
 finite floor cube by a Z-up plane at its top (the EAI precedent for heavy robots). Its floor is unbounded, so the
 report checks that the spawn's free floor is enclosed by boxes.
 
-    .venv_sim/bin/python evaluation/runners/gs_scan_collision.py eai_room_001 ~/Downloads/B3/output/mesh/mesh_raw.ply
+    .venv_sim/bin/python evaluation/runners/gs_scan_collision.py eai_room_001 the B3 capture mesh_raw.ply
     .venv_sim/bin/python evaluation/runners/gs_scan_collision.py my_scan_001 --splats --spawn 0.8 0.4 \\
         --halfspace --receipt-dir assets/bundles/user/my_scan_001/derived/collision_v1
 """

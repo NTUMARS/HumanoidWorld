@@ -24,7 +24,7 @@ PYTHONPATH=src .venv_sim/bin/python assets/objects/project/rice_roll_drive_rigid
 ```
 
 The converter writes `rice_roll_rigid.usdc` and `build_report.json`. Runtime loads the USD through `rigid_usd`;
-it never imports the converter or generates a new robot/scene. `build_report.json` records source hashes,
+it never imports the converter or generates a new robot/scene. `build_report.json` records source files,
 support geometry, inertia and exact USD round-trip checks. Binary payloads belong in the HF asset
 dataset; the converter, metadata and documentation belong in Git.
 

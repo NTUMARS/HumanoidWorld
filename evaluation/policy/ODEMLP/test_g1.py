@@ -33,7 +33,9 @@ class ODEG1(unittest.TestCase):
 
     def test_wrong_robot_or_token(self):
         with self.assertRaises(ValueError):
-            check_g1_config(config('h2_sharpa'))
+            checkpoint = config('g1_sonic_dfx6')
+            checkpoint['contract']['robot'] = 'other'
+            check_g1_config(checkpoint)
         checkpoint = config('g1_sonic_dfx6')
         checkpoint['policy']['ode_body_dim'] = 66
         with self.assertRaises(ValueError):

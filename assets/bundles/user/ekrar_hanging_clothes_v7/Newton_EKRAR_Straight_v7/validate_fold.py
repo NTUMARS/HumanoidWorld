@@ -1,8 +1,8 @@
 """Coupled EKRAR + cloth suspension test, without fixed garment particles."""
-import json,time,hashlib
+import json,time
 import numpy as np
 from scipy.spatial.transform import Rotation
-from ekrar_scene import make_simulation,ASSET,ROOT,NAMES
+from ekrar_scene import make_simulation,ROOT,NAMES
 
 def main():
     scene,sim=make_simulation();scene.export_scene(sim)
@@ -11,8 +11,7 @@ def main():
     assert np.all(sim.model.particle_flags.numpy()&1)
     assert sim.model.body_mass.numpy()[0]>2.5
     for name,g in zip(NAMES,sim.garments):
-        source=json.loads((ROOT/name/'manifest.json').read_text())
-        assert hashlib.sha256(g.raw.tobytes()).hexdigest()==source['raw_records_sha256']
+        assert (ROOT/name/'original_gaussians.ply').read_bytes().split(b'end_header\n',1)[1]==g.raw.tobytes()
         assert int(g.gaussian.count)==len(g.raw)
         assert abs(float(sim.model.particle_mass.numpy()[g.start:g.end].sum())-.25)<1e-5
     snapshots=[];started=time.monotonic();all_stretch=[]
@@ -34,8 +33,7 @@ def main():
                 held[name]={'fold_top_in_rack_frame_m':float(rim[:,2].max()),
                     'fold_proxy_center_in_rack_frame_m':rim.mean(0).tolist(),
                     'proxy_wraps_support':abs(winding)>.5,'proxy_axis_winding':winding,
-                    'hanging':bool(rim[:,2].max()>1.32 and v[:,2].min()>.30 and abs(winding)>.5),
-                    'raw_records_sha256':hashlib.sha256(g.raw.tobytes()).hexdigest()}
+                    'hanging':bool(rim[:,2].max()>1.32 and v[:,2].min()>.30 and abs(winding)>.5)}
             row={'time_s':round(sim.time,3),'garments':metrics,'suspension':held,'rack_tilt_deg':tilt,
                  'rack_translation_m':body[:3].tolist(),'elapsed_s':round(time.monotonic()-started,2)}
             snapshots.append(row);print(json.dumps(row),flush=True)
@@ -45,7 +43,7 @@ def main():
     passed=all(all(x['hanging'] for x in row['suspension'].values()) and row['rack_tilt_deg']<8 for row in snapshots) and max(all_stretch)<1.15 and max(startup_motion)<.03
     report={'protocol':'8 seconds from relaxed native-fold pose on dynamic EKRAR; two 0.25 kg garments; gentle lateral impulse at 3 s; all cloth particles active; inferred contact cage does not prove a source neckline opening',
             'startup_max_displacement_first_2s_m':max(startup_motion),'startup_velocities_zero':True,
-            'calibration':'ESTIMATED_NOT_MEASURED','rack_source_usd_sha256':hashlib.sha256(ASSET.read_bytes()).hexdigest(),
+            'calibration':'ESTIMATED_NOT_MEASURED',
             'rack_mass_kg':float(sim.model.body_mass.numpy()[0]),'rack_original_rigid_collision_shapes':28,
             'cloth_contact':'Exact rack triangle vertex contact plus 1 mm SDF edge/face contact on same dynamic body',
             'all_cloth_particles_active':bool(np.all(sim.model.particle_flags.numpy()&1)),

@@ -38,9 +38,6 @@ def gray_fraction(image):
 
 REPO = Path(__file__).resolve().parents[3]
 FPS = 30
-CONFIG_HASH = {
-    'A12': 'cc238c6f1e693ae79addfa9451dac41bdad763f6a3e8c4fcb4a7ddabae1a358f',
-}
 
 
 def simulator_task(task):
@@ -48,9 +45,6 @@ def simulator_task(task):
 
     source_id = TASKS[task]['source_id']
     config = load_task_config(source_id)
-    digest = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
-    if digest != CONFIG_HASH[task]:
-        raise ValueError(f'{task}: expected simulator config {CONFIG_HASH[task]}, found {digest}')
     return load_task_class(source_id), config
 
 

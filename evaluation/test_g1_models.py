@@ -18,7 +18,7 @@ class PublishedModels(unittest.TestCase):
     def test_all_registrations(self):
         families = json.loads(m.LOCK.read_bytes())["families"]
         self.assertEqual({k: len(d["tasks"]) for k, d in families.items()},
-                         {"ode": 11, "groot": 16, "psi0": 16, "act": 5, "flash": 5, "fastwam": 14})
+                         {"ode": 11, "groot": 16, "psi0": 16, "act": 10, "flash": 5, "fastwam": 14})
         for name, group in families.items():
             family = group["family"]
             deploy = yaml.safe_load((m.ROOT / "evaluation/policy" / family / "deploy.yml").read_bytes())
@@ -32,10 +32,10 @@ class PublishedModels(unittest.TestCase):
                     self.assertEqual(path, "checkpoints/" + family + "/" + entry["name"])
                     if isinstance(cfg, dict) and name in ("groot", "psi0", "fastwam"):
                         self.assertEqual(cfg["task_id"], task)
-                    for file, rec in entry["files"].items():
+                    self.assertIsInstance(entry["files"], list)  # names only: no revision, size or checksum
+                    for file in entry["files"]:
                         self.assertEqual(file.removeprefix("text_embeddings/"), Path(file).name)
-                        self.assertGreater(rec["size"], 0)
-                        self.assertRegex(rec.get("sha256", rec.get("git_blob")), r"^([0-9a-f]{40}|[0-9a-f]{64})$")
+            self.assertNotIn("revision", group)
 
     def test_forward_and_reject(self):
         with patch.object(m, "provision"), patch.object(m.subprocess, "call", return_value=0) as launch, \
@@ -52,16 +52,17 @@ class PublishedModels(unittest.TestCase):
             path = Path(temp) / "input/task/v"
             path.parent.mkdir(parents=True)
             path.write_bytes(b"yes")
-            record = {"size": 3, "git_blob": hashlib.sha1(b"blob 3\0yes").hexdigest()}
-            family = {"family": "test", "repo": "input", "revision": "pin"}
-            task = {"name": "unit", "folder": "task", "files": {"v": record}}
+            family = {"family": "test", "repo": "input"}
+            task = {"name": "unit", "folder": "task", "files": ["v"]}
             m.provision(family, task, True, Path(temp))
             m.provision(family, task)
             target = Path(temp) / "checkpoints/test/unit/v"
-            target.write_bytes(b"bad")
+            target.write_bytes(b"own")  # an existing file is kept as it is
+            m.provision(family, task, True, Path(temp))
+            self.assertEqual(target.read_bytes(), b"own")
+            target.write_bytes(b"")
             with self.assertRaises(ValueError):
-                m.provision(family, task, True, Path(temp))
-            self.assertEqual(target.read_bytes(), b"bad")
+                m.provision(family, task)
 
     def test_weight_identity(self):
         with tempfile.TemporaryDirectory() as tmp:

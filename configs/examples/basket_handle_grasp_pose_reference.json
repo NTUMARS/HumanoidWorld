@@ -225,11 +225,11 @@
     "limitation": "Independently fitted first-touch geometry, not a physical closure or force measurement."
   },
   "limits": "Static placement only. No executed approach, contact force, closure or retained-lift claim.",
-  "source_sha256": {
-    "configs/examples/basket_handle_grasp_pose.json": "9bf40d6c9ce86b353d88b712aa1509cba17aa575d4d34c05accb766cc07c6f52",
-    "evaluation/runners/basket_grasp_pose.py": "3b53a4ce91dff98400e2f44470c1ef566b097ba5711a86b43aafabced8de7521",
-    "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/g1_29dof_with_inspire_official_hand.xml": "d5b9c297e3fbee5b59bff81d2a89b3184e444da03fe8849f468905077518047b"
-  },
+  "sources": [
+    "configs/examples/basket_handle_grasp_pose.json",
+    "evaluation/runners/basket_grasp_pose.py",
+    "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/g1_29dof_with_inspire_official_hand.xml"
+  ],
   "hand_forward_in_handle": [
     -1.224646799151211e-16,
     -1.0000000000000004,

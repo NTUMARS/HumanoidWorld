@@ -25,17 +25,17 @@ bash scripts/g1.sh --task b6 --policy FastWAM/b6_v6_500_cont2k_s6000 --category 
 
 ## Supported checkpoints
 
-The registry selects one checkpoint per task. The pinned file inventory and exact upstream paths are in [g1-models.lock.json](../../assets/g1-models.lock.json). [deploy.yml](deploy.yml) holds the task instructions and steps.
+The registry selects one checkpoint per task. The file list and exact repository paths are in [g1-models.json](../../assets/g1-models.json). [deploy.yml](deploy.yml) holds the task instructions and steps.
 
 | Training hand labels | Task IDs |
 |---|---|
 | Commanded Inspire hands | `a12`, `b8` |
 | Measured Inspire hands | `a3`, `a7`, `a9`, `a10`, `a20`, `a29`, `b1`, `b5`, `b6`, `b7a`, `b7b`, `c6` |
 
-Several checkpoints were trained on an earlier revision of the dataset than the one pinned in the task YAML, for example A9 and C6 before their stall trim and A29 on the black-marble v1 dataset. B6 was trained on the first 500 episodes. The `training_data` field of a run's `policy_server.json` names the dataset and revision. Report it when comparing results.
+Several checkpoints were trained on an earlier version of the dataset than the one named in the task YAML, for example A9 and C6 before their stall trim and A29 on the black-marble v1 dataset. B6 was trained on the first 500 episodes. The `training_data` field of a run's `policy_server.json` names the dataset and revision. Report it when comparing results.
 
 The A12 checkpoint `a12_cmd_s15750` uses commanded hands and training data at `9b5c20c9`.
-The A12 task YAML lists the dataset revision for its ACT reference. To evaluate the FastWAM checkpoint, run
+The A12 task YAML names the dataset of its ACT reference. To evaluate the FastWAM checkpoint, run
 
 ```bash
 .venv_sim/bin/python -B scripts/g1_model.py --model fastwam --task a12 --fetch --probe

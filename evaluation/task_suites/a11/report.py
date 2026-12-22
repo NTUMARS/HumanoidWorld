@@ -1,7 +1,7 @@
 """Apply the published A11 dual-table criteria to every trial."""
 import json
 
-from .assets import CACHE, MODEL_SHA
+from .assets import CACHE
 from .cases import plan_row
 from ..parcel.live_start import check_record
 from ..policy_binding import matches_binding, run_checkpoint
@@ -32,8 +32,7 @@ def score(rows):
 
 
 def summarize(output, cases, policy, source=CACHE):
-    sha = run_checkpoint(output, cases, policy, task='A11', budget_s=60,
-                         reference='ACT/a11_grasp', published_sha=MODEL_SHA)
+    sha = run_checkpoint(output, cases, policy, task='A11', budget_s=60)
     counts = {}
     for case in cases:
         name = case['case_id']

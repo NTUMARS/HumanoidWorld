@@ -5,7 +5,6 @@ missing grasp calibration is retained as a gap, never inferred from contact.
 """
 from copy import deepcopy
 from pathlib import Path
-import hashlib
 import math
 
 import numpy as np
@@ -99,11 +98,10 @@ def resolve_binding_scene(binding, scene, *, repo_root=REPO_ROOT):
             profile = deepcopy(catalog['objects'][obj.pop('geometry_profile')])
             profile.pop('provenance', None)
             obj.update(profile)
-    # Fingerprints pin the actual geometry used by the copied extent/interior data.
+    # The geometry the copied extent/interior data was measured from must be present.
     for source in result.get('geometry_sources', []):
-        path = _inside(Path(repo_root), source['path'])
-        if hashlib.sha256(path.read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('Household binding geometry is stale: '+source['path'])
+        if not _inside(Path(repo_root), source['path']).is_file():
+            raise FileNotFoundError('Household binding geometry is missing: '+source['path'])
     for name, reference in options.get('region_sources', {}).items():
         region = result['regions'][name]
         items = scene['primitives' if reference['kind'] == 'primitive' else 'furniture']

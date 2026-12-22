@@ -6,18 +6,10 @@ the ODE and FLASH evaluations. The historical policy budget is 60 simulated
 seconds per seed.
 
 The original 20 seeds use `data/eval/b8_g4_20/inputs/`. Seeds 121–150
-use `data/eval/e50_1116/b8_inputs/inputs/`. All 100 files match the
-hashes in the original release plans, the consolidated
+use `data/eval/e50_1116/b8_inputs/inputs/`. All 100 files are copies of
+the inputs of the original release plans, the consolidated
 `data/eval/e50_1116/manifest.json`, and the archived GR00T and Psi0
-policy results. The consolidated manifest SHA-256 is
-`37cbc7e44d11f4a6ae18706d8789a558f944cbc41d3d65940114d32ac44e4f6e`.
-
-Verify the copied inputs from this repository root.
-
-```bash
-inputs="$PWD/configs/examples/b8_policy_evaluation/plain50_inputs"
-(cd "$inputs" && sha256sum -c SHA256SUMS)
-```
+policy results.
 
 Follow [G1 setup](../../../evaluation/G1_PAIR.md) from the code root. Select a registered
 [trained model](../../../evaluation/G1_MODELS.md) for the [B8 runner](../../../evaluation/runners/b8_policy_eval.py).

@@ -1,6 +1,7 @@
 """Download a task's expert data and train a baseline policy on it, ready for evaluation/run.py.
 
-    # 1. the task's expert dataset (LeRobot v2.1, pinned in the task YAML's `train:` block) into data/<task>/
+    # 1. the task's expert dataset (LeRobot v2.1, the folder of ntumars/HumanoidWorld named in the task YAML's `train:`
+    #    block) into data/<task>/
     .venvs/baselines/bin/python evaluation/train.py --task b17 --fetch-only
     # 2. train one of the baselines (act, dp, fm_dit, flash, ode_mlp, ode_dit) under a name of your choice
     .venvs/baselines/bin/python evaluation/train.py --task b17 --policy act --name my_act --gpu 0
@@ -37,23 +38,44 @@ def task_spec(task):
 
 
 def fetch(train, data_dir, dry_run, patterns=None):
-    """The pinned dataset revision into data_dir (resumes; files already there and unchanged are kept)."""
-    if not train.get('revision'):
-        raise SystemExit(f'{train["dataset"]}: the task YAML pins no revision yet ({train.get("note", "")})')
+    """The task's folder of the public dataset (its main branch) into data_dir; files already there are kept.
+
+    The marker data_dir/.hb_dataset records what was fetched and the dataset commit it came from."""
+    import os
+    import shutil
+    source = f'{train["dataset"]}:{train["folder"]}'
+    want = source + (f' {" ".join(sorted(patterns))}' if patterns else '')
     marker = data_dir / '.hb_dataset'
-    want = f'{train["dataset"]}@{train["revision"]}' + (f' {" ".join(sorted(patterns))}' if patterns else '')
     done = marker.read_text().split('\n') if marker.is_file() else []
-    # a full download covers any subset; a pinned revision never changes, so a finished fetch is not repeated
-    if want in done or f'{train["dataset"]}@{train["revision"]}' in done:
+    if any(line.rsplit('@', 1)[0] in (want, source) for line in done if line):  # a full download covers any subset
         print(f'{data_dir}: {want} already fetched', flush=True)
         return
     print(f'fetch {want} -> {data_dir}', flush=True)
     if dry_run:
         return
-    from huggingface_hub import snapshot_download  # token: HF_TOKEN or `hf auth login`; replaces files of another revision
-    snapshot_download(train['dataset'], repo_type='dataset', revision=str(train['revision']), local_dir=data_dir,
-                      allow_patterns=patterns or None)
-    marker.write_text('\n'.join([*done, want]) + '\n')
+    from huggingface_hub import HfApi, snapshot_download  # public: no login needed
+    revision = HfApi().dataset_info(train['dataset']).sha  # one consistent snapshot of main, recorded below
+    folder = train['folder'].strip('/')
+    staging = data_dir.parent / f'.{data_dir.name}.download'
+    snapshot_download(train['dataset'], repo_type='dataset', revision=revision, local_dir=staging,
+                      allow_patterns=[f'{folder}/{p}' for p in patterns] if patterns else [f'{folder}/*'])
+    for path in sorted((staging / folder).rglob('*')):
+        if path.is_file():
+            target = data_dir / path.relative_to(staging / folder)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(path, target)
+    shutil.rmtree(staging, ignore_errors=True)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    marker.write_text('\n'.join([*[d for d in done if d], f'{want}@{revision}']) + '\n')
+
+
+def dataset_id(train, data_dir):
+    """<repo>:<folder>@<commit> as fetched (recorded in config.json and protocol.json of the checkpoints)."""
+    marker = data_dir / '.hb_dataset'
+    source = f'{train["dataset"]}:{train["folder"]}'
+    lines = [x for x in (marker.read_text().split('\n') if marker.is_file() else []) if x]
+    full = [x for x in lines if x.rsplit('@', 1)[0] == source]
+    return (full or lines or [source])[-1]
 
 
 def main():
@@ -77,7 +99,7 @@ def main():
 
     spec = task_spec(args.task)
     train = spec.get('train')
-    if not train or not train.get('dataset'):
+    if not train or not train.get('folder'):
         raise SystemExit(f'{args.task}: no public training data' + (f' ({train["note"]})' if train and train.get('note') else ' (the task YAML has no train: block)'))
     data_dir = (args.data_dir or ROOT / 'data' / args.task).resolve()
     if not args.no_fetch:  # fetch() skips what its marker records (a later --fetch-pattern still downloads)
@@ -99,8 +121,8 @@ def main():
     marker = data_dir / '.hb_dataset'  # written by fetch(); your own recordings have none
     if args.no_fetch and not marker.is_file():
         cmd += ['--dataset-id', f'local/{data_dir.name}']
-    elif train.get('revision'):
-        cmd += ['--dataset-id', f'{train["dataset"]}@{train["revision"]}']
+    else:
+        cmd += ['--dataset-id', dataset_id(train, data_dir)]
     episodes = args.episodes or train.get('episodes')
     if episodes:
         cmd += ['--episodes', str(episodes)]

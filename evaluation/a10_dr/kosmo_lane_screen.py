@@ -1,6 +1,6 @@
 """Find a clear straight trolley lane (5 m x 2.4 m) in Kosmo environments, from their splats (A10 E room choice).
 
-    .venv_sim/bin/python -I evaluation/a10_dr/kosmo_lane_screen.py OUT_DIR assets/external/kosmo_assets/environments/<env> ...
+    .venv_sim/bin/python -I evaluation/a10_dr/kosmo_lane_screen.py OUT_DIR assets/external/kosmo/environments/<env> ...
 Writes OUT_DIR/<env>.json (lane centre, heading, clearance, robot start) and OUT_DIR/<env>.png (top view).
 """
 import json

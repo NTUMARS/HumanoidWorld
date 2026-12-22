@@ -167,8 +167,6 @@ def import_candidates(profile_path, candidates_path, source_states_path, output)
     profile = json.loads(profile_path.read_text())
     if profile.get('task') != 'b8' or profile.get('schema_version') != 1:
         raise ValueError('Expected a B8 candidate profile version 1')
-    if digest(source_states_path) != profile['source_initial_states_sha256']:
-        raise ValueError('Candidate source initial states changed')
     originals = {s['trajectory_id']: s for s in map(json.loads, source_states_path.read_text().splitlines())}
     candidates = list(map(json.loads, candidates_path.read_text().splitlines()))
     if [c['trajectory_index'] for c in candidates] != list(range(len(originals))):

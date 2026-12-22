@@ -2,7 +2,7 @@
 from runtime_setup import configure
 configure()
 from pathlib import Path
-import hashlib, json
+import json
 import numpy as np
 from scipy.spatial import cKDTree, ConvexHull
 from scipy.spatial.transform import Rotation
@@ -71,7 +71,7 @@ def generate():
     patch[:,10:13]=np.log([step*.82,step*.82,.00065])
     q=Rotation.from_matrix(r).as_quat();patch[:,13:17]=q[[3,0,1,2]]
     report={
-        'source_points':len(raw),'source_records_sha256':hashlib.sha256(raw.tobytes()).hexdigest(),
+        'source_points':len(raw),
         'display_masked_source_points':int(mask.sum()),'synthetic_completion_points':len(patch),
         'source_points_deleted':0,'source_records_modified':0,'physical_parameters_changed':False,
         'foot_centers_xy_m':feet.tolist(),'bottom_z_m':.042,'donor_point_count':len(ids),

@@ -2,80 +2,58 @@
 
     python -m evaluation.task_suites.prepare --task A3 --inputs $INPUTS/a3 --models $MODELS --family ode
 
-1. Assets: every file of evaluation/task_suites/training_asset_hashes.json for the task (common, training room, task)
-   and the configuration's ``downloads.assets.include`` patterns that is missing is fetched from the pinned asset
-   dataset. Each locked file must match its SHA-256; a published text file that differs only by CRLF line endings is
-   stored with LF. Files already present and correct (e.g. tracked in git) are never replaced.
+1. Assets: every file of evaluation/task_suites/training_assets.json for the task (common, training room, task)
+   and the configuration's ``downloads.assets.include`` patterns that is missing is taken from the asset library
+   (scripts/g1.sh --download installs them). Files already present (e.g. tracked in git) are never replaced.
 2. Checkpoints (``--models``, ``--family``): the pinned revision and path of each benchmark model
    (checkpoints_20261128.json) into ``$MODELS/<family>/<revision>/<prefix>``, the layout register_checkpoint expects.
 3. A3 cases (``--inputs``): the 350 case archives compiled from the configuration (compile_case), skipping cases
    already compiled from the same configuration.
 
-Needs network access to the Hugging Face Hub (or HF_ENDPOINT to a mirror) and a token with read access to the
-humanoid-benchmark organization (``hf auth login`` or HF_TOKEN).
+Checkpoints come from the public model repositories (network access to the Hugging Face Hub, or HF_ENDPOINT to a
+mirror); no token is needed.
 """
 from __future__ import annotations
 
 import argparse
 import fnmatch
-import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 
 from . import task_config
-from .training_render import ASSET_HASH_FILE
+from .training_render import ASSET_FILE
 
 REPO = task_config.REPO
 
 
-def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def _matches(path: Path, expected: str | None):
-    """Return the bytes to store when ``path`` matches ``expected`` (as published or with LF line endings)."""
-    data = path.read_bytes()
-    if expected is None or _sha256(data) == expected:
-        return data
-    normalized = data.replace(b'\r\n', b'\n')
-    if normalized != data and _sha256(normalized) == expected:
-        return normalized
-    return None
-
-
 def fetch_assets(task: str, config: dict) -> list[str]:
-    from huggingface_hub import HfApi
     from evaluation.hb_eval.hub import hf_hub_download
 
     source = config['downloads']['assets']
-    lock = json.loads(ASSET_HASH_FILE.read_text(encoding='utf-8'))
-    wanted = {**lock['common'], **lock['training_room'], **lock[task]}
+    inputs = json.loads(ASSET_FILE.read_text(encoding='utf-8'))
+    wanted = {*inputs['common'], *inputs['training_room'], *inputs[task]}
     patterns = source.get('include', [])
     if patterns:
-        # the revision is a pinned commit, so its file list never changes: list it once and keep it for offline reruns
+        # the file list of the pinned revision, installed with the asset library
         listing = REPO / 'cache/hf_listings' / f"{source['dataset'].replace('/', '__')}@{source['revision']}.json"
-        if listing.is_file():
-            published = json.loads(listing.read_text(encoding='utf-8'))
-        else:
-            published = HfApi().list_repo_files(source['dataset'], repo_type='dataset', revision=source['revision'])
-            listing.parent.mkdir(parents=True, exist_ok=True)
-            listing.write_text(json.dumps(sorted(published)), encoding='utf-8')
+        if not listing.is_file():
+            from evaluation.hb_eval.assets import install_release_file, release_record
+            relative = listing.relative_to(REPO).as_posix()
+            record = release_record(relative)
+            if record is None:
+                return [f'{relative}: not in the asset library']
+            install_release_file(relative, record)
+        published = json.loads(listing.read_text(encoding='utf-8'))
         for name in published:
             if any(fnmatch.fnmatch(name, pattern) for pattern in patterns):
-                wanted.setdefault(name, None)
+                wanted.add(name)
     problems, fetched = [], 0
     with tempfile.TemporaryDirectory(prefix='hb_assets_') as scratch:
-        for relative, expected in sorted(wanted.items()):
+        for relative in sorted(wanted):
             target = REPO / relative
-            if target.is_file() and (expected is None or _matches(target, expected) is not None):
-                data = _matches(target, expected)
-                if expected is not None and _sha256(data) != _sha256(target.read_bytes()):
-                    target.write_bytes(data)
-                continue
             if target.is_file():
-                problems.append(f'{relative}: present but differs from the locked SHA-256 (left unchanged)')
                 continue
             try:
                 downloaded = Path(hf_hub_download(source['dataset'], relative, repo_type='dataset',
@@ -83,12 +61,8 @@ def fetch_assets(task: str, config: dict) -> list[str]:
             except Exception as error:  # the hub raises several types for a missing file
                 problems.append(f'{relative}: not in {source["dataset"]}@{source["revision"][:8]} ({type(error).__name__})')
                 continue
-            data = _matches(downloaded, expected)
-            if data is None:
-                problems.append(f'{relative}: the published file differs from the locked SHA-256')
-                continue
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+            target.write_bytes(downloaded.read_bytes())
             fetched += 1
     print(f'assets: {len(wanted)} checked, {fetched} downloaded, {len(problems)} problems', flush=True)
     return problems

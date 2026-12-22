@@ -10,7 +10,7 @@ object: 3.3.1 Soft objects (not bundled), the summary of the
 current values below.
 
 The unchanged archive and its 17 files are kept under `assets/bundles/user/tufted_cushion_scan_20261101/`, and
-`provenance.json` records their hashes. The converter builds the asset explicitly:
+`provenance.json` lists them. The converter builds the asset explicitly:
 
 ```bash
 PYTHONPATH=src .venv_sim/bin/python assets/objects/project/tufted_cushion_scan_001/build_usd.py

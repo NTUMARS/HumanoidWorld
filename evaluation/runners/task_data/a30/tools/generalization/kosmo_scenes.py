@@ -1,5 +1,5 @@
 """kosmo_scenes.py KOSMO_ROOT OUT_DIR ENV [ENV ...]: the a30 E (cross scene) scenes from the 25 Kosmo environments
-(HF humanoid-benchmark/kosmo_assets, environments/<NN_ID_name>/: scene.usdc and gaussian.usdz, the repository layout).
+(Kosmo, environments/<NN_ID_name>/: scene.usdc and gaussian.usdz, the repository layout).
 
 For each environment: the full-scene Gaussian capture (gaussian.usdz; the segmented background.usdz without the
 furniture is the same frame, checked on 13_008: the background splats sit on the capture's), its Z-up transform
@@ -20,15 +20,13 @@ the path and more content ahead. Output in OUT_DIR:
 
 A placement with method match079 (kosmo_place.py: matched to the 079 entrance the robot walks in) is
 kept: only the crop is written. The fixed placements are committed beside this file (placements_kosmo_a30.json, read
-when OUT_DIR has no table yet), so building a scene needs only the HF environment:
+when OUT_DIR has no table yet), so building a scene needs only the environment (the asset library installs it in
+assets/external/kosmo):
 
-    hf download humanoid-benchmark/kosmo_assets --repo-type dataset --local-dir cache/kosmo_assets \
-        --include 'environments/19_058_hotel_guest_room/*'
-    .venv_sim/bin/python evaluation/runners/task_data/a30/tools/generalization/kosmo_scenes.py cache/kosmo_assets cache/a30_kosmo \
+    .venv_sim/bin/python evaluation/runners/task_data/a30/tools/generalization/kosmo_scenes.py assets/external/kosmo cache/a30_kosmo \
         19_058_hotel_guest_room
 
-The crop is deterministic: the scene_a30.usdc's sha256 is recorded in the committed table (scene_a30_sha256) for the
-suite's five E scenes. The search below is the older, footprint-only one.
+The crop is deterministic. The search below is the older, footprint-only one.
 
 kosmo_scenes.py --recrop OUT_DIR ENV [ENV ...]: crop built scenes again with the current limits (no download).
 

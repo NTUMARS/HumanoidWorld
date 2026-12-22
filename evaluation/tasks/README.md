@@ -2,8 +2,8 @@
 
 ```
 evaluation/tasks/g1/<task>.yaml     G1 + INSPIRE tasks
-evaluation/assets/humanoidworld.lock.json   official G1 snapshot, file hashes and per-task inputs
-evaluation/assets/g1-models.lock.json       trained model inventory and pinned revisions
+evaluation/assets/humanoidworld.layout.json official G1 asset library: where files go, per-task inputs
+evaluation/assets/g1-models.json       trained model inventory (public repositories)
 evaluation/run.py                   the entry point
 ```
 
@@ -27,9 +27,8 @@ Use the [original source workflow](../README.md#alternative-asset-commands) only
 
 | key | meaning |
 | --- | --- |
-| `id`, `robot` | file stem and folder (`g1` / `h2`) |
+| `id`, `robot` | file stem and folder (`g1`) |
 | `task_config`, `scene` | registered task layout and room (`configs/tasks`, `configs/scenes`) |
-| `assets` | inputs for the task and robot runtime. The G1 installer reads the official snapshot lock |
 | `runner.kind` | `task_dr` (B17/A5/A29 suites, `evaluation/task_dr/dr_fast.py`), `a10_dr`, `task_suites` (A3/A7/A12), `queue` / `queue_cases` (per-seed runners through `evaluation/eval_queue.py`) |
 | `seeds` | first seed of plain / generalization (generalization blocks A, B, C, D, E follow in that order) |
 | `budget_s` | Simulated seconds. [Budget restrictions](../README.md#run) depend on the runner. |
@@ -53,7 +52,7 @@ for the G1 parcel suite.
 
 ## Maintaining the task list
 
-Keep the task YAML, the [G1 input lock](../assets/humanoidworld.lock.json) and the
+Keep the task YAML, the [G1 asset layout](../assets/humanoidworld.layout.json) and the
 [policy map](../g1-asset-smoke.json) in sync. For changes to sensors, actions or checkpoints,
 also check the [model interface](../README.md#the-model-interface).
 Run `bash scripts/test_g1.sh` after installation to validate the registry, schedules and reporting.

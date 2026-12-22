@@ -12,15 +12,15 @@ How a training entry uses it (the FM-DiT / DP / ACT baselines in evaluation/base
   the same for uint8 (V, H, W, 3) frames. Pixel-size effects scale with H / 224 inside transforms.
 - Proprio, once per training sample: `perturb_body(state, body_dims)` adds the spec's per-joint bias (U +-2 deg,
   drawn per sample, shared by every frame of the sample) and N(0, 0.25 deg) noise clipped at 3 sigma to the leading
-  `body_dims` raw-radian joint angles (G1 29, H2 31 incl. the head), before normalization. Hands, gravity and every
+  `body_dims` raw-radian joint angles (G1 29), before normalization. Hands, gravity and every
   action label stay bit-identical. No proprio delay, no history drop.
 - The model's own image augmentation (random crop / shift, colour jitter, rotation, ...) is off.
 - Evaluation, offline checks and rollouts call none of this: same resize, same input layout, same normalization.
 - Randomness comes from `worker_rng()`, one numpy Generator per process (DataLoader worker) seeded from its pid and
   os.urandom, never from the global np.random (which DataLoader seeds identically on every rank).
 
-The interface state is raw and velocity-free: G1 44 = body 29 + measured hands 12 + projected gravity 3; H2 78 =
-75 joints (body 31 incl. head, Sharpa hands 22 + 22) + projected gravity 3 (`STATE_DIMS`, `check_state_layout`).
+The interface state is raw and velocity-free: G1 44 = body 29 + measured hands 12 + projected gravity 3
+(`STATE_DIMS`, `check_state_layout`).
 """
 from __future__ import annotations
 
@@ -32,8 +32,8 @@ import numpy as np
 
 from . import transforms
 
-BODY_JOINTS = {'g1': 29, 'h2_sharpa': 31}   # leading raw-radian body joint angles of the state (H2: incl. head)
-STATE_DIMS = {'g1': 44, 'h2_sharpa': 78}    # the benchmark state of each robot, no joint velocity
+BODY_JOINTS = {'g1': 29}   # leading raw-radian body joint angles of the state
+STATE_DIMS = {'g1': 44}    # the benchmark state of each robot, no joint velocity
 BIAS_DEG, NOISE_DEG = 2.0, 0.25             # = transforms.perturb_joints
 
 _RNG = {'pid': None, 'rng': None}
@@ -79,7 +79,7 @@ def perturb_body(state, body_dims: int, rng=None) -> np.ndarray:
 
 
 def check_state_layout(robot: str, state_dim: int, columns=()) -> None:
-    """The benchmark interface: G1 44 / H2 78 raw state values, no velocity column."""
+    """The benchmark interface: G1 44 raw state values, no velocity column."""
     if robot not in STATE_DIMS:
         raise KeyError(f'no augmentation layout for robot {robot!r}; known: {sorted(STATE_DIMS)}')
     if state_dim != STATE_DIMS[robot]:

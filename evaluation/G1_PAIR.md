@@ -1,8 +1,9 @@
 # G1 from two checkouts
 
-The standard installation uses a Git checkout of this release and a checkout of
-[ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld), whose `assets/` folder is the asset snapshot.
-You need read access to both. Choose a short, writable path without spaces on case-sensitive Linux x86-64
+The standard installation uses a Git checkout of this release and a download of
+[ntumars/HumanoidWorld](https://huggingface.co/datasets/ntumars/HumanoidWorld), the asset library
+(main branch; no revision or checksum is pinned).
+Both are public. Choose a short, writable path without spaces on case-sensitive Linux x86-64
 with glibc 2.35 or newer for the NVIDIA OVRTX wheel.
 The filesystem must support Unix permissions and symlinks. Check [host requirements](../TESTING.md) first.
 
@@ -17,40 +18,25 @@ Keep access tokens out of scripts and URLs.
 CODE_REPO=${CODE_REPO:-https://github.com/NTUMARS/HumanoidWorld.git}
 CODE_REF=${CODE_REF:-main}
 GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch --depth 1 --branch "$CODE_REF" "$CODE_REPO" hb_eval
-ASSET_REF=af6a8b9f0f5f297ab3a52b12c43d9bff772e2481
-GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch --branch main --depth 1 \
-  https://huggingface.co/datasets/ntumars/HumanoidWorld hw-data
-git -C hw-data lfs install --local
-if [ "$(git -C hw-data rev-parse HEAD)" != "$ASSET_REF" ]; then
-  GIT_LFS_SKIP_SMUDGE=1 git -C hw-data fetch --depth 1 origin "$ASSET_REF"
-fi
-GIT_LFS_SKIP_SMUDGE=1 git -C hw-data checkout --detach "$ASSET_REF"
-git -C hw-data lfs pull --include "assets/**"
-git -C hw-data rev-parse HEAD
 cd hb_eval
 git rev-parse HEAD
 ~~~
 
-Record both commit IDs. Keep the asset directory at `../hw-data/assets` or adjust the path in the examples.
-The [base lock](assets/humanoidworld.lock.json) pins 4,505 files, including 33 robot runtime archives,
-the shared A3/A7 kitchen scene and the ACT checkpoints for A2, A11 and A12. The installer replaces the
-14 matching Git LFS pointers in the code checkout with verified files from the asset checkout.
+Record the code commit ID. The [layout](assets/humanoidworld.layout.json) lists 4,176 files, including 33 robot
+runtime archives, the shared A3/A7 kitchen scene and the ACT checkpoints for A2, A11 and A12, and where each is
+stored in the library (one stored copy can serve several checkout paths). The installer replaces the 14 matching
+Git LFS pointers in the code checkout with the files from the library.
 
-## Install from the base snapshot
-
-This release uses the cleaned scene snapshot. Use a new code directory when
-switching from an earlier asset revision. The installer preserves existing
-files and rejects mixed snapshots. Keep results from different revisions
-separate because the visual observations and some source colliders changed.
+## Download and install
 
 ~~~bash
-bash scripts/g1.sh --bundle ../hw-data/assets
+bash scripts/g1.sh --download   # assets/ of ntumars/HumanoidWorld (main) to ../hw-assets, then install
 bash scripts/g1.sh --list
 bash scripts/g1.sh --check-network
 bash scripts/g1.sh --all --policy-map evaluation/g1-asset-smoke.json --check
 ~~~
 
-The installer verifies file sizes and SHA-256 hashes, expands the runtime and builds separate controller,
+The installer checks that every file is present, expands the runtime and builds separate controller,
 simulation and policy environments. For a fresh base installation, allow network access to GitHub for
 [Isaac Lab at commit 43b1d3d3](https://github.com/isaac-sim/IsaacLab/commit/43b1d3d36ce4f669e2682bf16c5aba2f307dd4d7)
 and to the configured Python indexes, PyTorch CUDA 12.8 wheels and NVIDIA OVRTX. Setup fetches Isaac Lab
@@ -151,7 +137,7 @@ The OVRTX source distribution downloads files during installation. Put the wheel
 in a separate directory and run the following command from the code checkout.
 
 ~~~bash
-bash scripts/g1.sh --bundle ../hw-data/assets --wheelhouse ../wheels
+bash scripts/g1.sh --bundle ../hw-assets --wheelhouse ../wheels
 ~~~
 
 The installer also detects a `wheels/` directory inside a snapshot automatically. It uses local packages only
@@ -160,7 +146,7 @@ source and all three environments without installing anything.
 
 ## Optional extras
 
-Use this path only if you have a separate, authorized extended snapshot with the 4,505 base files plus
+Use this path only if you have a separate, authorized extended snapshot with the 4,176 base files plus
 the [50 supplemental files](assets/g1-pair-extras.lock.json). It adds 44 policy files, an Isaac Lab Git
 pack, libXft and libXss with their notices and a second copy of the kitchen archive at the legacy path.
 The official base checkout suffices for the standard installation above.
@@ -168,7 +154,7 @@ The official base checkout suffices for the standard installation above.
 For a disconnected installation, also supply [a local wheelhouse](#offline-installation).
 
 ~~~bash
-bash scripts/g1.sh --with-extras --bundle ../hw-data-extended
+bash scripts/g1.sh --with-extras --bundle ../hw-assets-extended
 bash scripts/g1.sh --all --policy-map evaluation/g1-smoke-policies.json --check
 bash scripts/g1.sh --all --policy-map evaluation/g1-smoke-policies.json --n 1 --dry-run
 ~~~
@@ -179,14 +165,13 @@ This [supplemental policy map](g1-smoke-policies.json) uses 14 task models and t
 ## Maintainers
 
 For a new extended snapshot, use [the Git LFS attributes template](../scripts/g1_hf.gitattributes).
-Place the files at the paths in both locks. Obtain permission before redistributing private scenes,
-proprietary runtime components or weights. Retain license notices. Verify each snapshot before publishing.
+Place the files at the paths in the supplement list. Retain license notices. Verify each snapshot before publishing.
 
 ~~~bash
-python3 -B scripts/g1_bundle.py check --base-only --bundle ../hw-data/assets
-python3 -B scripts/g1_bundle.py check --bundle ../hw-data-extended
+python3 -B scripts/g1_bundle.py check --base-only --bundle ../hw-assets
+python3 -B scripts/g1_bundle.py check --bundle ../hw-assets-extended
 ~~~
 
-The older private g1-bundle.json format has its own payload directory. For that format use the old matching
+The older g1-bundle.json format has its own payload directory. For that format use the old matching
 code revision. The legacy online asset installer remains available separately. Do not combine different
 release revisions in a previously populated checkout.

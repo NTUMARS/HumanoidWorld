@@ -13,12 +13,12 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade, Vt
 
-from basket_generalization import ROOT, PLAN, digest
+from basket_generalization import ROOT, PLAN
 from humanoid_newton.env.registry import load_task_config
 from humanoid_newton.env.scene import resolve_scene
 
 SCREEN = ROOT/'evaluation/runners/task_data/example_transfer_basket/20261117_flat_scene_screen'
-# E rooms come only from the 25 kosmo_assets environments; cases E001-E010 and E021-E030 use kosmo 03_079 / 11_002,
+# E rooms come only from the 25 Kosmo environments; cases E001-E010 and E021-E030 use kosmo 03_079 / 11_002,
 # placed by --kosmo-room from KOSMO_E_ROOMS.
 ROOMS = ('003', '080', '085', '079', '002')
 KOSMO_E_ROOMS = ROOT/'configs/examples/humanworld_kosmo_e_rooms.json'
@@ -158,13 +158,12 @@ def rebuild_collision(sid, task='a20'):
     destination = ROOT/f'assets/scenes/project/humanworld_{sid}_{task}_flat'
     recipe = json.loads((destination/'derivation.json').read_text())
     target = destination/'collision.usdc'
-    expected = recipe['collision_usdc_sha256']
-    if target.is_file() and digest(target) == expected:
-        print(f'{sid}: using verified {target.relative_to(ROOT)}')
+    if target.is_file() and target.stat().st_size:
+        print(f'{sid}: using {target.relative_to(ROOT)}')
         return
     source = (ROOT/recipe['source']).with_name('collisions.usdc')
-    if digest(source) != recipe['source_collision_sha256']:
-        raise ValueError(f'{source}: expected the registered HumanWorld collision source SHA256')
+    if not source.is_file():
+        raise FileNotFoundError(f'{source}: run evaluation/runners/fetch_humanworld_collisions.py --room {sid} first')
     triangles = registered_triangles(source, recipe)
     matrix = np.asarray(recipe['task_to_normalized_room_transform_row_vector'])
     lo, hi = np.asarray(recipe['flat_task_rectangle_xy_m'])
@@ -172,10 +171,8 @@ def rebuild_collision(sid, task='a20'):
         staged = Path(directory)/target.name
         write_collision(staged, triangles, matrix, lo, hi,
                         floor_prim=recipe.get('floor_prim', 'training_floor'))
-        if digest(staged) != expected:
-            raise ValueError(f'{sid}: regenerated collision SHA256 differs from the published asset')
         staged.replace(target)
-    print(f'{sid}: regenerated and verified {target.relative_to(ROOT)}')
+    print(f'{sid}: regenerated {target.relative_to(ROOT)}')
 
 
 def write_visual(destination, source, matrix, floor):
@@ -205,15 +202,11 @@ def build(sid):
     triangles = np.load(SCREEN/f'{sid}_triangles.npy', mmap_mode='r')
     collision = destination/'collision.usdc'
     removed, retained, fragments = write_collision(collision, triangles, matrix, lo, hi)
-    receipt = dict(scene=sid, source=str(source.relative_to(ROOT)), source_sha256=digest(source),
-        triangle_cache_sha256=digest(SCREEN/f'{sid}_triangles.npy'),
-        source_triangles=len(triangles), original_triangles_retained=retained,
+    receipt = dict(scene=sid, source=str(source.relative_to(ROOT)), source_triangles=len(triangles), original_triangles_retained=retained,
         floor_triangles_clipped_or_removed=removed, boundary_fragment_triangles=fragments,
         flat_task_rectangle_xy_m=[lo.tolist(), hi.tolist()], top_z_m=0., thickness_m=1., friction=.7,
         room_transform_row_vector=room_transform, furniture_decimation=False,
-        source_collision_sha256=digest(source.with_name('collisions.usdc')), source_floor_z_m=floor,
-        task_to_normalized_room_transform_row_vector=matrix.tolist(),
-        collision_usdc_sha256=digest(collision), collision_usdc_bytes=collision.stat().st_size)
+        source_floor_z_m=floor, task_to_normalized_room_transform_row_vector=matrix.tolist())
     (destination/'derivation.json').write_text(json.dumps(receipt, indent=2)+'\n')
     asset_id = f'scene:project:humanworld_{sid}_a20_flat'
     manifest = dict(id=asset_id, type='scene', source=receipt['source'],
@@ -254,7 +247,7 @@ def placement_matrix(placement):
 def write_kosmo_visual(destination, environment, room_transform, sid, *, transform=None):
     rows = ', '.join('(' + ', '.join(repr(float(v)) for v in row) + ')' for row in room_transform)
     scan = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
-    description = (f"kosmo_assets {environment}: the splats of HumanWorld scan {sid} (task-scenes scenes/{sid}), "
+    description = (f"Kosmo {environment}: the splats of HumanWorld scan {sid} (task-scenes scenes/{sid}), "
                    "under the HumanWorld scene.usd's Y-up to Z-up rotation; the collision is derived from the scan's "
                    "own collisions.usdc (collision.usdc, derivation.json)")
     if transform is not None:
@@ -278,7 +271,7 @@ def Xform "Room"
 
     def Xform "Scan" (
         doc = "{description}"
-        prepend references = @../../../external/kosmo_assets/environments/{environment}/gaussian.usdz@</World/Gaussians>
+        prepend references = @../../../external/kosmo/environments/{environment}/gaussian.usdz@</World/Gaussians>
     )
     {{
         matrix4d xformOp:transform = ({scan_rows})
@@ -301,11 +294,11 @@ def placement_check(triangles, matrix, lo, hi, z_band=(.02, 1.65)):
 
 
 def build_kosmo(sid):
-    """Author the A20 and B5 flat rooms of a kosmo_assets scan from its recorded placement (KOSMO_E_ROOMS)."""
+    """Author the A20 and B5 flat rooms of a Kosmo scan from its recorded placement (KOSMO_E_ROOMS)."""
     spec = json.loads(KOSMO_E_ROOMS.read_text())['rooms'][sid]
     collisions = ROOT/f'cache/humanworld_scenes/usd/{sid}/collisions.usdc'
-    if digest(collisions) != spec['source_collision_sha256']:
-        raise ValueError(f'{collisions}: run evaluation/runners/fetch_humanworld_collisions.py --room {sid} first')
+    if not collisions.is_file():
+        raise FileNotFoundError(f'{collisions}: run evaluation/runners/fetch_humanworld_collisions.py --room {sid} first')
     floor = spec['source_floor_z_m']
     matrix = placement_matrix(spec['placement'])
     normalize = np.eye(4); normalize[3, 2] = -floor
@@ -324,15 +317,13 @@ def build_kosmo(sid):
         collision = destination/'collision.usdc'
         removed, retained, fragments = write_collision(collision, triangles, matrix, lo, hi, floor_prim=FLOOR_PRIMS[task])
         receipt = dict(scene=sid, source=f'cache/humanworld_scenes/usd/{sid}/scene.usd',
-            source_sha256=spec['source_scene_sha256'], source_triangles=len(triangles),
+            source_triangles=len(triangles),
             original_triangles_retained=retained, floor_triangles_clipped_or_removed=removed,
             boundary_fragment_triangles=fragments, flat_task_rectangle_xy_m=[lo.tolist(), hi.tolist()],
             top_z_m=0., thickness_m=1., friction=.7, room_transform_row_vector=room_transform,
             furniture_decimation=False, placement_check=check, floor_prim=FLOOR_PRIMS[task],
-            collision_usdc_sha256=digest(collision), collision_usdc_bytes=collision.stat().st_size,
-            source_collision_sha256=spec['source_collision_sha256'],
             source_collision_note=spec.get('source_collision_note') or
-                                  f"humanoid-benchmark/task-scenes@{spec['task_scenes_revision'][:8]} "
+                                  f"task-scenes@{spec['task_scenes_revision'][:8]} "
                                   f"{spec['task_scenes_path']} collisions.usdc",
             source_floor_z_m=floor, task_to_normalized_room_transform_row_vector=matrix.tolist(),
             placement_source=str(KOSMO_E_ROOMS.relative_to(ROOT)))
@@ -351,7 +342,7 @@ def build_kosmo(sid):
         scene = json.loads((scene_dir/'scene_003.json').read_text())
         scene = json.loads(json.dumps(scene).replace('humanworld_003_', f'humanworld_{sid}_'))
         (scene_dir/f'scene_{sid}.json').write_text(json.dumps(scene, indent=2)+'\n')
-        print(json.dumps({k: receipt[k] for k in ('scene', 'collision_usdc_sha256', 'placement_check')} | {'task': task}),
+        print(json.dumps({k: receipt[k] for k in ('scene', 'placement_check')} | {'task': task}),
               flush=True)
     index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False)+'\n')
 

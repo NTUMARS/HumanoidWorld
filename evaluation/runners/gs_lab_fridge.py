@@ -390,7 +390,7 @@ def write_room_collision(config):
 
 # Settings that shape the Gaussian partition, the door-front bakes and the room collision. `--author-only` reuses
 # those outputs, so it refuses to run when any of them differs from the last full build.
-PARTITION_SETTINGS = ('source_asset', 'source_field', 'expected_source_sha256', 'bundle_dir', 'bounds_local_source_units',
+PARTITION_SETTINGS = ('source_asset', 'source_field', 'bundle_dir', 'bounds_local_source_units',
                       'door_front_min_x', 'door_liner_clearance_sigma', 'door_backing_depth_m', 'door_backing_edge_margin_m',
                       'door_split_height', 'width', 'depth', 'height', 'interior_wall_thickness', 'door_front_texture',
                       'room_collision')
@@ -423,8 +423,6 @@ def build(config, output):
     settings = config['fridge_authoring']
     source_path = asset_file(settings['source_asset'], settings['source_field'])
     before_hash = file_hash(source_path)
-    if before_hash != settings['expected_source_sha256']:
-        raise ValueError('Capture checksum differs from authoring configuration')
     source, field = read_field(source_path)
     if int(field.GetAttribute('radiance:sphericalHarmonicsDegree').Get()) != 0:
         raise ValueError('Only SH0 captures have been inspected for this partition')

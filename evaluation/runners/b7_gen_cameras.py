@@ -2,7 +2,7 @@
 generalization suite's render-stage conditions (b7_generalization.py): the cameras' scene config edited as the physics
 scene (B2 the stand and hamper moved, A2 distractors: b7_generalization.edit_layout on the config build_project_scene
 gets), the built stage edited before the renderer opens it (A3 a textured floor plane, E the room's Gaussians and its
-fixtures hidden and a kosmo_assets environment's Gaussians shown, the task's props kept), the camera mounts pitched (A7, about each
+fixtures hidden and a Kosmo environment's Gaussians shown, the task's props kept), the camera mounts pitched (A7, about each
 camera's own x axis: + tilts the view down) and the garments scaled (C, b7_gen_garments). The conditions travel in the
 child's init dict (``GEN``, set by b7_gen_eval.py before the process starts).
 """
@@ -70,7 +70,7 @@ def edit_stage(stage, render):
         src = Usd.Stage.Open(sc['usd'], load=Usd.Stage.LoadNone)
         if not src or not src.GetPrimAtPath(sc['prim']):
             raise ValueError(f"Missing E scene Gaussians {sc['prim']} in {sc['usd']}")
-        if 'capture_to_z_up' in sc:  # kosmo_assets capture (b6_generalization.kosmo_scene): the placement's frame
+        if 'capture_to_z_up' in sc:  # Kosmo capture (b6_generalization.kosmo_scene): the placement's frame
             parent = Gf.Matrix4d(sc['capture_to_z_up'])
         else:
             parent = UsdGeom.XformCache().GetLocalToWorldTransform(src.GetPrimAtPath(sc['prim']).GetParent())

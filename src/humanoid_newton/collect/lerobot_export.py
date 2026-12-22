@@ -48,17 +48,6 @@ frame_fps 50; timestamp = k / rate):
     other teleop.*               the real exporter's values without a PICO pose stream or planner message
                                  (stream_mode 0): zeros, identity quaternion / rot6d, planner speed/height -1, ...
 
-H2 + Sharpa (``--schema configs/collect/lerobot_h2_sharpa_v21.json``, ``robot: h2_sharpa``): each frame carries
-``h2`` = {body_q, body_target: 31 in ``state_layout.body_actuated_joints`` order; base_quat: wxyz; hand_q,
-hand_target: {left, right}: 22 in the Sharpa order of ``state_layout``; tactile (optional): {left, right}: 15, the
-fx, fy, fz of the thumb, index, middle, ring and pinky fingertips}:
-
-    observation.state            75: h2 body_q, then hand_q left and right (rad)
-    action.wbc                   75: h2 body_target (SONIC LowCmd position targets), then hand_target left and right
-    observation.eef_state        FK of the H2 URDF chains in the schema from observation.state (as for G1)
-    observation.root_orientation, observation.projected_gravity   h2 base_quat, as for G1
-    observation.tactile_{left,right}_hand  h2 tactile, float32; zeros with a notice where the frame has none
-
 PyArrow and PyAV are imported lazily and installed in the project simulation environment by ``install.sh``.
 The CLI retains ``HB_EXPORT_PYTHON`` as a compatibility fallback for older environments.
 This module never imports newton or warp.
@@ -172,24 +161,16 @@ def _vector(message: dict, key: str, size: int, frame_index) -> np.ndarray:
     return value
 
 
-H2_KEYS = ('body_q', 'body_target', 'base_quat', 'hand_q', 'hand_target')
-
-
 def _complete(frame: dict, robot: str = 'g1_inspire') -> bool:
-    if robot == 'h2_sharpa':
-        h2 = frame.get('h2')
-        return (isinstance(h2, dict) and all(key in h2 for key in H2_KEYS)
-                and all(h2[key].get(side) is not None for key in ('hand_q', 'hand_target') for side in ('left', 'right')))
     debug, hands = frame.get('g1_debug'), frame.get('inspire_state')
     return (isinstance(debug, dict) and 'body_q' in debug and 'last_action' in debug
             and isinstance(hands, dict) and hands.get('left') is not None and hands.get('right') is not None)
 
 
 def first_complete_frame(frames: list[dict], robot: str = 'g1_inspire') -> int:
-    """Leading frames before SONIC's first g1_debug or the first INSPIRE state (H2: the first complete ``h2``
-    record) are not exported (the real exporter does not record before both streams exist); a frame missing them
-    later is an error."""
-    what = f'h2 ({", ".join(H2_KEYS)})' if robot == 'h2_sharpa' else 'g1_debug (body_q, last_action) and inspire_state'
+    """Leading frames before SONIC's first g1_debug or the first INSPIRE state are not exported (the real exporter does
+    not record before both streams exist); a frame missing them later is an error."""
+    what = 'g1_debug (body_q, last_action) and inspire_state'
     start = next((i for i, frame in enumerate(frames) if _complete(frame, robot)), None)
     if start is None:
         raise ExportError(f'no frame carries {what}')
@@ -206,9 +187,6 @@ def build_episode(frames: list[dict], schema: dict, fk: EefFk, *, episode_index:
     Arrays are shaped as the real exporter's episode buffer before ``compute_episode_stats``: (n, d) for frame
     features (d = 1 for scalars) and (n,) for timestamp, frame_index, episode_index, index and task_index.
     """
-    if schema.get('robot') == 'h2_sharpa':
-        return build_h2_episode(frames, schema, fk, episode_index=episode_index, index_offset=index_offset,
-                                task_index=task_index)
     features, fill, layout = schema['features'], schema['sim_fill'], schema['state_layout']
     names = features['observation.state']['names']
     position = {name: i for i, name in enumerate(names)}
@@ -285,46 +263,6 @@ def build_episode(frames: list[dict], schema: dict, fk: EefFk, *, episode_index:
     }
     for key, value in fill['teleop_defaults'].items():
         arrays[key] = np.repeat(np.asarray(value, dtype=features[key]['dtype'])[None], n, axis=0)
-    return _columns(arrays, features, n), [f'{text} ({count} frames)' for text, count in notices.items()]
-
-
-def build_h2_episode(frames: list[dict], schema: dict, fk: EefFk, *, episode_index: int, index_offset: int,
-                     task_index: int) -> tuple[dict, list[str]]:
-    """build_episode for H2 + Sharpa frames (the ``h2`` record of the module docstring)."""
-    features, fill, layout = schema['features'], schema['sim_fill'], schema['state_layout']
-    n, notices = len(frames), Counter()
-    widths = (len(layout['body_actuated_joints']), len(layout['left_hand']), len(layout['right_hand']))
-    state, action = np.empty((n, sum(widths))), np.empty((n, sum(widths)))
-    orientation, gravity = np.empty((n, 4)), np.empty((n, 3))
-    tactile = {side: np.empty((n, len(fill['tactile_missing'])), np.float32) for side in ('left', 'right')}
-    for k, frame in enumerate(frames):
-        h2, label = frame['h2'], frame.get('frame_index', k)
-        for out, body_key, hand_key in ((state, 'body_q', 'hand_q'), (action, 'body_target', 'hand_target')):
-            out[k] = np.r_[_vector(h2, body_key, widths[0], label), _vector(h2[hand_key], 'left', widths[1], label),
-                           _vector(h2[hand_key], 'right', widths[2], label)]
-        orientation[k] = _vector(h2, 'base_quat', 4, label)
-        gravity[k] = projected_gravity(orientation[k])
-        touch = h2.get('tactile') or {}
-        for side in ('left', 'right'):
-            if touch.get(side) is not None:
-                tactile[side][k] = _vector(touch, side, tactile[side].shape[1], label)
-            else:
-                tactile[side][k] = fill['tactile_missing']
-                notices[f'h2 tactile {side} absent: zeros'] += 1
-    arrays = {
-        'observation.state': state,
-        'observation.eef_state': fk(state),
-        'action.wbc': action,
-        'observation.root_orientation': orientation,
-        'observation.projected_gravity': gravity,
-        'observation.tactile_left_hand': tactile['left'],
-        'observation.tactile_right_hand': tactile['right'],
-        'timestamp': np.array([i / schema['fps'] for i in range(n)]),
-        'frame_index': np.arange(n, dtype=np.int64),
-        'episode_index': np.full((n,), episode_index, dtype=np.int64),
-        'index': np.arange(index_offset, index_offset + n, dtype=np.int64),
-        'task_index': np.full((n,), task_index, dtype=np.int64),
-    }
     return _columns(arrays, features, n), [f'{text} ({count} frames)' for text, count in notices.items()]
 
 
@@ -749,8 +687,7 @@ def _write_dataset(root: Path, run_dir: Path, episodes: list[dict], schema: dict
             'trimmed_leading_frames': start, 'levels': result.get('levels'),
             'randomization': result.get('randomization'),
             'config_sha256': {'task': result.get('task_config_sha256'),
-                              'collect': result.get('collect_config_sha256'),
-                              'lerobot_schema': schema.get('source', {}).get('info_json_sha256')},
+                              'collect': result.get('collect_config_sha256')},
             'provenance': result.get('provenance'), 'cameras': cameras, 'camera_note': camera_note,
             'checker': {'success': result.get('success'), 'reward': result.get('reward'),
                         'predicates': result.get('predicates'), 'score': result.get('score'),

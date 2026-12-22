@@ -6,7 +6,6 @@ keeps the source radius, thickness, pose and contact settings; all other source
 prims, visual geometry, materials and rigid mass/inertia remain referenced.
 Installed primary API: newton/_src/utils/import_usd.py, CylinderShape dispatch.
 """
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -41,9 +40,8 @@ def build():
                                Gf.Vec3f(radius,radius,float((high[2]-low[2])/2))])
     stage.GetRootLayer().Save()
     path.write_text(path.read_text().rstrip() + '\n')
-    report = dict(source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-        builder_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        output=str(path.relative_to(ROOT)),output_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+    report = dict(source=str(SOURCE.relative_to(ROOT)),builder=str(Path(__file__).resolve().relative_to(ROOT)),
+        output=str(path.relative_to(ROOT)),
         collision_prim='/Table/Collision/GlassTop',source_type='Mesh convexHull',newton_type='Cylinder',
         source_bounds_m=[low.tolist(),high.tolist()],radius_m=radius,height_m=float(high[2]-low[2]),
         policy='Equivalent analytical thin disc; original source and every other prim remain referenced.',

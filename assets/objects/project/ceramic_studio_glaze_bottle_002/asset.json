@@ -114,13 +114,13 @@
     "note": "cap origin heights above the bottle origin; the unscrewed cap rests at mouth_height_m"
   },
   "limitations": [
-    "Procedural asset authored for the H2 + Sharpa bottle-cap task (2026-11-05); not a scanned product.",
+    "Procedural asset authored for the bottle-cap task (2026-11-05); not a scanned product.",
     "The thread is the task-owned virtual screw coupling (part = cap, receptacle = bottle), not geometry.",
     "The finish under the cap has no collider (it never touches anything while capped)."
   ],
   "design": {
     "owner_request": "2026-11-05: the left fist grips further below the cap; the cap comes off in half a turn",
-    "fist": "same fist as on 001 (evaluation/runners/task_data/h2_unscrew_bottle_cap/designs/fist_design.json: pinky 8 mm above the tabletop, index finger 100 mm up the bottle); the cap is 52 mm above the fist instead of 12 mm",
+    "fist": "same fist as on 001 (pinky 8 mm above the tabletop, index finger 100 mm up the bottle); the cap is 52 mm above the fist instead of 12 mm",
     "thread_turns_note": "the task config screw coupling owns the thread; 0.15 turn (0.94 rad, two finger cycles) recorded for the bottle-cap task since 2026-11-05 late night (half a turn for its runs up to realtime 13); the visual thread (two 200 deg starts) is unchanged and hidden under the cap while it is on"
   }
 }

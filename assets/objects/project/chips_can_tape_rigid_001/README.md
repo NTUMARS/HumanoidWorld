@@ -18,7 +18,7 @@ Build explicitly, with the registered source installed:
 PYTHONPATH=src .venv_sim/bin/python assets/objects/project/chips_can_tape_rigid_001/build_usd.py
 ```
 
-It writes `chips_can_rigid.usdc` and `build_report.json` (source hashes, hull, mass properties, round-trip check).
+It writes `chips_can_rigid.usdc` and `build_report.json` (source files, hull, mass properties, round-trip check).
 Binary payloads belong in the HF asset dataset; the builder, metadata and documentation in Git.
 
 Isolated checks (2026-10-31, Newton 1.5.1 SolverMuJoCo CPU, impratio 50, 2 ms): standing 3 s and a 5 cm drop settle

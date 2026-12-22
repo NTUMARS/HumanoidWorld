@@ -3,8 +3,8 @@
 Started by training/train.py through torchrun. Nothing in the Psi-Zero checkout is changed: this script registers the
 benchmark config, replaces a few trainer methods at run time and runs the checkout's own scripts/train.py.
 
-* Action head: the published weights have 80 action and 45 state values; the benchmark has 76 / 44 on G1 and 75 (82) /
-  78 on H2. Every tensor whose shape still matches is loaded and only the input and output projections start new. The
+* Action head: the published weights have 80 action and 45 state values; the benchmark has 76 / 44 on G1.
+  Every tensor whose shape still matches is loaded and only the input and output projections start new. The
   checkout would otherwise keep nothing but the transformer blocks. The set of new tensors must be the expected one.
 * Loss weights: the trainer asserts that 1/D summed D times is exactly 1.0 in float32, which fails for some D.
 * Checkpoints: written at the planned steps only; the optimizer state is kept for the newest one.

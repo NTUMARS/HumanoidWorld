@@ -28,7 +28,7 @@ def test_ten_scenes_five_cases_preserve_seed_bank_and_other_categories(tmp_path,
     from evaluation.a26 import generalization_v3 as v3
     from evaluation.a26.generalization import manifest as v2
     dest=tmp_path/'configs/examples';dest.mkdir(parents=True)
-    layouts=dict(repo_id='humanoid-benchmark/kosmo_assets',revision='d'*40,training_switch='trained',
+    layouts=dict(repo_id='kosmo',revision='d'*40,training_switch='trained',
         scenes={f'scene{i}':dict(theta_deg=10*i,target_origin_m=[i,0,0]) for i in range(10)})
     (dest/'a26_kosmo_switchonly_v3.json').write_text(json.dumps(layouts));monkeypatch.setattr(v3,'REPO',tmp_path)
     new=v3.manifest()['cases'];old=v2()['cases']

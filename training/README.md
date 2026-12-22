@@ -9,7 +9,7 @@ Whatever you train, read the next section first.
 
 ## Data preparation
 
-* **Pause trimming.** The dataset revisions pinned in the task configurations have the frames in which nothing
+* **Pause trimming.** The training datasets named in the task configurations have the frames in which nothing
   changes trimmed (stall trimming), so that the recordings contain the motion of the task. The tool is
   [stall_trim/](stall_trim/README.md). It works on any LeRobot v2.1 dataset and removes the stretches in which the image,
   the command and the measured motion are all unchanged.
@@ -89,10 +89,8 @@ and the SONIC motion token are not affected.
 | `b8` | **6 / 6** | 0 / 6 | **6 / 6** | 0 / 6 | 14,507 |
 | `b17` | 0 / 6 | 1 / 6 | 5 / 6 | 5 / 6 | 235 |
 | `c6` | 3 / 6 | 0 / 6 | 5 / 6 | 0 / 6 | 2,529 |
-| `h2_a17_bottle` | 0 / 22 | 0 / 22 | 2 / 22 | 0 / 22 | - |
-| `h2_a18_pour` | 18 / 22 | 1 / 22 | **22 / 22** | 2 / 22 | 31,190 |
 
-The table describes the dataset revisions we used. Run the check on the revision you train on.
+The table describes the datasets we used. Run the check on the data you train on.
 
 ### Recommended handling
 
@@ -101,7 +99,7 @@ deployment. The choice of method is yours. The options below can be used alone o
 
 | option | how | note |
 | --- | --- | --- |
-| Use the physical range | normalize hands with [0, 1] (Inspire) or the joint limits (Sharpa) instead of the data's range | the recorded variation stays small after normalization |
+| Use the physical range | normalize hands with [0, 1] (Inspire) instead of the data's range | the recorded variation stays small after normalization |
 | Set a minimum range | `scale = 2 / max(range, 0.02)` | usually one line; choose the floor in raw units |
 | Treat nearly constant values as constants | input 0 after normalization; output replaced by the training value | also keeps the idle hand's command constant |
 | Omit them | drop or mask the values in the model's input and loss | send the training value as the command for that hand |
@@ -130,7 +128,7 @@ uv pip install --python .venvs/baselines/bin/python \
     --index-strategy unsafe-best-match -r evaluation/policy/envs/baselines.txt
 ```
 
-Downloads of private datasets need a Hugging Face token in `HF_TOKEN` or an earlier `hf auth login`.
+The training data downloads from the public dataset `ntumars/HumanoidWorld` (`data/<task folder>`) without a login.
 
 ```bash
 PY=.venvs/baselines/bin/python
@@ -170,14 +168,14 @@ $PY training/train.py --task my_task --model psi_zero --data-dir /path/to/datase
 ```
 
 The dataset must be LeRobot v2.1 with the columns of the contract
-([evaluation/README.md](../evaluation/README.md#training-data)). The large models support the contracts with 76 (G1), 75 and 82 (H2) action
+([evaluation/README.md](../evaluation/README.md#training-data)). The large models support the contract with 76 (G1) action
 values. A small model takes `--data-dir` only together with a task that is in `--list`.
 
 ## Results of a run
 
 | file in `runs/<task>/<Model>/<name>/` | content |
 | --- | --- |
-| `run.json` | all settings, the dataset revision, the upstream commit and the command |
+| `run.json` | all settings, the dataset and its commit, the upstream commit and the command |
 | `inloop_mse.jsonl` | the action error during training, one line per measurement |
 | `output/` | the files of the upstream trainer, with the checkpoints at about 60 %, 80 % and 100 % of the steps |
 | `best/` | the weights with the lowest action error after half of the planned steps; `best.json` has its step |

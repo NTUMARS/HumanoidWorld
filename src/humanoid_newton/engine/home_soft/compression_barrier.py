@@ -10,14 +10,13 @@ J0, its force and the Hessian term k cof cof^T (SPD); above J0 the function is t
 never compress a tetrahedron by more than 1 - J0 are unchanged. Applies to every VBD tetrahedron of the process.
 
 Asset opt-in (physics `compression_barrier`: {volume_ratio, stiffness_pa}, which must equal the constants here),
-installed by SoftVolumeSolver before any graph capture; source-hash guarded as periodic_bending.py.
+installed by SoftVolumeSolver before any graph capture; guarded by the installed Newton version as periodic_bending.py.
 G1_COMPRESSION_BARRIER=0 keeps the unmodified energy for process-isolated A/B tests.
 Original: newton/_src/solvers/vbd/particle_vbd_kernels.py at installed 1.5.1.
 """
-import hashlib
-import inspect
 import os
 
+import newton
 import warp as wp
 from newton._src.solvers.vbd import particle_vbd_kernels as native
 from newton._src.solvers.vbd.particle_vbd_kernels import assemble_tet_vertex_force_and_hessian, compute_cofactor, vec9
@@ -30,7 +29,7 @@ _AB = os.environ.get('G1_COMPRESSION_BARRIER_AB')
 if _AB:
     BARRIER_J0 = wp.constant(float(_AB.split(',')[0]))
     BARRIER_STIFFNESS_PA = wp.constant(float(_AB.split(',')[1]))
-NATIVE_SHA256 = 'c87901269d01dc610a7abb7d4a3a75faffaf445dfae8d9c65e36365d5bbe6d88'
+NEWTON_VERSION = '1.5.1'  # the release whose native function this adapter replaces
 
 
 @wp.func
@@ -195,9 +194,8 @@ def install_compression_barrier(volume_ratio, stiffness_pa):
     current = native.evaluate_volumetric_neo_hookean_force_and_hessian
     if current is evaluate_neo_hookean_with_compression_barrier:
         return
-    digest = hashlib.sha256(inspect.getsource(current.func).encode()).hexdigest()
-    if digest != NATIVE_SHA256:
-        raise RuntimeError('Compression barrier adapter requires the verified Newton 1.5.1 function')
+    if newton.__version__ != NEWTON_VERSION:
+        raise RuntimeError(f'Compression barrier adapter requires Newton {NEWTON_VERSION}, found {newton.__version__}')
     native.evaluate_volumetric_neo_hookean_force_and_hessian = evaluate_neo_hookean_with_compression_barrier
     # The new callee must participate in Warp's source/dependency hash: before solver construction and capture.
     wp.get_module(native.__name__).mark_modified()

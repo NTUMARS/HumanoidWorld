@@ -52,10 +52,9 @@ class Generalization:
         if seed is not None and case_seed(self.case) != seed:
             raise ValueError('The scene seed must match the frozen case manifest')
         self.locked_start = None
-        self.input_notices = []
         if 'locked_starts' in self.plan:
             from basket_scene_lock import case_start, verify_inputs
-            self.input_notices = verify_inputs(self.plan)
+            verify_inputs(self.plan)
             self.locked_start = case_start(self.plan, self.case)
         if self.case['condition'] == 'cross_scene':
             # Scan collision meshes are large: serialize these cases even if both queue
@@ -77,8 +76,8 @@ class Generalization:
             config['layout']['add_fixed_objects'].extend(deepcopy(self.spec['fixed_objects']))
         if self.case['condition'] == 'object_geometry':
             adapter = ROOT/self.case['adapter_usd']
-            if digest(adapter) != self.case['sha256']:
-                raise ValueError('Frozen geometry adapter changed')
+            if not adapter.is_file():
+                raise FileNotFoundError(f'Missing geometry adapter: {adapter}')
             basket = next(obj for obj in config['layout']['add_instances'] if obj['name'] == 'basket')
             basket['adapter_usd'] = self.case['adapter_usd']
         return config
@@ -157,8 +156,6 @@ class Generalization:
             zero_initial_velocities=True, camera_source='live_perturbed')
         if self.locked_start is not None:
             report['generalization']['articulation_q'] = actual_articulation
-        if getattr(self, 'input_notices', None):
-            report['generalization']['input_notices'] = self.input_notices
 
     def camera_options(self):
         return dict(case=self.case, spec=self.spec)

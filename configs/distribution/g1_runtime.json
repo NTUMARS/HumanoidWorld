@@ -18,418 +18,252 @@
   "notes": "Restore existing canonical source paths. Include only tracked LFS payloads and their registered relative links; ordinary sources arrive through Git. Windows cross-compilation resources and generated TensorRT engine caches are not part of the Linux delivery.",
   "explicit_files": {
     "assets/robots/g1/camera_look/chest_lut.npz": {
-      "size_bytes": 3562,
-      "sha256": "6e56e642efea38f5afbb3af8156ca4f3b5386715534571ab4e1b6b1c8b671cf8",
       "mode": 420
     },
     "assets/robots/g1/camera_look/ego_view_lut.npz": {
-      "size_bytes": 3562,
-      "sha256": "aefdf6ceb4e941d69511db46da439ae162dbaef089b7ad7f261861d129e144e4",
       "mode": 420
     },
     "assets/robots/g1/display/g1_inspire_display.usdc": {
-      "size_bytes": 43223941,
-      "sha256": "808cada206cdc60745b7d380b3aa87c25bc71ea086597b39ee3656b669ca55d2",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_intermediate_collision_0.STL": {
-      "size_bytes": 212184,
-      "sha256": "ce77c62c77e761f6eb3bbaa23b20b8653fdb0fae28602a6888ab6721f698c7a7",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_intermediate_collision_1.STL": {
-      "size_bytes": 52684,
-      "sha256": "29150abb89b4e00dbd687a9f84d73cd92779cecea06dcc72a7419c2d18043448",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_intermediate_collision_2.STL": {
-      "size_bytes": 59184,
-      "sha256": "ee01e2fb09999db4c41e80f1997ac81469e15f0e384db33a1ee346d7dd6fd1e6",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_intermediate_collision_3.STL": {
-      "size_bytes": 50084,
-      "sha256": "44d467bdf772aa819b2e0884e7d20c0a9a6bdb994f7d9b52713423124b2c6822",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_proximal_collision_0.STL": {
-      "size_bytes": 25684,
-      "sha256": "25b8d94efff606afc245e1ac089908eab1bd481959f92c94080a51d57e9f91d8",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_proximal_collision_1.STL": {
-      "size_bytes": 53684,
-      "sha256": "812b9f408177cad4790bf91e8757e2bfc532f66d8b4c24f99a1668a808fa2c0e",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_proximal_collision_2.STL": {
-      "size_bytes": 93584,
-      "sha256": "4e0a16e24d30459f41ecd9b5318eca5ed3e6037f639ad91d3829b1351868ec4e",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_index_proximal_collision_3.STL": {
-      "size_bytes": 107184,
-      "sha256": "4a17d51f2be5ebf90e669411e810f0cc03754737847b582dfe3837de9b86c34c",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_intermediate_collision_0.STL": {
-      "size_bytes": 218284,
-      "sha256": "c92997ce180ddd9b2d60999de09b3f1d9e580c1bd2656dccf0ed40d37c182a3b",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_intermediate_collision_1.STL": {
-      "size_bytes": 47284,
-      "sha256": "cfb86aa3c63c31de707197c7be8b46e5a67f13328c6a619c46fa3b1b040d6adf",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_intermediate_collision_2.STL": {
-      "size_bytes": 43184,
-      "sha256": "9fbeb2081481d8ebd2dcf983a4e044e5c05a813946852a6e6b407d1dec4e0f17",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_intermediate_collision_3.STL": {
-      "size_bytes": 38684,
-      "sha256": "e49c5cc8c2d26db6a3fd5d2795c2b2ec4a0bd1975cb47fcb1a83fe972b6f2d21",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_proximal_collision_0.STL": {
-      "size_bytes": 24384,
-      "sha256": "b811e161e4af38813dbc7faa9fa0b7a1b0dd5ee8dcd8b8c10010090decf18f61",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_proximal_collision_1.STL": {
-      "size_bytes": 95484,
-      "sha256": "1f9ab370abe6dbf7d38d7c9101ff901c3133c1a20223170ea05a2a45dc515cc8",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_proximal_collision_2.STL": {
-      "size_bytes": 103684,
-      "sha256": "99122aef78a22b9ee477a6520875cd5e80321a86d032ee2e3c68e40e65abe5c3",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_middle_proximal_collision_3.STL": {
-      "size_bytes": 52784,
-      "sha256": "b55063bb435d3163f3ad66c38b748e35eeca1cf7d0f7765377f6faad8aed478c",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_intermediate_collision_0.STL": {
-      "size_bytes": 160484,
-      "sha256": "fa97b901578c3f3a4953cbafd8865953601a3f255b6363a3b5b3be8aaf7ec025",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_intermediate_collision_1.STL": {
-      "size_bytes": 191684,
-      "sha256": "9cd1a045c1127a2d48e4c7bde80b20ce57633c0a9532dc6439d072d422d09c3b",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_intermediate_collision_2.STL": {
-      "size_bytes": 263284,
-      "sha256": "a7ad5f7aa51cf404f7275b96ef227c014b6a6d193ad2ccf99005f9956b7afac5",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_intermediate_collision_3.STL": {
-      "size_bytes": 938684,
-      "sha256": "4ba092325cc5a09689b253e06609b40ee994dfae76683c5c9439ffd26235794f",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_proximal_collision_0.STL": {
-      "size_bytes": 377884,
-      "sha256": "107232bebda9b796a61791b841c448e3eff365259b14433437500532764602ac",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_proximal_collision_1.STL": {
-      "size_bytes": 366084,
-      "sha256": "c72255d20e633a326f8a58206204f2cd5977fa30153314193713dae923bdd566",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_proximal_collision_2.STL": {
-      "size_bytes": 178084,
-      "sha256": "0ccd862fba938ffd2c9cd3761ca8ab1ef7a319fae38060737b9d638eac1b0016",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_pinky_proximal_collision_3.STL": {
-      "size_bytes": 50084,
-      "sha256": "2f4cd82a7af55d50ffa7ac9383ecef096cbdc194b4e9381881060581b7710b56",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_intermediate_collision_0.STL": {
-      "size_bytes": 795684,
-      "sha256": "246cd017b446f7d631234322853921dcebb458e82eba3c43e053f9c0486f1c81",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_intermediate_collision_1.STL": {
-      "size_bytes": 181884,
-      "sha256": "c5aec36d3123e36c103b56dab88228b654c029923817af68eda14a87944dc397",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_intermediate_collision_2.STL": {
-      "size_bytes": 153284,
-      "sha256": "1b630344032962764f98b1e9b3f6c91164e07d5e4de7a9b95ac80417a6091796",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_intermediate_collision_3.STL": {
-      "size_bytes": 142484,
-      "sha256": "a0a303faf33a822c2bfa902a4f1478ab6170275a44842dddd0f6cf664c6c7604",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_proximal_collision_0.STL": {
-      "size_bytes": 80684,
-      "sha256": "45d70b149ae5b85a22d04a36e0e5fd675d99a0484e2d777cec4eb24ca6bc3e19",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_proximal_collision_1.STL": {
-      "size_bytes": 378684,
-      "sha256": "3c46a3764df9b3da5793e4df0ed45f637f8646c1aef3801a78b82ec0f0f4c181",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_proximal_collision_2.STL": {
-      "size_bytes": 171284,
-      "sha256": "c86bf8cf51539df5de33a81a0de5347b603eeb3c9cf22879bd7fef629be666db",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_ring_proximal_collision_3.STL": {
-      "size_bytes": 369484,
-      "sha256": "ad41ebe51fdef604e3b223a95aa25b16098d148980452af58e47320ae41f9d81",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_intermediate_collision_0.STL": {
-      "size_bytes": 46984,
-      "sha256": "dbb34f87cc2d23135f536325d9b15ee6611b12afe596b1ade3f4cf7d2f9f7f16",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_intermediate_collision_1.STL": {
-      "size_bytes": 99784,
-      "sha256": "2d5a413c9a49ea954b921534760256a45cde0b0bc03d9b667055ce3014d60ced",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_intermediate_collision_2.STL": {
-      "size_bytes": 24384,
-      "sha256": "b42720859e2750c3dde51692d313411f9203242e6066830e7918158d028862ba",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_intermediate_collision_3.STL": {
-      "size_bytes": 103984,
-      "sha256": "340dda3e4f3451d644277ed092dd394e06948625f8e931d4b5c8c2020968daee",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_proximal_base_collision_0.STL": {
-      "size_bytes": 9184,
-      "sha256": "7708b27010bd5721b40a17b60834ccf8db6d086125d3fd8074f750a17e22d563",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_proximal_base_collision_1.STL": {
-      "size_bytes": 9084,
-      "sha256": "c6025fc0cdd4381ccf7f11edf183dc21ca3a7ade113fa32dc8507ffc83084a8f",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_proximal_base_collision_2.STL": {
-      "size_bytes": 5984,
-      "sha256": "110ea005660ab85c02b4bbc4f692a23ef0434cf5c915390c212c7db61c9b0e2a",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/left_thumb_proximal_base_collision_3.STL": {
-      "size_bytes": 2984,
-      "sha256": "24b1d727013f0315a787fe32dfbfb82e84fe85878a6df807658f1bde1f1b828b",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_intermediate_collision_0.STL": {
-      "size_bytes": 214884,
-      "sha256": "7cb3a1f086395e15ebd434030e23be0ac9c41355959c54a7c0ac2390ed2394c3",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_intermediate_collision_1.STL": {
-      "size_bytes": 56884,
-      "sha256": "1ce06df74470625e37295abacf40937087ac3d1e24ac56099b91a143fc7a57c2",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_intermediate_collision_2.STL": {
-      "size_bytes": 49484,
-      "sha256": "6719dfcd3ac02baf1f0dedfe85e269f24f96114091d8c2954f5be32a4860011a",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_intermediate_collision_3.STL": {
-      "size_bytes": 26984,
-      "sha256": "75b50f9488a61fe0d8217ee4278c9f2160ada626134e64de2e1119ccb2e98d4c",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_proximal_collision_0.STL": {
-      "size_bytes": 100484,
-      "sha256": "98d485d9af012918ea15b00c4422280deac87cd42d407ebb47e1ffce04a96bf5",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_proximal_collision_1.STL": {
-      "size_bytes": 54984,
-      "sha256": "c8d030d730ee69af560cd2009b80db1161d4437fbaa4b631187addda7bb12f02",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_proximal_collision_2.STL": {
-      "size_bytes": 65184,
-      "sha256": "3efaf3d0d25c2d6c35953ee124558b11bb935862694646f8e45c2ef311956642",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_index_proximal_collision_3.STL": {
-      "size_bytes": 56584,
-      "sha256": "49642b06dfdeb11184d2570887b9003425f2b8ff32dd5b200844fd26118e3afe",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_intermediate_collision_0.STL": {
-      "size_bytes": 45684,
-      "sha256": "573d0234718d6a35362ae671a384445adff04dfb6fcb595dc8e9b4c6ef581e9c",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_intermediate_collision_1.STL": {
-      "size_bytes": 190184,
-      "sha256": "05b915b83ecfad76ec6026d502ee1689730a5eb551ab6c3b80b177a72973127c",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_intermediate_collision_2.STL": {
-      "size_bytes": 74984,
-      "sha256": "79ab60119ee548b3608041290c6ba7558581e59d4fa396f65b073aba9e2cb91d",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_intermediate_collision_3.STL": {
-      "size_bytes": 46784,
-      "sha256": "cd174aa40b3dd5d686b285b16c8310ca3c33e6c072f9bbb744239802f7714684",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_proximal_collision_0.STL": {
-      "size_bytes": 66384,
-      "sha256": "8da64ed77763d7f140a3eec4dbc1e1d40309bdc30ee22de0837ab04a519355a5",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_proximal_collision_1.STL": {
-      "size_bytes": 100284,
-      "sha256": "d74628679fe02d1df0608f20d63b01e971a1243c071ffcf142f9c9899e2cd6da",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_proximal_collision_2.STL": {
-      "size_bytes": 64784,
-      "sha256": "944110b4c09fb609aa9eba689579a6aba25d31a743b607aa69e49cce36796420",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_middle_proximal_collision_3.STL": {
-      "size_bytes": 72384,
-      "sha256": "84667b89f88717da09b4ea076f41a83a93c070f8c1b45870a66d9303b8f85244",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_intermediate_collision_0.STL": {
-      "size_bytes": 227084,
-      "sha256": "c5129191fb88d828440416790bb1f37527be22e1031e539e68cf1ca60fd20e3a",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_intermediate_collision_1.STL": {
-      "size_bytes": 223684,
-      "sha256": "2204a743eb9ff86bfad945f4ef4aaef5d69e1045ac68c8cc020058e48f01aadc",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_intermediate_collision_2.STL": {
-      "size_bytes": 600484,
-      "sha256": "99963bd937482dd52636bdecc799c3a5dc17460c8f4b49eb9782eaab922f3763",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_intermediate_collision_3.STL": {
-      "size_bytes": 22884,
-      "sha256": "ea7ba5388eb2729293d59b173c7d96acdd16f280c8b46cd9a869da5a09109ead",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_proximal_collision_0.STL": {
-      "size_bytes": 378484,
-      "sha256": "7454315d955c2b270e95bc515d853e7f8676eb6314a6b20932c3dea13f20b120",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_proximal_collision_1.STL": {
-      "size_bytes": 375284,
-      "sha256": "ecaab59c919af4fd52bd6053890670f86d3ce14fb6e71a3cc5f0d679c4a3fc12",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_proximal_collision_2.STL": {
-      "size_bytes": 81684,
-      "sha256": "406e178db0b28c50fb590d8b788083b2c713b04aac5c3b40f8b4f3a6c53ffe8e",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_pinky_proximal_collision_3.STL": {
-      "size_bytes": 197084,
-      "sha256": "03608f4906a6e5a363f3cb8effcb1e2ab8ab06f302c22a1d888a8eb1b3ae78f1",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_intermediate_collision_0.STL": {
-      "size_bytes": 810684,
-      "sha256": "1445daa3bdd2540a58d5874cab50916f4e8836b012916b6076890c954a5c7df4",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_intermediate_collision_1.STL": {
-      "size_bytes": 261284,
-      "sha256": "96c9fe16252f4bb90b2cf585f39c2dd32cd99c0b58180be6766dc974feadc2e8",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_intermediate_collision_2.STL": {
-      "size_bytes": 139684,
-      "sha256": "23318fd4f5594576b080923c290fbe5b861a60ea1edcfec70ec3f6969f33d88c",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_intermediate_collision_3.STL": {
-      "size_bytes": 155484,
-      "sha256": "c121e8f8023edd3997ca79824b391c58fffa5d57165430e10d5374995512184f",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_proximal_collision_0.STL": {
-      "size_bytes": 84884,
-      "sha256": "5fd1654c577f60934c3fd3bae6d04807d8520042ddbe6326c068fe37e22bf08a",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_proximal_collision_1.STL": {
-      "size_bytes": 384884,
-      "sha256": "be2dc335eef859f3afd063390cd1443eabcd600d415c8daa911a6ddf0d925d89",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_proximal_collision_2.STL": {
-      "size_bytes": 369884,
-      "sha256": "c44c7bce152189160573c55eab82512514f1ba33d2d7320149ec568acc6030d8",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_ring_proximal_collision_3.STL": {
-      "size_bytes": 170884,
-      "sha256": "089e93d10af0cb0f3b68054752b8ba6ac05568a88e2c6ed204691eec57dd1b50",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_intermediate_collision_0.STL": {
-      "size_bytes": 43384,
-      "sha256": "f8e4d72e1c8df80cc31e3acbd3827442ed8c1bb1ea5ed922fdfdcfb6fdc032ed",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_intermediate_collision_1.STL": {
-      "size_bytes": 105084,
-      "sha256": "5997405b910f5460cdd3af1479c103e2bd692fb51c18fb65d3da782a3dfd6305",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_intermediate_collision_2.STL": {
-      "size_bytes": 101284,
-      "sha256": "40ed202a5819c89a788ae0050a8211b2e4721322845ec26746848c02f3cc2bad",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_intermediate_collision_3.STL": {
-      "size_bytes": 2084,
-      "sha256": "891bfa7e2d405b97a5da9b63045a0343b3b877387169e4ecbbd5d0b1c66b4f01",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_proximal_base_collision_0.STL": {
-      "size_bytes": 6084,
-      "sha256": "c2d2d2a14b312cf9cd3abe2450e26dfb5814b00d8fa0e5fe00ba6ff62833029b",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_proximal_base_collision_1.STL": {
-      "size_bytes": 2084,
-      "sha256": "dbdbc44c7d986279b183b1188ad916b424c6591ae53d6c4de11f94d7c1e58158",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_proximal_base_collision_2.STL": {
-      "size_bytes": 9884,
-      "sha256": "991c17b6be9ac176807a4d189230892cb02c3418733c3ffa8e1c7bc5fa8ace03",
       "mode": 420
     },
     "whole_body_controller/gear_sonic/data/robot_model/model_data/g1/inspire_official/meshes/collision/right_thumb_proximal_base_collision_3.STL": {
-      "size_bytes": 8584,
-      "sha256": "bef7e4b06c62559b1db6899db54ce7df461899975a36a1f858c5262d90df80f8",
       "mode": 420
     }
   }

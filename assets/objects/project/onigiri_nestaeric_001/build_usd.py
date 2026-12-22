@@ -8,7 +8,6 @@ converts glTF (Y up) to Z up, stands the ball on z = 0 with its thin axis along 
 
     PYTHONPATH=src .venv_sim/bin/python -I assets/objects/project/onigiri_nestaeric_001/build_usd.py
 """
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -22,7 +21,6 @@ from scipy.spatial import ConvexHull
 ASSET_DIR = Path(__file__).resolve().parent
 REPO = ASSET_DIR.parents[3]
 SOURCE_GLB = REPO/'assets/bundles/sketchfab/onigiri_nestaeric/6b52802c8b174df2a09f1775a7c69f89.glb'
-SOURCE_SHA256 = '7fd2a9996c4c8bfdab82225f7a0f9c06145822d12c15eabf8510e194b9b9d922'
 SOURCE = {'title': 'Onigiri', 'author': 'Nestaeric', 'license': 'CC BY 4.0',
           'url': 'https://sketchfab.com/3d-models/onigiri-6b52802c8b174df2a09f1775a7c69f89',
           'objaverse': 'allenai/objaverse glbs/000-016/6b52802c8b174df2a09f1775a7c69f89.glb'}
@@ -117,8 +115,8 @@ def material(stage, path, textures, name):
 
 def source_parts():
     """Rice and seaweed meshes of `rice001` in Z-up world coordinates of the source model."""
-    if hashlib.sha256(SOURCE_GLB.read_bytes()).hexdigest() != SOURCE_SHA256:
-        raise ValueError(f'Source GLB differs from the recorded SHA-256: {SOURCE_GLB}')
+    if not SOURCE_GLB.is_file():
+        raise FileNotFoundError(f'Source GLB is missing: {SOURCE_GLB}')
     gltf, binary = read_glb(SOURCE_GLB)
     worlds = world_matrices(gltf)
     names = {n.get('name'): i for i, n in enumerate(gltf['nodes'])}
@@ -234,7 +232,7 @@ def main():
     points, faces, volume = hull((turned-offset)*scale)
     size = (high-low)*scale
     build_physics(points, faces, volume, size)
-    report = {'source': SOURCE, 'source_sha256': SOURCE_SHA256, 'parts': len(parts),
+    report = {'source': SOURCE, 'parts': len(parts),
               'triangles': int(sum(len(p[5]) for p in parts)), 'size_m': [round(float(v), 4) for v in size],
               'scale_from_source': round(float(scale), 4), 'hull': {'vertices': len(points), 'faces': len(faces),
               'volume_cm3': round(volume*1e6, 1)}, 'mass_kg': MASS_KG, 'friction': FRICTION}

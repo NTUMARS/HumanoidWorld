@@ -18,7 +18,8 @@ the policy starts at its frame 0 (30 fps, the dataset's rate):
 - each 20 ms SONIC tick takes its frame's chunk row (ZMQ protocol v4): token 64, and the row's INSPIRE openings
   (columns 64-75) as the hand command (RobotManager.set_hands).
 
-Start state (--start-dataset, or $A30_START_DATASET: the trimmed training release): after reset and the switch, the
+Start state (--start-dataset, or $A30_START_DATASET: the start table evaluation/task_suites/a30/starts.json, or a
+dataset folder of the trimmed training release): after reset and the switch, the
 robot's 29 joints, pelvis height and tilt and the umbrella in the fist are placed at the frame 0 of a training episode
 (episode = seed modulo the episodes; the trimmed data's last ready frame before the expert moves), carried onto this
 seed's randomized robot start, and held 10 ticks with that episode's start token and hand commands, so the policy starts
@@ -125,8 +126,18 @@ def load_replay(args):
 def load_start(root, episode):
     """The start state of a training episode (its frame 0: the trimmed data's last ready frame before the expert
     moves): pelvis pose, 29 body joints, umbrella pose, token, hand commands, and the episode's randomized robot
-    start (to carry the state onto another start)."""
+    start (to carry the state onto another start). root is the start table (evaluation/task_suites/a30/starts.json,
+    these values for the 150 episodes) or a dataset folder in the training release's layout."""
     root = Path(root)
+    if root.is_file():
+        table = json.loads(root.read_text())
+        rows = table['episodes']
+        s = rows[int(episode) % len(rows)]
+        types = table.get('dtypes', {})
+        arr = lambda k: np.asarray(s[k], types.get(k, 'float64'))
+        return dict(root=str(root), episode=s['episode'], seed=s['seed'], base=arr('base'), umbrella=arr('umbrella'),
+                    body_q=arr('body_q'), token=arr('token'), hands=arr('hands'), start_xy=arr('start_xy'),
+                    start_yaw_deg=float(s['start_yaw_deg']))
     n = sum(1 for _ in (root/'meta/sim_episodes.jsonl').open())
     episode = int(episode) % n
     ns = argparse.Namespace(dataset=root, replay_episode=episode, hand_column='command')
@@ -565,8 +576,9 @@ def main():
     p.add_argument('--no-place-first-frame', dest='place_first_frame', action='store_false',
                    help="replay: start from reset's own state instead of the episode's recorded first frame")
     p.add_argument('--start-dataset', default=os.environ.get('A30_START_DATASET'),
-                   help='closed loop: start from a training episode frame 0 carried onto the seed start (the trimmed '
-                        'training release; default $A30_START_DATASET; unset: reset own start)')
+                   help='closed loop: start from a training episode frame 0 carried onto the seed start (the start '
+                        'table evaluation/task_suites/a30/starts.json or a training release folder; default '
+                        '$A30_START_DATASET; unset: reset own start)')
     p.add_argument('--start-episode', type=int, help='closed loop: that episode (default: seed modulo the episodes)')
     p.add_argument('--output', required=True)
     args = p.parse_args()

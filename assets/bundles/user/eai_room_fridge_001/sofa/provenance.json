@@ -1,10 +1,10 @@
 {
-  "source": "B3 central sofa package (~/Downloads/b3_sofa_usd, B3_full_fidelity_newton.usdc: /World/Sofa/RigidStructure and the cushion tetrahedral surface)",
+  "source": "B3 central sofa package (the B3 sofa package, B3_full_fidelity_newton.usdc: /World/Sofa/RigidStructure and the cushion tetrahedral surface)",
   "frame_cleanup": "debug/outputs/b3_sofa_package_review/rigid_structure_clean.json: 31 floor triangles removed, 1 hole filled (239 triangles)",
   "frame_after_usd": "debug/outputs/b3_sofa_package_review/frame_after.usda",
   "frame": "frame.npz (scene frame, metres)",
   "cushion": "cushion.npz (surface of the package's soft cushion, scene frame, metres)",
   "license": "CC-BY-4.0",
-  "tool": "debug/newton/gs_sofa_package.py: 'fix' writes ~/Downloads/b3_sofa_usd/B3/newton/assets/B3_full_fidelity_newton_fixed.usdc from the original package, 'export eai_room_fridge_001 <this dir>' writes frame/cushion/base_supports.npz; re-run on 2026-10-17 it reproduced the fixed package exactly and these files within 0.4 um",
+  "tool": "debug/newton/gs_sofa_package.py: 'fix' writes the B3 sofa package/B3/newton/assets/B3_full_fidelity_newton_fixed.usdc from the original package, 'export eai_room_fridge_001 <this dir>' writes frame/cushion/base_supports.npz; re-run on 2026-10-17 it reproduced the fixed package exactly and these files within 0.4 um",
   "base_supports": "base_supports.npz (the package's two seat supports after the fix, scene floor to their top, scene frame)"
 }

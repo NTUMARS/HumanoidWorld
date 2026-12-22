@@ -3,7 +3,6 @@ id: a10
 robot: g1
 task_config: configs/tasks/trolley_push.yaml
 scene: eai_room_fridge_001
-assets: [runtime_g1, scene:eai_room_fridge_001, task:trolley_push, rooms:a10_e, objects:a10_box]
 runner:
   kind: a10_dr
   plain: {category: base, seeds: 50, seed_base: 2026111700}
@@ -12,11 +11,11 @@ budget_s: 45
 reference_policy: ode
 policies: {ode: ODEMLP/a10v3_b512_s5000}   # a10_dr MODELS key -> checkpoint
 categories: {plain: 50, A: 100, B: 50, C: 50, D: 50, E: 50}
-# E: four kosmo_assets rooms (configs/evaluation/a10_cross_scene_kosmo.json, 13/13/12/12 seeds) in place of the ten
+# E: four Kosmo rooms (configs/evaluation/a10_cross_scene_kosmo.json, 13/13/12/12 seeds) in place of the ten
 # HumanWorld rooms of the original protocol, which are not distributed; only these four of the 25 hold the 5 m x 2.4 m lane.
-train:  # the expert data for training (evaluation/train.py --task a10); baseline: the default policy's recipe
-  dataset: humanoid-benchmark/a10-trolley-push
-  revision: 6e410c559b08095d8ff94980201dd6ff74f761f2
+train:  # the expert data for training (evaluation/train.py --task a10): ntumars/HumanoidWorld data/a10-trolley-push
+  dataset: ntumars/HumanoidWorld
+  folder: data/a10-trolley-push
   episodes: '0:100'
   contract: g1_sonic_dfx6
   baseline: {policy: ode_mlp, steps: 5000, batch_size: 512, seed: 42}

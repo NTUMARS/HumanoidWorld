@@ -1,5 +1,4 @@
-"""Pin each task's observed historical SONIC motion independently of directory order."""
-import hashlib
+"""Use each task's observed historical SONIC motion independently of directory order."""
 import json
 import os
 from pathlib import Path
@@ -14,12 +13,11 @@ def prepare(task):
     prefix='whole_body_controller/gear_sonic_deploy/reference/example/'+motion+'/'
     files=json.loads((ROOT/'evaluation/collection_startup_files.json').read_text())[motion]
     if not files:
-        raise ValueError('Startup reference is not in the main-owned file lock')
-    for name,record in files.items():
+        raise ValueError('Startup reference is not in the main-owned file list')
+    for name in files:
         file=ROOT/name
-        with file.open('rb') as stream:sha=hashlib.file_digest(stream,'sha256').hexdigest()
-        if sha!=record['sha256'] or file.stat().st_size!=record['size']:
-            raise ValueError('Startup reference differs from the pinned main-owned files')
+        if not file.is_file() or not file.stat().st_size:
+            raise ValueError(f'Startup reference is missing the main-owned file {name}')
     directory=ROOT/'cache/collection_startup_reference'/task
     directory.mkdir(parents=True,exist_ok=True)
     link=directory/motion

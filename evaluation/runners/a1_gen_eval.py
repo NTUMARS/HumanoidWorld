@@ -8,14 +8,14 @@ gets ``generalization`` (the case and what was applied). Built as b1_gen_eval.py
 The fixed suite (evaluation/task_suites/run_suite.py --task A1, as A3 / A7): --case-id <id> (the queue's name, its last
 component a case of evaluation/task_suites/a1/cases_20261212.json) checks --seed against the case's scene seed and the
 case against this pipeline, and sets a1_policy_eval.py's --inference-seed to the case's suite seed (42-391).
---kosmo-dir: the kosmo_assets download for E (default $HB_KOSMO_ASSETS_DIR). --prepare-inputs builds the generated
+--kosmo-dir: the Kosmo captures for E (default $HB_KOSMO_DIR). --prepare-inputs builds the generated
 inputs (floor textures, scaled bread visuals) and exits: run_suite.py runs it once before the queue.
 
     PYTHONPATH=src:whole_body_controller:whole_body_controller/external_dependencies/unitree_sdk2_python:evaluation/runners:evaluation \\
       .venv_sim/bin/python evaluation/runners/a1_gen_eval.py --policy ACT/a1_b512_s4000 --seed 260000 --output <dir>
 
-E (cross scene) needs the kosmo_assets environments (hf://datasets/humanoid-benchmark/kosmo_assets at the revision of
-evaluation/task_suites/a1/kosmo_placements.json; their gaussian.usdz) and $HB_KOSMO_ASSETS_DIR or --kosmo-dir.
+E (cross scene) needs the Kosmo environments (assets/external/kosmo at the revision of
+evaluation/task_suites/a1/kosmo_placements.json; their gaussian.usdz) and $HB_KOSMO_DIR or --kosmo-dir.
 """
 import fcntl
 import importlib.util

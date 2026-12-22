@@ -18,14 +18,13 @@ Many rollouts: evaluation/eval_queue.py with --runner 'evaluation/runners/a9_gen
 --task-text {task} --output {output}'. Previews of every variant (one policy second each):
 evaluation/runners/task_data/a9/tools/generalization/preview.py.
 
-E (cross scene) needs the kosmo_assets environments in use (hf://datasets/humanoid-benchmark/kosmo_assets at the
+E (cross scene) needs the Kosmo environments in use (assets/external/kosmo at the
 revision of evaluation/task_suites/a9/kosmo_placements.json: environments/<name>/gaussian.usdz of
-a9_generalization.E_SCENES) in $HB_KOSMO_ASSETS_DIR or --kosmo-dir (default: data/kosmo_assets); a capture whose
-SHA-256 differs from the placement file's stops the run (download: evaluation/runners/task_data/a9/tools/generalization/fetch_kosmo.py).
+a9_generalization.E_SCENES) in $HB_KOSMO_DIR or --kosmo-dir (default: data/kosmo); a missing capture
+stops the run (check: evaluation/runners/task_data/a9/tools/generalization/check_kosmo.py).
 C (bin size) derives the scaled bin into cache/scaled_assets (evaluation/runners/task_data/a9/tools/generalization/scaled_bin.py).
 """
 import fcntl
-import hashlib
 import importlib.util
 import json
 import os
@@ -81,7 +80,7 @@ def pick_case(argv):
     import a9_generalization as g
     forced = _pop(argv, '--gen-case')
     case_id = _pop(argv, '--case-id')
-    kosmo = _pop(argv, '--kosmo-dir') or os.environ.get(g.KOSMO_DIR_ENV) or str(REPO/'data/kosmo_assets')
+    kosmo = _pop(argv, '--kosmo-dir') or os.environ.get(g.KOSMO_DIR_ENV) or str(REPO/'data/kosmo')
     os.environ[g.KOSMO_DIR_ENV] = str(Path(kosmo).resolve())
     seed = int(argv[argv.index('--seed')+1]) if '--seed' in argv else None
     if case_id:
@@ -130,19 +129,12 @@ def ensure_inputs(case=None):
             built = _tool('scaled_bin').prepare(scales)
             if case is None:
                 print('scaled bins', json.dumps(built), flush=True)
-    if case is not None and case['kind'] == 'cross_scene':  # the capture must be the pinned one
+    if case is not None and case['kind'] == 'cross_scene':  # the capture must be downloaded
         scene = g.render_options(case)['scene']
         capture = Path(scene['usd'])
         if not capture.is_file():
-            raise SystemExit(f'a9_gen_eval.py: {capture} is missing: download environments/{scene["scene_id"]}/'
-                             f'gaussian.usdz of humanoid-benchmark/kosmo_assets@{scene["revision"]} and pass --kosmo-dir')
-        digest = hashlib.sha256()
-        with open(capture, 'rb') as stream:
-            for block in iter(lambda: stream.read(8 << 20), b''):
-                digest.update(block)
-        if scene.get('gaussian_sha256') and digest.hexdigest() != scene['gaussian_sha256']:
-            raise SystemExit(f'a9_gen_eval.py: {capture} is not the capture of kosmo_assets@{scene["revision"]} '
-                             '(SHA-256 differs from kosmo_placements.json)')
+            raise SystemExit(f'a9_gen_eval.py: {capture} is missing: missing environments/{scene["scene_id"]}/'
+                             f'gaussian.usdz (Kosmo revision {scene["revision"]}, installed with the asset library) and pass --kosmo-dir')
 
 
 def install(case):

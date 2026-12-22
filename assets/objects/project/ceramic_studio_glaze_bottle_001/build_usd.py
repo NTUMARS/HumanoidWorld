@@ -1,12 +1,12 @@
 """Author the Ceramic Studio glaze bottle and its screw cap as two Newton rigid bodies (USD).
 
-H2 + Sharpa bottle-cap task (owner request 2026-11-04): the robot lifts the bottle with a left fist (power) grasp and
+Bottle-cap task (owner request 2026-11-04): the robot lifts the bottle with a left fist (power) grasp and
 unscrews the cap with the right hand's five fingers. Both
 parts are procedural. Owner decisions 2026-11-04: an opaque body (no transparent PET) and a cap that is clearly
 distinguishable from it.
 
-Shape: a 350 mL wide-mouth HDPE studio bottle (glaze or slip container) sized to the Sharpa hand (fingers about 105 mm
-from the MCP joint, palm 62 mm wide): body 66 mm across and 100 mm straight, shoulder to a 44 mm neck with a support
+Shape: a 350 mL wide-mouth HDPE studio bottle (glaze or slip container) sized to a five-finger hand (fingers about
+105 mm from the MCP joint, palm 62 mm wide): body 66 mm across and 100 mm straight, shoulder to a 44 mm neck with a support
 ring, a 43 mm threaded finish, and a 48 mm ribbed cap (the right claw radius validated on the 48 mm bulb glass).
 Colours: deep teal matte body with a cream label band (the band shows the bottle's own rotation), orange cap with a
 white tick on its top (shows the cap's turn in the video).
@@ -40,7 +40,6 @@ label band's UVs and its texture only, so recorded runs re-render with it (physi
 """
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -52,7 +51,7 @@ CAP_DIR = HERE.parent / 'ceramic_studio_glaze_bottle_cap_001'
 CAP_OUTPUT = CAP_DIR / 'glaze_bottle_cap.usda'
 
 # Bottle profile (z, radius) in mm: rounded foot, straight body, shoulder, support ring, finish to the mouth. The cap
-# radius sets the neck: five Sharpa fingertips (about 18 mm wide) could not share a 48 mm cap's skirt (cap claw scan,
+# radius sets the neck: five fingertips (about 18 mm wide) could not share a 48 mm cap's skirt (cap claw scan,
 # 2026-11-04), so the finish is sized from ``CAP_RADIUS_MM``.
 BODY_RADIUS_MM = 33.
 BODY_TOP_MM = 100.
@@ -170,7 +169,7 @@ def srgb(hex_rgb: str) -> tuple:
 
 
 # Looks (display only). teal: the original colours (bottles 001/002, cap 001). sage (picked from four
-# candidates rendered on recorded episodes in Ceramic Studio, evaluation/runners/task_data/h2_unscrew_bottle_cap/look_previews_20261108):
+# candidates rendered on recorded episodes in Ceramic Studio):
 # sage-green satin body, charcoal cap with a pale tick, a printed cream label (texture on the label band; fictitious
 # studio-supply print). ``print`` holds the label's paper/ink colours (sRGB) and text.
 LOOKS = {
@@ -255,8 +254,7 @@ PRIORITY = 1
 
 def fingerprint(path: Path) -> dict:
     path = Path(path).resolve(strict=True)
-    return dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                size_bytes=path.stat().st_size)
+    return dict(path=path.relative_to(ROOT).as_posix())
 
 
 def lathe(profile_mm, segments: int, radius_scale=None, caps: bool = True):

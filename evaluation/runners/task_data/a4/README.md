@@ -12,7 +12,7 @@ This checks the interface with the A12 probe. To score A4, choose a compatible
 The release snapshot supplies all five E rooms. The original data collection notes below
 describe the source workflow.
 
-Task A4, "take down hanging clothes" (HF `humanoid-benchmark/task-scenes` `tasks.csv`): a garment hangs on the drying
+Task A4, "take down hanging clothes": a garment hangs on the drying
 rack by the window of the public laundry room; the robot starts near the rack, walks up to it and takes the garment
 down. End: the garment off the rack and held in the hand, not dropped on the floor; the rack not knocked over.
 
@@ -79,5 +79,5 @@ episode in a few frames. Compare success rates over the whole seed set, paired b
 | `assets/scenes/project/sharpa90_laundry_075/` (manifest, `collision.usda`) | `tools/scene/build_scene.py` from the scan; git files |
 | `assets/articulated/project/sharpa90_laundry_washer_001/` | `tools/scene/build_washer.py`; git files |
 | `assets/objects/project/sharpa90_laundry_garment_001/GreenLinen.npz` | `tools/scene/build_garment.py`; git file |
-| `assets/bundles/user/sharpa90_laundry_075/background_clean.usdc` (the room's picture, 193 MB) | built once per checkout by `tools/scene/build_clean_visual.py` from HF `humanoid-benchmark/task-scenes` `scenes_clean/075` (pinned revision and SHA-256); not in git |
+| `assets/bundles/user/sharpa90_laundry_075/background_clean.usdc` (the room's picture, 193 MB) | installed with the asset library (`scripts/g1.sh --download`); originally built by `tools/scene/build_clean_visual.py` from the room's clean scan; not in git |
 | The drying rack's package | `bash install.sh` (`assets/distribution.json`) |

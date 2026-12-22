@@ -41,7 +41,6 @@ Original scan data and repairs
 Source: clothes_box.zip, a Gaussian-splat scene with 366,872 Gaussians.
 The hamper subset has 40,200 original point records; their 17 float32 fields are stored byte-for-byte in
 hamper_original.ply and in the USD's original fields.
-Original record SHA256: ded63554b9bf749e465145c55be0ca6740c183e28b9481646c4d9ce9687935a9.
 None of the 40,200 records are deleted, decimated or rewritten. The source has only SH degree-0 colour.
 The repaired look hides 5,935 display points (ghosts, strays, damaged legs or the replaced bottom); the original
 records are kept in full.

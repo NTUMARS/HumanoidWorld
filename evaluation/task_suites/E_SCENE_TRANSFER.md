@@ -1,8 +1,8 @@
 # A3/A7 E-category scenes
 
 The E category (cross-scene) of A3 (open the fridge) and A7 (close the cabinet door) uses 5 real Kosmo environments,
-10 cases each, 50 cases in total. The scenes come from the private HF dataset `humanoid-benchmark/kosmo_assets`,
-pinned at `dc5c9a37`. The 50 cases keep the random seeds and robot start offsets of the original evaluation list;
+10 cases each, 50 cases in total. The Kosmo environment captures are partner assets, part of the asset library
+(`assets/` of the public dataset [`ntumars/HumanoidWorld`](https://huggingface.co/datasets/ntumars/HumanoidWorld)). The 50 cases keep the random seeds and robot start offsets of the original evaluation list;
 the original slots 1-10 are merged in pairs, slots 2k-1 and 2k share environment k.
 
 | Environment | Slots | Kosmo environment |
@@ -22,19 +22,17 @@ target. The two tasks' targets sit at different positions, so each has its own p
 
 ## Build
 
-The placement table `configs/scenes/eval_e_rooms_kosmo.json` records the dataset revision, the SHA-256 of both source
-files of each environment, and per task the orientation, translation, floor height and crop result (splat count and
-hash). The build script downloads the pinned revision, verifies it against the record, writes
+The built rooms are part of the asset library: `bash scripts/g1.sh --download` installs them. The placement table
+`configs/scenes/eval_e_rooms_kosmo.json` records, per task, the orientation, translation, floor height and crop
+result (splat count). The build script reads the installed captures, checks the splat count, writes
 `assets/scenes/project/eval_ek_<task>_<environment>/` (visual.usdc, collision.usda, asset.json) and registers it in
 `assets/index.json`. It fails when the crop result does not match the record.
 
 ```bash
 export PYTHONPATH="$PWD:$PWD/src:$PWD/evaluation"
-# Needs a token that can read the humanoid-benchmark organization's private datasets (hf auth login or HF_TOKEN);
-# HF_ENDPOINT can point at a mirror.
-.venv_sim/bin/python -B -m infra.assets.build_eval_kosmo_rooms
-# Or use a local copy (same layout as the dataset: environments/<env>/gaussian.usdz, scene.usdc)
-.venv_sim/bin/python -B -m infra.assets.build_eval_kosmo_rooms --source /data/kosmo_assets
+# CAPTURES: the folder of the installed captures (environments/<env>/gaussian.usdz, scene.usdc), the
+# runner.input of evaluation/tasks/g1/a9.yaml
+.venv_sim/bin/python -B -m infra.assets.build_eval_kosmo_rooms --source "$CAPTURES"
 ```
 
 On an RTX 4090 server the 10 scenes build in about 30 s, 74-83 MB each, cropped to at most 1.5 million splats.

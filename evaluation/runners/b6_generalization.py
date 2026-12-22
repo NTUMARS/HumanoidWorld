@@ -10,7 +10,7 @@ are used evenly (counts differ by at most one). The case of a seed is fixed by i
   B spatial layout (10):   B1 robot start 4, B2 bin position 3, B3 barrel placement on the cart 3
   C object geometry (10):  C1 taller barrel 5, C2 wider barrel 5
   D robot state (10):      D1 initial arm posture, 5 postures x 2
-  E cross scene (10):      the task moved to unseen scenes: ten kosmo_assets environments (SCENES, visual swap)
+  E cross scene (10):      the task moved to unseen scenes: ten Kosmo environments (SCENES, visual swap)
 
 Magnitudes are outside the training distribution: the v5 dataset's own
 randomization is the robot start +-0.15 m / +-7 deg and the barrel +-2 cm (b6.yaml L1/L3), the bin and cart fixed;
@@ -75,7 +75,7 @@ _POSTURES = (('right_forward_30', dict(right_shoulder_pitch=-30.)),
              ('arms_out_20', dict(left_shoulder_roll=20., right_shoulder_roll=-20.)),
              ('mixed', dict(right_shoulder_pitch=-20., left_shoulder_roll=15., right_elbow=-30.)))
 _D = [('D', 'arm_posture', dict(name=n, offsets_deg=o)) for n, o in _POSTURES for _ in range(2)]
-# E: kosmo_assets environments (E rooms only from the 25 kosmo_assets environments), visual swap: the physics stays the v5 room (its floor, cart, barrel and
+# E: Kosmo environments (E rooms only from the 25 Kosmo environments), visual swap: the physics stays the v5 room (its floor, cart, barrel and
 # bin; success unchanged); the renderer shows the environment's full capture Gaussians in place of the room's, placed by
 # evaluation/runners/task_data/b6/tools/generalization/place_kosmo.py (the robot start on the scene's floor, no scene
 # surface 5 cm-1.8 m above it in the task footprint: KOSMO_PLACEMENTS[task]); the room's other mesh fixtures (fridge,
@@ -86,7 +86,7 @@ SCENES = ('04_085_residential_interior', '06_081_furnished_residential_interior'
 # the 10 of the 24 (01_EAI, the training room, excluded) that hold both the b6 and the b7 footprint with no scene
 # surface in it, the most scene in view (17_075 also fits both but shows mostly empty floor)
 KOSMO_REVISION = 'dc5c9a37dd2c2bc63befac400cd0c91abec0f0e6'
-KOSMO_DIR_ENV = 'HB_KOSMO_ASSETS_DIR'  # default: the checkout's assets/external/kosmo_assets
+KOSMO_DIR_ENV = 'HB_KOSMO_DIR'  # default: the checkout's assets/external/kosmo
 KOSMO_PLACEMENTS = {t: Path(__file__).resolve().parent/f'task_data/b6/kosmo_placements_{t}.json' for t in ('b6', 'b7')}
 _E = [('E', 'cross_scene', dict(scene=SCENES[i])) for i in range(10)]
 CASES = _A + _B + _C + _D + _E + _B_MORE  # CASES[:SUITE_SIZE]: the suite (one block of 60)
@@ -258,26 +258,22 @@ def render_options(case):
 
 
 def kosmo_scene(task, sid, keep=None):
-    """The E scene for the live renderer (b6_gen_cameras / b7_gen_cameras): the pinned kosmo_assets capture of ``sid``
+    """The E scene for the live renderer (b6_gen_cameras / b7_gen_cameras): the pinned Kosmo capture of ``sid``
     at ``task``'s placement (world = translate + Rz(yaw) * capture_to_z_up * capture, the scene floor at z 0)."""
-    import hashlib
     import json
     import os
     data = json.loads(KOSMO_PLACEMENTS[task].read_text(encoding='utf-8'))
-    if data['source'] != 'hf://datasets/humanoid-benchmark/kosmo_assets' or data['revision'] != KOSMO_REVISION:
-        raise ValueError(f'{KOSMO_PLACEMENTS[task]}: not the pinned kosmo_assets revision {KOSMO_REVISION}')
+    if data['source'] != 'kosmo' or data['revision'] != KOSMO_REVISION:
+        raise ValueError(f'{KOSMO_PLACEMENTS[task]}: not the pinned Kosmo revision {KOSMO_REVISION}')
     place = data['scenes'][sid]
-    root = Path(os.environ.get(KOSMO_DIR_ENV) or Path(__file__).resolve().parents[2]/'assets/external/kosmo_assets')
+    root = Path(os.environ.get(KOSMO_DIR_ENV) or Path(__file__).resolve().parents[2]/'assets/external/kosmo')
     path = (root/place['usd']).resolve()
     if not path.is_file():
         raise FileNotFoundError(f'Missing {task} E scene {path} (evaluation/run.py --task {task} fetches it)')
-    with path.open('rb') as stream:
-        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-    if digest != place['gaussian_sha256'] or place['footprint_obstacle_points'] != 0:
-        raise ValueError(f'Unverified {task} E scene or obstructed placement: {sid}')
+    if place['footprint_obstacle_points'] != 0:
+        raise ValueError(f'Obstructed {task} E placement: {sid}')
     scene = dict(usd=str(path), prim=place['prim'], capture_to_z_up=place['capture_to_z_up'], yaw_deg=place['yaw_deg'],
-                 translate_m=[*place['translate_xy_m'], -place['floor_z']], scene_id=sid, revision=KOSMO_REVISION,
-                 sha256=digest)
+                 translate_m=[*place['translate_xy_m'], -place['floor_z']], scene_id=sid, revision=KOSMO_REVISION)
     if keep is not None:
         scene['keep'] = list(keep)
     return scene

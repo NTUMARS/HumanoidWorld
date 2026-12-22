@@ -1,20 +1,19 @@
 # G1 asset coverage and limits
 
-For the [standard installation](../G1_PAIR.md), use the official
-`assets/` folder of the `ntumars/HumanoidWorld` checkout at
-`af6a8b9f0f5f297ab3a52b12c43d9bff772e2481`. The [base lock](humanoidworld.lock.json) pins
-4,505 files, including 33 G1 runtime archives, the shared A3/A7 scene and the ACT models for A2, A11 and A12.
+For the [standard installation](../G1_PAIR.md), `scripts/g1.sh --download` downloads
+`ntumars/HumanoidWorld` (main branch). The [layout](humanoidworld.layout.json) places
+4,176 files, including 33 G1 runtime archives, the shared A3/A7 scene and the ACT models for A2, A11 and A12.
 Initial setup can download Isaac Lab and Python dependencies. Check the [host requirements](../../TESTING.md)
 for GPU drivers and graphics libraries.
 
 ## Check a snapshot and the installed files
 
-Run from the code repository root. The standalone bundle checker needs `--base-only` for the official snapshot.
+Run from the code repository root. The standalone bundle checker needs `--base-only` for the official library.
 The G1 wrapper selects the base files by default.
 
 ```bash
-python3 -B scripts/g1_bundle.py check --base-only --bundle ../hw-data/assets
-bash scripts/g1.sh --bundle ../hw-data/assets
+python3 -B scripts/g1_bundle.py check --base-only --bundle ../hw-assets
+bash scripts/g1.sh --bundle ../hw-assets   # or --download to fetch the library first
 bash scripts/g1.sh --all --policy-map evaluation/g1-asset-smoke.json --check
 bash scripts/g1.sh --check-network
 ```
@@ -25,16 +24,15 @@ The supplement provides 44 files for 11 additional models, an Isaac Lab Git pack
 with notices and a legacy copy of the kitchen archive. A disconnected installation also needs a complete
 `wheels/` directory with the binary NVIDIA OVRTX wheel and all build dependencies.
 
-The snapshot check validates the locked files before installation. A missing path, unresolved Git LFS pointer or
-SHA-256 mismatch needs investigation. Obtain the matching file before proceeding. Keep any local work separate.
+The library check confirms every file of the layout is present and not a Git LFS pointer. A missing path or
+unresolved pointer needs investigation: download again or run `git lfs pull` in a Git copy of the library.
 The installed checks cover the task assets, prebuilt inputs and explicitly selected checkpoint groups. A successful
 check does not measure policy performance or test GPU rendering.
 
-The offline runner checks the pinned release even when files came from a local clone. For legacy prebuilt inputs
-that follow the original source groups, add `--from-sources` to the wrapper's checks. For online alternatives see
-[asset commands](../README.md#alternative-asset-commands). The original [source lock](kosmo_assets.lock.json) and
-[checkpoint lock](checkpoints.lock.json) serve different purposes. Downloading the original scene groups alone
-does not supply the paired installation.
+The offline runner checks the installed release files even when they came from a local clone. For online
+alternatives see [asset commands](../README.md#alternative-asset-commands). Policy checkpoints are listed in
+[checkpoints.json](checkpoints.json) and [g1-models.json](g1-models.json); they download from the main branch of
+their public model repositories.
 
 ## Task policies
 
@@ -66,8 +64,7 @@ Use [the adapter instructions](../README.md#the-model-interface) to add your own
   `bash scripts/g1.sh --check-network` on the rollout host. A [private namespace](../G1_PAIR.md#controller-network)
   is optional. Shared loopback leaves the host network visible to the rollout.
   A11 and A12 initialize SONIC history from a live settle, so comparisons with older restored starts may differ.
-- H2 A17 and A18 remain blocked. Their Ceramic Studio environment falls outside the supported scan set.
-  The paired installer targets G1.
+- The paired installer targets G1.
 
 ## Scene notes for maintainers
 

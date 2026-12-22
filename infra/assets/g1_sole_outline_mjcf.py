@@ -12,10 +12,8 @@ real foot, so it is used for b6 first and the other tasks follow later.
 
     PYTHONPATH=src .venv_sim/bin/python infra/assets/g1_sole_outline_mjcf.py
 """
-import hashlib
 import json
 import os
-from pathlib import Path
 
 from humanoid_newton.runtime.project_catalog import REPO_ROOT, asset_file
 
@@ -27,10 +25,6 @@ SOLE_OUTLINE_SPHERES = (  # ankle roll link frame, m
     (.137, 0., -.022),  # toe tip's upper edge (leads at a toe-down touch)
     (-.061, .012, -.03), (-.061, -.012, -.03),  # the mesh's rear edge
 )
-
-
-def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def build() -> dict:
@@ -58,8 +52,8 @@ def build() -> dict:
             model.ngeom != stock.ngeom + 2*len(SOLE_OUTLINE_SPHERES):
         raise ValueError('the variant must differ from the source by the sole spheres only')
     report = dict(asset_field='inspire_controller_mjcf_sole_outline',
-                  output=dict(path=str(output.relative_to(REPO_ROOT)), sha256=_sha256(output)),
-                  source=dict(path=str(source.relative_to(REPO_ROOT)), sha256=_sha256(source)),
+                  output=dict(path=str(output.relative_to(REPO_ROOT))),
+                  source=dict(path=str(source.relative_to(REPO_ROOT))),
                   sphere_radius_m=SPHERE_RADIUS_M, spheres_per_foot=[list(s) for s in SOLE_OUTLINE_SPHERES],
                   checks=dict(joints=model.njnt, bodies=model.nbody, actuators=model.nu,
                               geoms_added=model.ngeom - stock.ngeom))

@@ -21,7 +21,7 @@ balance and presses the pedal until the lid opens.
 | Id | `a9` (some task lists number it A5; the catalog and the HF datasets use `a9`, e.g. `a9-pedal-open-expert-v1`) |
 | Files | [configs/tasks/a9.yaml](../../../../configs/tasks/a9.yaml), [src/humanoid_newton/tasks/a9.py](../../../../src/humanoid_newton/tasks/a9.py) (`class a9(b6)`: b6's stance corrections, foot alignment and press reference reused), tools in [tools/](tools/) |
 | Scene | `eai_room_fridge_001` with the EKO pedal bin floating as in b6; no cart, no waste; b6's physics profile (`eai_fridge_pico_collection_sole_outline`) |
-| Policy evaluation | `evaluation/runners/a9_policy_eval.py` behind the project's policy interface; quick start [tools/policy_eval/README.md](tools/policy_eval/README.md). a9 never uses the hands, so a policy with a min/max state normalizer needs the project's state mask in its deploy entry (`state_mask_span`). The interface holds no model. The [release lock](../../../assets/humanoidworld.lock.json) identifies the cleaned scene files. |
+| Policy evaluation | `evaluation/runners/a9_policy_eval.py` behind the project's policy interface; quick start [tools/policy_eval/README.md](tools/policy_eval/README.md). a9 never uses the hands, so a policy with a min/max state normalizer needs the project's state mask in its deploy entry (`state_mask_span`). The interface holds no model. The [asset layout](../../../assets/humanoidworld.layout.json) identifies the cleaned scene files. |
 | Generalization suite | [Case definitions](../../a9_generalization.py) and [runner](../../a9_gen_eval.py) for seeds 250000-250299. The 300 trials cover appearance (100), layout (50), bin size (50), initial arm pose (50) and background (50). See the [case table](../../../task_suites/a9/cases_20261212.json) for individual settings. |
 | Unified interface | **`evaluation/task_suites/run_suite.py --task A9`** ([Reproduce A9](../../../task_suites/README.md#reproduce-a9)): the fixed table `evaluation/task_suites/a9/cases_20261212.json` (ordinary 50: seeds 240000-240049; generalization 300: 250000-250299), inference seeds 42-391, `seeds.json`, `evaluation_protocol.json`; the runner is `evaluation/runners/a9_gen_eval.py --case-id`. |
 
@@ -99,7 +99,8 @@ b6's stance and press are for dropping waste: the body stands before the bin so 
 
 ## The dataset
 
-`humanoid-benchmark/a9-pedal-open`: 100 episodes chosen from the screen's passes (the start within b6's
+`data/a9-pedal-open` of the public dataset `ntumars/HumanoidWorld` (`evaluation/train.py --task a9 --fetch-only`,
+no login): 100 episodes chosen from the screen's passes (the start within b6's
 7 deg of the ready posture, then the shortest pauses), in b6's LeRobot v2.1 layout (`data/`, `videos/` ego and chest,
 `sim/`, `extras/left/`, `meta/`, `reproduce/`, card). Episodes are cut after the first 10 still frames on the pedal
 with the lid open (`tools/end_crop.py`); nothing inside an episode is removed. The stall trim ([training/stall_trim](../../../../training/stall_trim/README.md)) is applied
@@ -119,7 +120,7 @@ to it. `tools/pack_dataset.py` builds and validates the package.
 | `tools/pack_dataset.py` | `select`: the episodes of the release; `pack`: everything b6's dataset holds beside the export (third-person extras, `stats.json`, `cutpoints.jsonl`, review and approval records, `reproduce/`, the card, `payload_sha256.json`) and the validation of every row and video |
 | `tools/a9_pauses.py` | Where a recorded episode stands still (whole-body pause: every joint within 0.12 rad, pelvis, torso and wrists within 2 cm, bin within 2 mm, lid and pedal within 0.004 rad): the start's standing, the longest pause during the action, the stillness of the hold. Measures only |
 | `tools/policy_eval/` | Closed-loop policy evaluation: `eval_plain.sh` (fixed seeds 240000 up through `evaluation/eval_queue.py`), `replay_dataset.py` (dataset episodes through the interface), `summarize.py`; [README](tools/policy_eval/README.md) |
-| `tools/generalization/` | `scaled_bin.py` (C: the bin x1.15 / x0.85 derived at run time), `place_kosmo.py` and `fetch_kosmo.py` (E: placement search on the kosmo_assets meshes, download of the captures in use), `write_suite_cases.py` (the fixed suite's case table for `evaluation/task_suites/a9/`), `preview.py` and `third_person.py` (previews and stills of every variant) |
+| `tools/generalization/` | `scaled_bin.py` (C: the bin x1.15 / x0.85 derived at run time), `place_kosmo.py` (E: placement search on the Kosmo environment meshes), `check_kosmo.py` (E: checks that the captures are installed; the asset library installs them), `write_suite_cases.py` (the fixed suite's case table for `evaluation/task_suites/a9/`), `preview.py` and `third_person.py` (previews and stills of every variant) |
 
 ## Open
 

@@ -11,7 +11,8 @@ Usage: bash scripts/install_g1_pair.sh [--wheelhouse DIR] [--check | --check-too
                   and build dependencies (pip, wheel, setuptools >=70,<82 ...).
                   Include the real NVIDIA ovrtx wheel, not its PyPI stub.
   --check         Verify the checkout and all three environments without installing.
-  --check-tools   Check the setup tools and dependency lists before restoring assets.
+  --check-tools   Check the setup tools, system libraries and dependency lists
+                  before downloading or restoring assets.
 Requires git, uv and the restored Python 3.12 runtime. A fresh build uses
 patch, tar and GCC for the CycloneDDS source distribution. The wheelhouse
 can supply a compiled CycloneDDS wheel. This command does not download assets.
@@ -50,27 +51,73 @@ if [[ -d "$native" ]]; then
     export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$native"
 fi
 
-# Reject an incomplete host or code checkout before copying the asset snapshot.
+# Reject an incomplete host or code checkout before downloading or copying the assets.
+# Collect every problem first, so one run shows all that is missing.
 if ((check_tools)); then
     [[ $(uname -s) == Linux && $(uname -m) == x86_64 ]] || die "Use Linux x86-64 for G1"
     ((BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 3))) || die "Use Bash 4.3 or later"
+    problems=()
     missing=()
     tools=(python3 git uv sha256sum patch tar ldd)
     if [[ -z "$wheelhouse" ]]; then tools+=(gcc); fi
     for tool in "${tools[@]}"; do
         command -v "$tool" >/dev/null || missing+=("$tool")
     done
-    ((${#missing[@]} == 0)) || die "Missing installation tools: ${missing[*]}. See TESTING.md"
-    python3 -I -B -c 'import sys; sys.exit(sys.version_info < (3, 10))' || die "Use Python 3.10 or later for bootstrap"
-    python3 -I -B - <<'PY' || die "The NVIDIA OVRTX wheel requires glibc 2.35 or later"
+    ((${#missing[@]} == 0)) || problems+=("Missing installation tools: ${missing[*]}")
+    if command -v python3 >/dev/null; then
+        python3 -I -B -c 'import sys; sys.exit(sys.version_info < (3, 10))' || problems+=("Use Python 3.10 or later for bootstrap")
+        python3 -I -B - <<'PY' || problems+=("The NVIDIA OVRTX wheel requires glibc 2.35 or later")
 import os
 version = os.confstr("CS_GNU_LIBC_VERSION") or ""
 raise SystemExit(not version.startswith("glibc ") or tuple(map(int, version.split()[1].split("."))) < (2, 35))
 PY
+        # Libraries that the controller, OpenCV and OVRTX link to and that no Python package provides.
+        libraries=$(python3 -I -B - <<'PY'
+import ctypes
+missing = []
+for name in ("libXft.so.2", "libfontconfig.so.1", "libX11.so.6", "libXext.so.6", "libXt.so.6", "libSM.so.6",
+             "libICE.so.6", "libGL.so.1", "libGLX.so.0", "libOpenGL.so.0", "libgthread-2.0.so.0", "libvulkan.so.1"):
+    try:
+        ctypes.CDLL(name)
+    except OSError:
+        missing.append(name)
+print(*missing)
+PY
+        )
+        if [[ -n "$libraries" && -n "$wheelhouse" ]]; then
+            echo "Warning: missing system libraries: $libraries. Supply them before the simulator starts." >&2
+        elif [[ -n "$libraries" ]]; then
+            problems+=("Missing system libraries: $libraries")
+        fi
+        # The GPU is only needed to run, so an installation without one gets a warning.
+        driver=$(python3 -I -B - <<'PY'
+import ctypes
+try:
+    cuda, version = ctypes.CDLL("libcuda.so.1"), ctypes.c_int()
+    if cuda.cuDriverGetVersion(ctypes.byref(version)):
+        print("The NVIDIA driver did not report its CUDA version")
+    elif version.value < 13000:
+        print(f"The NVIDIA driver supports CUDA {version.value // 1000}.{version.value % 1000 // 10}. SONIC needs CUDA 13")
+except OSError:
+    print("No NVIDIA driver found (libcuda.so.1)")
+PY
+        )
+        [[ -z "$driver" ]] || echo "Warning: $driver. The installation can continue, but rollouts will not run." >&2
+    fi
+    if ((${#problems[@]})); then
+        printf 'G1 setup: %s\n' "${problems[@]}" >&2
+        printf '%s\n' >&2 \
+            'Nothing was downloaded or installed. On Ubuntu 22.04, install the requirements with' \
+            '  sudo apt-get install git git-lfs gcc patch python3-pip vulkan-tools libvulkan1 libgl1 libopengl0 libegl1 \' \
+            '    libglib2.0-0 libfontconfig1 libxft2 libxss1 libxext6 libxt6 libsm6 libice6' \
+            '  pip install -U uv huggingface_hub' \
+            'then run the same command again. Without root access, put the libraries on LD_LIBRARY_PATH. See TESTING.md'
+        exit 2
+    fi
     for file in infra/newton/requirements_{g1_controller,sim_env}.txt evaluation/policy/envs/baselines.txt; do
         [[ -s "$file" ]] || die "Missing dependencies at $file. Restore the release checkout"
     done
-    echo "G1 setup tools and dependency lists found. See TESTING.md for GPU and graphics requirements."
+    echo "G1 setup tools, system libraries and dependency lists found. See TESTING.md for GPU requirements."
     exit 0
 fi
 
